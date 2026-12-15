@@ -1,0 +1,87 @@
+{
+  "Items": {
+    "BellbackWarrant": {
+      "DisplayName": "航印·潮汐小钟",
+      "Tooltip": "摇铃礁蟹的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「拾贝人」，可另得航印"
+    },
+    "ReedlightWarrant": {
+      "DisplayName": "航印·蜃火芦针",
+      "Tooltip": "苇灯夫人的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「有人点过灯」，可另得航印"
+    },
+    "GaleKiteWarrant": {
+      "DisplayName": "航印·穿云燕结",
+      "Tooltip": "断风鸢的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「追风缝帆」，可另得航印"
+    },
+    "KilnMothWarrant": {
+      "DisplayName": "航印·雨过天青",
+      "Tooltip": "青瓷偶师的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「补月匠」，可另得航印"
+    },
+    "CalderaWarrant": {
+      "DisplayName": "航印·地心长焰",
+      "Tooltip": "熔海螭的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「最后一炉」，可另得航印"
+    },
+    "RimehartWarrant": {
+      "DisplayName": "航印·雪角霜枝",
+      "Tooltip": "凝霜角鹿的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「霜迹」，可另得航印"
+    },
+    "NautarchWarrant": {
+      "DisplayName": "航印·轨道擒纵",
+      "Tooltip": "黄铜巡弋者的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「慢一齿」，可另得航印"
+    },
+    "RootOracleWarrant": {
+      "DisplayName": "航印·沉林之籽",
+      "Tooltip": "红树先知的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「迁林」，可另得航印"
+    },
+    "SunScarabWarrant": {
+      "DisplayName": "航印·日食之翼",
+      "Tooltip": "食日圣甲的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「借影」，可另得航印"
+    },
+    "SkywhaleWarrant": {
+      "DisplayName": "航印·浮鲸舟契",
+      "Tooltip": "负城鲸的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「风舵起城」，可另得航印"
+    },
+    "WellIrisWarrant": {
+      "DisplayName": "航印·镜井虹膜",
+      "Tooltip": "万井之瞳的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「倒悬井」，可另得航印"
+    },
+    "LanternSaintWarrant": {
+      "DisplayName": "航印·冷烛余焰",
+      "Tooltip": "失火圣徒的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「无火守夜」，可另得航印"
+    },
+    "ChronorayWarrant": {
+      "DisplayName": "航印·昨日沙漏",
+      "Tooltip": "逆时魟的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「把昨天送还」，可另得航印"
+    },
+    "FugueWarrant": {
+      "DisplayName": "航印·潮下赋格",
+      "Tooltip": "沉管乐团的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「深海赋格」，可另得航印"
+    },
+    "RubyCourtWarrant": {
+      "DisplayName": "航印·无门玫瑰",
+      "Tooltip": "绯潮女爵的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「退场圆舞曲」，可另得航印"
+    },
+    "NoctilucaWarrant": {
+      "DisplayName": "航印·不眠荷心",
+      "Tooltip": "夜光莲的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「午夜花圃」，可另得航印"
+    },
+    "MeridianWarrant": {
+      "DisplayName": "航印·失北磁星",
+      "Tooltip": "无北之仪的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「无北之夜」，可另得航印"
+    },
+    "OssuaryWarrant": {
+      "DisplayName": "航印·白塔归灯",
+      "Tooltip": "白骨灯塔的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「引魂水道」，可另得航印"
+    },
+    "SyzygyWarrant": {
+      "DisplayName": "航印·日月天秤",
+      "Tooltip": "日月洄游的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「潮汐天平」，可另得航印"
+    },
+    "LastTideWarrant": {
+      "DisplayName": "航印·入海归信",
+      "Tooltip": "归海之神·弥澜的航印，可在向导处查看专属图纸\n制作一件对应职业的防具或首饰\n前往实地完成「给明天的海」，可另得航印"
+    }
+  },
+  "Heritage": {
+    "Pattern": "在地标完成对应航线，解锁凭印改制"
+  }
+}

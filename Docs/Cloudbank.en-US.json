@@ -1,0 +1,122 @@
+{
+  "Items": {
+    "SailKit": {
+      "DisplayName": "Sail Quay",
+      "Tooltip": "9×10 tiles. Link all five stations and launch here in Hardmode. Click again to cancel."
+    },
+    "MillKit": {
+      "DisplayName": "The Reversing Mill",
+      "Tooltip": "9×10 tiles. On a run, stand right to fill or left to drain. Brake in the centre."
+    },
+    "WellKit": {
+      "DisplayName": "Under-Mirror Well",
+      "Tooltip": "9×10 tiles. Eggs rise to the sky; raindrops fall to the well. A missed drop will return."
+    },
+    "SextantKit": {
+      "DisplayName": "Star Terrace",
+      "Tooltip": "9×10 tiles. Trace the golden stars in order. A fourth appears on the way home."
+    },
+    "ScalesKit": {
+      "DisplayName": "East Weighhouse",
+      "Tooltip": "9×10 tiles. Right-click to release the fry. Click again to take the rain back to Sail Quay."
+    },
+    "CloudStone": {
+      "DisplayName": "Mossbound Basalt",
+      "Tooltip": "The bedrock of Hanging River. Rain spar grows between its seams."
+    },
+    "RivetBlock": {
+      "DisplayName": "Riveted Quay Brick",
+      "Tooltip": "Shipwrights paved the street with spare rivets."
+    },
+    "LacquerEave": {
+      "DisplayName": "Vermilion Tile",
+      "Tooltip": "The eaves stay red long after the rain."
+    },
+    "CypressPanel": {
+      "DisplayName": "Cypress Panelling",
+      "Tooltip": "Supports rain ledgers. The old gallery picture belongs to its original site."
+    },
+    "RisingRill": {
+      "DisplayName": "Upcurrent Wall",
+      "Tooltip": "Hold Up to rise. Release to fall; Down drops through platforms.\nA current without liquid. Will not flood a room."
+    },
+    "WeatherBoard": {
+      "DisplayName": "Rain Ledger",
+      "Tooltip": "Hang on a wall. Right-click to read ten notes from the old river."
+    },
+    "RainSpar": {
+      "DisplayName": "Rain Spar",
+      "Tooltip": "Mine with a Molten Pickaxe or better. Also earned on every river delivery."
+    },
+    "SunScale": {
+      "DisplayName": "Sun Scale",
+      "Tooltip": "Left at the eastern scales by the fry. Earn one on every outward run."
+    },
+    "MoonScale": {
+      "DisplayName": "Moon Scale",
+      "Tooltip": "A scale that surfaces in the rain. Earn one each time you carry rain home."
+    },
+    "ClimbingKoi": {
+      "DisplayName": "Upstream Koi",
+      "Tooltip": "Single hook with a reach of about 39 tiles. Can also latch onto Upcurrent Walls."
+    }
+  },
+  "Tiles": {
+    "RainBasalt": {
+      "MapEntry": "Mossbound Basalt"
+    },
+    "CopperSill": {
+      "MapEntry": "Riveted Quay Brick"
+    },
+    "VermilionTile": {
+      "MapEntry": "Vermilion Tile"
+    },
+    "RainSparVein": {
+      "MapEntry": "Rain Spar"
+    },
+    "SailLanding": {
+      "MapEntry": "Sail Quay"
+    },
+    "CrownMill": {
+      "MapEntry": "The Reversing Mill"
+    },
+    "MirrorCistern": {
+      "MapEntry": "Under-Mirror Well"
+    },
+    "StarGlass": {
+      "MapEntry": "Star Terrace"
+    },
+    "BalanceCrane": {
+      "MapEntry": "East Weighhouse"
+    },
+    "RainLedger": {
+      "MapEntry": "Rain Ledger"
+    }
+  },
+  "Walls": {
+    "GalleryWall": {
+      "MapEntry": "Cypress Panelling"
+    },
+    "UpflowWall": {
+      "MapEntry": "Upcurrent Wall"
+    }
+  },
+  "NPCs": {
+    "KiteKoi": {
+      "DisplayName": "Kite Carp"
+    }
+  },
+  "Bestiary": {
+    "KiteKoi": "A shipwright made a fish of paper and bamboo and flew it from the highest roof. The next time it rained, it came back with a shoal of fry."
+  },
+  "Biomes": {
+    "HangingRiver": {
+      "DisplayName": "Hanging River"
+    }
+  },
+  "Projectiles": {
+    "KoiLine": {
+      "DisplayName": "Upstream Koi"
+    }
+  }
+}

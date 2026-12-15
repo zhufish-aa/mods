@@ -1,0 +1,17 @@
+回潮纪 · Aftertides
+
+潮水退去之后，海开始在天上生长。
+
+用「潮汐图志」唤醒四卷里的二十位潮主。每位都留下专属乐曲、一件主动装备和一枚饰品。贴着音符躲开攻击，攒满五枚后按 V 释放「回潮」。击败潮主后，可以在图志里重听它的歌。
+
+月前十战，月后十战。新世界的悬潮礁上有归航灯塔、四种矿石与四位歌者。旧世界也能从工作台起航：任意木材 8 + 火把 2 → 潮汐图志。
+
+独立测试版。建议先用单独的新角色和新世界游玩。支持简体中文与英文。
+
+After the ebb, the ocean began to grow in the sky.
+
+Open the Tide Atlas to chart 20 encounters across four voyages. Each guardian has a signature theme and two unique pieces of gear. Graze five notes, then press V for Countertide. Revisit a charted page to play its song.
+
+Ten before the Moon Lord and ten beyond. Find lighthouses, four ores and four singers on the Drift Reefs in new worlds. Returning characters can craft a Tide Atlas using 8 wood and 2 torches at a work bench.
+
+Standalone preview. Please begin with a separate character and world. Chinese and English.

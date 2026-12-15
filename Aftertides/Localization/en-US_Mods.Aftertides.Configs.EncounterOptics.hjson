@@ -1,0 +1,6 @@
+DisplayName: Nearshore echoes
+
+OpenWaters: {
+	Label: Vanilla encounters (local only)
+	Tooltip: Off by default. Outside boss fights, add local effects for contact with common and rare enemies, visible fired traps, spikes, thorns and lava. Only identified sources qualify. Hidden traps are never revealed.
+}

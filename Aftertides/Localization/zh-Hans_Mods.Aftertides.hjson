@@ -1,0 +1,50 @@
+Walls: {
+	RootVeil.MapEntry: 风根岩幕
+	LagoonVeil.MapEntry: 吐息海壁
+	OssuaryVeil.MapEntry: 鲸眠岩壁
+}
+
+Tiles: {
+	RootReef.MapEntry: 风根礁
+	Breathstone.MapEntry: 息孔石
+	WhaleBone.MapEntry: 鸣骨岩
+}
+
+Biomes: {
+	DeepReefBiome: {
+		DisplayName: 悬潮礁·倒海层
+		// TownNPCDialogueName: the Deep Reef Biome
+	}
+}
+
+Items: {
+	RootVeilPanel: {
+		DisplayName: 风根岩幕
+		Tooltip: 从旧墙边缘向内铺，可修补风种。天然墙不能用作住房
+	}
+
+	LagoonVeilPanel: {
+		DisplayName: 吐息海壁
+		Tooltip: 从旧墙边缘补回泉芯的缺口，再注满清水。天然墙不能用作住房
+	}
+
+	OssuaryVeilPanel: {
+		DisplayName: 鲸眠岩壁
+		Tooltip: 从旧墙边缘补回鲸骨与蓝钟的缺口。天然墙不能用作住房
+	}
+
+	RootReefBlock: {
+		DisplayName: 风根礁
+		Tooltip: 在工作台制出 64 块。铺成 16 × 4 的床，站在中央，能养出风根林的生灵
+	}
+
+	BreathstoneBlock: {
+		DisplayName: 息孔石
+		Tooltip: 在水底铺 16 × 4 格，给上方留一口气。站在中央，看看有谁来换气
+	}
+
+	WhaleBoneBlock: {
+		DisplayName: 鸣骨岩
+		Tooltip: 铺成 16 × 4 的床，站在中央，能听见鲸落谷生灵的动静
+	}
+}

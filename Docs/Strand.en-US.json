@@ -1,0 +1,88 @@
+{
+  "Items": {
+    "KintsugiBrick": {
+      "DisplayName": "Mended Celadon",
+      "Tooltip": "Mended Kiln masonry from the Returning Strand"
+    },
+    "KintsugiLantern": {
+      "DisplayName": "Half a Moon Lantern",
+      "Tooltip": "Needs three flat blocks. Right-click to read the inscription from Mended Kiln"
+    },
+    "HartshoreBrick": {
+      "DisplayName": "Hoarfrost Ashlar",
+      "Tooltip": "Frosthart Strand masonry from the Returning Strand"
+    },
+    "HartshoreLantern": {
+      "DisplayName": "Snow Visitor Lantern",
+      "Tooltip": "Needs three flat blocks. Right-click to read the inscription from Frosthart Strand"
+    },
+    "SuntrapBrick": {
+      "DisplayName": "Sun-etched Brick",
+      "Tooltip": "Eclipse Grove masonry from the Returning Strand"
+    },
+    "SuntrapLantern": {
+      "DisplayName": "Seven Noons Lantern",
+      "Tooltip": "Needs three flat blocks. Right-click to read the inscription from Eclipse Grove"
+    },
+    "RosebalconyBrick": {
+      "DisplayName": "Damask Rosestone",
+      "Tooltip": "Rose Terrace masonry from the Returning Strand"
+    },
+    "RosebalconyLantern": {
+      "DisplayName": "Last Dance Lantern",
+      "Tooltip": "Needs three flat blocks. Right-click to read the inscription from Rose Terrace"
+    },
+    "NightwatchBrick": {
+      "DisplayName": "Saltwashed Ivory",
+      "Tooltip": "Vigil Tower masonry from the Returning Strand"
+    },
+    "NightwatchLantern": {
+      "DisplayName": "An Empty Boat Lantern",
+      "Tooltip": "Needs three flat blocks. Right-click to read the inscription from Vigil Tower"
+    }
+  },
+  "Tiles": {
+    "KintsugiCourse": {
+      "MapEntry": "Mended Celadon"
+    },
+    "KintsugiLamp": {
+      "MapEntry": "Half a Moon Lantern"
+    },
+    "HartshoreCourse": {
+      "MapEntry": "Hoarfrost Ashlar"
+    },
+    "HartshoreLamp": {
+      "MapEntry": "Snow Visitor Lantern"
+    },
+    "SuntrapCourse": {
+      "MapEntry": "Sun-etched Brick"
+    },
+    "SuntrapLamp": {
+      "MapEntry": "Seven Noons Lantern"
+    },
+    "RosebalconyCourse": {
+      "MapEntry": "Damask Rosestone"
+    },
+    "RosebalconyLamp": {
+      "MapEntry": "Last Dance Lantern"
+    },
+    "NightwatchCourse": {
+      "MapEntry": "Saltwashed Ivory"
+    },
+    "NightwatchLamp": {
+      "MapEntry": "An Empty Boat Lantern"
+    }
+  },
+  "Conditions": {
+    "Strand0": "Relight Mended Kiln or clear its passage if the site is unavailable",
+    "Strand1": "Relight Frosthart Strand or clear its passage if the site is unavailable",
+    "Strand2": "Relight Eclipse Grove or clear its passage if the site is unavailable",
+    "Strand3": "Relight Rose Terrace or clear its passage if the site is unavailable",
+    "Strand4": "Relight Vigil Tower or clear its passage if the site is unavailable"
+  },
+  "Walls": {
+    "StrandFresco": {
+      "MapEntry": "Returning Strand Fresco"
+    }
+  }
+}

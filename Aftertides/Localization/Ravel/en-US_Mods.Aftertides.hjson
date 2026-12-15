@@ -1,0 +1,136 @@
+Items: {
+	WhaleClaspHelm: {
+		DisplayName: Finclasp Helm
+		Tooltip: 14% increased melee speed
+		SetBonus:
+			'''
+			20 defense and 12% increased melee damage
+			Land a melee hit within 11 tiles and retreat 3 tiles from it in 1.5 seconds
+			Gain 10% damage reduction and 18% melee speed for 1 second
+			On foot or in flight. Ties in 0.15 seconds. Ready again 2.5 seconds after closing
+			'''
+	}
+
+	WhaleWakeVisor: {
+		DisplayName: Shuttlefin Visor
+		Tooltip: 12% increased ranged critical strike chance
+		SetBonus:
+			'''
+			6 defense and 14% increased ranged damage
+			Within 2 seconds of a ranged hit, move 4 tiles across and 1 up or down. Finish airborne
+			Gain 30% ranged speed for 1.25 seconds. Reverse course next time
+			On foot or in flight. Ties in 0.15 seconds. Ready again 2.5 seconds after closing
+			'''
+	}
+
+	WhaleListeningHood: {
+		DisplayName: Listening Hood
+		Tooltip: Increases maximum mana by 90
+		SetBonus:
+			'''
+			16% increased magic damage
+			Land a magic hit in the air, drop at least 1 tile and land safely within 3 seconds
+			Restore 22 mana and gain 20% cast speed for 1 second. Taking damage before the knot closes spills the ink
+			On foot or in flight. Ties in 0.15 seconds. Ready again 2.5 seconds after closing
+			'''
+	}
+
+	WhaleChoirCirclet: {
+		DisplayName: Whalesong Circlet
+		Tooltip: Increases your max number of minions by 5
+		SetBonus:
+			'''
+			19% increased summon damage
+			Move 3 tiles toward a minion hit within 2 seconds. Get a reply hit in the next second
+			Minions deal 17% more damage for 1.25 seconds after the reply
+			On foot or in flight. Ties in 0.15 seconds. Ready again 2.5 seconds after closing
+			'''
+	}
+
+	WhaleMantle: {
+		DisplayName: Undertow Mantle
+		Tooltip:
+			'''
+			13% increased damage
+			Fits all four headdresses and the Undertow Treads
+			'''
+	}
+
+	WhaleSoles: {
+		DisplayName: Undertow Treads
+		Tooltip:
+			'''
+			14% increased movement speed
+			Fit all four headdresses and the Undertow Mantle
+			'''
+	}
+
+	WhaleFang: {
+		DisplayName: Ebbfang
+		Tooltip:
+			'''
+			Land a melee hit within 11 tiles and retreat 3 tiles from it in 1.5 seconds
+			Gain knockback immunity and 5% damage reduction for 0.75 seconds
+			On foot or in flight. Ties in 0.15 seconds. Ready again 2.5 seconds after closing
+			'''
+	}
+
+	WhaleQuiver: {
+		DisplayName: Shuttleknot
+		Tooltip:
+			'''
+			Move 4 tiles sideways within 2 seconds of a ranged hit. Reverse course next time
+			Ranged attacks consume no ammo for 1 second once the knot closes
+			On foot or in flight. Ties in 0.15 seconds. Ready again 2.5 seconds after closing
+			'''
+	}
+
+	WhaleFolio: {
+		DisplayName: Tideleaf Bookmark
+		Tooltip:
+			'''
+			After an airborne magic hit, spend 15% less mana while falling for up to 3 seconds
+			Drop at least 1 tile and land to restore 8 mana. Taking damage before the knot closes spills the ink
+			On foot or in flight. Ties in 0.15 seconds. Ready again 2.5 seconds after closing
+			'''
+	}
+
+	WhaleReed: {
+		DisplayName: Antiphonal Bell
+		Tooltip:
+			'''
+			Move 3 tiles toward a minion hit within 2 seconds
+			Your minions gain 12 armor penetration for 1 second
+			On foot or in flight. Ties in 0.15 seconds. Ready again 2.5 seconds after closing
+			'''
+	}
+}
+
+Buffs: {
+	WhaleSkein: {
+		DisplayName: Knots in the Undertow
+		Description: Follow the tassel and listen for the answer
+	}
+}
+
+Ravel: {
+	Jewel: Charm
+	Dress: Garment
+	Coil: Tying the knot
+	Spent: The echo fades
+	Seek0: Move away from your hit
+	Seek1: Choose a side and cross
+	Seek2: Keep the ink safe and land
+	Seek3: Step toward the minion hit
+	Left: Cross left this time
+	Right: Cross right this time
+	Reply: Await the next minion hit
+	Set0: Finclasp: protected retreat and faster melee
+	Set1: Shuttlefin: rapid fire
+	Set2: Listening: ink returned and faster casting
+	Set3: Whalesong: empowered minion hits
+	Charm0: Fang: damage and knockback protection
+	Charm1: Knot: ranged attacks cost no ammo
+	Charm2: Bookmark: ink returned
+	Charm3: Bell: minion armor penetration
+}

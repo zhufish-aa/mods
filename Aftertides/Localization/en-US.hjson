@@ -1,0 +1,5949 @@
+Mods: {
+	Aftertides: {
+		// PASSAGE BEGIN
+		Walls: {
+			BrineLace.MapEntry: Fossil Tideline
+			GalleryWall.MapEntry: Cypress Panelling
+			UpflowWall.MapEntry: Upcurrent Wall
+			StrandFresco.MapEntry: Returning Strand Fresco
+		}
+
+		// PASSAGE END
+		// PASSAGE BEGIN
+		WardrobeConditions: {
+			Bellback: Defeat Bellback, the Shoal Hermit in this world
+			Reedlight: Defeat Lady of the Reed Lamps in this world
+			GaleKite: Defeat Breakwind Kite in this world
+			KilnMoth: Defeat The Porcelain Weaver in this world
+			Caldera: Defeat Caldera Wyrm in this world
+			Rimehart: Defeat Rimehart in this world
+			Nautarch: Defeat Nautarch, the Gilded Pilot in this world
+			RootOracle: Defeat Mangrove Oracle in this world
+			SunScarab: Defeat Eclipse Scarab in this world
+			Skywhale: Defeat Skyvault Leviathan in this world
+			WellIris: Defeat Iris of the Wells in this world
+			LanternSaint: Defeat Saint of the Unlit Sea in this world
+			Chronoray: Defeat Hourglass Ray in this world
+			Fugue: Defeat The Drowned Fugue in this world
+			RubyCourt: Defeat The Vermilion Court in this world
+			Noctiluca: Defeat Noctiluca in Bloom in this world
+			Meridian: Defeat The Lost Meridian in this world
+			Ossuary: Defeat Ossuary Beacon in this world
+			Syzygy: Defeat Syzygy, the Twin Current in this world
+			LastTide: Defeat Mirane, the Returning Sea in this world
+		}
+
+		Heritage.Pattern: Finish this passage at its landmark to refit with a seal
+
+		// PASSAGE END
+		// PASSAGE BEGIN
+		OutfitConditions: {
+			ShorebellHat: Defeat Lady of the Reed Lamps or Breakwind Kite in this world
+			ShorebellCoat: Defeat both Lady of the Reed Lamps and Breakwind Kite in this world
+			ShorebellWaders: Defeat Bellback in this world
+			RimepostHelm: Defeat Nautarch or Mangrove Oracle in this world
+			RimepostJacket: Defeat both Nautarch and Mangrove Oracle in this world
+			RimepostSpurs: Defeat Rimehart in this world
+			GlasshourVeil: Defeat Saint of the Unlit Sea or Hourglass Ray in this world
+			GlasshourHabit: Defeat both Saint of the Unlit Sea and Hourglass Ray in this world
+			GlasshourSlippers: Defeat Iris of the Wells in this world
+			LastLetterCrown: Defeat The Lost Meridian or Ossuary Beacon in this world
+			LastLetterMantle: Defeat both The Lost Meridian and Ossuary Beacon in this world
+			LastLetterSabatons: Defeat Noctiluca in this world
+		}
+
+		// PASSAGE END
+		// PASSAGE BEGIN
+		Conditions: {
+			SkyPost0: Receive a letter at Swallowmast Station in this world
+			SkyPost1: Receive a letter at Reedglass Station in this world
+			SkyPost2: Receive a letter at Slumberwhale Station in this world
+			SkyPost3: Receive a letter at Asterwheel Station in this world
+			SkyPostComplete: Collect all eight postmarks in this world
+			Strand0: Relight Mended Kiln or clear its passage if the site is unavailable
+			Strand1: Relight Frosthart Strand or clear its passage if the site is unavailable
+			Strand2: Relight Eclipse Grove or clear its passage if the site is unavailable
+			Strand3: Relight Rose Terrace or clear its passage if the site is unavailable
+			Strand4: Relight Vigil Tower or clear its passage if the site is unavailable
+		}
+
+		// PASSAGE END
+		// PASSAGE BEGIN
+		WakeConditions: {
+			Bellback: Defeated Bellback, the Shoal Hermit
+			Reedlight: Defeated Lady of the Reed Lamps
+			GaleKite: Defeated Breakwind Kite
+			KilnMoth: Defeated The Porcelain Weaver
+			Caldera: Defeated Caldera Wyrm
+			Rimehart: Defeated Rimehart
+			Nautarch: Defeated Nautarch, the Gilded Pilot
+			RootOracle: Defeated Mangrove Oracle
+			SunScarab: Defeated Eclipse Scarab
+			Skywhale: Defeated Skyvault Leviathan
+			WellIris: Defeated Iris of the Wells
+			LanternSaint: Defeated Saint of the Unlit Sea
+			Chronoray: Defeated Hourglass Ray
+			Fugue: Defeated The Drowned Fugue
+			RubyCourt: Defeated The Vermilion Court
+			Noctiluca: Defeated Noctiluca in Bloom
+			Meridian: Defeated The Lost Meridian
+			Ossuary: Defeated Ossuary Beacon
+			Syzygy: Defeated Syzygy, the Twin Current
+			LastTide: Defeated Mirane, the Returning Sea
+		}
+
+		// PASSAGE END
+		Items: {
+			// PASSAGE BEGIN
+			SkipperTile: {
+				DisplayName: Skipping Moon
+				Tooltip:
+					'''
+					A skipping moon splashes down at each bounce
+					Right-click / Moonfall: Drop the moon vertically and raise a tall splash
+					Uses no ammo
+					'''
+			}
+
+			UndertoneJar: {
+				DisplayName: Ear to the Jar
+				Tooltip: A ring of sound closes on the cursor
+			}
+
+			SaltPorter: {
+				DisplayName: Little Bellhop
+				Tooltip:
+					'''
+					A little crab scuttles across its target and back
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			ReedCurtain: {
+				DisplayName: Reed Blind
+				Tooltip:
+					'''
+					Sweep a curtain of reeds. The third sweep reaches farther
+					Right-click / Draw the Blinds: Draw the reeds in and sweep around yourself
+					+24% damage on every third primary cast
+					'''
+			}
+
+			WickPost: {
+				DisplayName: Wick Letter
+				Tooltip:
+					'''
+					Unfold a letter into two sidelights at the cursor
+					Uses no ammo
+					'''
+			}
+
+			MarshWisp: {
+				DisplayName: Marsh Night Shift
+				Tooltip:
+					'''
+					A firefly lights a path straight down from above
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			LeewardKnot: {
+				DisplayName: Leeward Knot
+				Tooltip:
+					'''
+					Flick left and right. Tie a double loop every third flick
+					+24% damage on every third primary cast
+					'''
+			}
+
+			StormVane: {
+				DisplayName: Wind Swallow
+				Tooltip:
+					'''
+					Two crosswinds take turns crossing the cursor
+					Right-click / Tailwind: Join both winds into one immediate, piercing gust
+					'''
+			}
+
+			Foldling: {
+				DisplayName: Skies on Paper
+				Tooltip:
+					'''
+					A paper swallow climbs and dives diagonally
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			KintsugiFan: {
+				DisplayName: Mended Fan
+				Tooltip:
+					'''
+					Open a fan. Its golden ribs sweep back as it closes
+					Right-click / Fold: Trade the broad fan for a long, narrow thrust
+					'''
+			}
+
+			KilnBead: {
+				DisplayName: Glaze in Thirds
+				Tooltip:
+					'''
+					Every third bead opens a porcelain triangle on arrival
+					+24% damage on every third primary cast · Uses no ammo
+					'''
+			}
+
+			GlazeSeal: {
+				DisplayName: A Kiln of Rain
+				Tooltip: Stamp porcelain at the cursor. Cracks spread twice
+			}
+
+			PumicePod: {
+				DisplayName: Boiling Pumice
+				Tooltip:
+					'''
+					Pumice bursts into a rising fountain at the cursor
+					Uses no ammo
+					'''
+			}
+
+			MantleCup: {
+				DisplayName: Mantle Tea
+				Tooltip:
+					'''
+					A spring opens underfoot and erupts twice at the cursor
+					Right-click / Hotbed: Call two springs to your sides instead of the cursor
+					'''
+			}
+
+			CoalSnail: {
+				DisplayName: Pocket Volcano
+				Tooltip:
+					'''
+					An ember snail circles its mark and leaves a hot wake
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			Hoarfork: {
+				DisplayName: First Frost
+				Tooltip: Grow a branching frost antler along your arm
+			}
+
+			GlacierComb: {
+				DisplayName: Glacier Comb
+				Tooltip:
+					'''
+					Draw a frost lane. The wind combs it back
+					Right-click / Upside Down: Rake up and down across the cursor
+					Uses no ammo
+					'''
+			}
+
+			WinterHare: {
+				DisplayName: Tracks in Snow
+				Tooltip:
+					'''
+					A hare leaps from bank to bank and stamps ice on landing
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			GiltEscapement: {
+				DisplayName: Loose Escapement
+				Tooltip:
+					'''
+					A three-step escapement overtravels on its third cast
+					Right-click / Uncoil: A coiled gear springs open in all directions
+					+24% damage on every third primary cast
+					'''
+			}
+
+			BrassHelix: {
+				DisplayName: Brass Rotunda
+				Tooltip: Eccentric gears close on the centre twice
+			}
+
+			TinFin: {
+				DisplayName: The Fish That Knows
+				Tooltip:
+					'''
+					A brass fish flanks enemies and sweeps a survey line
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			MangroveHeel: {
+				DisplayName: Rootstep
+				Tooltip: Sweep with roots. They spring up again at the first site
+			}
+
+			SeedKite: {
+				DisplayName: Mangrove Drifter
+				Tooltip:
+					'''
+					Seedlings sail on beyond the drifting pod
+					Uses no ammo
+					'''
+			}
+
+			RingReader: {
+				DisplayName: Book of Rings
+				Tooltip:
+					'''
+					Unroll a growth ring, then sound the heartwood
+					Right-click / Transplant: Plant both rings where you stand and move away
+					'''
+			}
+
+			NoonShutter: {
+				DisplayName: Noonday Shutter
+				Tooltip:
+					'''
+					Close a shutter. Every third cast lights the way back
+					+24% damage on every third primary cast · Uses no ammo
+					'''
+			}
+
+			UmbraFolio: {
+				DisplayName: Seven Days of Noon
+				Tooltip:
+					'''
+					An eclipse tolls at totality and again at daybreak
+					Right-click / Long Shadow: Flatten the sun into two long horizontal sweeps
+					'''
+			}
+
+			WaxBeetle: {
+				DisplayName: Sunbearer
+				Tooltip:
+					'''
+					A beetle rolls a sun through its mark twice per orbit
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			Portico: {
+				DisplayName: Portico Afloat
+				Tooltip: A city gate rises in front of you and falls forward
+			}
+
+			CloudMail: {
+				DisplayName: Sky Post
+				Tooltip:
+					'''
+					A flying letter hangs a curtain of rain on arrival
+					Right-click / Special Delivery: Rain straight down in a fan that widens on descent
+					Uses no ammo
+					'''
+			}
+
+			RoofWhale: {
+				DisplayName: Homeward Whale
+				Tooltip:
+					'''
+					Calves fan out above the mark and take turns showering it from the eaves
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			WellWinch: {
+				DisplayName: Moon on a Winch
+				Tooltip:
+					'''
+					Scoop up a moon and reel it back towards you
+					Right-click / Slung Moon: Swing a tethered moon from behind you
+					'''
+			}
+
+			PupilMirror: {
+				DisplayName: Sky in a Well
+				Tooltip: Open a well. Its iris casts light on opening and closing
+			}
+
+			LensManta: {
+				DisplayName: Iris Skater
+				Tooltip:
+					'''
+					A glass ray bends its path of light through the mark
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			VesperLoom: {
+				DisplayName: Vesper Loom
+				Tooltip: Cross two ribbons. They weave again where you stood
+			}
+
+			PilgrimLine: {
+				DisplayName: Lamp Procession
+				Tooltip:
+					'''
+					A procession advances. Every third one spreads abreast
+					+24% damage on every third primary cast · Uses no ammo
+					'''
+			}
+
+			ColdVotive: {
+				DisplayName: Cold Votive
+				Tooltip:
+					'''
+					Tip a flameless lamp towards the nearest enemy
+					Right-click / Keep Watch: Leave the lamp still and shine straight up and down
+					'''
+			}
+
+			SandFerry: {
+				DisplayName: Sand Ferry
+				Tooltip:
+					'''
+					A skiff leaves a fall of sand running upwards
+					Uses no ammo
+					'''
+			}
+
+			HourTulip: {
+				DisplayName: The Late Bloom
+				Tooltip:
+					'''
+					A lingering bud opens three tiers of petals
+					Right-click / Early Spring: Open every petal at once for one stronger, lower-total hit
+					'''
+			}
+
+			MinuteFox: {
+				DisplayName: Second Thief
+				Tooltip:
+					'''
+					A fox pauses mid-sprint and follows its tracks back
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			Choirmaster: {
+				DisplayName: The Rest
+				Tooltip:
+					'''
+					Tap down in order. Conduct a semicircle on the third beat
+					+24% damage on every third primary cast
+					'''
+			}
+
+			FugueReel: {
+				DisplayName: Fugue Reel
+				Tooltip:
+					'''
+					A score flies out. Its penultimate note sounds again
+					Right-click / Rewind: Start with the final note, then play back towards you
+					Uses no ammo
+					'''
+			}
+
+			BellowsEel: {
+				DisplayName: Bellows Eel
+				Tooltip:
+					'''
+					An eel expands and contracts to play two rising chords
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			CourtyardWaltz: {
+				DisplayName: Coral Waltz
+				Tooltip:
+					'''
+					Lunge, lift, then turn all the way around on beat three
+					Right-click / Invitation: A partner behind you dances the opposite turn
+					+24% damage on every third primary cast
+					'''
+			}
+
+			GlassCorsage: {
+				DisplayName: Glass Corsage
+				Tooltip: A mirror flower sounds its heart, then its crossed sepals
+			}
+
+			CourtPeacock: {
+				DisplayName: Banquet Peacock
+				Tooltip:
+					'''
+					A peacock fans out and folds its train back through the mark
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			NectarMoth: {
+				DisplayName: Midnight Pollinator
+				Tooltip:
+					'''
+					Walk a moth along petals. Open the entire flower on the third beat
+					+24% damage on every third primary cast
+					'''
+			}
+
+			PlumeSpool: {
+				DisplayName: Rising Pollen
+				Tooltip:
+					'''
+					Pollen gathers into a flower that swims up from its landing
+					Uses no ammo
+					'''
+			}
+
+			MidnightRain: {
+				DisplayName: Rain Goes Home
+				Tooltip:
+					'''
+					Three showers of petals fall upwards through the cursor
+					Right-click / Nest: Carry three successive flower rings with you
+					'''
+			}
+
+			Draftsman: {
+				DisplayName: Ruler of Winds
+				Tooltip:
+					'''
+					Unfold a ruler. Bend the wind at right angles every third cast
+					Right-click / Compass: Use the cursor as a pivot and scribe a full circle
+					+24% damage on every third primary cast · Uses no ammo
+					'''
+			}
+
+			WindAtlas: {
+				DisplayName: Wind Atlas
+				Tooltip: Two courses intersect. Each sweeps across the cursor
+			}
+
+			LongitudeTern: {
+				DisplayName: Meridian Tern
+				Tooltip:
+					'''
+					A charting tern lights perpendicular bearings in turn
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			IvoryKey: {
+				DisplayName: Key to the Beacon
+				Tooltip: Turn the key and sweep two arcs of light, near then far
+			}
+
+			EmberLift: {
+				DisplayName: Ember Lift
+				Tooltip:
+					'''
+					Cast an ember. A beacon rises at its landing and two waves rush out
+					Right-click / Shore Watch: Suspend an ember above the cursor and sweep a beam sideways
+					Uses no ammo
+					'''
+			}
+
+			Watchling: {
+				DisplayName: Little Watchkeeper
+				Tooltip:
+					'''
+					Owls guard either flank and take turns probing ahead with short lamps
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			EbbThread: {
+				DisplayName: Far End of the Eclipse
+				Tooltip:
+					'''
+					Hook the sun to the far shore. Move to bend the moonfish’s return
+					Right-click / Overlap: Coil both fish inward, then reverse on beat two
+					'''
+			}
+
+			LunarEstuary: {
+				DisplayName: Confluence
+				Tooltip: Sun and moon converge. The tide follows through
+			}
+
+			TwoHomes: {
+				DisplayName: Two Homes
+				Tooltip:
+					'''
+					Twin fish take turns to cross each other's wakes
+					Uses 1 minion slot. Right-click to mark a target
+					'''
+			}
+
+			ShoreOfAll: {
+				DisplayName: Shore of Every River
+				Tooltip: Gather three rivers, then launch a tide around yourself
+			}
+
+			AddressToSea: {
+				DisplayName: Addressed to the Sea
+				Tooltip:
+					'''
+					Send a paper boat. Fold the sea back from its destination
+					Right-click / Paper Geese: Fold the boat into two geese that cross, then return
+					Uses no ammo
+					'''
+			}
+
+			OceanCadenza: {
+				DisplayName: Ocean Cadenza
+				Tooltip: A three-part cadence: rise, converge, then open a sea of stars
+			}
+
+			WakeClasp: {
+				DisplayName: Close Quarters
+				Tooltip: +5% melee speed. Deal 12% more melee damage within 9 tiles of a target
+			}
+
+			WakePennant: {
+				DisplayName: Distant Pennant
+				Tooltip: +4 ranged crit. Deal 12% more ranged damage at least 20 tiles away
+			}
+
+			WakeDecanter: {
+				DisplayName: Last Few Drops
+				Tooltip: +20 mana. Deal 15% more magic damage at or below 40% mana
+			}
+
+			WakeRosette: {
+				DisplayName: Name a Star
+				Tooltip: +1 minion. Deal 8% more summon damage to your designated target
+			}
+
+			SwallowmastKit: {
+				DisplayName: Swallowmast Station
+				Tooltip:
+					'''
+					Needs 9 blocks of level ground and 8 blocks of headroom. Right-click to listen, then answer on the bells. Click the letter to replay
+					Imitate the swallow: play the three bells in the same order
+					Collect a day letter and a night reply. Eight postmarks call home the red-thread swallow
+					'''
+			}
+
+			KeelBrick: {
+				DisplayName: Swallowtail Plank
+				Tooltip: Leave space above and below to reveal the skyline and hanging ornaments
+			}
+
+			BottledSail: {
+				DisplayName: Bottle of Sails
+				Tooltip:
+					'''
+					Right-click the left side for day, the right for night, or the middle for the current time
+					Replays only letters collected in this world
+					'''
+			}
+
+			ReedglassKit: {
+				DisplayName: Reedglass Station
+				Tooltip:
+					'''
+					Needs 9 blocks of level ground and 8 blocks of headroom. Right-click to listen, then answer on the bells. Click the letter to replay
+					Reflected lanterns: play the last bell first and work backwards
+					Collect a day letter and a night reply. Eight postmarks call home the red-thread swallow
+					'''
+			}
+
+			GardenBrick: {
+				DisplayName: Reed Garden Tile
+				Tooltip: Leave space above and below to reveal the skyline and hanging ornaments
+			}
+
+			BottledReeds: {
+				DisplayName: Bottle of Lanterns
+				Tooltip:
+					'''
+					Right-click the left side for day, the right for night, or the middle for the current time
+					Replays only letters collected in this world
+					'''
+			}
+
+			SlumberwhaleKit: {
+				DisplayName: Slumberwhale Station
+				Tooltip:
+					'''
+					Needs 9 blocks of level ground and 8 blocks of headroom. Right-click to listen, then answer on the bells. Click the letter to replay
+					Whale song: strike one bell for a single mark or the same bell twice for a pair
+					Collect a day letter and a night reply. Eight postmarks call home the red-thread swallow
+					'''
+			}
+
+			ScrimshawBrick: {
+				DisplayName: Whale Porcelain
+				Tooltip: Leave space above and below to reveal the skyline and hanging ornaments
+			}
+
+			BottledWhale: {
+				DisplayName: Bottle of Whales
+				Tooltip:
+					'''
+					Right-click the left side for day, the right for night, or the middle for the current time
+					Replays only letters collected in this world
+					'''
+			}
+
+			AsterwheelKit: {
+				DisplayName: Asterwheel Station
+				Tooltip:
+					'''
+					Needs 9 blocks of level ground and 8 blocks of headroom. Right-click to listen, then answer on the bells. Click the letter to replay
+					Day orbit: shift each note one bell right. Night orbit: shift left. Wrap around at the ends
+					Collect a day letter and a night reply. Eight postmarks call home the red-thread swallow
+					'''
+			}
+
+			StarvaultBrick: {
+				DisplayName: Asterwheel Inlay
+				Tooltip: Leave space above and below to reveal the skyline and hanging ornaments
+			}
+
+			BottledOrbit: {
+				DisplayName: Bottle of Stars
+				Tooltip:
+					'''
+					Right-click the left side for day, the right for night, or the middle for the current time
+					Replays only letters collected in this world
+					'''
+			}
+
+			Letterwhistle: {
+				DisplayName: Red Thread Whistle
+				Tooltip: Calls a mail swallow that perches on your shoulder when you stand still
+			}
+
+			ShorebellHat: {
+				DisplayName: Shorebell Straw Hat
+				Tooltip: +5 fishing power
+				SetBonus:
+					'''
+					Shellsong: Swim and soak for half a second to reveal treasure
+					The light lasts 12 seconds after leaving the water
+					'''
+			}
+
+			ShorebellCoat: {
+				DisplayName: Shorebell Oilskin
+				Tooltip: 5% increased damage
+			}
+
+			ShorebellWaders: {
+				DisplayName: Shorebell Waders
+				Tooltip: 6% increased movement speed
+			}
+
+			RimepostHelm: {
+				DisplayName: Rimepost Antler Helm
+				Tooltip: 5% increased damage and +20 maximum mana
+				SetBonus:
+					'''
+					Windlass: Gain a short extra jump
+					Run 8 tiles one way on dry ground to charge the feather
+					For 2s your extra jump goes higher and turns faster
+					'''
+			}
+
+			RimepostJacket: {
+				DisplayName: Rimepost Flight Jacket
+				Tooltip: 7% increased damage and +1 minion slot
+			}
+
+			RimepostSpurs: {
+				DisplayName: Rimepost Ice Spurs
+				Tooltip: 9% increased movement speed and better traction on ice
+			}
+
+			GlasshourVeil: {
+				DisplayName: Glasshour Eclipse Veil
+				Tooltip: 8% increased damage and +40 maximum mana
+				SetBonus:
+					'''
+					Backstitch: Stand still for half a second to set an hourglass
+					Go 9 tiles out and back within 8s to gain +18 armor
+					penetration and sense creatures and hazards for 6s
+					'''
+			}
+
+			GlasshourHabit: {
+				DisplayName: Glasshour Brocade
+				Tooltip: 10% increased damage and +2 minion slots
+			}
+
+			GlasshourSlippers: {
+				DisplayName: Glasshour Ember Slippers
+				Tooltip: 11% increased movement speed and 3 more seconds of lava immunity
+			}
+
+			LastLetterCrown: {
+				DisplayName: Last Letter Lotus Crown
+				Tooltip: 10% increased damage and +60 maximum mana
+				SetBonus:
+					'''
+					Signpost: Select the Tide Atlas and stand still
+					Hold Down for 0.75s to leave a letter. A swallow points back
+					Countertide restores up to 1s of wing flight
+					'''
+			}
+
+			LastLetterMantle: {
+				DisplayName: Last Letter Solar Mantle
+				Tooltip: 12% increased damage and +3 minion slots
+			}
+
+			LastLetterSabatons: {
+				DisplayName: Last Letter Beacon Boots
+				Tooltip: 14% increased movement speed and immunity to fall damage
+			}
+
+			SoundingSilk: {
+				DisplayName: Sounding Silk
+				Tooltip:
+					'''
+					Complete a volume 1 passage or collect the corresponding post
+					See the four schools on the Passage page in your Tide Atlas
+					'''
+			}
+
+			LanternGlass: {
+				DisplayName: Lantern Glass
+				Tooltip:
+					'''
+					Complete a volume 2 passage or collect the corresponding post
+					See the four schools on the Passage page in your Tide Atlas
+					'''
+			}
+
+			OrbitAmber: {
+				DisplayName: Orbital Amber
+				Tooltip:
+					'''
+					Complete a volume 3 passage or collect the corresponding post
+					See the four schools on the Passage page in your Tide Atlas
+					'''
+			}
+
+			SeabedInk: {
+				DisplayName: Seabed Ink
+				Tooltip:
+					'''
+					Complete a volume 4 passage or collect the corresponding post
+					See the four schools on the Passage page in your Tide Atlas
+					'''
+			}
+
+			BellbackWarrant: {
+				DisplayName: Tolling Tide Seal
+				Tooltip:
+					'''
+					Stamped by Bellback, the Shoal Hermit. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			ReedlightWarrant: {
+				DisplayName: Willow Wisp Seal
+				Tooltip:
+					'''
+					Stamped by Lady of the Reed Lamps. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			GaleKiteWarrant: {
+				DisplayName: Sky Weaver Seal
+				Tooltip:
+					'''
+					Stamped by Breakwind Kite. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			KilnMothWarrant: {
+				DisplayName: Mended Sky Seal
+				Tooltip:
+					'''
+					Stamped by The Porcelain Weaver. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			CalderaWarrant: {
+				DisplayName: Earthfire Seal
+				Tooltip:
+					'''
+					Stamped by Caldera Wyrm. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			RimehartWarrant: {
+				DisplayName: Hoarfrost Seal
+				Tooltip:
+					'''
+					Stamped by Rimehart. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			NautarchWarrant: {
+				DisplayName: Escapement Seal
+				Tooltip:
+					'''
+					Stamped by Nautarch, the Gilded Pilot. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			RootOracleWarrant: {
+				DisplayName: Mangrove Seed Seal
+				Tooltip:
+					'''
+					Stamped by Mangrove Oracle. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			SunScarabWarrant: {
+				DisplayName: Eclipse Seal
+				Tooltip:
+					'''
+					Stamped by Eclipse Scarab. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			SkywhaleWarrant: {
+				DisplayName: City on the Wind Seal
+				Tooltip:
+					'''
+					Stamped by Skyvault Leviathan. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			WellIrisWarrant: {
+				DisplayName: Mirror Iris Seal
+				Tooltip:
+					'''
+					Stamped by Iris of the Wells. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			LanternSaintWarrant: {
+				DisplayName: Cold Votive Seal
+				Tooltip:
+					'''
+					Stamped by Saint of the Unlit Sea. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			ChronorayWarrant: {
+				DisplayName: Yesterday's Glass Seal
+				Tooltip:
+					'''
+					Stamped by Hourglass Ray. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			FugueWarrant: {
+				DisplayName: Sunken Canon Seal
+				Tooltip:
+					'''
+					Stamped by The Drowned Fugue. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			RubyCourtWarrant: {
+				DisplayName: Rose Without a Gate Seal
+				Tooltip:
+					'''
+					Stamped by The Vermilion Court. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			NoctilucaWarrant: {
+				DisplayName: Sleepless Lotus Seal
+				Tooltip:
+					'''
+					Stamped by Noctiluca in Bloom. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			MeridianWarrant: {
+				DisplayName: Lost Compass Seal
+				Tooltip:
+					'''
+					Stamped by The Lost Meridian. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			OssuaryWarrant: {
+				DisplayName: Light of the Bones Seal
+				Tooltip:
+					'''
+					Stamped by Ossuary Beacon. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			SyzygyWarrant: {
+				DisplayName: Two Currents Seal
+				Tooltip:
+					'''
+					Stamped by Syzygy, the Twin Current. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			LastTideWarrant: {
+				DisplayName: Message Home Seal
+				Tooltip:
+					'''
+					Stamped by Mirane, the Returning Sea. Show to the Guide for patterns
+					Used for one class armor piece or accessory
+					Complete this passage at its actual landmark to earn more
+					'''
+			}
+
+			AtelierBellbackGuardHelm: {
+				DisplayName: Breakwater Pincer Helm
+				Tooltip:
+					'''
+					+3% melee attack speed
+					Melee · Breakwater
+					'''
+				SetName: Breakwater
+				SetBonus:
+					'''
+					Afterbell: Land after a jump of at least 0.25s
+					+3 defense
+					+10% melee damage within 10 tiles
+					Lasts 2s, then rest for 3s
+					'''
+			}
+
+			AtelierBellbackGuardCoat: {
+				DisplayName: Breakwater Carapace
+				Tooltip:
+					'''
+					+5% melee damage
+					Melee · Breakwater
+					'''
+			}
+
+			AtelierBellbackGuardBoots: {
+				DisplayName: Breakwater Breakers
+				Tooltip:
+					'''
+					+4% movement speed
+					Melee · Breakwater
+					'''
+			}
+
+			AtelierBellbackLookoutHelm: {
+				DisplayName: Skipper Skew Cap
+				Tooltip:
+					'''
+					+2% ranged critical chance
+					Ranged · Skipper
+					'''
+				SetName: Skipper
+				SetBonus:
+					'''
+					Afterbell: Land after a jump of at least 0.25s
+					+9% movement speed
+					+12% ranged damage at 16 tiles or more
+					Lasts 2s, then rest for 3s
+					'''
+			}
+
+			AtelierBellbackLookoutCoat: {
+				DisplayName: Skipper Skipping Jacket
+				Tooltip:
+					'''
+					+6% ranged damage
+					Ranged · Skipper
+					'''
+			}
+
+			AtelierBellbackLookoutBoots: {
+				DisplayName: Skipper Sand Shoes
+				Tooltip:
+					'''
+					+4% movement speed
+					Ranged · Skipper
+					'''
+			}
+
+			AtelierBellbackMageHelm: {
+				DisplayName: Bell Listener Ear Bells
+				Tooltip:
+					'''
+					+20 maximum mana
+					Magic · Bell Listener
+					'''
+				SetName: Bell Listener
+				SetBonus:
+					'''
+					Afterbell: Land after a jump of at least 0.25s
+					Restore up to 10 mana once
+					+12% magic damage within 4 tiles of target height
+					Lasts 2s, then rest for 3s
+					'''
+			}
+
+			AtelierBellbackMageCoat: {
+				DisplayName: Bell Listener Echo Robe
+				Tooltip:
+					'''
+					+6% magic damage
+					Magic · Bell Listener
+					'''
+			}
+
+			AtelierBellbackMageBoots: {
+				DisplayName: Bell Listener Pendulum Clogs
+				Tooltip:
+					'''
+					+4% movement speed
+					Magic · Bell Listener
+					'''
+			}
+
+			AtelierBellbackKeeperHelm: {
+				DisplayName: Tidepool Nurse Larval Cap
+				Tooltip:
+					'''
+					+1 minion slot
+					Summon · Tidepool Nurse
+					'''
+				SetName: Tidepool Nurse
+				SetBonus:
+					'''
+					Afterbell: Land after a jump of at least 0.25s
+					+2 life regeneration
+					+12% summon damage against your designated minion target
+					Lasts 2s, then rest for 3s
+					'''
+			}
+
+			AtelierBellbackKeeperCoat: {
+				DisplayName: Tidepool Nurse Carrier Smock
+				Tooltip:
+					'''
+					+5% summon damage
+					Summon · Tidepool Nurse
+					'''
+			}
+
+			AtelierBellbackKeeperBoots: {
+				DisplayName: Tidepool Nurse Puddle Boots
+				Tooltip:
+					'''
+					+4% movement speed
+					Summon · Tidepool Nurse
+					'''
+			}
+
+			AtelierReedlightGuardHelm: {
+				DisplayName: Vigil Brazier Helm
+				Tooltip:
+					'''
+					+4% melee attack speed
+					Melee · Vigil
+					'''
+				SetName: Vigil
+				SetBonus:
+					'''
+					Lamplight: In 3s, rest 0.5s in total then stride, or turn twice at least 4 tiles apart
+					Knockback immunity
+					+12% melee damage against foes in front of you
+					Lasts 3s, then rest for 3s
+					'''
+			}
+
+			AtelierReedlightGuardCoat: {
+				DisplayName: Vigil Spikelet Mail
+				Tooltip:
+					'''
+					+7% melee damage
+					Melee · Vigil
+					'''
+			}
+
+			AtelierReedlightGuardBoots: {
+				DisplayName: Vigil Reed Boots
+				Tooltip:
+					'''
+					+5% movement speed
+					Melee · Vigil
+					'''
+			}
+
+			AtelierReedlightLookoutHelm: {
+				DisplayName: Mist Pilot Lamp Hood
+				Tooltip:
+					'''
+					+3% ranged critical chance
+					Ranged · Mist Pilot
+					'''
+				SetName: Mist Pilot
+				SetBonus:
+					'''
+					Lamplight: In 3s, rest 0.5s in total then stride, or turn twice at least 4 tiles apart
+					Sense foes and hazards
+					+14% ranged damage within 4 tiles of target height
+					Lasts 3s, then rest for 3s
+					'''
+			}
+
+			AtelierReedlightLookoutCoat: {
+				DisplayName: Mist Pilot Boat Cape
+				Tooltip:
+					'''
+					+8% ranged damage
+					Ranged · Mist Pilot
+					'''
+			}
+
+			AtelierReedlightLookoutBoots: {
+				DisplayName: Mist Pilot Pilot Boots
+				Tooltip:
+					'''
+					+5% movement speed
+					Ranged · Mist Pilot
+					'''
+			}
+
+			AtelierReedlightMageHelm: {
+				DisplayName: Wickbinder Paper Crown
+				Tooltip:
+					'''
+					+20 maximum mana
+					Magic · Wickbinder
+					'''
+				SetName: Wickbinder
+				SetBonus:
+					'''
+					Lamplight: In 3s, rest 0.5s in total then stride, or turn twice at least 4 tiles apart
+					14% lower mana cost
+					+14% magic damage at 16 tiles or more
+					Lasts 3s, then rest for 3s
+					'''
+			}
+
+			AtelierReedlightMageCoat: {
+				DisplayName: Wickbinder Dew Gown
+				Tooltip:
+					'''
+					+9% magic damage
+					Magic · Wickbinder
+					'''
+			}
+
+			AtelierReedlightMageBoots: {
+				DisplayName: Wickbinder Ember Shoes
+				Tooltip:
+					'''
+					+5% movement speed
+					Magic · Wickbinder
+					'''
+			}
+
+			AtelierReedlightKeeperHelm: {
+				DisplayName: Reed Piper Finch Crown
+				Tooltip:
+					'''
+					+1 minion slot
+					Summon · Reed Piper
+					'''
+				SetName: Reed Piper
+				SetBonus:
+					'''
+					Lamplight: In 3s, rest 0.5s in total then stride, or turn twice at least 4 tiles apart
+					Night vision and creature sense
+					+16% summon damage against foes behind you
+					Lasts 3s, then rest for 3s
+					'''
+			}
+
+			AtelierReedlightKeeperCoat: {
+				DisplayName: Reed Piper Down Coat
+				Tooltip:
+					'''
+					+8% summon damage
+					Summon · Reed Piper
+					'''
+			}
+
+			AtelierReedlightKeeperBoots: {
+				DisplayName: Reed Piper Whistling Clogs
+				Tooltip:
+					'''
+					+5% movement speed
+					Summon · Reed Piper
+					'''
+			}
+
+			AtelierGaleKiteGuardHelm: {
+				DisplayName: Torn Sail Wing Helm
+				Tooltip:
+					'''
+					+4% melee attack speed
+					Melee · Torn Sail
+					'''
+				SetName: Torn Sail
+				SetBonus:
+					'''
+					New Tack: Reverse horizontal movement in midair
+					Fall damage immunity
+					+12% melee damage while rising or falling
+					Lasts 2.5s, then rest for 3s
+					'''
+			}
+
+			AtelierGaleKiteGuardCoat: {
+				DisplayName: Torn Sail Squall Mail
+				Tooltip:
+					'''
+					+7% melee damage
+					Melee · Torn Sail
+					'''
+			}
+
+			AtelierGaleKiteGuardBoots: {
+				DisplayName: Torn Sail Trim Boots
+				Tooltip:
+					'''
+					+7% movement speed
+					Melee · Torn Sail
+					'''
+			}
+
+			AtelierGaleKiteLookoutHelm: {
+				DisplayName: Crosswind Plume
+				Tooltip:
+					'''
+					+3% ranged critical chance
+					Ranged · Crosswind
+					'''
+				SetName: Crosswind
+				SetBonus:
+					'''
+					New Tack: Reverse horizontal movement in midair
+					+4% class critical chance
+					+13% ranged damage while moving sideways at 3+ px/tick
+					Lasts 2.5s, then rest for 3s
+					'''
+			}
+
+			AtelierGaleKiteLookoutCoat: {
+				DisplayName: Crosswind Cloud Vest
+				Tooltip:
+					'''
+					+8% ranged damage
+					Ranged · Crosswind
+					'''
+			}
+
+			AtelierGaleKiteLookoutBoots: {
+				DisplayName: Crosswind Rudder Shoes
+				Tooltip:
+					'''
+					+7% movement speed
+					Ranged · Crosswind
+					'''
+			}
+
+			AtelierGaleKiteMageHelm: {
+				DisplayName: Cloud Cutter Shear Hat
+				Tooltip:
+					'''
+					+20 maximum mana
+					Magic · Cloud Cutter
+					'''
+				SetName: Cloud Cutter
+				SetBonus:
+					'''
+					New Tack: Reverse horizontal movement in midair
+					Restore up to 12 mana once
+					+15% magic damage against foes above you
+					Lasts 2.5s, then rest for 3s
+					'''
+			}
+
+			AtelierGaleKiteMageCoat: {
+				DisplayName: Cloud Cutter Gale Robe
+				Tooltip:
+					'''
+					+9% magic damage
+					Magic · Cloud Cutter
+					'''
+			}
+
+			AtelierGaleKiteMageBoots: {
+				DisplayName: Cloud Cutter Slipstream Shoes
+				Tooltip:
+					'''
+					+7% movement speed
+					Magic · Cloud Cutter
+					'''
+			}
+
+			AtelierGaleKiteKeeperHelm: {
+				DisplayName: Kite Nest Paper Crown
+				Tooltip:
+					'''
+					+1 minion slot
+					Summon · Kite Nest
+					'''
+				SetName: Kite Nest
+				SetBonus:
+					'''
+					New Tack: Reverse horizontal movement in midair
+					+12% movement speed
+					+13% summon damage at 16 tiles or more
+					Lasts 2.5s, then rest for 3s
+					'''
+			}
+
+			AtelierGaleKiteKeeperCoat: {
+				DisplayName: Kite Nest Cord Coat
+				Tooltip:
+					'''
+					+8% summon damage
+					Summon · Kite Nest
+					'''
+			}
+
+			AtelierGaleKiteKeeperBoots: {
+				DisplayName: Kite Nest Tether Boots
+				Tooltip:
+					'''
+					+7% movement speed
+					Summon · Kite Nest
+					'''
+			}
+
+			AtelierKilnMothGuardHelm: {
+				DisplayName: Gold Repairer Gilt Helm
+				Tooltip:
+					'''
+					+5% melee attack speed
+					Melee · Gold Repairer
+					'''
+				SetName: Gold Repairer
+				SetBonus:
+					'''
+					Join the Cracks: Land 3 hits in 3s, at least 0.25s apart
+					+5 class armor penetration
+					+13% melee damage within 10 tiles
+					Lasts 3s, then rest for 4s
+					'''
+			}
+
+			AtelierKilnMothGuardCoat: {
+				DisplayName: Gold Repairer Celadon Mail
+				Tooltip:
+					'''
+					+9% melee damage
+					Melee · Gold Repairer
+					'''
+			}
+
+			AtelierKilnMothGuardBoots: {
+				DisplayName: Gold Repairer Rivet Boots
+				Tooltip:
+					'''
+					+6% movement speed
+					Melee · Gold Repairer
+					'''
+			}
+
+			AtelierKilnMothLookoutHelm: {
+				DisplayName: Chalk Kiln Chipped Cap
+				Tooltip:
+					'''
+					+4% ranged critical chance
+					Ranged · Chalk Kiln
+					'''
+				SetName: Chalk Kiln
+				SetBonus:
+					'''
+					Join the Cracks: Land 3 hits in 3s, at least 0.25s apart
+					+5% class critical chance
+					+15% ranged damage at 8–18 tiles
+					Lasts 3s, then rest for 4s
+					'''
+			}
+
+			AtelierKilnMothLookoutCoat: {
+				DisplayName: Chalk Kiln Glaze Coat
+				Tooltip:
+					'''
+					+10% ranged damage
+					Ranged · Chalk Kiln
+					'''
+			}
+
+			AtelierKilnMothLookoutBoots: {
+				DisplayName: Chalk Kiln Saggar Shoes
+				Tooltip:
+					'''
+					+6% movement speed
+					Ranged · Chalk Kiln
+					'''
+			}
+
+			AtelierKilnMothMageHelm: {
+				DisplayName: Filament Moth Crown
+				Tooltip:
+					'''
+					+30 maximum mana
+					Magic · Filament
+					'''
+				SetName: Filament
+				SetBonus:
+					'''
+					Join the Cracks: Land 3 hits in 3s, at least 0.25s apart
+					16% lower mana cost
+					+17% magic damage within 5 tiles of target X
+					Lasts 3s, then rest for 4s
+					'''
+			}
+
+			AtelierKilnMothMageCoat: {
+				DisplayName: Filament Filigree Robe
+				Tooltip:
+					'''
+					+11% magic damage
+					Magic · Filament
+					'''
+			}
+
+			AtelierKilnMothMageBoots: {
+				DisplayName: Filament Shuttle Shoes
+				Tooltip:
+					'''
+					+6% movement speed
+					Magic · Filament
+					'''
+			}
+
+			AtelierKilnMothKeeperHelm: {
+				DisplayName: Glazed Doll Twin Knots
+				Tooltip:
+					'''
+					+2 minion slots
+					Summon · Glazed Doll
+					'''
+				SetName: Glazed Doll
+				SetBonus:
+					'''
+					Join the Cracks: Land 3 hits in 3s, at least 0.25s apart
+					+4 defense
+					+16% summon damage against your designated minion target
+					Lasts 3s, then rest for 4s
+					'''
+			}
+
+			AtelierKilnMothKeeperCoat: {
+				DisplayName: Glazed Doll Stage Costume
+				Tooltip:
+					'''
+					+9% summon damage
+					Summon · Glazed Doll
+					'''
+			}
+
+			AtelierKilnMothKeeperBoots: {
+				DisplayName: Glazed Doll Beaded Clogs
+				Tooltip:
+					'''
+					+6% movement speed
+					Summon · Glazed Doll
+					'''
+			}
+
+			AtelierCalderaGuardHelm: {
+				DisplayName: Magma Guard Coiled Helm
+				Tooltip:
+					'''
+					+6% melee attack speed
+					Melee · Magma Guard
+					'''
+				SetName: Magma Guard
+				SetBonus:
+					'''
+					Uncap: Hit twice in 2s, then pause hits for 0.5s or wait until 3s
+					+7% class attack speed
+					+18% melee damage against foes at half life or less
+					Lasts 3s, then rest for 3s
+					'''
+			}
+
+			AtelierCalderaGuardCoat: {
+				DisplayName: Magma Guard Molted Plate
+				Tooltip:
+					'''
+					+11% melee damage
+					Melee · Magma Guard
+					'''
+			}
+
+			AtelierCalderaGuardBoots: {
+				DisplayName: Magma Guard Iron Greaves
+				Tooltip:
+					'''
+					+7% movement speed
+					Melee · Magma Guard
+					'''
+			}
+
+			AtelierCalderaLookoutHelm: {
+				DisplayName: Lava Scout Caldera Cap
+				Tooltip:
+					'''
+					+5% ranged critical chance
+					Ranged · Lava Scout
+					'''
+				SetName: Lava Scout
+				SetBonus:
+					'''
+					Uncap: Hit twice in 2s, then pause hits for 0.5s or wait until 3s
+					+6 class armor penetration
+					+14% ranged damage at 16 tiles or more
+					Lasts 3s, then rest for 3s
+					'''
+			}
+
+			AtelierCalderaLookoutCoat: {
+				DisplayName: Lava Scout Cinder Coat
+				Tooltip:
+					'''
+					+12% ranged damage
+					Ranged · Lava Scout
+					'''
+			}
+
+			AtelierCalderaLookoutBoots: {
+				DisplayName: Lava Scout Black Sand Boots
+				Tooltip:
+					'''
+					+7% movement speed
+					Ranged · Lava Scout
+					'''
+			}
+
+			AtelierCalderaMageHelm: {
+				DisplayName: Earthbreath Smoke Crest
+				Tooltip:
+					'''
+					+40 maximum mana
+					Magic · Earthbreath
+					'''
+				SetName: Earthbreath
+				SetBonus:
+					'''
+					Uncap: Hit twice in 2s, then pause hits for 0.5s or wait until 3s
+					Restore up to 18 mana once
+					+19% magic damage at half mana or less
+					Lasts 3s, then rest for 3s
+					'''
+			}
+
+			AtelierCalderaMageCoat: {
+				DisplayName: Earthbreath Fumarole Robe
+				Tooltip:
+					'''
+					+13% magic damage
+					Magic · Earthbreath
+					'''
+			}
+
+			AtelierCalderaMageBoots: {
+				DisplayName: Earthbreath Warmstone Shoes
+				Tooltip:
+					'''
+					+7% movement speed
+					Magic · Earthbreath
+					'''
+			}
+
+			AtelierCalderaKeeperHelm: {
+				DisplayName: Hearthbearer Warm Nest
+				Tooltip:
+					'''
+					+2 minion slots
+					Summon · Hearthbearer
+					'''
+				SetName: Hearthbearer
+				SetBonus:
+					'''
+					Uncap: Hit twice in 2s, then pause hits for 0.5s or wait until 3s
+					+3 life regeneration
+					+15% summon damage within 10 tiles
+					Lasts 3s, then rest for 3s
+					'''
+			}
+
+			AtelierCalderaKeeperCoat: {
+				DisplayName: Hearthbearer Sulfur Bloom Coat
+				Tooltip:
+					'''
+					+12% summon damage
+					Summon · Hearthbearer
+					'''
+			}
+
+			AtelierCalderaKeeperBoots: {
+				DisplayName: Hearthbearer Ash Shoes
+				Tooltip:
+					'''
+					+7% movement speed
+					Summon · Hearthbearer
+					'''
+			}
+
+			AtelierRimehartGuardHelm: {
+				DisplayName: Glacier Crier Forked Helm
+				Tooltip:
+					'''
+					+8% melee attack speed
+					Melee · Glacier Crier
+					'''
+				SetName: Glacier Crier
+				SetBonus:
+					'''
+					Unbroken Trail: Travel 14 tiles horizontally without doubling back
+					Knockback immunity
+					+14% melee damage while moving sideways at 3+ px/tick
+					Lasts 3s, then rest for 4s
+					'''
+			}
+
+			AtelierRimehartGuardCoat: {
+				DisplayName: Glacier Crier Frozen Plate
+				Tooltip:
+					'''
+					+13% melee damage
+					Melee · Glacier Crier
+					'''
+			}
+
+			AtelierRimehartGuardBoots: {
+				DisplayName: Glacier Crier Tundra Boots
+				Tooltip:
+					'''
+					+8% movement speed
+					Melee · Glacier Crier
+					'''
+			}
+
+			AtelierRimehartLookoutHelm: {
+				DisplayName: Snow Courier Snow Cap
+				Tooltip:
+					'''
+					+6% ranged critical chance
+					Ranged · Snow Courier
+					'''
+				SetName: Snow Courier
+				SetBonus:
+					'''
+					Unbroken Trail: Travel 14 tiles horizontally without doubling back
+					+6% class critical chance
+					+15% ranged damage against foes in front of you
+					Lasts 3s, then rest for 4s
+					'''
+			}
+
+			AtelierRimehartLookoutCoat: {
+				DisplayName: Snow Courier Winter Jacket
+				Tooltip:
+					'''
+					+14% ranged damage
+					Ranged · Snow Courier
+					'''
+			}
+
+			AtelierRimehartLookoutBoots: {
+				DisplayName: Snow Courier Dispatch Shoes
+				Tooltip:
+					'''
+					+8% movement speed
+					Ranged · Snow Courier
+					'''
+			}
+
+			AtelierRimehartMageHelm: {
+				DisplayName: Frost Scribe Crystal Crown
+				Tooltip:
+					'''
+					+40 maximum mana
+					Magic · Frost Scribe
+					'''
+				SetName: Frost Scribe
+				SetBonus:
+					'''
+					Unbroken Trail: Travel 14 tiles horizontally without doubling back
+					+6 defense
+					+16% magic damage while moving sideways at 3+ px/tick
+					Lasts 3s, then rest for 4s
+					'''
+			}
+
+			AtelierRimehartMageCoat: {
+				DisplayName: Frost Scribe Frost Robe
+				Tooltip:
+					'''
+					+16% magic damage
+					Magic · Frost Scribe
+					'''
+			}
+
+			AtelierRimehartMageBoots: {
+				DisplayName: Frost Scribe Candle Shoes
+				Tooltip:
+					'''
+					+8% movement speed
+					Magic · Frost Scribe
+					'''
+			}
+
+			AtelierRimehartKeeperHelm: {
+				DisplayName: Hibernal Fawn Hood
+				Tooltip:
+					'''
+					+2 minion slots
+					Summon · Hibernal
+					'''
+				SetName: Hibernal
+				SetBonus:
+					'''
+					Unbroken Trail: Travel 14 tiles horizontally without doubling back
+					Sense foes and hazards
+					+20% summon damage against foes behind you
+					Lasts 3s, then rest for 4s
+					'''
+			}
+
+			AtelierRimehartKeeperCoat: {
+				DisplayName: Hibernal Snow Fleece
+				Tooltip:
+					'''
+					+16% summon damage
+					Summon · Hibernal
+					'''
+			}
+
+			AtelierRimehartKeeperBoots: {
+				DisplayName: Hibernal Soft Hooves
+				Tooltip:
+					'''
+					+8% movement speed
+					Summon · Hibernal
+					'''
+			}
+
+			AtelierNautarchGuardHelm: {
+				DisplayName: Balance Wheel Ratchet Helm
+				Tooltip:
+					'''
+					+10% melee attack speed
+					Melee · Balance Wheel
+					'''
+				SetName: Balance Wheel
+				SetBonus:
+					'''
+					Escapement: Hit in 2 different compass sectors within 4s; same foe counts
+					+8% class attack speed
+					+17% melee damage at 8–18 tiles
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierNautarchGuardCoat: {
+				DisplayName: Balance Wheel Cog Mail
+				Tooltip:
+					'''
+					+16% melee damage
+					Melee · Balance Wheel
+					'''
+			}
+
+			AtelierNautarchGuardBoots: {
+				DisplayName: Balance Wheel Spring Boots
+				Tooltip:
+					'''
+					+8% movement speed
+					Melee · Balance Wheel
+					'''
+			}
+
+			AtelierNautarchLookoutHelm: {
+				DisplayName: Brazen Pilot Lens Cap
+				Tooltip:
+					'''
+					+7% ranged critical chance
+					Ranged · Brazen Pilot
+					'''
+				SetName: Brazen Pilot
+				SetBonus:
+					'''
+					Escapement: Hit in 2 different compass sectors within 4s; same foe counts
+					+9 class armor penetration
+					+17% ranged damage against foes above you
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierNautarchLookoutCoat: {
+				DisplayName: Brazen Pilot Chart Jacket
+				Tooltip:
+					'''
+					+17% ranged damage
+					Ranged · Brazen Pilot
+					'''
+			}
+
+			AtelierNautarchLookoutBoots: {
+				DisplayName: Brazen Pilot Lead Boots
+				Tooltip:
+					'''
+					+8% movement speed
+					Ranged · Brazen Pilot
+					'''
+			}
+
+			AtelierNautarchMageHelm: {
+				DisplayName: Orbit Smith Orrery
+				Tooltip:
+					'''
+					+50 maximum mana
+					Magic · Orbit Smith
+					'''
+				SetName: Orbit Smith
+				SetBonus:
+					'''
+					Escapement: Hit in 2 different compass sectors within 4s; same foe counts
+					Restore up to 20 mana once
+					+17% magic damage within 4 tiles of target height
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierNautarchMageCoat: {
+				DisplayName: Orbit Smith Spring Robe
+				Tooltip:
+					'''
+					+19% magic damage
+					Magic · Orbit Smith
+					'''
+			}
+
+			AtelierNautarchMageBoots: {
+				DisplayName: Orbit Smith Star Shoes
+				Tooltip:
+					'''
+					+8% movement speed
+					Magic · Orbit Smith
+					'''
+			}
+
+			AtelierNautarchKeeperHelm: {
+				DisplayName: Dockmaster Buoy Cap
+				Tooltip:
+					'''
+					+3 minion slots
+					Summon · Dockmaster
+					'''
+				SetName: Dockmaster
+				SetBonus:
+					'''
+					Escapement: Hit in 2 different compass sectors within 4s; same foe counts
+					Knockback immunity
+					+17% summon damage against your designated minion target
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierNautarchKeeperCoat: {
+				DisplayName: Dockmaster Winch Jacket
+				Tooltip:
+					'''
+					+19% summon damage
+					Summon · Dockmaster
+					'''
+			}
+
+			AtelierNautarchKeeperBoots: {
+				DisplayName: Dockmaster Dock Boots
+				Tooltip:
+					'''
+					+8% movement speed
+					Summon · Dockmaster
+					'''
+			}
+
+			AtelierRootOracleGuardHelm: {
+				DisplayName: Heartwood Buttress Helm
+				Tooltip:
+					'''
+					+10% melee attack speed
+					Melee · Heartwood
+					'''
+				SetName: Heartwood
+				SetBonus:
+					'''
+					Running Roots: Within 3s of a hit, move 7 tiles left or right
+					+4 life regeneration
+					+16% melee damage within 10 tiles
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierRootOracleGuardCoat: {
+				DisplayName: Heartwood Bark Armor
+				Tooltip:
+					'''
+					+16% melee damage
+					Melee · Heartwood
+					'''
+			}
+
+			AtelierRootOracleGuardBoots: {
+				DisplayName: Heartwood Hard Greaves
+				Tooltip:
+					'''
+					+10% movement speed
+					Melee · Heartwood
+					'''
+			}
+
+			AtelierRootOracleLookoutHelm: {
+				DisplayName: Winged Seed Leaf Cap
+				Tooltip:
+					'''
+					+7% ranged critical chance
+					Ranged · Winged Seed
+					'''
+				SetName: Winged Seed
+				SetBonus:
+					'''
+					Running Roots: Within 3s of a hit, move 7 tiles left or right
+					+15% movement speed
+					+21% ranged damage against foes behind you
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierRootOracleLookoutCoat: {
+				DisplayName: Winged Seed Vein Jacket
+				Tooltip:
+					'''
+					+17% ranged damage
+					Ranged · Winged Seed
+					'''
+			}
+
+			AtelierRootOracleLookoutBoots: {
+				DisplayName: Winged Seed Seed Shoes
+				Tooltip:
+					'''
+					+10% movement speed
+					Ranged · Winged Seed
+					'''
+			}
+
+			AtelierRootOracleMageHelm: {
+				DisplayName: Root Reader Aerial Roots
+				Tooltip:
+					'''
+					+50 maximum mana
+					Magic · Root Reader
+					'''
+				SetName: Root Reader
+				SetBonus:
+					'''
+					Running Roots: Within 3s of a hit, move 7 tiles left or right
+					Restore up to 22 mana once
+					+16% magic damage at 16 tiles or more
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierRootOracleMageCoat: {
+				DisplayName: Root Reader Heartwood Robe
+				Tooltip:
+					'''
+					+19% magic damage
+					Magic · Root Reader
+					'''
+			}
+
+			AtelierRootOracleMageBoots: {
+				DisplayName: Root Reader Root Shoes
+				Tooltip:
+					'''
+					+10% movement speed
+					Magic · Root Reader
+					'''
+			}
+
+			AtelierRootOracleKeeperHelm: {
+				DisplayName: Epiphyte Orchid Crown
+				Tooltip:
+					'''
+					+3 minion slots
+					Summon · Epiphyte
+					'''
+				SetName: Epiphyte
+				SetBonus:
+					'''
+					Running Roots: Within 3s of a hit, move 7 tiles left or right
+					+7 defense
+					+20% summon damage within 5 tiles of target X
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierRootOracleKeeperCoat: {
+				DisplayName: Epiphyte Vine Coat
+				Tooltip:
+					'''
+					+19% summon damage
+					Summon · Epiphyte
+					'''
+			}
+
+			AtelierRootOracleKeeperBoots: {
+				DisplayName: Epiphyte Petal Clogs
+				Tooltip:
+					'''
+					+10% movement speed
+					Summon · Epiphyte
+					'''
+			}
+
+			AtelierSunScarabGuardHelm: {
+				DisplayName: Sun Gate Sun Horn
+				Tooltip:
+					'''
+					+11% melee attack speed
+					Melee · Sun Gate
+					'''
+				SetName: Sun Gate
+				SetBonus:
+					'''
+					High Noon: Hit within 1.5s after turning from ascent to descent
+					+8 defense
+					+22% melee damage while descending
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierSunScarabGuardCoat: {
+				DisplayName: Sun Gate Eclipse Plate
+				Tooltip:
+					'''
+					+19% melee damage
+					Melee · Sun Gate
+					'''
+			}
+
+			AtelierSunScarabGuardBoots: {
+				DisplayName: Sun Gate Umber Boots
+				Tooltip:
+					'''
+					+10% movement speed
+					Melee · Sun Gate
+					'''
+			}
+
+			AtelierSunScarabLookoutHelm: {
+				DisplayName: Shadow Chaser Umbra Cap
+				Tooltip:
+					'''
+					+8% ranged critical chance
+					Ranged · Shadow Chaser
+					'''
+				SetName: Shadow Chaser
+				SetBonus:
+					'''
+					High Noon: Hit within 1.5s after turning from ascent to descent
+					+7% class critical chance
+					+18% ranged damage against foes below you
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierSunScarabLookoutCoat: {
+				DisplayName: Shadow Chaser Elytron Jacket
+				Tooltip:
+					'''
+					+20% ranged damage
+					Ranged · Shadow Chaser
+					'''
+			}
+
+			AtelierSunScarabLookoutBoots: {
+				DisplayName: Shadow Chaser Glass Shoes
+				Tooltip:
+					'''
+					+10% movement speed
+					Ranged · Shadow Chaser
+					'''
+			}
+
+			AtelierSunScarabMageHelm: {
+				DisplayName: Prominence Corona
+				Tooltip:
+					'''
+					+60 maximum mana
+					Magic · Prominence
+					'''
+				SetName: Prominence
+				SetBonus:
+					'''
+					High Noon: Hit within 1.5s after turning from ascent to descent
+					18% lower mana cost
+					+18% magic damage against foes above you
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierSunScarabMageCoat: {
+				DisplayName: Prominence Black Noon Robe
+				Tooltip:
+					'''
+					+22% magic damage
+					Magic · Prominence
+					'''
+			}
+
+			AtelierSunScarabMageBoots: {
+				DisplayName: Prominence Sunbird Shoes
+				Tooltip:
+					'''
+					+10% movement speed
+					Magic · Prominence
+					'''
+			}
+
+			AtelierSunScarabKeeperHelm: {
+				DisplayName: Sunbearer Beetle Crown
+				Tooltip:
+					'''
+					+3 minion slots
+					Summon · Sunbearer
+					'''
+				SetName: Sunbearer
+				SetBonus:
+					'''
+					High Noon: Hit within 1.5s after turning from ascent to descent
+					Fall damage immunity
+					+16% summon damage while rising or falling
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierSunScarabKeeperCoat: {
+				DisplayName: Sunbearer Sunspot Coat
+				Tooltip:
+					'''
+					+23% summon damage
+					Summon · Sunbearer
+					'''
+			}
+
+			AtelierSunScarabKeeperBoots: {
+				DisplayName: Sunbearer Dawn Boots
+				Tooltip:
+					'''
+					+10% movement speed
+					Summon · Sunbearer
+					'''
+			}
+
+			AtelierSkywhaleGuardHelm: {
+				DisplayName: Citadel Tower Helm
+				Tooltip:
+					'''
+					+12% melee attack speed
+					Melee · Citadel
+					'''
+				SetName: Citadel
+				SetBonus:
+					'''
+					Sound and Rise: Descend 8 tiles and rise 4 within the next 3s
+					Knockback immunity
+					+22% melee damage while ascending
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierSkywhaleGuardCoat: {
+				DisplayName: Citadel Rampart Plate
+				Tooltip:
+					'''
+					+21% melee damage
+					Melee · Citadel
+					'''
+			}
+
+			AtelierSkywhaleGuardBoots: {
+				DisplayName: Citadel Chain Boots
+				Tooltip:
+					'''
+					+11% movement speed
+					Melee · Citadel
+					'''
+			}
+
+			AtelierSkywhaleLookoutHelm: {
+				DisplayName: Sky Post Mail Cap
+				Tooltip:
+					'''
+					+9% ranged critical chance
+					Ranged · Sky Post
+					'''
+				SetName: Sky Post
+				SetBonus:
+					'''
+					Sound and Rise: Descend 8 tiles and rise 4 within the next 3s
+					Restore up to 30 ticks of wing time once
+					+17% ranged damage at 16 tiles or more
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierSkywhaleLookoutCoat: {
+				DisplayName: Sky Post Envelope Jacket
+				Tooltip:
+					'''
+					+22% ranged damage
+					Ranged · Sky Post
+					'''
+			}
+
+			AtelierSkywhaleLookoutBoots: {
+				DisplayName: Sky Post Parcel Boots
+				Tooltip:
+					'''
+					+11% movement speed
+					Ranged · Sky Post
+					'''
+			}
+
+			AtelierSkywhaleMageHelm: {
+				DisplayName: Cloudtenant Window Crest
+				Tooltip:
+					'''
+					+60 maximum mana
+					Magic · Cloudtenant
+					'''
+				SetName: Cloudtenant
+				SetBonus:
+					'''
+					Sound and Rise: Descend 8 tiles and rise 4 within the next 3s
+					Restore up to 26 mana once
+					+17% magic damage while rising or falling
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierSkywhaleMageCoat: {
+				DisplayName: Cloudtenant Whalesong Robe
+				Tooltip:
+					'''
+					+24% magic damage
+					Magic · Cloudtenant
+					'''
+			}
+
+			AtelierSkywhaleMageBoots: {
+				DisplayName: Cloudtenant Mist Shoes
+				Tooltip:
+					'''
+					+11% movement speed
+					Magic · Cloudtenant
+					'''
+			}
+
+			AtelierSkywhaleKeeperHelm: {
+				DisplayName: Dream Carrier Fluke Crown
+				Tooltip:
+					'''
+					+4 minion slots
+					Summon · Dream Carrier
+					'''
+				SetName: Dream Carrier
+				SetBonus:
+					'''
+					Sound and Rise: Descend 8 tiles and rise 4 within the next 3s
+					Restore up to 36 ticks of wing time once
+					+19% summon damage against your designated minion target
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierSkywhaleKeeperCoat: {
+				DisplayName: Dream Carrier Cradle Coat
+				Tooltip:
+					'''
+					+25% summon damage
+					Summon · Dream Carrier
+					'''
+			}
+
+			AtelierSkywhaleKeeperBoots: {
+				DisplayName: Dream Carrier Cloud Clogs
+				Tooltip:
+					'''
+					+11% movement speed
+					Summon · Dream Carrier
+					'''
+			}
+
+			AtelierWellIrisGuardHelm: {
+				DisplayName: Well Warden Curb Helm
+				Tooltip:
+					'''
+					+13% melee attack speed
+					Melee · Well Warden
+					'''
+				SetName: Well Warden
+				SetBonus:
+					'''
+					Refocus: Hit both within and beyond 12 tiles in 5s
+					+12 class armor penetration
+					+19% melee damage within 10 tiles
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierWellIrisGuardCoat: {
+				DisplayName: Well Warden Pupil Plate
+				Tooltip:
+					'''
+					+23% melee damage
+					Melee · Well Warden
+					'''
+			}
+
+			AtelierWellIrisGuardBoots: {
+				DisplayName: Well Warden Stone Boots
+				Tooltip:
+					'''
+					+11% movement speed
+					Melee · Well Warden
+					'''
+			}
+
+			AtelierWellIrisLookoutHelm: {
+				DisplayName: Double Iris Lunar Lens
+				Tooltip:
+					'''
+					+10% ranged critical chance
+					Ranged · Double Iris
+					'''
+				SetName: Double Iris
+				SetBonus:
+					'''
+					Refocus: Hit both within and beyond 12 tiles in 5s
+					+8% class critical chance
+					+19% ranged damage at 16 tiles or more
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierWellIrisLookoutCoat: {
+				DisplayName: Double Iris Gaze Jacket
+				Tooltip:
+					'''
+					+24% ranged damage
+					Ranged · Double Iris
+					'''
+			}
+
+			AtelierWellIrisLookoutBoots: {
+				DisplayName: Double Iris Shadow Shoes
+				Tooltip:
+					'''
+					+11% movement speed
+					Ranged · Double Iris
+					'''
+			}
+
+			AtelierWellIrisMageHelm: {
+				DisplayName: Kaleidoscope Prism Crown
+				Tooltip:
+					'''
+					+80 maximum mana
+					Magic · Kaleidoscope
+					'''
+				SetName: Kaleidoscope
+				SetBonus:
+					'''
+					Refocus: Hit both within and beyond 12 tiles in 5s
+					20% lower mana cost
+					+21% magic damage at 8–18 tiles
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierWellIrisMageCoat: {
+				DisplayName: Kaleidoscope Focus Robe
+				Tooltip:
+					'''
+					+27% magic damage
+					Magic · Kaleidoscope
+					'''
+			}
+
+			AtelierWellIrisMageBoots: {
+				DisplayName: Kaleidoscope Moon Shoes
+				Tooltip:
+					'''
+					+11% movement speed
+					Magic · Kaleidoscope
+					'''
+			}
+
+			AtelierWellIrisKeeperHelm: {
+				DisplayName: Mirror Moth Eyespot Crown
+				Tooltip:
+					'''
+					+4 minion slots
+					Summon · Mirror Moth
+					'''
+				SetName: Mirror Moth
+				SetBonus:
+					'''
+					Refocus: Hit both within and beyond 12 tiles in 5s
+					Sense foes and hazards
+					+21% summon damage against foes above you
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierWellIrisKeeperCoat: {
+				DisplayName: Mirror Moth Mirror Coat
+				Tooltip:
+					'''
+					+30% summon damage
+					Summon · Mirror Moth
+					'''
+			}
+
+			AtelierWellIrisKeeperBoots: {
+				DisplayName: Mirror Moth Scale Boots
+				Tooltip:
+					'''
+					+11% movement speed
+					Summon · Mirror Moth
+					'''
+			}
+
+			AtelierLanternSaintGuardHelm: {
+				DisplayName: Votive Taper Helm
+				Tooltip:
+					'''
+					+13% melee attack speed
+					Melee · Votive
+					'''
+				SetName: Votive
+				SetBonus:
+					'''
+					Passing Flame: Hit on both your left and your right within 5s
+					+5 life regeneration
+					+19% melee damage against foes in front of you
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierLanternSaintGuardCoat: {
+				DisplayName: Votive Chancel Mail
+				Tooltip:
+					'''
+					+24% melee damage
+					Melee · Votive
+					'''
+			}
+
+			AtelierLanternSaintGuardBoots: {
+				DisplayName: Votive Lamp Boots
+				Tooltip:
+					'''
+					+11% movement speed
+					Melee · Votive
+					'''
+			}
+
+			AtelierLanternSaintLookoutHelm: {
+				DisplayName: Pilgrim Wax Cap
+				Tooltip:
+					'''
+					+11% ranged critical chance
+					Ranged · Pilgrim
+					'''
+				SetName: Pilgrim
+				SetBonus:
+					'''
+					Passing Flame: Hit on both your left and your right within 5s
+					+14 class armor penetration
+					+24% ranged damage against foes behind you
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierLanternSaintLookoutCoat: {
+				DisplayName: Pilgrim Wayfarer Coat
+				Tooltip:
+					'''
+					+25% ranged damage
+					Ranged · Pilgrim
+					'''
+			}
+
+			AtelierLanternSaintLookoutBoots: {
+				DisplayName: Pilgrim Dusk Shoes
+				Tooltip:
+					'''
+					+11% movement speed
+					Ranged · Pilgrim
+					'''
+			}
+
+			AtelierLanternSaintMageHelm: {
+				DisplayName: Cold Vespers Prayer Crown
+				Tooltip:
+					'''
+					+80 maximum mana
+					Magic · Cold Vespers
+					'''
+				SetName: Cold Vespers
+				SetBonus:
+					'''
+					Passing Flame: Hit on both your left and your right within 5s
+					Restore up to 30 mana once
+					+24% magic damage at half mana or less
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierLanternSaintMageCoat: {
+				DisplayName: Cold Vespers Vesper Robe
+				Tooltip:
+					'''
+					+28% magic damage
+					Magic · Cold Vespers
+					'''
+			}
+
+			AtelierLanternSaintMageBoots: {
+				DisplayName: Cold Vespers Incense Shoes
+				Tooltip:
+					'''
+					+11% movement speed
+					Magic · Cold Vespers
+					'''
+			}
+
+			AtelierLanternSaintKeeperHelm: {
+				DisplayName: Soul Tender Votive Hood
+				Tooltip:
+					'''
+					+5 minion slots
+					Summon · Soul Tender
+					'''
+				SetName: Soul Tender
+				SetBonus:
+					'''
+					Passing Flame: Hit on both your left and your right within 5s
+					+9 defense
+					+22% summon damage against foes at half life or less
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierLanternSaintKeeperCoat: {
+				DisplayName: Soul Tender Vigil Coat
+				Tooltip:
+					'''
+					+31% summon damage
+					Summon · Soul Tender
+					'''
+			}
+
+			AtelierLanternSaintKeeperBoots: {
+				DisplayName: Soul Tender Prayer Boots
+				Tooltip:
+					'''
+					+11% movement speed
+					Summon · Soul Tender
+					'''
+			}
+
+			AtelierChronorayGuardHelm: {
+				DisplayName: Late Arrival Glass Helm
+				Tooltip:
+					'''
+					+13% melee attack speed
+					Melee · Late Arrival
+					'''
+				SetName: Late Arrival
+				SetBonus:
+					'''
+					Second Self: Be at least 8 tiles from your starting point 2s after a hit
+					+10% class attack speed
+					+19% melee damage while moving sideways at 3+ px/tick
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierChronorayGuardCoat: {
+				DisplayName: Late Arrival Reverse Plate
+				Tooltip:
+					'''
+					+24% melee damage
+					Melee · Late Arrival
+					'''
+			}
+
+			AtelierChronorayGuardBoots: {
+				DisplayName: Late Arrival Pendulum Boots
+				Tooltip:
+					'''
+					+13% movement speed
+					Melee · Late Arrival
+					'''
+			}
+
+			AtelierChronorayLookoutHelm: {
+				DisplayName: Sandglass Dial Cap
+				Tooltip:
+					'''
+					+11% ranged critical chance
+					Ranged · Sandglass
+					'''
+				SetName: Sandglass
+				SetBonus:
+					'''
+					Second Self: Be at least 8 tiles from your starting point 2s after a hit
+					+9% class critical chance
+					+23% ranged damage below 0.5 px/tick horizontally
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierChronorayLookoutCoat: {
+				DisplayName: Sandglass Sand Coat
+				Tooltip:
+					'''
+					+25% ranged damage
+					Ranged · Sandglass
+					'''
+			}
+
+			AtelierChronorayLookoutBoots: {
+				DisplayName: Sandglass Retrace Shoes
+				Tooltip:
+					'''
+					+13% movement speed
+					Ranged · Sandglass
+					'''
+			}
+
+			AtelierChronorayMageHelm: {
+				DisplayName: Rewind Twin Vials
+				Tooltip:
+					'''
+					+80 maximum mana
+					Magic · Rewind
+					'''
+				SetName: Rewind
+				SetBonus:
+					'''
+					Second Self: Be at least 8 tiles from your starting point 2s after a hit
+					Restore up to 36 ticks of wing time once
+					+23% magic damage within 5 tiles of target X
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierChronorayMageCoat: {
+				DisplayName: Rewind Second Robe
+				Tooltip:
+					'''
+					+28% magic damage
+					Magic · Rewind
+					'''
+			}
+
+			AtelierChronorayMageBoots: {
+				DisplayName: Rewind Notched Shoes
+				Tooltip:
+					'''
+					+13% movement speed
+					Magic · Rewind
+					'''
+			}
+
+			AtelierChronorayKeeperHelm: {
+				DisplayName: Yesterday Ray Crown
+				Tooltip:
+					'''
+					+5 minion slots
+					Summon · Yesterday
+					'''
+				SetName: Yesterday
+				SetBonus:
+					'''
+					Second Self: Be at least 8 tiles from your starting point 2s after a hit
+					+5 life regeneration
+					+20% summon damage at 16 tiles or more
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierChronorayKeeperCoat: {
+				DisplayName: Yesterday Scroll Coat
+				Tooltip:
+					'''
+					+31% summon damage
+					Summon · Yesterday
+					'''
+			}
+
+			AtelierChronorayKeeperBoots: {
+				DisplayName: Yesterday Trace Boots
+				Tooltip:
+					'''
+					+13% movement speed
+					Summon · Yesterday
+					'''
+			}
+
+			AtelierFugueGuardHelm: {
+				DisplayName: Belfry Chime Helm
+				Tooltip:
+					'''
+					+14% melee attack speed
+					Melee · Belfry
+					'''
+				SetName: Belfry
+				SetBonus:
+					'''
+					Answering Voice: Hit, then land another hit 0.75–1.25s later
+					Knockback immunity
+					+20% melee damage within 10 tiles
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierFugueGuardCoat: {
+				DisplayName: Belfry Reed Mail
+				Tooltip:
+					'''
+					+25% melee damage
+					Melee · Belfry
+					'''
+			}
+
+			AtelierFugueGuardBoots: {
+				DisplayName: Belfry Downbeat Boots
+				Tooltip:
+					'''
+					+12% movement speed
+					Melee · Belfry
+					'''
+			}
+
+			AtelierFugueLookoutHelm: {
+				DisplayName: First Chair Stand Cap
+				Tooltip:
+					'''
+					+11% ranged critical chance
+					Ranged · First Chair
+					'''
+				SetName: First Chair
+				SetBonus:
+					'''
+					Answering Voice: Hit, then land another hit 0.75–1.25s later
+					+10% class attack speed
+					+22% ranged damage within 4 tiles of target height
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierFugueLookoutCoat: {
+				DisplayName: First Chair Concert Jacket
+				Tooltip:
+					'''
+					+26% ranged damage
+					Ranged · First Chair
+					'''
+			}
+
+			AtelierFugueLookoutBoots: {
+				DisplayName: First Chair Pulse Shoes
+				Tooltip:
+					'''
+					+12% movement speed
+					Ranged · First Chair
+					'''
+			}
+
+			AtelierFugueMageHelm: {
+				DisplayName: Rest Weaver Stop Crown
+				Tooltip:
+					'''
+					+90 maximum mana
+					Magic · Rest Weaver
+					'''
+				SetName: Rest Weaver
+				SetBonus:
+					'''
+					Answering Voice: Hit, then land another hit 0.75–1.25s later
+					Restore up to 32 mana once
+					+24% magic damage below 0.5 px/tick horizontally
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierFugueMageCoat: {
+				DisplayName: Rest Weaver Bellows Robe
+				Tooltip:
+					'''
+					+29% magic damage
+					Magic · Rest Weaver
+					'''
+			}
+
+			AtelierFugueMageBoots: {
+				DisplayName: Rest Weaver Scale Shoes
+				Tooltip:
+					'''
+					+12% movement speed
+					Magic · Rest Weaver
+					'''
+			}
+
+			AtelierFugueKeeperHelm: {
+				DisplayName: Octet Pipe Crown
+				Tooltip:
+					'''
+					+5 minion slots
+					Summon · Octet
+					'''
+				SetName: Octet
+				SetBonus:
+					'''
+					Answering Voice: Hit, then land another hit 0.75–1.25s later
+					+13 class armor penetration
+					+22% summon damage against your designated minion target
+					Lasts 4s, then rest for 4s
+					'''
+			}
+
+			AtelierFugueKeeperCoat: {
+				DisplayName: Octet Conductor Coat
+				Tooltip:
+					'''
+					+32% summon damage
+					Summon · Octet
+					'''
+			}
+
+			AtelierFugueKeeperBoots: {
+				DisplayName: Octet Chord Boots
+				Tooltip:
+					'''
+					+12% movement speed
+					Summon · Octet
+					'''
+			}
+
+			AtelierRubyCourtGuardHelm: {
+				DisplayName: Vermilion Guard Rose Helm
+				Tooltip:
+					'''
+					+14% melee attack speed
+					Melee · Vermilion Guard
+					'''
+				SetName: Vermilion Guard
+				SetBonus:
+					'''
+					Coral Waltz: Hit in 3 compass sectors within 6s; same foe counts
+					+6 life regeneration
+					+22% melee damage at 8–18 tiles
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierRubyCourtGuardCoat: {
+				DisplayName: Vermilion Guard Court Mail
+				Tooltip:
+					'''
+					+26% melee damage
+					Melee · Vermilion Guard
+					'''
+			}
+
+			AtelierRubyCourtGuardBoots: {
+				DisplayName: Vermilion Guard Parade Boots
+				Tooltip:
+					'''
+					+12% movement speed
+					Melee · Vermilion Guard
+					'''
+			}
+
+			AtelierRubyCourtLookoutHelm: {
+				DisplayName: Masque Ball Mask
+				Tooltip:
+					'''
+					+12% ranged critical chance
+					Ranged · Masque
+					'''
+				SetName: Masque
+				SetBonus:
+					'''
+					Coral Waltz: Hit in 3 compass sectors within 6s; same foe counts
+					+9% class critical chance
+					+19% ranged damage while moving sideways at 3+ px/tick
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierRubyCourtLookoutCoat: {
+				DisplayName: Masque Satin Jacket
+				Tooltip:
+					'''
+					+27% ranged damage
+					Ranged · Masque
+					'''
+			}
+
+			AtelierRubyCourtLookoutBoots: {
+				DisplayName: Masque Velvet Shoes
+				Tooltip:
+					'''
+					+12% movement speed
+					Ranged · Masque
+					'''
+			}
+
+			AtelierRubyCourtMageHelm: {
+				DisplayName: Coral Dancer Reef Crown
+				Tooltip:
+					'''
+					+90 maximum mana
+					Magic · Coral Dancer
+					'''
+				SetName: Coral Dancer
+				SetBonus:
+					'''
+					Coral Waltz: Hit in 3 compass sectors within 6s; same foe counts
+					21% lower mana cost
+					+25% magic damage at half mana or less
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierRubyCourtMageCoat: {
+				DisplayName: Coral Dancer Spiral Gown
+				Tooltip:
+					'''
+					+30% magic damage
+					Magic · Coral Dancer
+					'''
+			}
+
+			AtelierRubyCourtMageBoots: {
+				DisplayName: Coral Dancer Dance Shoes
+				Tooltip:
+					'''
+					+12% movement speed
+					Magic · Coral Dancer
+					'''
+			}
+
+			AtelierRubyCourtKeeperHelm: {
+				DisplayName: Last Guest Fan Crest
+				Tooltip:
+					'''
+					+5 minion slots
+					Summon · Last Guest
+					'''
+				SetName: Last Guest
+				SetBonus:
+					'''
+					Coral Waltz: Hit in 3 compass sectors within 6s; same foe counts
+					+16% movement speed
+					+22% summon damage against foes above half life
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierRubyCourtKeeperCoat: {
+				DisplayName: Last Guest Evening Coat
+				Tooltip:
+					'''
+					+33% summon damage
+					Summon · Last Guest
+					'''
+			}
+
+			AtelierRubyCourtKeeperBoots: {
+				DisplayName: Last Guest Pearl Clogs
+				Tooltip:
+					'''
+					+12% movement speed
+					Summon · Last Guest
+					'''
+			}
+
+			AtelierNoctilucaGuardHelm: {
+				DisplayName: Night Bloom Calyx Helm
+				Tooltip:
+					'''
+					+15% melee attack speed
+					Melee · Night Bloom
+					'''
+				SetName: Night Bloom
+				SetBonus:
+					'''
+					Rainfall Inverted: Strike from below, then rise 10 tiles within 4s
+					Restore up to 42 ticks of wing time once
+					+25% melee damage while ascending
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierNoctilucaGuardCoat: {
+				DisplayName: Night Bloom Crystal Mail
+				Tooltip:
+					'''
+					+27% melee damage
+					Melee · Night Bloom
+					'''
+			}
+
+			AtelierNoctilucaGuardBoots: {
+				DisplayName: Night Bloom Seed Boots
+				Tooltip:
+					'''
+					+13% movement speed
+					Melee · Night Bloom
+					'''
+			}
+
+			AtelierNoctilucaLookoutHelm: {
+				DisplayName: Star Picker Dew Cap
+				Tooltip:
+					'''
+					+12% ranged critical chance
+					Ranged · Star Picker
+					'''
+				SetName: Star Picker
+				SetBonus:
+					'''
+					Rainfall Inverted: Strike from below, then rise 10 tiles within 4s
+					Night vision and creature sense
+					+20% ranged damage while rising or falling
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierNoctilucaLookoutCoat: {
+				DisplayName: Star Picker Pollen Jacket
+				Tooltip:
+					'''
+					+28% ranged damage
+					Ranged · Star Picker
+					'''
+			}
+
+			AtelierNoctilucaLookoutBoots: {
+				DisplayName: Star Picker Stamen Shoes
+				Tooltip:
+					'''
+					+13% movement speed
+					Ranged · Star Picker
+					'''
+			}
+
+			AtelierNoctilucaMageHelm: {
+				DisplayName: Uprain Stamen Crown
+				Tooltip:
+					'''
+					+100 maximum mana
+					Magic · Uprain
+					'''
+				SetName: Uprain
+				SetBonus:
+					'''
+					Rainfall Inverted: Strike from below, then rise 10 tiles within 4s
+					Restore up to 34 mana once
+					+23% magic damage against foes below you
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierNoctilucaMageCoat: {
+				DisplayName: Uprain Blossom Robe
+				Tooltip:
+					'''
+					+31% magic damage
+					Magic · Uprain
+					'''
+			}
+
+			AtelierNoctilucaMageBoots: {
+				DisplayName: Uprain Bud Shoes
+				Tooltip:
+					'''
+					+13% movement speed
+					Magic · Uprain
+					'''
+			}
+
+			AtelierNoctilucaKeeperHelm: {
+				DisplayName: Firefly Pupa Crest
+				Tooltip:
+					'''
+					+5 minion slots
+					Summon · Firefly
+					'''
+				SetName: Firefly
+				SetBonus:
+					'''
+					Rainfall Inverted: Strike from below, then rise 10 tiles within 4s
+					+6 life regeneration
+					+25% summon damage within 5 tiles of target X
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierNoctilucaKeeperCoat: {
+				DisplayName: Firefly Lantern Coat
+				Tooltip:
+					'''
+					+34% summon damage
+					Summon · Firefly
+					'''
+			}
+
+			AtelierNoctilucaKeeperBoots: {
+				DisplayName: Firefly Dew Boots
+				Tooltip:
+					'''
+					+13% movement speed
+					Summon · Firefly
+					'''
+			}
+
+			AtelierMeridianGuardHelm: {
+				DisplayName: True Pole Cardinal Helm
+				Tooltip:
+					'''
+					+15% melee attack speed
+					Melee · True Pole
+					'''
+				SetName: True Pole
+				SetBonus:
+					'''
+					Chart a Bearing: Go 8 tiles along either axis, then 8 on the other within 6s
+					+16 class armor penetration
+					+23% melee damage within 4 tiles of target height
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierMeridianGuardCoat: {
+				DisplayName: True Pole Gyro Mail
+				Tooltip:
+					'''
+					+28% melee damage
+					Melee · True Pole
+					'''
+			}
+
+			AtelierMeridianGuardBoots: {
+				DisplayName: True Pole Bearing Boots
+				Tooltip:
+					'''
+					+14% movement speed
+					Melee · True Pole
+					'''
+			}
+
+			AtelierMeridianLookoutHelm: {
+				DisplayName: Northwatch Compass Cap
+				Tooltip:
+					'''
+					+12% ranged critical chance
+					Ranged · Northwatch
+					'''
+				SetName: Northwatch
+				SetBonus:
+					'''
+					Chart a Bearing: Go 8 tiles along either axis, then 8 on the other within 6s
+					+11% class attack speed
+					+21% ranged damage at 16 tiles or more
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierMeridianLookoutCoat: {
+				DisplayName: Northwatch Survey Jacket
+				Tooltip:
+					'''
+					+29% ranged damage
+					Ranged · Northwatch
+					'''
+			}
+
+			AtelierMeridianLookoutBoots: {
+				DisplayName: Northwatch Chart Shoes
+				Tooltip:
+					'''
+					+14% movement speed
+					Ranged · Northwatch
+					'''
+			}
+
+			AtelierMeridianMageHelm: {
+				DisplayName: Uncharted Needle Crown
+				Tooltip:
+					'''
+					+100 maximum mana
+					Magic · Uncharted
+					'''
+				SetName: Uncharted
+				SetBonus:
+					'''
+					Chart a Bearing: Go 8 tiles along either axis, then 8 on the other within 6s
+					+10% class critical chance
+					+25% magic damage within 5 tiles of target X
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierMeridianMageCoat: {
+				DisplayName: Uncharted Windmap Robe
+				Tooltip:
+					'''
+					+32% magic damage
+					Magic · Uncharted
+					'''
+			}
+
+			AtelierMeridianMageBoots: {
+				DisplayName: Uncharted Buoy Shoes
+				Tooltip:
+					'''
+					+14% movement speed
+					Magic · Uncharted
+					'''
+			}
+
+			AtelierMeridianKeeperHelm: {
+				DisplayName: Guide Tern Tern Crown
+				Tooltip:
+					'''
+					+5 minion slots
+					Summon · Guide Tern
+					'''
+				SetName: Guide Tern
+				SetBonus:
+					'''
+					Chart a Bearing: Go 8 tiles along either axis, then 8 on the other within 6s
+					Restore up to 42 ticks of wing time once
+					+23% summon damage against your designated minion target
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierMeridianKeeperCoat: {
+				DisplayName: Guide Tern Signal Coat
+				Tooltip:
+					'''
+					+35% summon damage
+					Summon · Guide Tern
+					'''
+			}
+
+			AtelierMeridianKeeperBoots: {
+				DisplayName: Guide Tern Polar Boots
+				Tooltip:
+					'''
+					+14% movement speed
+					Summon · Guide Tern
+					'''
+			}
+
+			AtelierOssuaryGuardHelm: {
+				DisplayName: Pallbearer Rib Helm
+				Tooltip:
+					'''
+					+15% melee attack speed
+					Melee · Pallbearer
+					'''
+				SetName: Pallbearer
+				SetBonus:
+					'''
+					Keep the Light: Defeat a foe, or hit and stay unhurt for 5s, hitting in the last second
+					+11 defense
+					+27% melee damage at 60% life or less
+					Lasts 5s, then rest for 5s
+					'''
+			}
+
+			AtelierOssuaryGuardCoat: {
+				DisplayName: Pallbearer Spine Armor
+				Tooltip:
+					'''
+					+28% melee damage
+					Melee · Pallbearer
+					'''
+			}
+
+			AtelierOssuaryGuardBoots: {
+				DisplayName: Pallbearer Joint Boots
+				Tooltip:
+					'''
+					+12% movement speed
+					Melee · Pallbearer
+					'''
+			}
+
+			AtelierOssuaryLookoutHelm: {
+				DisplayName: Lightkeeper Beam Cap
+				Tooltip:
+					'''
+					+12% ranged critical chance
+					Ranged · Lightkeeper
+					'''
+				SetName: Lightkeeper
+				SetBonus:
+					'''
+					Keep the Light: Defeat a foe, or hit and stay unhurt for 5s, hitting in the last second
+					Night vision and creature sense
+					+23% ranged damage within 4 tiles of target height
+					Lasts 5s, then rest for 5s
+					'''
+			}
+
+			AtelierOssuaryLookoutCoat: {
+				DisplayName: Lightkeeper Watch Jacket
+				Tooltip:
+					'''
+					+29% ranged damage
+					Ranged · Lightkeeper
+					'''
+			}
+
+			AtelierOssuaryLookoutBoots: {
+				DisplayName: Lightkeeper Signal Shoes
+				Tooltip:
+					'''
+					+12% movement speed
+					Ranged · Lightkeeper
+					'''
+			}
+
+			AtelierOssuaryMageHelm: {
+				DisplayName: Landfall Elegy Flame Crown
+				Tooltip:
+					'''
+					+100 maximum mana
+					Magic · Landfall Elegy
+					'''
+				SetName: Landfall Elegy
+				SetBonus:
+					'''
+					Keep the Light: Defeat a foe, or hit and stay unhurt for 5s, hitting in the last second
+					Restore up to 36 mana once
+					+25% magic damage against foes at half life or less
+					Lasts 5s, then rest for 5s
+					'''
+			}
+
+			AtelierOssuaryMageCoat: {
+				DisplayName: Landfall Elegy Mourning Robe
+				Tooltip:
+					'''
+					+32% magic damage
+					Magic · Landfall Elegy
+					'''
+			}
+
+			AtelierOssuaryMageBoots: {
+				DisplayName: Landfall Elegy Cinder Shoes
+				Tooltip:
+					'''
+					+12% movement speed
+					Magic · Landfall Elegy
+					'''
+			}
+
+			AtelierOssuaryKeeperHelm: {
+				DisplayName: Nameless Lamp Tower
+				Tooltip:
+					'''
+					+5 minion slots
+					Summon · Nameless
+					'''
+				SetName: Nameless
+				SetBonus:
+					'''
+					Keep the Light: Defeat a foe, or hit and stay unhurt for 5s, hitting in the last second
+					Knockback immunity
+					+23% summon damage within 10 tiles
+					Lasts 5s, then rest for 5s
+					'''
+			}
+
+			AtelierOssuaryKeeperCoat: {
+				DisplayName: Nameless Solace Coat
+				Tooltip:
+					'''
+					+35% summon damage
+					Summon · Nameless
+					'''
+			}
+
+			AtelierOssuaryKeeperBoots: {
+				DisplayName: Nameless Guide Boots
+				Tooltip:
+					'''
+					+12% movement speed
+					Summon · Nameless
+					'''
+			}
+
+			AtelierSyzygyGuardHelm: {
+				DisplayName: Twin Tide Twin Helm
+				Tooltip:
+					'''
+					+16% melee attack speed
+					Melee · Twin Tide
+					'''
+				SetName: Twin Tide
+				SetBonus:
+					'''
+					Confluence: Hit both above and below you within 6s
+					+12% class attack speed
+					+21% melee damage while rising or falling
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierSyzygyGuardCoat: {
+				DisplayName: Twin Tide Conjunction Plate
+				Tooltip:
+					'''
+					+29% melee damage
+					Melee · Twin Tide
+					'''
+			}
+
+			AtelierSyzygyGuardBoots: {
+				DisplayName: Twin Tide Current Boots
+				Tooltip:
+					'''
+					+14% movement speed
+					Melee · Twin Tide
+					'''
+			}
+
+			AtelierSyzygyLookoutHelm: {
+				DisplayName: New Moon Fin Cap
+				Tooltip:
+					'''
+					+13% ranged critical chance
+					Ranged · New Moon
+					'''
+				SetName: New Moon
+				SetBonus:
+					'''
+					Confluence: Hit both above and below you within 6s
+					+10% class critical chance
+					+24% ranged damage against foes above you
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierSyzygyLookoutCoat: {
+				DisplayName: New Moon Meridian Jacket
+				Tooltip:
+					'''
+					+30% ranged damage
+					Ranged · New Moon
+					'''
+			}
+
+			AtelierSyzygyLookoutBoots: {
+				DisplayName: New Moon Twilight Shoes
+				Tooltip:
+					'''
+					+14% movement speed
+					Ranged · New Moon
+					'''
+			}
+
+			AtelierSyzygyMageHelm: {
+				DisplayName: Equinox Pisces Crown
+				Tooltip:
+					'''
+					+100 maximum mana
+					Magic · Equinox
+					'''
+				SetName: Equinox
+				SetBonus:
+					'''
+					Confluence: Hit both above and below you within 6s
+					22% lower mana cost
+					+24% magic damage against foes below you
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierSyzygyMageCoat: {
+				DisplayName: Equinox Spring Robe
+				Tooltip:
+					'''
+					+33% magic damage
+					Magic · Equinox
+					'''
+			}
+
+			AtelierSyzygyMageBoots: {
+				DisplayName: Equinox Autumn Shoes
+				Tooltip:
+					'''
+					+14% movement speed
+					Magic · Equinox
+					'''
+			}
+
+			AtelierSyzygyKeeperHelm: {
+				DisplayName: Homeward River Crown
+				Tooltip:
+					'''
+					+6 minion slots
+					Summon · Homeward
+					'''
+				SetName: Homeward
+				SetBonus:
+					'''
+					Confluence: Hit both above and below you within 6s
+					Restore up to 48 ticks of wing time once
+					+22% summon damage while moving sideways at 3+ px/tick
+					Lasts 5s, then rest for 4s
+					'''
+			}
+
+			AtelierSyzygyKeeperCoat: {
+				DisplayName: Homeward Estuary Coat
+				Tooltip:
+					'''
+					+36% summon damage
+					Summon · Homeward
+					'''
+			}
+
+			AtelierSyzygyKeeperBoots: {
+				DisplayName: Homeward Upstream Boots
+				Tooltip:
+					'''
+					+14% movement speed
+					Summon · Homeward
+					'''
+			}
+
+			AtelierLastTideGuardHelm: {
+				DisplayName: Heart of the Sea Sea Wings
+				Tooltip:
+					'''
+					+16% melee attack speed
+					Melee · Heart of the Sea
+					'''
+				SetName: Heart of the Sea
+				SetBonus:
+					'''
+					Many Rivers: Hit from 3 positions at least 8 tiles apart in 6s, or use Countertide
+					+12 defense
+					+24% melee damage within 10 tiles
+					Lasts 6s, then rest for 4s
+					'''
+			}
+
+			AtelierLastTideGuardCoat: {
+				DisplayName: Heart of the Sea Current Armor
+				Tooltip:
+					'''
+					+30% melee damage
+					Melee · Heart of the Sea
+					'''
+			}
+
+			AtelierLastTideGuardBoots: {
+				DisplayName: Heart of the Sea Depth Boots
+				Tooltip:
+					'''
+					+15% movement speed
+					Melee · Heart of the Sea
+					'''
+			}
+
+			AtelierLastTideLookoutHelm: {
+				DisplayName: Ocean Letter Goose Cap
+				Tooltip:
+					'''
+					+14% ranged critical chance
+					Ranged · Ocean Letter
+					'''
+				SetName: Ocean Letter
+				SetBonus:
+					'''
+					Many Rivers: Hit from 3 positions at least 8 tiles apart in 6s, or use Countertide
+					+18 class armor penetration
+					+24% ranged damage at 16 tiles or more
+					Lasts 6s, then rest for 4s
+					'''
+			}
+
+			AtelierLastTideLookoutCoat: {
+				DisplayName: Ocean Letter Letter Coat
+				Tooltip:
+					'''
+					+31% ranged damage
+					Ranged · Ocean Letter
+					'''
+			}
+
+			AtelierLastTideLookoutBoots: {
+				DisplayName: Ocean Letter Voyage Shoes
+				Tooltip:
+					'''
+					+15% movement speed
+					Ranged · Ocean Letter
+					'''
+			}
+
+			AtelierLastTideMageHelm: {
+				DisplayName: River Weaver Spring Crown
+				Tooltip:
+					'''
+					+100 maximum mana
+					Magic · River Weaver
+					'''
+				SetName: River Weaver
+				SetBonus:
+					'''
+					Many Rivers: Hit from 3 positions at least 8 tiles apart in 6s, or use Countertide
+					Restore up to 40 mana once
+					+26% magic damage at 8–18 tiles
+					Lasts 6s, then rest for 4s
+					'''
+			}
+
+			AtelierLastTideMageCoat: {
+				DisplayName: River Weaver River Robe
+				Tooltip:
+					'''
+					+34% magic damage
+					Magic · River Weaver
+					'''
+			}
+
+			AtelierLastTideMageBoots: {
+				DisplayName: River Weaver Starlit Shoes
+				Tooltip:
+					'''
+					+15% movement speed
+					Magic · River Weaver
+					'''
+			}
+
+			AtelierLastTideKeeperHelm: {
+				DisplayName: Where Rivers End Sail Crown
+				Tooltip:
+					'''
+					+6 minion slots
+					Summon · Where Rivers End
+					'''
+				SetName: Where Rivers End
+				SetBonus:
+					'''
+					Many Rivers: Hit from 3 positions at least 8 tiles apart in 6s, or use Countertide
+					+7 life regeneration
+					+25% summon damage against your designated minion target
+					Lasts 6s, then rest for 4s
+					'''
+			}
+
+			AtelierLastTideKeeperCoat: {
+				DisplayName: Where Rivers End Heartsea Coat
+				Tooltip:
+					'''
+					+37% summon damage
+					Summon · Where Rivers End
+					'''
+			}
+
+			AtelierLastTideKeeperBoots: {
+				DisplayName: Where Rivers End Foam Boots
+				Tooltip:
+					'''
+					+15% movement speed
+					Summon · Where Rivers End
+					'''
+			}
+
+			JewelBrineCastanet: {
+				DisplayName: Brine Castanets
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 3s: Hit within 8 tiles, then 2 tiles closer; or hit that foe twice within 4
+					tiles, 0.5s apart
+					Then for 2s: damage fades from +36% to 0
+					Melee hits only, steps at least 8 ticks apart • 5s cooldown from activation
+					'''
+			}
+
+			JewelBellBuoy: {
+				DisplayName: Watch Bell
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 3s: Hit the same foe again from 5 tiles farther away
+					Then for 2s: +18% damage only to the finishing target
+					Ranged hits only, steps at least 8 ticks apart • 5s cooldown from activation
+					'''
+			}
+
+			JewelBrassThimble: {
+				DisplayName: Thimble of Salt
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 3s: Spend 6 mana between hits; land the second from at least 8 tiles
+					Then for 2.5s: +13% damage; refund a third of spell costs after your opener, up to
+					16
+					Magic hits only, steps at least 8 ticks apart • 5s cooldown from activation
+					'''
+			}
+
+			JewelTwinPincer: {
+				DisplayName: Pincer Clasp
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 4s: Hit an unmarked foe, designate it and hit it again
+					Then for 2.5s: +26% damage to marked foes; half bonus otherwise
+					Summon hits only, steps at least 8 ticks apart • 5s cooldown from activation
+					'''
+			}
+
+			JewelWickPin: {
+				DisplayName: Wick Lifter
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 3s: Hit a foe above you, then strike it on your descent
+					Then for 2.5s: +14% damage; take 18% less damage on the next non-PvP hit
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelLanternKnot: {
+				DisplayName: Hanging Wick
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 3s: Hit a foe over 3 tiles below; rise at least 1 tile and hit it again
+					Then for 2.5s: +24% damage within 7 tiles of your finishing position
+					Ranged hits only, steps at least 8 ticks apart • 5.5s cooldown from activation
+					'''
+			}
+
+			JewelOilLens: {
+				DisplayName: Lamplight Lens
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 3s: Climb 4 tiles between hits; finish with at least half mana
+					Then for 2.5s: damage rises from 0 to +40%
+					Magic hits only, steps at least 8 ticks apart • 5s cooldown from activation
+					'''
+			}
+
+			JewelReedCage: {
+				DisplayName: Reed Cage
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 3s: Hit a foe at least 5 tiles above; hit it overhead again after 1s
+					Then for 2.5s: +19% damage only to the finishing target
+					Summon hits only, steps at least 8 ticks apart • 5s cooldown from activation
+					'''
+			}
+
+			JewelFletchingRing: {
+				DisplayName: Banked Feather
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 3s: Run toward a foe on hit, then move the other way and strike
+					Then for 2s: +18% damage and +18% movement speed
+					Melee hits only, steps at least 8 ticks apart • 5s cooldown from activation
+					'''
+			}
+
+			JewelHorizonReel: {
+				DisplayName: Horizon Reel
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 3s: Move 8 tiles sideways between hits; finish at a run
+					Then for 3s: damage grows with distance from your finish, up to +26% at 10 tiles
+					Ranged hits only, steps at least 8 ticks apart • 5.5s cooldown from activation
+					'''
+			}
+
+			JewelGustVane: {
+				DisplayName: Gust Vane
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 3s: Hit on the rise; hit across your other flank on the fall
+					Then for 2.5s: +30% damage until you take non-PvP damage
+					Magic hits only, steps at least 8 ticks apart • 5s cooldown from activation
+					'''
+			}
+
+			JewelBrokenPennon: {
+				DisplayName: Broken Pennon
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 3s: Land a summon hit while running, then a stationary one on that foe
+					Then for 3s: +24% damage within 7 tiles of your finishing position
+					Summon hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelCrazedBangle: {
+				DisplayName: Crazed Bangle
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 3s: Hit again after 1s without taking damage; keep range within 2 tiles of the
+					first hit
+					Then for 2.5s: +26% damage until you take non-PvP damage
+					Melee hits only, steps at least 8 ticks apart • 5.5s cooldown from activation
+					'''
+			}
+
+			JewelKilnBrooch: {
+				DisplayName: Parted Glaze
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 3s: Hit the same foe outside then inside a 3-tile height tolerance
+					Then for 2s: +15% damage and ignore 20% of enemy defense
+					Ranged hits only, steps at least 8 ticks apart • 5s cooldown from activation
+					'''
+			}
+
+			JewelGoldLacquer: {
+				DisplayName: Gilded Tear
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 4s: Hit with at least half mana; land another below half
+					Then for 2.5s: +24% damage; refund a third of spell costs after your opener, up to
+					16
+					Magic hits only, steps at least 8 ticks apart • 5s cooldown from activation
+					'''
+			}
+
+			JewelPorcelainShuttle: {
+				DisplayName: Porcelain Shuttle
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 3s: Change foes or hit the first foe across your other flank
+					Then for 3s: +32% damage to other enemies; half bonus on the finishing target
+					Summon hits only, steps at least 8 ticks apart • 5.5s cooldown from activation
+					'''
+			}
+
+			JewelFumaroleButton: {
+				DisplayName: Fumarole Stud
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 3s: Strike below you in motion; stop and hit again
+					Then for 2.5s: +17% damage and ignore 20% of enemy defense
+					Melee hits only, steps at least 8 ticks apart • 5.5s cooldown from activation
+					'''
+			}
+
+			JewelLavaPlummet: {
+				DisplayName: Magma Plummet
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 3.5s: Catch an approaching foe and hit it as it withdraws
+					Then for 2.5s: damage fades from +42% to 0
+					Ranged hits only, steps at least 8 ticks apart • 5.5s cooldown from activation
+					'''
+			}
+
+			JewelCinderLocket: {
+				DisplayName: Cinder Locket
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 3s: Hit within 10 tiles, spend 12 mana, then hit from farther away
+					Then for 3s: damage rises from 0 to +44%
+					Magic hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelBasaltCradle: {
+				DisplayName: Basalt Cradle
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 3s: Hit one foe, wait 0.75s, then hit it within 7 tiles of your first impact
+					Then for 2.5s: +28% damage to foes within 9 tiles of the finishing impact
+					Summon hits only, steps at least 8 ticks apart • 5s cooldown from activation
+					'''
+			}
+
+			JewelRimeComb: {
+				DisplayName: Rime Comb
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 3s: Strike at 10 tiles or more, then intercept that foe within 6
+					Then for 2.5s: +23% damage; take 18% less damage on the next non-PvP hit
+					Melee hits only, steps at least 8 ticks apart • 5s cooldown from activation
+					'''
+			}
+
+			JewelHoarfrostSpur: {
+				DisplayName: White Track
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 3s: Hit on the run; come to a stop at least 5 tiles away and hit
+					Then for 3s: next hit deals +31% damage; rearms every 0.3s
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelAntlerTorc: {
+				DisplayName: Rime Torc
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 3s: Open at rest, then strike while running away from a foe
+					Then for 2.5s: +20% damage; refund a third of spell costs after your opener, up to
+					16
+					Magic hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelSnowshoeSeal: {
+				DisplayName: First Snow
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 4s: Hit one foe across both flanks, shifting less than 4 tiles sideways
+					yourself
+					Then for 2.5s: +28% damage only to the finishing target
+					Summon hits only, steps at least 8 ticks apart • 5.5s cooldown from activation
+					'''
+			}
+
+			JewelRatchetCoil: {
+				DisplayName: Ratchet Coil
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 2s: Hit the same foe at least 0.5s later without losing ground
+					Then for 3s: +42% damage in the first half of each second only
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelGreenEscapement: {
+				DisplayName: Verdigris Escapement
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 3s: Leave a half-second gap in hits, then strike from over 12 tiles
+					Then for 3s: next hit deals +33% damage; rearms every 0.3s
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelDialGem: {
+				DisplayName: Arcminute Jewel
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 1.5s: Spend 15 more mana and hit the same foe within 1.5s
+					Then for 2s: +16% damage and ignore 20% of enemy defense
+					Magic hits only, steps at least 8 ticks apart • 5s cooldown from activation
+					'''
+			}
+
+			JewelLostCog: {
+				DisplayName: Missing Tooth
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 4s: Hit a designated foe, then hit it unmarked at least 1s later
+					Then for 3s: +33% damage until you take non-PvP damage
+					Summon hits only, steps at least 8 ticks apart • 6.5s cooldown from activation
+					'''
+			}
+
+			JewelKnottedProp: {
+				DisplayName: Prop Root Cord
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 3s: Hit within 12 tiles; hit again after 0.75s within 5 tiles of your origin
+					Then for 3s: +27% damage within 7 tiles of your finishing position
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelRedSamara: {
+				DisplayName: Drifting Samara
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 3s: Hit two foes 8 tiles apart or hit one again after it travels 12 tiles
+					Then for 3s: +34% damage to other enemies; half bonus on the finishing target
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelPropaguleDrop: {
+				DisplayName: Rooting Drop
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 3s: Spend 12 mana, then hit the same foe within 4 tiles of your starting spot
+					Then for 3s: +17% damage; refund a third of spell costs after your opener, up to
+					16
+					Magic hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelPneumatophore: {
+				DisplayName: Tide Breather
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 3s: Hit a designated foe; move 10 tiles from your origin and hit it again
+					Then for 3s: damage grows with distance from your finish, up to +31% at 10 tiles
+					Summon hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelSunMask: {
+				DisplayName: Sun Eater
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 3s: Hit a foe over 3 tiles above you, then hit from above it
+					Then for 3s: +48% damage in the first half of each second only
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelPenumbraClip: {
+				DisplayName: Penumbra Clip
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 4.5s: Hit beyond 16 tiles, within 8, then beyond 16 again
+					Then for 3s: +32% damage until you take non-PvP damage
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelNacreCorona: {
+				DisplayName: Mother-of-Pearl Corona
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 4s: Hit below half mana, recover to at least half and hit
+					Then for 3s: damage rises from 0 to +50%
+					Magic hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelMoonCarapace: {
+				DisplayName: Dark Moon Shell
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 3s: Hit an unmarked foe, then a marked one above you
+					Then for 3s: +30% damage to marked foes; half bonus otherwise
+					Summon hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelPortKey: {
+				DisplayName: Cloudport Key
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 3s: Hit on descent; then hit that foe at least 4 tiles higher up
+					Then for 3s: +20% damage; unmounted, restore up to 0.3s of spent wing time
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelJettyPendant: {
+				DisplayName: Sky Pier
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 3s: Hit twice moving vertically above foes; shift sideways 12 tiles
+					Then for 3s: damage fades from +48% to 0
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelCloudCistern: {
+				DisplayName: Rain Cistern
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 3s: Open above a foe; descend 4 tiles, spend 18 mana and hit
+					Then for 2.5s: +21% damage; refund a third of spell costs after your opener, up to
+					16
+					Magic hits only, steps at least 8 ticks apart • 5.5s cooldown from activation
+					'''
+			}
+
+			JewelTowline: {
+				DisplayName: City Hawser
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 3s: Hit from beyond 20 tiles; hit that foe again from within 14
+					Then for 3s: +22% damage and +18% movement speed
+					Summon hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelDeepIris: {
+				DisplayName: Deep Iris
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 3s: Hit from over 6 tiles to one side, then within 2 tiles of that foe’s
+					vertical
+					Then for 3s: +25% damage within 5 tiles of either axis through you
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelPlumbBob: {
+				DisplayName: Sounding Weight
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 3s: Hit within 3 tiles of a foe’s vertical; strike that foe again over 10 tiles
+					aside
+					Then for 3s: damage grows with distance from your finish, up to +32% at 10 tiles
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelWellPrism: {
+				DisplayName: Well Prism
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 3s: Hit a foe overhead; spend 16 mana and hit it below you
+					Then for 3s: +22% damage and ignore 20% of enemy defense
+					Magic hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelBlindPearl: {
+				DisplayName: Shuttered Pearl
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 3s: Hit your marked foe before and after it moves 6 tiles vertically; keep it
+					marked on both hits
+					Then for 3s: +32% damage to foes within 9 tiles of the finishing impact
+					Summon hits only, steps at least 8 ticks apart • 5.5s cooldown from activation
+					'''
+			}
+
+			JewelVotiveChain: {
+				DisplayName: Votive Chain
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 4s: Hit within 8 tiles; avoid harm for 1.25s, then hit that foe within 10
+					Then for 3s: +24% damage; take 18% less damage on the next non-PvP hit
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelUnlitCenser: {
+				DisplayName: Unlit Censer
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 3s: Hit within 10 tiles; hit that foe again after taking damage or beyond 20
+					tiles
+					Then for 3s: +30% damage until you take non-PvP damage
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelAshReliquary: {
+				DisplayName: Ash Reliquary
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 3s: Open below half mana; spend 10 mana and hit without taking damage
+					Then for 3s: +20% damage; refund a third of spell costs after your opener, up to
+					16
+					Magic hits only, steps at least 8 ticks apart • 5.5s cooldown from activation
+					'''
+			}
+
+			JewelPalmOfWax: {
+				DisplayName: Waxen Palms
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 5s: Hit a marked foe, an unmarked one, then the first foe marked again
+					Then for 3s: +36% damage to marked foes; half bonus otherwise
+					Summon hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelRewindBrooch: {
+				DisplayName: Counterclock
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 4s: Hit, hit again 6 tiles away, then return within 3 tiles of your origin and
+					hit
+					Then for 3s: +34% damage within 7 tiles of your finishing position
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelSandglassCuff: {
+				DisplayName: Belated Cuff
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 1.5s: Hit one foe, then hit it again between 1 and 1.5s later
+					Then for 3s: damage fades from +48% to 0
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelBorrowedSecond: {
+				DisplayName: Borrowed Second
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 3.5s: Spend 20 mana between hits; leave 0.5s without a hit before finishing
+					Then for 3s: damage rises from 0 to +52%
+					Magic hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelRayTailRing: {
+				DisplayName: Manta Loop
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 5s: Hit a foe after it moves 6 tiles from your first hit, then within 4 of its
+					starting spot
+					Then for 3s: +32% damage only to the finishing target
+					Summon hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelPedalStep: {
+				DisplayName: Pedal Note
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 4s: Strike on descent, strike at rest, finish on the rise
+					Then for 3s: +56% damage in the first half of each second only
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelPipeReed: {
+				DisplayName: Muted Reed
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 3s: Leave 0.75s without a hit before striking the same foe again
+					Then for 3s: next hit deals +40% damage; rearms every 0.3s
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelBlueFermata: {
+				DisplayName: Blue Fermata
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 2.5s: Hit, sound a note at 0.5–1s, then hit after 1.5s
+					Then for 3s: damage rises from 0 to +56%
+					Magic hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelDuetPin: {
+				DisplayName: Antiphon Pin
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 4s: Hit your mark, hit it again after 0.5s, then switch foes or finish after 2s
+					Then for 3s: +42% damage to other enemies; half bonus on the finishing target
+					Summon hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelRoseSpats: {
+				DisplayName: Briar Spats
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 4s: Hit from over 10 tiles, hit within 7, then strike across your other flank
+					Then for 3s: +25% damage; take 18% less damage on the next non-PvP hit
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelCourtRibbon: {
+				DisplayName: Court Ribbon
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 4s: Hit one foe, then hit it rising and again falling
+					Then for 3s: +20% damage and ignore 20% of enemy defense
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelThornCoronet: {
+				DisplayName: Thorn Coronet
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 4.5s: Run on hit, reverse your run and hit, then strike within 5 tiles of your
+					origin
+					Then for 3s: +35% damage until you take non-PvP damage
+					Magic hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelDanceCard: {
+				DisplayName: Dance Card
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 4.5s: Hit an unmarked foe, mark and hit it, then hit it 5 tiles closer than at
+					the start
+					Then for 3s: +33% damage only to the finishing target
+					Summon hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelSiltOpal: {
+				DisplayName: Silt Opal
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 4s: Strike at rest, again while rising, then hit a foe over 4 tiles below
+					Then for 3s: +25% damage; unmounted, restore up to 0.3s of spent wing time
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelLilyPad: {
+				DisplayName: Dew Basin
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 4s: Hit, hit again 8 tiles farther from the foe, then finish at rest
+					Then for 3s: +33% damage within 7 tiles of your finishing position
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelPearlStamen: {
+				DisplayName: Moon Stamen
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 4s: Start above half mana; spend 24 more mana and hit below half
+					Then for 3s: +25% damage; refund a third of spell costs after your opener, up to
+					16
+					Magic hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelPollenSkiff: {
+				DisplayName: Pollen Skiff
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 4s: Hit, avoid harm for 1s and hit, then change foes or hit the first 10 tiles
+					from its origin
+					Then for 3s: +44% damage to other enemies; half bonus on the finishing target
+					Summon hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelBlindSextant: {
+				DisplayName: Blank Sextant
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 3s: Open within 4 tiles sideways but over 3 vertically; hit that foe within 3
+					vertically
+					Then for 3s: +29% damage within 5 tiles of either axis through you
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelDeadReckoning: {
+				DisplayName: Dead Reckoning
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 4s: Hit, shift 9 tiles sideways and hit, then strike 6 tiles above or below
+					your start
+					Then for 3s: damage grows with distance from your finish, up to +36% at 10 tiles
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelAxisPendant: {
+				DisplayName: Drifting Axis
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 3.5s: Hit over 1 tile above or below; hit across that foe’s height, shifting at
+					most 4 tiles sideways
+					Then for 3s: +35% damage to foes within 9 tiles of the finishing impact
+					Magic hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelCardinalChain: {
+				DisplayName: Cardinal Knot
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 5s: Land a summon hit, hit a designated foe, then strike in the quadrant
+					opposite the opening
+					Then for 3s: +37% damage to marked foes; half bonus otherwise
+					Summon hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelIvoryShutter: {
+				DisplayName: Ivory Shutter
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 4s: Strike a withdrawing foe, then intercept it approaching within 9 tiles
+					Then for 3s: +26% damage; take 18% less damage on the next non-PvP hit
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelLensStack: {
+				DisplayName: Stacked Fresnel
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 4s: Hit over 8 tiles to one side, within 3 of your vertical, then on the
+					opposite flank
+					Then for 3s: +56% damage in the first half of each second only
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelFogsEye: {
+				DisplayName: Eye of Fog
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 3s: Hit beyond 18 tiles, spend 20 mana, then hit the same foe at least 6 tiles
+					closer
+					Then for 3s: +23% damage and ignore 20% of enemy defense
+					Magic hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelKeepsakeUrn: {
+				DisplayName: Nameless Urn
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 4s: Hit, wait 0.75s, hit a mark within 5 tiles of your starting position, then
+					hit 7 tiles away
+					Then for 3s: +27% damage and +18% movement speed
+					Summon hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelSolsticeClasp: {
+				DisplayName: Solstice Clasp
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 4s: Run toward and hit a foe, hit it while withdrawing, then hit it within 9
+					tiles
+					Then for 3s: damage fades from +58% to 0
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelEquinoxScale: {
+				DisplayName: Equinox Scale
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 4s: Hit a closing foe, then hit it retreating on your opposite flank
+					Then for 3s: +32% damage only to the finishing target
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelOrbitClasp: {
+				DisplayName: Orbital Chain
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 4s: Hit, rise over 4 tiles and hit, then finish at or below your starting
+					height
+					Then for 3s: +26% damage; unmounted, restore up to 0.3s of spent wing time
+					Magic hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelMoonfishFob: {
+				DisplayName: Moonfish Fob
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 5s: Hit a mark beyond 15 tiles, hit it within 10, then hit it beyond 15 again
+					Then for 3s: +38% damage to marked foes; half bonus otherwise
+					Summon hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelEstuaryRing: {
+				DisplayName: Estuary Ring
+				Tooltip:
+					'''
+					Melee tide jewel • Equip only one tide jewel
+					In 5s: Hit one foe again after Countertide, or hit it across your other flank and
+					back
+					Then for 3s: +27% damage; take 18% less damage on the next non-PvP hit
+					Melee hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelReturningKeel: {
+				DisplayName: Homebound Keel
+				Tooltip:
+					'''
+					Ranged tide jewel • Equip only one tide jewel
+					In 5s: Hit, use Countertide and hit; or hit 12 tiles from your start then hit back
+					within 4
+					Then for 3s: damage grows with distance from your finish, up to +38% at 10 tiles
+					Ranged hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelSeaInGlass: {
+				DisplayName: Sea in Glass
+				Tooltip:
+					'''
+					Magic tide jewel • Equip only one tide jewel
+					In 5s: Hit, use Countertide and hit; or spend 30 mana and hit, then strike above
+					half mana
+					Then for 3s: +26% damage; refund a third of spell costs after your opener, up to
+					16
+					Magic hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			JewelHarborChoir: {
+				DisplayName: Harbor Choir
+				Tooltip:
+					'''
+					Summon tide jewel • Equip only one tide jewel
+					In 5s: Hit, use Countertide and hit; or follow your opener with marked then
+					unmarked hits
+					Then for 3s: +46% damage to other enemies; half bonus on the finishing target
+					Summon hits only, steps at least 8 ticks apart • 6s cooldown from activation
+					'''
+			}
+
+			ShellMarl: {
+				DisplayName: Shell Marl
+				Tooltip:
+					'''
+					Found in the Breathing Karst, or mixed from stone and sand at a work bench
+					Craft the creel, wheel and lantern to build a fish pass beside any pond
+					Place all three stations, 24 Shell Marl blocks and one Breathing Lens to raise a miniature karst
+					'''
+			}
+
+			Rustroot: {
+				DisplayName: Rustroot Fossil
+				Tooltip: Roots that once drew breath above the waterline
+			}
+
+			KilnStone: {
+				DisplayName: Kiln Slate
+				Tooltip: Still warm from the old salt kiln
+			}
+
+			FluteStone: {
+				DisplayName: Pipe Fossil
+				Tooltip: Once home to tubeworms, now home to the wind
+			}
+
+			BreathingLens: {
+				DisplayName: Breathing Lens
+				Tooltip:
+					'''
+					Swim and regain breath in up to 8 tiles of water above a submerged lens
+					Jump as its bubbles gather to rise a little higher
+					'''
+			}
+
+			NurseryKit: {
+				DisplayName: Nursery Creel
+				Tooltip:
+					'''
+					3×4. By day, take a fry, wet its gills, turn the wheel and release it at the lantern
+					At night this is the way home
+					'''
+			}
+
+			GillwheelKit: {
+				DisplayName: Gillwheel
+				Tooltip:
+					'''
+					3×4. Turn after bathing by day, before bathing at night
+					Stand in water until all six bubbles under the fish fill up
+					'''
+			}
+
+			HomingKit: {
+				DisplayName: Homing Lantern
+				Tooltip:
+					'''
+					3×4. At night, turn the wheel, wet the returning fish and take it to the creel
+					By day this is where the fry settle
+					'''
+			}
+
+			GillPearl: {
+				DisplayName: Gill Pearl
+				Tooltip:
+					'''
+					Earn two on the first run in each direction per day, then one per trip
+					Craft Breathing Lenses or the Migrant Gill at a work bench
+					'''
+			}
+
+			MigrantGill: {
+				DisplayName: Migrant Gill
+				Tooltip:
+					'''
+					Allows swimming
+					In water, gain 12% movement speed and reveal nearby treasure
+					'''
+			}
+
+			SoundingLead: {
+				DisplayName: Sounding Lead
+				Tooltip:
+					'''
+					Use to locate the coastal rope or check the next stop inside the karst
+					Climb the ropes both ways; breathe over bubbling green deposits
+					'''
+			}
+
+			SailKit: {
+				DisplayName: Sail Quay
+				Tooltip: 9×10 tiles. Link all five stations and launch here in Hardmode. Click again to cancel.
+			}
+
+			MillKit: {
+				DisplayName: The Reversing Mill
+				Tooltip: 9×10 tiles. On a run, stand right to fill or left to drain. Brake in the centre.
+			}
+
+			WellKit: {
+				DisplayName: Under-Mirror Well
+				Tooltip: 9×10 tiles. Eggs rise to the sky; raindrops fall to the well. A missed drop will return.
+			}
+
+			SextantKit: {
+				DisplayName: Star Terrace
+				Tooltip: 9×10 tiles. Trace the golden stars in order. A fourth appears on the way home.
+			}
+
+			ScalesKit: {
+				DisplayName: East Weighhouse
+				Tooltip: 9×10 tiles. Right-click to release the fry. Click again to take the rain back to Sail Quay.
+			}
+
+			CloudStone: {
+				DisplayName: Mossbound Basalt
+				Tooltip: The bedrock of Hanging River. Rain spar grows between its seams.
+			}
+
+			RivetBlock: {
+				DisplayName: Riveted Quay Brick
+				Tooltip: Shipwrights paved the street with spare rivets.
+			}
+
+			LacquerEave: {
+				DisplayName: Vermilion Tile
+				Tooltip: The eaves stay red long after the rain.
+			}
+
+			CypressPanel: {
+				DisplayName: Cypress Panelling
+				Tooltip: Supports rain ledgers. The old gallery picture belongs to its original site.
+			}
+
+			RisingRill: {
+				DisplayName: Upcurrent Wall
+				Tooltip:
+					'''
+					Hold Up to rise. Release to fall; Down drops through platforms.
+					A current without liquid. Will not flood a room.
+					'''
+			}
+
+			WeatherBoard: {
+				DisplayName: Rain Ledger
+				Tooltip: Hang on a wall. Right-click to read ten notes from the old river.
+			}
+
+			RainSpar: {
+				DisplayName: Rain Spar
+				Tooltip: Mine with a Molten Pickaxe or better. Also earned on every river delivery.
+			}
+
+			SunScale: {
+				DisplayName: Sun Scale
+				Tooltip: Left at the eastern scales by the fry. Earn one on every outward run.
+			}
+
+			MoonScale: {
+				DisplayName: Moon Scale
+				Tooltip: A scale that surfaces in the rain. Earn one each time you carry rain home.
+			}
+
+			ClimbingKoi: {
+				DisplayName: Upstream Koi
+				Tooltip: Single hook with a reach of about 39 tiles. Can also latch onto Upcurrent Walls.
+			}
+
+			KintsugiBrick: {
+				DisplayName: Mended Celadon
+				Tooltip: Mended Kiln masonry from the Returning Strand
+			}
+
+			KintsugiLantern: {
+				DisplayName: Half a Moon Lantern
+				Tooltip: Needs three flat blocks. Right-click to read the inscription from Mended Kiln
+			}
+
+			HartshoreBrick: {
+				DisplayName: Hoarfrost Ashlar
+				Tooltip: Frosthart Strand masonry from the Returning Strand
+			}
+
+			HartshoreLantern: {
+				DisplayName: Snow Visitor Lantern
+				Tooltip: Needs three flat blocks. Right-click to read the inscription from Frosthart Strand
+			}
+
+			SuntrapBrick: {
+				DisplayName: Sun-etched Brick
+				Tooltip: Eclipse Grove masonry from the Returning Strand
+			}
+
+			SuntrapLantern: {
+				DisplayName: Seven Noons Lantern
+				Tooltip: Needs three flat blocks. Right-click to read the inscription from Eclipse Grove
+			}
+
+			RosebalconyBrick: {
+				DisplayName: Damask Rosestone
+				Tooltip: Rose Terrace masonry from the Returning Strand
+			}
+
+			RosebalconyLantern: {
+				DisplayName: Last Dance Lantern
+				Tooltip: Needs three flat blocks. Right-click to read the inscription from Rose Terrace
+			}
+
+			NightwatchBrick: {
+				DisplayName: Saltwashed Ivory
+				Tooltip: Vigil Tower masonry from the Returning Strand
+			}
+
+			NightwatchLantern: {
+				DisplayName: An Empty Boat Lantern
+				Tooltip: Needs three flat blocks. Right-click to read the inscription from Vigil Tower
+			}
+
+			// PASSAGE END
+			TideAtlas: {
+				DisplayName: Tide Atlas
+				Tooltip:
+					'''
+					Inspect rewards and call a Tide Lord. Select a cleared song to replay it
+					Graze 5 notes to charge Countertide (V by default)
+					Reusable, not consumed
+					'''
+			}
+
+			BellHorn: {
+				DisplayName: Shell Chime
+				Tooltip: A chime follows its target and can strike again on its return
+			}
+
+			ShoreShoe: {
+				DisplayName: Foam Treads
+				Tooltip: +2 defense, +10% movement speed, walk on water
+			}
+
+			BellbackCache: {
+				DisplayName: Treasure Bag (Bellback, the Shoal Hermit)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			BellbackCarillon: {
+				DisplayName: Music Box: Salt in the Bell
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			BellbackShell: {
+				DisplayName: Echo of Bellback, the Shoal Hermit
+				Tooltip: Summons a miniature Bellback, the Shoal Hermit to follow you
+			}
+
+			LampBook: {
+				DisplayName: Reed Psalm
+				Tooltip: Twin lamps fan out, then seek an enemy
+			}
+
+			ReedEmber: {
+				DisplayName: Last Wick
+				Tooltip: +30 maximum mana, restore 20 mana when hurt
+			}
+
+			ReedlightCache: {
+				DisplayName: Treasure Bag (Lady of the Reed Lamps)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			ReedlightCarillon: {
+				DisplayName: Music Box: A Light Among the Reeds
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			ReedlightShell: {
+				DisplayName: Echo of Lady of the Reed Lamps
+				Tooltip: Summons a miniature Lady of the Reed Lamps to follow you
+			}
+
+			KiteFan: {
+				DisplayName: Kite String
+				Tooltip: Three feathers converge downwind. Needs no ammo
+			}
+
+			Knot: {
+				DisplayName: Topmast Knot
+				Tooltip: +1.6 jump speed, +18% speed in the air, negate fall damage
+			}
+
+			GaleKiteCache: {
+				DisplayName: Treasure Bag (Breakwind Kite)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			GaleKiteCarillon: {
+				DisplayName: Music Box: Wing and Canvas
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			GaleKiteShell: {
+				DisplayName: Echo of Breakwind Kite
+				Tooltip: Summons a miniature Breakwind Kite to follow you
+			}
+
+			Ceramic: {
+				DisplayName: Pocket Theatre
+				Tooltip: Summon a moth that stitches pairs of glass threads
+			}
+
+			Glaze: {
+				DisplayName: Kintsugi Clasp
+				Tooltip: +4 defense; +5 more defense and +3 life regeneration below half health
+			}
+
+			KilnMothCache: {
+				DisplayName: Treasure Bag (The Porcelain Weaver)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			KilnMothCarillon: {
+				DisplayName: Music Box: A Hairline in Heaven
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			KilnMothShell: {
+				DisplayName: Echo of The Porcelain Weaver
+				Tooltip: Summons a miniature The Porcelain Weaver to follow you
+			}
+
+			LavaFang: {
+				DisplayName: Smoldering Fang
+				Tooltip: Launch a crest of burning magma with every swing
+			}
+
+			Gills: {
+				DisplayName: Scoria Gills
+				Tooltip: Breathe underwater, +5 seconds lava protection, +9% melee damage
+			}
+
+			CalderaCache: {
+				DisplayName: Treasure Bag (Caldera Wyrm)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			CalderaCarillon: {
+				DisplayName: Music Box: A Fire on the Seabed
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			CalderaShell: {
+				DisplayName: Echo of Caldera Wyrm
+				Tooltip: Summons a miniature Caldera Wyrm to follow you
+			}
+
+			FrostLyre: {
+				DisplayName: Rime Strings
+				Tooltip: Release a triad of ice notes that pause, then lunge
+			}
+
+			ColdStep: {
+				DisplayName: Hoarfrost Spurs
+				Tooltip: +16% speed, grip ice, +10% damage while running fast
+			}
+
+			RimehartCache: {
+				DisplayName: Treasure Bag (Rimehart)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			RimehartCarillon: {
+				DisplayName: Music Box: Winter on the Run
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			RimehartShell: {
+				DisplayName: Echo of Rimehart
+				Tooltip: Summons a miniature Rimehart to follow you
+			}
+
+			CogRail: {
+				DisplayName: Orrery Wheel
+				Tooltip: A clockwork wheel ricochets four times. Needs no ammo
+			}
+
+			Caliper: {
+				DisplayName: Tide Octant
+				Tooltip: +12% ranged damage, +7 ranged crit, reveal treasure
+			}
+
+			NautarchCache: {
+				DisplayName: Treasure Bag (Nautarch, the Gilded Pilot)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			NautarchCarillon: {
+				DisplayName: Music Box: Thirty-One Teeth
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			NautarchShell: {
+				DisplayName: Echo of Nautarch, the Gilded Pilot
+				Tooltip: Summons a miniature Nautarch, the Gilded Pilot to follow you
+			}
+
+			Orchid: {
+				DisplayName: Symbiont Orchid
+				Tooltip: A wandering orchid fires splitting seedpods
+			}
+
+			Pollen: {
+				DisplayName: Tidal Amber
+				Tooltip: +1 minion, +9% summon damage, regenerate faster at rest
+			}
+
+			RootOracleCache: {
+				DisplayName: Treasure Bag (Mangrove Oracle)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			RootOracleCarillon: {
+				DisplayName: Music Box: The Forest at High Tide
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			RootOracleShell: {
+				DisplayName: Echo of Mangrove Oracle
+				Tooltip: Summons a miniature Mangrove Oracle to follow you
+			}
+
+			SunArc: {
+				DisplayName: Eclipse Arcs
+				Tooltip: Twin solar arcs corkscrew through enemies
+			}
+
+			Corona: {
+				DisplayName: Corona Plate
+				Tooltip: +12% melee speed, +7 defense, immune to fire
+			}
+
+			SunScarabCache: {
+				DisplayName: Treasure Bag (Eclipse Scarab)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			SunScarabCarillon: {
+				DisplayName: Music Box: North of Noon
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			SunScarabShell: {
+				DisplayName: Echo of Eclipse Scarab
+				Tooltip: Summons a miniature Eclipse Scarab to follow you
+			}
+
+			SkyHorn: {
+				DisplayName: Cloudhorn
+				Tooltip: Sound a note that bursts into a ring on impact
+			}
+
+			AirPocket: {
+				DisplayName: Cloudship Fin
+				Tooltip: +40% flight time, +10% airborne damage, negate fall damage
+			}
+
+			SkywhaleCache: {
+				DisplayName: Treasure Bag (Skyvault Leviathan)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			SkywhaleCarillon: {
+				DisplayName: Music Box: A City Above the Sea
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			SkywhaleShell: {
+				DisplayName: Echo of Skyvault Leviathan
+				Tooltip: Summons a miniature Skyvault Leviathan to follow you
+			}
+
+			WellBow: {
+				DisplayName: Wellglint
+				Tooltip: Alternate refracting and forked light. Needs no ammo
+			}
+
+			IrisPin: {
+				DisplayName: Star in a Well
+				Tooltip: +10 crit, shed light and reveal enemies
+			}
+
+			WellIrisCache: {
+				DisplayName: Treasure Bag (Iris of the Wells)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			WellIrisCarillon: {
+				DisplayName: Music Box: Tides Run Vertically
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			WellIrisShell: {
+				DisplayName: Echo of Iris of the Wells
+				Tooltip: Summons a miniature Iris of the Wells to follow you
+			}
+
+			SaintBell: {
+				DisplayName: Unlit Shrine
+				Tooltip: A wandering shrine releases a trinity of seeking lights
+			}
+
+			AshHalo: {
+				DisplayName: Halo of Ash
+				Tooltip: +2 minions; burst into embers when hurt, 4 second cooldown
+			}
+
+			LanternSaintCache: {
+				DisplayName: Treasure Bag (Saint of the Unlit Sea)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			LanternSaintCarillon: {
+				DisplayName: Music Box: Requiem Without Fire
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			LanternSaintShell: {
+				DisplayName: Echo of Saint of the Unlit Sea
+				Tooltip: Summons a miniature Saint of the Unlit Sea to follow you
+			}
+
+			SandGlass: {
+				DisplayName: Belated Second
+				Tooltip: Three time scars stand still, then turn back
+			}
+
+			Slipstream: {
+				DisplayName: Sandsash
+				Tooltip: +14% attack speed, +22% movement speed, faster falls
+			}
+
+			ChronorayCache: {
+				DisplayName: Treasure Bag (Hourglass Ray)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			ChronorayCarillon: {
+				DisplayName: Music Box: Against the Second Hand
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			ChronorayShell: {
+				DisplayName: Echo of Hourglass Ray
+				Tooltip: Summons a miniature Hourglass Ray to follow you
+			}
+
+			Organ: {
+				DisplayName: Cetacean Organ
+				Tooltip: Cycle three pitches; the third beat is a chord
+			}
+
+			Resonator: {
+				DisplayName: Resonance Chamber
+				Tooltip: +16% magic damage, -16% mana cost, +60 maximum mana
+			}
+
+			FugueCache: {
+				DisplayName: Treasure Bag (The Drowned Fugue)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			FugueCarillon: {
+				DisplayName: Music Box: Fugue Under Glass
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			FugueShell: {
+				DisplayName: Echo of The Drowned Fugue
+				Tooltip: Summons a miniature The Drowned Fugue to follow you
+			}
+
+			Rose: {
+				DisplayName: The Red Arcade
+				Tooltip: A rose casts curling petals on impact. Needs no ammo
+			}
+
+			CourtMedal: {
+				DisplayName: Regent's Medal
+				Tooltip: +70 maximum life, +6% damage reduction, knockback immunity
+			}
+
+			RubyCourtCache: {
+				DisplayName: Treasure Bag (The Vermilion Court)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			RubyCourtCarillon: {
+				DisplayName: Music Box: A Rose Against the Current
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			RubyCourtShell: {
+				DisplayName: Echo of The Vermilion Court
+				Tooltip: Summons a miniature The Vermilion Court to follow you
+			}
+
+			SeedStar: {
+				DisplayName: Midnight Seed
+				Tooltip: Summon a nocturnal flower with homing pollen
+			}
+
+			NightNectar: {
+				DisplayName: Abyssal Nectar
+				Tooltip: +2 minions, +18% summon damage, +4 life regeneration
+			}
+
+			NoctilucaCache: {
+				DisplayName: Treasure Bag (Noctiluca in Bloom)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			NoctilucaCarillon: {
+				DisplayName: Music Box: Darkness in Flower
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			NoctilucaShell: {
+				DisplayName: Echo of Noctiluca in Bloom
+				Tooltip: Summons a miniature Noctiluca in Bloom to follow you
+			}
+
+			NorthStar: {
+				DisplayName: Northseeker
+				Tooltip: Three compass needles redirect to nearby targets
+			}
+
+			Compass: {
+				DisplayName: Northless Dial
+				Tooltip: +13 crit, +18% speed, track position, depth and time
+			}
+
+			MeridianCache: {
+				DisplayName: Treasure Bag (The Lost Meridian)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			MeridianCarillon: {
+				DisplayName: Music Box: The Navigator Burns the Map
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			MeridianShell: {
+				DisplayName: Echo of The Lost Meridian
+				Tooltip: Summons a miniature The Lost Meridian to follow you
+			}
+
+			Beacon: {
+				DisplayName: Ivory Elegy
+				Tooltip: A piercing beacon splinters into ivory rain
+			}
+
+			BeaconLens: {
+				DisplayName: Farshore Wick
+				Tooltip: Longer hit immunity, +14 defense, +8% damage reduction below half health
+			}
+
+			OssuaryCache: {
+				DisplayName: Treasure Bag (Ossuary Beacon)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			OssuaryCarillon: {
+				DisplayName: Music Box: The Channel of Bones
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			OssuaryShell: {
+				DisplayName: Echo of Ossuary Beacon
+				Tooltip: Summons a miniature Ossuary Beacon to follow you
+			}
+
+			TwinTide: {
+				DisplayName: Countercurrent
+				Tooltip: Launch two interlacing fish of light. Needs no ammo
+			}
+
+			TwinCoin: {
+				DisplayName: Two-Faced Moon
+				Tooltip: Day: +24% damage. Night: +12% damage, +8 defense, +6 regeneration
+			}
+
+			SyzygyCache: {
+				DisplayName: Treasure Bag (Syzygy, the Twin Current)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			SyzygyCarillon: {
+				DisplayName: Music Box: Two Kinds of Gravity
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			SyzygyShell: {
+				DisplayName: Echo of Syzygy, the Twin Current
+				Tooltip: Summons a miniature Syzygy, the Twin Current to follow you
+			}
+
+			TidalSoul: {
+				DisplayName: Heartbeat of the Sea
+				Tooltip: Summon a small sea deity alternating volleys and pursuit
+			}
+
+			LastPearl: {
+				DisplayName: Heart of Aftertides
+				Tooltip: +20% damage, +80 maximum life, +50% flight time, water breathing
+			}
+
+			LastTideCache: {
+				DisplayName: Treasure Bag (Mirane, the Returning Sea)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			LastTideCarillon: {
+				DisplayName: Music Box: We Shall Rise with the Tide
+				Tooltip: Wear or place it; right-click the placed instrument to play its score.
+			}
+
+			LastTideShell: {
+				DisplayName: Echo of Mirane, the Returning Sea
+				Tooltip: Summons a miniature Mirane, the Returning Sea to follow you
+			}
+
+			SaltAzurite: {
+				DisplayName: Salt Azurite
+				Tooltip: Crystallised song from volume 1. Place or craft.
+			}
+
+			SonorousCopper: {
+				DisplayName: Sonorous Copper
+				Tooltip: Crystallised song from volume 2. Place or craft.
+			}
+
+			OctaveInk: {
+				DisplayName: Octave Ink
+				Tooltip: Crystallised song from volume 3. Place or craft.
+			}
+
+			HomingQuartz: {
+				DisplayName: Homing Quartz
+				Tooltip: Crystallised song from volume 4. Place or craft.
+			}
+
+			Diadem: {
+				DisplayName: Diadem of Returning Sails
+				Tooltip:
+					'''
+					Vanity. Erase a shot with Countertide and win to mark that guardian.
+					At 1, 5, 10, 15 and 20 duets, the little ship comes closer to home.
+					'''
+			}
+
+			HarmonicShard: {
+				DisplayName: Harmonic Shard
+				Tooltip: Keep pace inside the circle of a reef singer until its song ends.
+			}
+
+			Cadence: {
+				DisplayName: Cadence Pin
+				Tooltip: Per stored note: +1 defense, +2.5% speed and increased jump. At 5 notes, regenerate 2 life per second.
+			}
+
+			LoftKey: {
+				DisplayName: Homebound Lighthouse
+				Tooltip: Place on seven flat tiles. Right-click for five minutes of safe falls and higher jumps.
+			}
+
+			DiverCord: {
+				DisplayName: Diver Knot
+				Tooltip: +8% speed and free movement in water
+			}
+
+			GyreLens: {
+				DisplayName: Gyre Lens
+				Tooltip: +8% damage, +5 crit and night vision
+			}
+
+			ChorusPendant: {
+				DisplayName: Chorus Pendant
+				Tooltip: +12% damage, +1 minion, -12% mana cost
+			}
+
+			Horizon: {
+				DisplayName: Endless Horizon
+				Tooltip: +28% speed, +20% damage, +12 crit, +2 minions, -15% mana cost; night vision and water mobility
+			}
+
+			CurrentTea: {
+				DisplayName: Tidebrew
+				Tooltip: Grants Well Fed and swimming for five minutes
+			}
+		}
+
+		NPCs: {
+			UndertowShade.DisplayName: Undertow Shade
+			BailerRay.DisplayName: Bailer Ray
+			SpindleCrab.DisplayName: Spindle Crab
+			KiteKoi.DisplayName: Kite Carp
+			// PASSAGE END
+			Bellback.DisplayName: Bellback, the Shoal Hermit
+			Reedlight.DisplayName: Lady of the Reed Lamps
+			GaleKite.DisplayName: Breakwind Kite
+			KilnMoth.DisplayName: The Porcelain Weaver
+			Caldera.DisplayName: Caldera Wyrm
+			Rimehart.DisplayName: Rimehart
+			Nautarch.DisplayName: Nautarch, the Gilded Pilot
+			RootOracle.DisplayName: Mangrove Oracle
+			SunScarab.DisplayName: Eclipse Scarab
+			Skywhale.DisplayName: Skyvault Leviathan
+			WellIris.DisplayName: Iris of the Wells
+			LanternSaint.DisplayName: Saint of the Unlit Sea
+			Chronoray.DisplayName: Hourglass Ray
+			Fugue.DisplayName: The Drowned Fugue
+			RubyCourt.DisplayName: The Vermilion Court
+			Noctiluca.DisplayName: Noctiluca in Bloom
+			Meridian.DisplayName: The Lost Meridian
+			Ossuary.DisplayName: Ossuary Beacon
+			Syzygy.DisplayName: Syzygy, the Twin Current
+			LastTide.DisplayName: Mirane, the Returning Sea
+			Chanter.DisplayName: Chanting Shell
+			Kestrel.DisplayName: Dulcimer Fisher
+			Censer.DisplayName: Censer Squid
+			Sailmoray.DisplayName: Cloud Moray
+		}
+
+		Buffs: {
+			// PASSAGE BEGIN
+			SaltPorterPact: {
+				DisplayName: Little Bellhop
+				Description: A little crab scuttles across its target and back
+			}
+
+			MarshWispPact: {
+				DisplayName: Marsh Night Shift
+				Description: A firefly lights a path straight down from above
+			}
+
+			FoldlingPact: {
+				DisplayName: Skies on Paper
+				Description: A paper swallow climbs and dives diagonally
+			}
+
+			CoalSnailPact: {
+				DisplayName: Pocket Volcano
+				Description: An ember snail circles its mark and leaves a hot wake
+			}
+
+			WinterHarePact: {
+				DisplayName: Tracks in Snow
+				Description: A hare leaps from bank to bank and stamps ice on landing
+			}
+
+			TinFinPact: {
+				DisplayName: The Fish That Knows
+				Description: A brass fish flanks enemies and sweeps a survey line
+			}
+
+			WaxBeetlePact: {
+				DisplayName: Sunbearer
+				Description: A beetle rolls a sun through its mark twice per orbit
+			}
+
+			RoofWhalePact: {
+				DisplayName: Homeward Whale
+				Description: Calves fan out above the mark and take turns showering it from the eaves
+			}
+
+			LensMantaPact: {
+				DisplayName: Iris Skater
+				Description: A glass ray bends its path of light through the mark
+			}
+
+			MinuteFoxPact: {
+				DisplayName: Second Thief
+				Description: A fox pauses mid-sprint and follows its tracks back
+			}
+
+			BellowsEelPact: {
+				DisplayName: Bellows Eel
+				Description: An eel expands and contracts to play two rising chords
+			}
+
+			CourtPeacockPact: {
+				DisplayName: Banquet Peacock
+				Description: A peacock fans out and folds its train back through the mark
+			}
+
+			LongitudeTernPact: {
+				DisplayName: Meridian Tern
+				Description: A charting tern lights perpendicular bearings in turn
+			}
+
+			WatchlingPact: {
+				DisplayName: Little Watchkeeper
+				Description: Owls guard either flank and take turns probing ahead with short lamps
+			}
+
+			TwoHomesPact: {
+				DisplayName: Two Homes
+				Description: Twin fish take turns to cross each other's wakes
+			}
+
+			Letterwind: {
+				DisplayName: Letterwind
+				Description: Negates fall damage; +12% movement speed by day, reveals treasure by night
+			}
+
+			LetterwingBond: {
+				DisplayName: Homeward Swallow
+				Description: It still knows the red thread.
+			}
+
+			// PASSAGE END
+			BellbackCall: {
+				DisplayName: Tiny Bellback, the Shoal Hermit
+				Description: When the waters withdrew, a bell began to walk across the empty pools.
+			}
+
+			ReedlightCall: {
+				DisplayName: Tiny Lady of the Reed Lamps
+				Description: She guides the returning boats and keeps vigil for the rest.
+			}
+
+			GaleKiteCall: {
+				DisplayName: Tiny Breakwind Kite
+				Description: The first gale carried the torn sails beyond the clouds.
+			}
+
+			KilnMothCall: {
+				DisplayName: Tiny The Porcelain Weaver
+				Description: With every crack in her glaze a forgotten kiln relights.
+			}
+
+			CalderaCall: {
+				DisplayName: Tiny Caldera Wyrm
+				Description: The volcanic islands are the parts of its spine that break the surface.
+			}
+
+			RimehartCall: {
+				DisplayName: Tiny Rimehart
+				Description: No tracks. Only tiny antlers of hoarfrost where it passed.
+			}
+
+			NautarchCall: {
+				DisplayName: Tiny Nautarch, the Gilded Pilot
+				Description: The brass compasses of lost vessels learned to breathe together.
+			}
+
+			RootOracleCall: {
+				DisplayName: Tiny Mangrove Oracle
+				Description: Each ring remembers the source of a different river.
+			}
+
+			SunScarabCall: {
+				DisplayName: Tiny Eclipse Scarab
+				Description: Noon once lasted seven days while the sun was trapped between its wings.
+			}
+
+			SkywhaleCall: {
+				DisplayName: Tiny Skyvault Leviathan
+				Description: The last light on its back belongs to a child who believes in land.
+			}
+
+			WellIrisCall: {
+				DisplayName: Tiny Iris of the Wells
+				Description: When the moon broke, every well opened its eye.
+			}
+
+			LanternSaintCall: {
+				DisplayName: Tiny Saint of the Unlit Sea
+				Description: He escorted the first boat into the night and never returned to shore.
+			}
+
+			ChronorayCall: {
+				DisplayName: Tiny Hourglass Ray
+				Description: Always one second before the wreck, always one second too late.
+			}
+
+			FugueCall: {
+				DisplayName: Tiny The Drowned Fugue
+				Description: Each arm conducts a band from a different wreck.
+			}
+
+			RubyCourtCall: {
+				DisplayName: Tiny The Vermilion Court
+				Description: No one will tell her that the last guest has turned to coral.
+			}
+
+			NoctilucaCall: {
+				DisplayName: Tiny Noctiluca in Bloom
+				Description: Once in a thousand years, it rains upward in the abyss.
+			}
+
+			MeridianCall: {
+				DisplayName: Tiny The Lost Meridian
+				Description: The final cartographer drew no shores, only winds.
+			}
+
+			OssuaryCall: {
+				DisplayName: Tiny Ossuary Beacon
+				Description: The nameless light the way for those who still have names.
+			}
+
+			SyzygyCall: {
+				DisplayName: Tiny Syzygy, the Twin Current
+				Description: One remembers day, the other night. They have never met.
+			}
+
+			LastTideCall: {
+				DisplayName: Tiny Mirane, the Returning Sea
+				Description: She unfolds her wings. Only then do we learn that the ocean has a heart.
+			}
+
+			CeramicBond: {
+				DisplayName: Glaze Wing
+				Description: Your companion is near
+			}
+
+			OrchidBond: {
+				DisplayName: Wanderbloom
+				Description: Your companion is near
+			}
+
+			ShrineBond: {
+				DisplayName: Procession
+				Description: Your companion is near
+			}
+
+			LotusBond: {
+				DisplayName: Night Bloom
+				Description: Your companion is near
+			}
+
+			HeartBond: {
+				DisplayName: Little Sea
+				Description: Your companion is near
+			}
+
+			Waylight: {
+				DisplayName: Waylight
+				Description: Jump higher and take no fall damage
+			}
+		}
+
+		Projectiles: {
+			WakeTrace.DisplayName: Tidal Figure
+			WakeFriend.DisplayName: Passage Companion
+			CourierSwallow.DisplayName: Mail Swallow
+			KoiLine.DisplayName: Upstream Koi
+			// PASSAGE END
+			Echo.DisplayName: Tide Echo
+			Spark.DisplayName: Starlight
+			Chorus.DisplayName: Accompanist
+			Drifter.DisplayName: Little Tide
+			CrownLaw.DisplayName: Crown Law
+			ClockLace.DisplayName: Clock Lace
+			GreatCircle.DisplayName: Great Circle
+			OssuaryBeam.DisplayName: Ossuary Beam
+			OssuaryComet.DisplayName: Ossuary Comet
+			OssuaryCrescent.DisplayName: Ossuary Crescent
+			OssuaryPillar.DisplayName: Ossuary Pillar
+			OssuarySpear.DisplayName: Ossuary Spear
+		}
+
+		Bestiary: {
+			// PASSAGE BEGIN
+			UndertowShade: Where a route is broken, its old wake lashes out. Set it at rest so another boat can come to shore.
+			BailerRay: It cups its fins around bubbles escaping the rock. Wade into its pool and it will follow your heels, waiting to be shown the way.
+			SpindleCrab: At low tide the crab picks up a weathered shell and taps a message to its neighbours. Approach and the concert is over.
+			KiteKoi: A shipwright made a fish of paper and bamboo and flew it from the highest roof. The next time it rained, it came back with a shoal of fry.
+			// PASSAGE END
+			Bellback: When the waters withdrew, a bell began to walk across the empty pools.
+			Reedlight: She guides the returning boats and keeps vigil for the rest.
+			GaleKite: The first gale carried the torn sails beyond the clouds.
+			KilnMoth: With every crack in her glaze a forgotten kiln relights.
+			Caldera: The volcanic islands are the parts of its spine that break the surface.
+			Rimehart: No tracks. Only tiny antlers of hoarfrost where it passed.
+			Nautarch: The brass compasses of lost vessels learned to breathe together.
+			RootOracle: Each ring remembers the source of a different river.
+			SunScarab: Noon once lasted seven days while the sun was trapped between its wings.
+			Skywhale: The last light on its back belongs to a child who believes in land.
+			WellIris: When the moon broke, every well opened its eye.
+			LanternSaint: He escorted the first boat into the night and never returned to shore.
+			Chronoray: Always one second before the wreck, always one second too late.
+			Fugue: Each arm conducts a band from a different wreck.
+			RubyCourt: No one will tell her that the last guest has turned to coral.
+			Noctiluca: Once in a thousand years, it rains upward in the abyss.
+			Meridian: The final cartographer drew no shores, only winds.
+			Ossuary: The nameless light the way for those who still have names.
+			Syzygy: One remembers day, the other night. They have never met.
+			LastTide: She unfolds her wings. Only then do we learn that the ocean has a heart.
+			Chanter: Its spiral recalls each incoming tide.
+			Kestrel: Each beat of a copper wing plucks a distant reef.
+			Censer: The last lantern of a shipwreck floats up into the night.
+			Sailmoray: This white seam joins day to night.
+		}
+
+		Tiles: {
+			SwallowmastPost.MapEntry: Swallowmast Station
+			KeelBlock.MapEntry: Swallowtail Plank
+			SailDisplay.MapEntry: Bottle of Sails
+			ReedglassPost.MapEntry: Reedglass Station
+			GardenBlock.MapEntry: Reed Garden Tile
+			ReedDisplay.MapEntry: Bottle of Lanterns
+			SlumberwhalePost.MapEntry: Slumberwhale Station
+			ScrimshawBlock.MapEntry: Whale Porcelain
+			WhaleDisplay.MapEntry: Bottle of Whales
+			AsterwheelPost.MapEntry: Asterwheel Station
+			StarvaultBlock.MapEntry: Asterwheel Inlay
+			OrbitDisplay.MapEntry: Bottle of Stars
+			MarlBed.MapEntry: Shell Marl
+			RootBed.MapEntry: Rustroot Fossil
+			ClinkerBed.MapEntry: Kiln Slate
+			FluteBed.MapEntry: Pipe Fossil
+			BreathingSeam.MapEntry: Breathing Lens
+			BroodBasket.MapEntry: Nursery Creel
+			AerationWheel.MapEntry: Gillwheel
+			WakeLamp.MapEntry: Homing Lantern
+			RainBasalt.MapEntry: Mossbound Basalt
+			CopperSill.MapEntry: Riveted Quay Brick
+			VermilionTile.MapEntry: Vermilion Tile
+			RainSparVein.MapEntry: Rain Spar
+			SailLanding.MapEntry: Sail Quay
+			CrownMill.MapEntry: The Reversing Mill
+			MirrorCistern.MapEntry: Under-Mirror Well
+			StarGlass.MapEntry: Star Terrace
+			BalanceCrane.MapEntry: East Weighhouse
+			RainLedger.MapEntry: Rain Ledger
+			KintsugiCourse.MapEntry: Mended Celadon
+			KintsugiLamp.MapEntry: Half a Moon Lantern
+			HartshoreCourse.MapEntry: Hoarfrost Ashlar
+			HartshoreLamp.MapEntry: Snow Visitor Lantern
+			SuntrapCourse.MapEntry: Sun-etched Brick
+			SuntrapLamp.MapEntry: Seven Noons Lantern
+			RosebalconyCourse.MapEntry: Damask Rosestone
+			RosebalconyLamp.MapEntry: Last Dance Lantern
+			NightwatchCourse.MapEntry: Saltwashed Ivory
+			NightwatchLamp.MapEntry: An Empty Boat Lantern
+			// PASSAGE END
+			SaltAzuriteVein.MapEntry: Salt Azurite
+			SonorousCopperVein.MapEntry: Sonorous Copper
+			OctaveInkVein.MapEntry: Octave Ink
+			HomingQuartzVein.MapEntry: Homing Quartz
+			TideLoft.MapEntry: Homebound Lighthouse
+			ReefCases.MapEntry: Tidal Carillon
+		}
+
+		Biomes: {
+			// PASSAGE BEGIN
+			BreathingKarst: {
+				DisplayName: Breathing Karst
+				TownNPCDialogueName: the Breathing Karst
+			}
+
+			HangingRiver: {
+				DisplayName: Hanging River
+				TownNPCDialogueName: the Hanging River
+			}
+
+			// PASSAGE END
+			DriftReef: {
+				DisplayName: Drift Reef
+				TownNPCDialogueName: the Drift Reef
+			}
+		}
+
+		Keybinds.Countertide.DisplayName: Countertide · disperse nearby notes
+
+		Configs: {
+			Display: {
+				DisplayName: Tidal display
+
+				SeaWindows: {
+					Label: Tidal skylines
+					Tooltip: Draw the four chapter skylines in surface encounters
+				}
+
+				Dial: {
+					Label: Astrolabe bar
+					Tooltip: Mark movement thresholds on a custom health gauge; turn off for the default bar
+				}
+
+				TitleCards: {
+					Label: Opening titles
+					Tooltip: Show the boss, score title and movement number
+				}
+
+				LowFlash: {
+					Label: Reduced flashes
+					Tooltip: Reduce the brightness of bursts without obscuring warnings
+				}
+
+				QuietTrails: {
+					Label: Quiet trails
+					Tooltip: Use shorter player trails and fewer decorative particles
+				}
+			}
+		}
+	}
+}

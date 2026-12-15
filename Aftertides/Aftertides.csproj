@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Aftertides</AssemblyName>
+    <RootNamespace>Aftertides</RootNamespace>
+    <Nullable>disable</Nullable>
+    <TMLRoot Condition="'$(TMLRoot)'==''">D:\steam\steamapps\common\tModLoader</TMLRoot>
+  </PropertyGroup>
+  <Import Project="..\tModLoader.targets" Condition="Exists('..\tModLoader.targets')" />
+  <Import Project="$(TMLRoot)\tMLMod.targets" Condition="!Exists('..\tModLoader.targets')" />
+</Project>

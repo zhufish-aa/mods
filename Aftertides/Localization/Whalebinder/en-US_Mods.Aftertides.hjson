@@ -1,0 +1,56 @@
+NPCs: {
+	Whalebinder.DisplayName: Whalebinder, the Knotted Tide
+	WhalebinderSpine.DisplayName: Whalebinder’s Scute
+}
+
+Projectiles: {
+	WhalebinderQuill.DisplayName: Split Fluke
+	WhalebinderNote.DisplayName: Whalebinder’s Woven Note
+}
+
+Bestiary.Whalebinder: Sailors say the last whale in Whalefall was towed home on a line. At low tide a deep note sounds inside the knot. Beyond the loop, a much smaller voice answers.
+
+Items: {
+	WhalebinderCall: {
+		DisplayName: Knotted Whistle
+		Tooltip:
+			'''
+			Calls Whalebinder to an arena of your choosing. Reusable.
+			Defeat the Moon Lord and the Drowned Fugue first.
+			Hear all three Whalefall notes, or keep a Cetacean Organ or Resonance Chamber in your backpack.
+			Dodge sideways when the jaws draw in water. Watch for a second bite.
+			Avoid red scales. Break the gold knot or escape the coil between the turquoise fins.
+			Strike the golden throat when the whale sings.
+			'''
+	}
+
+	WhalebinderScale: {
+		DisplayName: Unbound Scale
+		Tooltip: A loose end of the cord that once led the whales ashore.
+	}
+}
+
+Whalebinder: {
+	Quiet: The whistle needs a living traveller.
+	Moon: First defeat the Moon Lord.
+	Fugue: First defeat the Drowned Fugue.
+	Chime: Hear the Whalefall chorus, or put a Cetacean Organ or Resonance Chamber in your backpack.
+	NoSurvey: Put a Cetacean Organ or Resonance Chamber from the Drowned Fugue in your backpack.
+	Whistle: At a Mythril or Orichalcum Anvil, make a Knotted Whistle with 6 Octave Ink and 3 Harmonic Shards. Keep it in your backpack.
+	OldWhistle: At a Mythril or Orichalcum Anvil, make a Knotted Whistle with 6 Octave Ink and 3 Souls of Flight. Keep it in your backpack.
+	Passage: Finish the current passage first.
+	Taken: A boss is already here.
+	Crowded: There is no room for the entire serpent. Try again after nearby creatures disperse.
+	Failed: The whistle fell silent. All the scales have withdrawn. Try again in a moment.
+	Legacy: No surveyed Downsea in this world
+	Rise: Whalebinder answers. Dodge the first bite and watch for the turn!
+	Gate: The coil tightens! Break the gold knot or lead the calf out between the turquoise fins!
+	Lay: Second movement · An Echo in the Knot. Let the tide comb down on either side of you.
+	Home: Third movement · Two Shadows Ashore. Hear those high and low voices? Follow the channel between them.
+	Mother: A great whale slips from the broken line. Who is she calling? The golden throat lies bare.
+	Calf: A calf follows you out. Whalebinder has missed. Strike the golden throat!
+	Duet: Two voices, high and low, find each other at last. The throat stays open longer.
+	Turn: The tail opens its jaws! Dodge between the turquoise fins!
+	Shear: The scutes fan out like flukes. A channel opens between them.
+	End: The last knot comes undone. For the first time, the whale sings from the shore.
+}

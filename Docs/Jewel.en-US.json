@@ -1,0 +1,324 @@
+{
+  "Items": {
+    "JewelBrineCastanet": {
+      "DisplayName": "Brine Castanets",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 3s: Hit within 8 tiles, then 2 tiles closer; or hit that foe twice within 4\ntiles, 0.5s apart\nThen for 2s: damage fades from +36% to 0\nMelee hits only, steps at least 8 ticks apart • 5s cooldown from activation"
+    },
+    "JewelBellBuoy": {
+      "DisplayName": "Watch Bell",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 3s: Hit the same foe again from 5 tiles farther away\nThen for 2s: +18% damage only to the finishing target\nRanged hits only, steps at least 8 ticks apart • 5s cooldown from activation"
+    },
+    "JewelBrassThimble": {
+      "DisplayName": "Thimble of Salt",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 3s: Spend 6 mana between hits; land the second from at least 8 tiles\nThen for 2.5s: +13% damage; refund a third of spell costs after your opener, up to\n16\nMagic hits only, steps at least 8 ticks apart • 5s cooldown from activation"
+    },
+    "JewelTwinPincer": {
+      "DisplayName": "Pincer Clasp",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 4s: Hit an unmarked foe, designate it and hit it again\nThen for 2.5s: +26% damage to marked foes; half bonus otherwise\nSummon hits only, steps at least 8 ticks apart • 5s cooldown from activation"
+    },
+    "JewelWickPin": {
+      "DisplayName": "Wick Lifter",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 3s: Hit a foe above you, then strike it on your descent\nThen for 2.5s: +14% damage; take 18% less damage on the next non-PvP hit\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelLanternKnot": {
+      "DisplayName": "Hanging Wick",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 3s: Hit a foe over 3 tiles below; rise at least 1 tile and hit it again\nThen for 2.5s: +24% damage within 7 tiles of your finishing position\nRanged hits only, steps at least 8 ticks apart • 5.5s cooldown from activation"
+    },
+    "JewelOilLens": {
+      "DisplayName": "Lamplight Lens",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 3s: Climb 4 tiles between hits; finish with at least half mana\nThen for 2.5s: damage rises from 0 to +40%\nMagic hits only, steps at least 8 ticks apart • 5s cooldown from activation"
+    },
+    "JewelReedCage": {
+      "DisplayName": "Reed Cage",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 3s: Hit a foe at least 5 tiles above; hit it overhead again after 1s\nThen for 2.5s: +19% damage only to the finishing target\nSummon hits only, steps at least 8 ticks apart • 5s cooldown from activation"
+    },
+    "JewelFletchingRing": {
+      "DisplayName": "Banked Feather",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 3s: Run toward a foe on hit, then move the other way and strike\nThen for 2s: +18% damage and +18% movement speed\nMelee hits only, steps at least 8 ticks apart • 5s cooldown from activation"
+    },
+    "JewelHorizonReel": {
+      "DisplayName": "Horizon Reel",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 3s: Move 8 tiles sideways between hits; finish at a run\nThen for 3s: damage grows with distance from your finish, up to +26% at 10 tiles\nRanged hits only, steps at least 8 ticks apart • 5.5s cooldown from activation"
+    },
+    "JewelGustVane": {
+      "DisplayName": "Gust Vane",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 3s: Hit on the rise; hit across your other flank on the fall\nThen for 2.5s: +30% damage until you take non-PvP damage\nMagic hits only, steps at least 8 ticks apart • 5s cooldown from activation"
+    },
+    "JewelBrokenPennon": {
+      "DisplayName": "Broken Pennon",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 3s: Land a summon hit while running, then a stationary one on that foe\nThen for 3s: +24% damage within 7 tiles of your finishing position\nSummon hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelCrazedBangle": {
+      "DisplayName": "Crazed Bangle",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 3s: Hit again after 1s without taking damage; keep range within 2 tiles of the\nfirst hit\nThen for 2.5s: +26% damage until you take non-PvP damage\nMelee hits only, steps at least 8 ticks apart • 5.5s cooldown from activation"
+    },
+    "JewelKilnBrooch": {
+      "DisplayName": "Parted Glaze",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 3s: Hit the same foe outside then inside a 3-tile height tolerance\nThen for 2s: +15% damage and ignore 20% of enemy defense\nRanged hits only, steps at least 8 ticks apart • 5s cooldown from activation"
+    },
+    "JewelGoldLacquer": {
+      "DisplayName": "Gilded Tear",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 4s: Hit with at least half mana; land another below half\nThen for 2.5s: +24% damage; refund a third of spell costs after your opener, up to\n16\nMagic hits only, steps at least 8 ticks apart • 5s cooldown from activation"
+    },
+    "JewelPorcelainShuttle": {
+      "DisplayName": "Porcelain Shuttle",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 3s: Change foes or hit the first foe across your other flank\nThen for 3s: +32% damage to other enemies; half bonus on the finishing target\nSummon hits only, steps at least 8 ticks apart • 5.5s cooldown from activation"
+    },
+    "JewelFumaroleButton": {
+      "DisplayName": "Fumarole Stud",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 3s: Strike below you in motion; stop and hit again\nThen for 2.5s: +17% damage and ignore 20% of enemy defense\nMelee hits only, steps at least 8 ticks apart • 5.5s cooldown from activation"
+    },
+    "JewelLavaPlummet": {
+      "DisplayName": "Magma Plummet",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 3.5s: Catch an approaching foe and hit it as it withdraws\nThen for 2.5s: damage fades from +42% to 0\nRanged hits only, steps at least 8 ticks apart • 5.5s cooldown from activation"
+    },
+    "JewelCinderLocket": {
+      "DisplayName": "Cinder Locket",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 3s: Hit within 10 tiles, spend 12 mana, then hit from farther away\nThen for 3s: damage rises from 0 to +44%\nMagic hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelBasaltCradle": {
+      "DisplayName": "Basalt Cradle",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 3s: Hit one foe, wait 0.75s, then hit it within 7 tiles of your first impact\nThen for 2.5s: +28% damage to foes within 9 tiles of the finishing impact\nSummon hits only, steps at least 8 ticks apart • 5s cooldown from activation"
+    },
+    "JewelRimeComb": {
+      "DisplayName": "Rime Comb",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 3s: Strike at 10 tiles or more, then intercept that foe within 6\nThen for 2.5s: +23% damage; take 18% less damage on the next non-PvP hit\nMelee hits only, steps at least 8 ticks apart • 5s cooldown from activation"
+    },
+    "JewelHoarfrostSpur": {
+      "DisplayName": "White Track",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 3s: Hit on the run; come to a stop at least 5 tiles away and hit\nThen for 3s: next hit deals +31% damage; rearms every 0.3s\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelAntlerTorc": {
+      "DisplayName": "Rime Torc",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 3s: Open at rest, then strike while running away from a foe\nThen for 2.5s: +20% damage; refund a third of spell costs after your opener, up to\n16\nMagic hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelSnowshoeSeal": {
+      "DisplayName": "First Snow",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 4s: Hit one foe across both flanks, shifting less than 4 tiles sideways\nyourself\nThen for 2.5s: +28% damage only to the finishing target\nSummon hits only, steps at least 8 ticks apart • 5.5s cooldown from activation"
+    },
+    "JewelRatchetCoil": {
+      "DisplayName": "Ratchet Coil",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 2s: Hit the same foe at least 0.5s later without losing ground\nThen for 3s: +42% damage in the first half of each second only\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelGreenEscapement": {
+      "DisplayName": "Verdigris Escapement",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 3s: Leave a half-second gap in hits, then strike from over 12 tiles\nThen for 3s: next hit deals +33% damage; rearms every 0.3s\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelDialGem": {
+      "DisplayName": "Arcminute Jewel",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 1.5s: Spend 15 more mana and hit the same foe within 1.5s\nThen for 2s: +16% damage and ignore 20% of enemy defense\nMagic hits only, steps at least 8 ticks apart • 5s cooldown from activation"
+    },
+    "JewelLostCog": {
+      "DisplayName": "Missing Tooth",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 4s: Hit a designated foe, then hit it unmarked at least 1s later\nThen for 3s: +33% damage until you take non-PvP damage\nSummon hits only, steps at least 8 ticks apart • 6.5s cooldown from activation"
+    },
+    "JewelKnottedProp": {
+      "DisplayName": "Prop Root Cord",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 3s: Hit within 12 tiles; hit again after 0.75s within 5 tiles of your origin\nThen for 3s: +27% damage within 7 tiles of your finishing position\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelRedSamara": {
+      "DisplayName": "Drifting Samara",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 3s: Hit two foes 8 tiles apart or hit one again after it travels 12 tiles\nThen for 3s: +34% damage to other enemies; half bonus on the finishing target\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelPropaguleDrop": {
+      "DisplayName": "Rooting Drop",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 3s: Spend 12 mana, then hit the same foe within 4 tiles of your starting spot\nThen for 3s: +17% damage; refund a third of spell costs after your opener, up to\n16\nMagic hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelPneumatophore": {
+      "DisplayName": "Tide Breather",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 3s: Hit a designated foe; move 10 tiles from your origin and hit it again\nThen for 3s: damage grows with distance from your finish, up to +31% at 10 tiles\nSummon hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelSunMask": {
+      "DisplayName": "Sun Eater",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 3s: Hit a foe over 3 tiles above you, then hit from above it\nThen for 3s: +48% damage in the first half of each second only\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelPenumbraClip": {
+      "DisplayName": "Penumbra Clip",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 4.5s: Hit beyond 16 tiles, within 8, then beyond 16 again\nThen for 3s: +32% damage until you take non-PvP damage\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelNacreCorona": {
+      "DisplayName": "Mother-of-Pearl Corona",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 4s: Hit below half mana, recover to at least half and hit\nThen for 3s: damage rises from 0 to +50%\nMagic hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelMoonCarapace": {
+      "DisplayName": "Dark Moon Shell",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 3s: Hit an unmarked foe, then a marked one above you\nThen for 3s: +30% damage to marked foes; half bonus otherwise\nSummon hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelPortKey": {
+      "DisplayName": "Cloudport Key",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 3s: Hit on descent; then hit that foe at least 4 tiles higher up\nThen for 3s: +20% damage; unmounted, restore up to 0.3s of spent wing time\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelJettyPendant": {
+      "DisplayName": "Sky Pier",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 3s: Hit twice moving vertically above foes; shift sideways 12 tiles\nThen for 3s: damage fades from +48% to 0\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelCloudCistern": {
+      "DisplayName": "Rain Cistern",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 3s: Open above a foe; descend 4 tiles, spend 18 mana and hit\nThen for 2.5s: +21% damage; refund a third of spell costs after your opener, up to\n16\nMagic hits only, steps at least 8 ticks apart • 5.5s cooldown from activation"
+    },
+    "JewelTowline": {
+      "DisplayName": "City Hawser",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 3s: Hit from beyond 20 tiles; hit that foe again from within 14\nThen for 3s: +22% damage and +18% movement speed\nSummon hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelDeepIris": {
+      "DisplayName": "Deep Iris",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 3s: Hit from over 6 tiles to one side, then within 2 tiles of that foe’s\nvertical\nThen for 3s: +25% damage within 5 tiles of either axis through you\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelPlumbBob": {
+      "DisplayName": "Sounding Weight",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 3s: Hit within 3 tiles of a foe’s vertical; strike that foe again over 10 tiles\naside\nThen for 3s: damage grows with distance from your finish, up to +32% at 10 tiles\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelWellPrism": {
+      "DisplayName": "Well Prism",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 3s: Hit a foe overhead; spend 16 mana and hit it below you\nThen for 3s: +22% damage and ignore 20% of enemy defense\nMagic hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelBlindPearl": {
+      "DisplayName": "Shuttered Pearl",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 3s: Hit your marked foe before and after it moves 6 tiles vertically; keep it\nmarked on both hits\nThen for 3s: +32% damage to foes within 9 tiles of the finishing impact\nSummon hits only, steps at least 8 ticks apart • 5.5s cooldown from activation"
+    },
+    "JewelVotiveChain": {
+      "DisplayName": "Votive Chain",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 4s: Hit within 8 tiles; avoid harm for 1.25s, then hit that foe within 10\nThen for 3s: +24% damage; take 18% less damage on the next non-PvP hit\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelUnlitCenser": {
+      "DisplayName": "Unlit Censer",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 3s: Hit within 10 tiles; hit that foe again after taking damage or beyond 20\ntiles\nThen for 3s: +30% damage until you take non-PvP damage\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelAshReliquary": {
+      "DisplayName": "Ash Reliquary",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 3s: Open below half mana; spend 10 mana and hit without taking damage\nThen for 3s: +20% damage; refund a third of spell costs after your opener, up to\n16\nMagic hits only, steps at least 8 ticks apart • 5.5s cooldown from activation"
+    },
+    "JewelPalmOfWax": {
+      "DisplayName": "Waxen Palms",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 5s: Hit a marked foe, an unmarked one, then the first foe marked again\nThen for 3s: +36% damage to marked foes; half bonus otherwise\nSummon hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelRewindBrooch": {
+      "DisplayName": "Counterclock",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 4s: Hit, hit again 6 tiles away, then return within 3 tiles of your origin and\nhit\nThen for 3s: +34% damage within 7 tiles of your finishing position\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelSandglassCuff": {
+      "DisplayName": "Belated Cuff",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 1.5s: Hit one foe, then hit it again between 1 and 1.5s later\nThen for 3s: damage fades from +48% to 0\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelBorrowedSecond": {
+      "DisplayName": "Borrowed Second",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 3.5s: Spend 20 mana between hits; leave 0.5s without a hit before finishing\nThen for 3s: damage rises from 0 to +52%\nMagic hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelRayTailRing": {
+      "DisplayName": "Manta Loop",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 5s: Hit a foe after it moves 6 tiles from your first hit, then within 4 of its\nstarting spot\nThen for 3s: +32% damage only to the finishing target\nSummon hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelPedalStep": {
+      "DisplayName": "Pedal Note",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 4s: Strike on descent, strike at rest, finish on the rise\nThen for 3s: +56% damage in the first half of each second only\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelPipeReed": {
+      "DisplayName": "Muted Reed",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 3s: Leave 0.75s without a hit before striking the same foe again\nThen for 3s: next hit deals +40% damage; rearms every 0.3s\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelBlueFermata": {
+      "DisplayName": "Blue Fermata",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 2.5s: Hit, sound a note at 0.5–1s, then hit after 1.5s\nThen for 3s: damage rises from 0 to +56%\nMagic hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelDuetPin": {
+      "DisplayName": "Antiphon Pin",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 4s: Hit your mark, hit it again after 0.5s, then switch foes or finish after 2s\nThen for 3s: +42% damage to other enemies; half bonus on the finishing target\nSummon hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelRoseSpats": {
+      "DisplayName": "Briar Spats",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 4s: Hit from over 10 tiles, hit within 7, then strike across your other flank\nThen for 3s: +25% damage; take 18% less damage on the next non-PvP hit\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelCourtRibbon": {
+      "DisplayName": "Court Ribbon",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 4s: Hit one foe, then hit it rising and again falling\nThen for 3s: +20% damage and ignore 20% of enemy defense\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelThornCoronet": {
+      "DisplayName": "Thorn Coronet",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 4.5s: Run on hit, reverse your run and hit, then strike within 5 tiles of your\norigin\nThen for 3s: +35% damage until you take non-PvP damage\nMagic hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelDanceCard": {
+      "DisplayName": "Dance Card",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 4.5s: Hit an unmarked foe, mark and hit it, then hit it 5 tiles closer than at\nthe start\nThen for 3s: +33% damage only to the finishing target\nSummon hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelSiltOpal": {
+      "DisplayName": "Silt Opal",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 4s: Strike at rest, again while rising, then hit a foe over 4 tiles below\nThen for 3s: +25% damage; unmounted, restore up to 0.3s of spent wing time\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelLilyPad": {
+      "DisplayName": "Dew Basin",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 4s: Hit, hit again 8 tiles farther from the foe, then finish at rest\nThen for 3s: +33% damage within 7 tiles of your finishing position\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelPearlStamen": {
+      "DisplayName": "Moon Stamen",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 4s: Start above half mana; spend 24 more mana and hit below half\nThen for 3s: +25% damage; refund a third of spell costs after your opener, up to\n16\nMagic hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelPollenSkiff": {
+      "DisplayName": "Pollen Skiff",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 4s: Hit, avoid harm for 1s and hit, then change foes or hit the first 10 tiles\nfrom its origin\nThen for 3s: +44% damage to other enemies; half bonus on the finishing target\nSummon hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelBlindSextant": {
+      "DisplayName": "Blank Sextant",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 3s: Open within 4 tiles sideways but over 3 vertically; hit that foe within 3\nvertically\nThen for 3s: +29% damage within 5 tiles of either axis through you\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelDeadReckoning": {
+      "DisplayName": "Dead Reckoning",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 4s: Hit, shift 9 tiles sideways and hit, then strike 6 tiles above or below\nyour start\nThen for 3s: damage grows with distance from your finish, up to +36% at 10 tiles\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelAxisPendant": {
+      "DisplayName": "Drifting Axis",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 3.5s: Hit over 1 tile above or below; hit across that foe’s height, shifting at\nmost 4 tiles sideways\nThen for 3s: +35% damage to foes within 9 tiles of the finishing impact\nMagic hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelCardinalChain": {
+      "DisplayName": "Cardinal Knot",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 5s: Land a summon hit, hit a designated foe, then strike in the quadrant\nopposite the opening\nThen for 3s: +37% damage to marked foes; half bonus otherwise\nSummon hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelIvoryShutter": {
+      "DisplayName": "Ivory Shutter",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 4s: Strike a withdrawing foe, then intercept it approaching within 9 tiles\nThen for 3s: +26% damage; take 18% less damage on the next non-PvP hit\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelLensStack": {
+      "DisplayName": "Stacked Fresnel",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 4s: Hit over 8 tiles to one side, within 3 of your vertical, then on the\nopposite flank\nThen for 3s: +56% damage in the first half of each second only\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelFogsEye": {
+      "DisplayName": "Eye of Fog",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 3s: Hit beyond 18 tiles, spend 20 mana, then hit the same foe at least 6 tiles\ncloser\nThen for 3s: +23% damage and ignore 20% of enemy defense\nMagic hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelKeepsakeUrn": {
+      "DisplayName": "Nameless Urn",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 4s: Hit, wait 0.75s, hit a mark within 5 tiles of your starting position, then\nhit 7 tiles away\nThen for 3s: +27% damage and +18% movement speed\nSummon hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelSolsticeClasp": {
+      "DisplayName": "Solstice Clasp",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 4s: Run toward and hit a foe, hit it while withdrawing, then hit it within 9\ntiles\nThen for 3s: damage fades from +58% to 0\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelEquinoxScale": {
+      "DisplayName": "Equinox Scale",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 4s: Hit a closing foe, then hit it retreating on your opposite flank\nThen for 3s: +32% damage only to the finishing target\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelOrbitClasp": {
+      "DisplayName": "Orbital Chain",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 4s: Hit, rise over 4 tiles and hit, then finish at or below your starting\nheight\nThen for 3s: +26% damage; unmounted, restore up to 0.3s of spent wing time\nMagic hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelMoonfishFob": {
+      "DisplayName": "Moonfish Fob",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 5s: Hit a mark beyond 15 tiles, hit it within 10, then hit it beyond 15 again\nThen for 3s: +38% damage to marked foes; half bonus otherwise\nSummon hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelEstuaryRing": {
+      "DisplayName": "Estuary Ring",
+      "Tooltip": "Melee tide jewel • Equip only one tide jewel\nIn 5s: Hit one foe again after Countertide, or hit it across your other flank and\nback\nThen for 3s: +27% damage; take 18% less damage on the next non-PvP hit\nMelee hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelReturningKeel": {
+      "DisplayName": "Homebound Keel",
+      "Tooltip": "Ranged tide jewel • Equip only one tide jewel\nIn 5s: Hit, use Countertide and hit; or hit 12 tiles from your start then hit back\nwithin 4\nThen for 3s: damage grows with distance from your finish, up to +38% at 10 tiles\nRanged hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelSeaInGlass": {
+      "DisplayName": "Sea in Glass",
+      "Tooltip": "Magic tide jewel • Equip only one tide jewel\nIn 5s: Hit, use Countertide and hit; or spend 30 mana and hit, then strike above\nhalf mana\nThen for 3s: +26% damage; refund a third of spell costs after your opener, up to\n16\nMagic hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    },
+    "JewelHarborChoir": {
+      "DisplayName": "Harbor Choir",
+      "Tooltip": "Summon tide jewel • Equip only one tide jewel\nIn 5s: Hit, use Countertide and hit; or follow your opener with marked then\nunmarked hits\nThen for 3s: +46% damage to other enemies; half bonus on the finishing target\nSummon hits only, steps at least 8 ticks apart • 6s cooldown from activation"
+    }
+  }
+}

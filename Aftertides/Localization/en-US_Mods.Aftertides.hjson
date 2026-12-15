@@ -1,0 +1,50 @@
+Walls: {
+	RootVeil.MapEntry: Windroot Veil
+	LagoonVeil.MapEntry: Breathing Sea Wall
+	OssuaryVeil.MapEntry: Whalefall Wall
+}
+
+Tiles: {
+	RootReef.MapEntry: Windroot Reef
+	Breathstone.MapEntry: Breathstone
+	WhaleBone.MapEntry: Singing Bone
+}
+
+Biomes: {
+	DeepReefBiome: {
+		DisplayName: The Inverted Sea
+		TownNPCDialogueName: the Deep Reef Biome
+	}
+}
+
+Items: {
+	RootVeilPanel: {
+		DisplayName: Windroot Veil
+		Tooltip: Mend the windseed from the old wall's edge. Unsafe for housing
+	}
+
+	LagoonVeilPanel: {
+		DisplayName: Breathing Sea Wall
+		Tooltip: Patch the spring from the old wall's edge. Refill with water. Unsafe for housing
+	}
+
+	OssuaryVeilPanel: {
+		DisplayName: Whalefall Wall
+		Tooltip: Restore the fossil and its chimes from the old wall's edge. Unsafe for housing
+	}
+
+	RootReefBlock: {
+		DisplayName: Windroot Reef
+		Tooltip: Craft 64 at a work bench. Lay a 16 × 4 bed and stand at its center to host Windroot wildlife
+	}
+
+	BreathstoneBlock: {
+		DisplayName: Breathstone
+		Tooltip: Lay a 16 × 4 bed underwater. Leave air above, stand in the middle and see who comes to breathe
+	}
+
+	WhaleBoneBlock: {
+		DisplayName: Singing Bone
+		Tooltip: Lay a 16 × 4 bed and stand at its center to hear the animals of Whalefall
+	}
+}

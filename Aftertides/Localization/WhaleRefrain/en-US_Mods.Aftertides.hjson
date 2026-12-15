@@ -1,0 +1,72 @@
+Items: {
+	WhalebinderBlade: {
+		DisplayName: Cut the Line
+		Tooltip:
+			'''
+			Land a cut to leave a gold knot at the point of impact for 1.25 seconds
+			Right-click to sever the knot and draw the edge back through pursuers
+			Strike up close, then move before pulling the line home
+			'''
+	}
+
+	WhalebinderBow: {
+		DisplayName: The Flying Shuttle
+		Tooltip:
+			'''
+			Weaves one arrow into three staggered shuttles that meet at your aim
+			Right-click for a returning shuttle that strikes on both legs
+			Move while the gold knot shines to steer the return. The turn locks it in
+			'''
+	}
+
+	WhalebinderBook: {
+		DisplayName: A Book of Two Tides
+		Tooltip:
+			'''
+			Raise a tidal page and leave a bookmark for two seconds. Keeps the newest two
+			Right-click where both waves should close. Each hits on the way and upon arrival
+			Set the marks on opposite banks. The second wave leaves 0.2 seconds later
+			'''
+	}
+
+	WhalebinderHarp: {
+		DisplayName: The Answering String
+		Tooltip:
+			'''
+			Summons a breaching calf that strikes as it goes and returns. Uses one minion slot
+			Right-click to conduct your own calves at a point without replacing them
+			Conduct again after about 1.5 seconds
+			'''
+	}
+
+	WhalebinderCompanion: {
+		DisplayName: Little Knot’s Bell
+		Tooltip:
+			'''
+			Calls a tiny guide serpent. Uses no minion slots
+			Stand still and it nestles by your shoulder. A whale song still makes it turn a somersault
+			'''
+	}
+}
+
+Projectiles: {
+	WhaleEdge.DisplayName: Unmoored Edge
+	WhaleClasp.DisplayName: A Knot in the Water
+	WhaleArrow.DisplayName: Turquoise Shuttle
+	WhaleLeaf.DisplayName: Tidal Bookmark
+	WhaleTide.DisplayName: The Closing Tide
+	WhaleSinger.DisplayName: Answering Calf
+	LittleKnot.DisplayName: Little Knot
+}
+
+Buffs: {
+	WhaleSingerBond: {
+		DisplayName: Answering Calf
+		Description: When the strings sound, a calf breaks the surface
+	}
+
+	LittleKnotBond: {
+		DisplayName: Little Knot
+		Description: With each chime, the line slips a little looser
+	}
+}

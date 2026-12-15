@@ -1,0 +1,72 @@
+Items: {
+	WhalebinderBlade: {
+		DisplayName: 断缆
+		Tooltip:
+			'''
+			挥剑命中，在击中处留下一个金结，持续 1.25 秒
+			右击解开金结，刀锋沿水路折回手中，途中可再次斩中敌人
+			先近身斩出绳头，再撤到追兵的另一侧
+			'''
+	}
+
+	WhalebinderBow: {
+		DisplayName: 穿梭
+		Tooltip:
+			'''
+			将一支箭织成三枚先后到达的飞梭，在指向处交会
+			右击射出回梭，飞到远端后折返，去回各能命中一次
+			金结亮起后横移，能牵动回程；转弯后不再跟手
+			'''
+	}
+
+	WhalebinderBook: {
+		DisplayName: 双汐书
+		Tooltip:
+			'''
+			在指向处翻起潮页，留下两秒的书签，最多保留两处
+			右击选定合书处，书签依次卷起脊浪，经过与合拢时各拍击一次
+			两签夹住来路，第二道浪晚 0.2 秒抵达同样远的岸
+			'''
+	}
+
+	WhalebinderHarp: {
+		DisplayName: 应鲸弦
+		Tooltip:
+			'''
+			召来一头幼鲸，占用一个仆从栏，越过目标后折返
+			右击指挥自己的幼鲸在指向处交错跃出，不增减仆从
+			约 1.5 秒后可再次领唱
+			'''
+	}
+
+	WhalebinderCompanion: {
+		DisplayName: 系铃的小绾
+		Tooltip:
+			'''
+			唤来一条小小的引路蛇，不占仆从栏
+			停下来，它会靠近肩头。听见断绳的鲸歌，它还记得怎么翻跟头
+			'''
+	}
+}
+
+Projectiles: {
+	WhaleEdge.DisplayName: 断缆的刀锋
+	WhaleClasp.DisplayName: 留在水里的金结
+	WhaleArrow.DisplayName: 青鳍飞梭
+	WhaleLeaf.DisplayName: 双汐书签
+	WhaleTide.DisplayName: 合卷潮
+	WhaleSinger.DisplayName: 应弦幼鲸
+	LittleKnot.DisplayName: 小绾
+}
+
+Buffs: {
+	WhaleSingerBond: {
+		DisplayName: 应弦幼鲸
+		Description: 听见弦响，幼鲸就跃出水面
+	}
+
+	LittleKnotBond: {
+		DisplayName: 小绾
+		Description: 铃响一声，绳子又松开一点
+	}
+}

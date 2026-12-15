@@ -1,0 +1,87 @@
+{
+  "Items": {
+    "BellbackWarrant": {
+      "DisplayName": "Tolling Tide Seal",
+      "Tooltip": "Stamped by Bellback, the Shoal Hermit. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "ReedlightWarrant": {
+      "DisplayName": "Willow Wisp Seal",
+      "Tooltip": "Stamped by Lady of the Reed Lamps. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "GaleKiteWarrant": {
+      "DisplayName": "Sky Weaver Seal",
+      "Tooltip": "Stamped by Breakwind Kite. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "KilnMothWarrant": {
+      "DisplayName": "Mended Sky Seal",
+      "Tooltip": "Stamped by The Porcelain Weaver. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "CalderaWarrant": {
+      "DisplayName": "Earthfire Seal",
+      "Tooltip": "Stamped by Caldera Wyrm. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "RimehartWarrant": {
+      "DisplayName": "Hoarfrost Seal",
+      "Tooltip": "Stamped by Rimehart. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "NautarchWarrant": {
+      "DisplayName": "Escapement Seal",
+      "Tooltip": "Stamped by Nautarch, the Gilded Pilot. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "RootOracleWarrant": {
+      "DisplayName": "Mangrove Seed Seal",
+      "Tooltip": "Stamped by Mangrove Oracle. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "SunScarabWarrant": {
+      "DisplayName": "Eclipse Seal",
+      "Tooltip": "Stamped by Eclipse Scarab. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "SkywhaleWarrant": {
+      "DisplayName": "City on the Wind Seal",
+      "Tooltip": "Stamped by Skyvault Leviathan. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "WellIrisWarrant": {
+      "DisplayName": "Mirror Iris Seal",
+      "Tooltip": "Stamped by Iris of the Wells. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "LanternSaintWarrant": {
+      "DisplayName": "Cold Votive Seal",
+      "Tooltip": "Stamped by Saint of the Unlit Sea. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "ChronorayWarrant": {
+      "DisplayName": "Yesterday's Glass Seal",
+      "Tooltip": "Stamped by Hourglass Ray. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "FugueWarrant": {
+      "DisplayName": "Sunken Canon Seal",
+      "Tooltip": "Stamped by The Drowned Fugue. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "RubyCourtWarrant": {
+      "DisplayName": "Rose Without a Gate Seal",
+      "Tooltip": "Stamped by The Vermilion Court. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "NoctilucaWarrant": {
+      "DisplayName": "Sleepless Lotus Seal",
+      "Tooltip": "Stamped by Noctiluca in Bloom. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "MeridianWarrant": {
+      "DisplayName": "Lost Compass Seal",
+      "Tooltip": "Stamped by The Lost Meridian. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "OssuaryWarrant": {
+      "DisplayName": "Light of the Bones Seal",
+      "Tooltip": "Stamped by Ossuary Beacon. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "SyzygyWarrant": {
+      "DisplayName": "Two Currents Seal",
+      "Tooltip": "Stamped by Syzygy, the Twin Current. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    },
+    "LastTideWarrant": {
+      "DisplayName": "Message Home Seal",
+      "Tooltip": "Stamped by Mirane, the Returning Sea. Show to the Guide for patterns\nUsed for one class armor piece or accessory\nComplete this passage at its actual landmark to earn more"
+    }
+  },
+  "Heritage": {
+    "Pattern": "Finish this passage at its landmark to refit with a seal"
+  }
+}

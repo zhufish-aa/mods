@@ -1,0 +1,88 @@
+{
+  "Items": {
+    "KintsugiBrick": {
+      "DisplayName": "金缮青瓷砖",
+      "Tooltip": "回潮滩 · 金缮窑庭的建材"
+    },
+    "KintsugiLantern": {
+      "DisplayName": "滩灯·半个月亮",
+      "Tooltip": "放在 3 格平地上。右键重读金缮窑庭的末一行题记"
+    },
+    "HartshoreBrick": {
+      "DisplayName": "雾凇青冰砖",
+      "Tooltip": "回潮滩 · 雪鹿浅滩的建材"
+    },
+    "HartshoreLantern": {
+      "DisplayName": "滩灯·踏雪来信",
+      "Tooltip": "放在 3 格平地上。右键重读雪鹿浅滩的末一行题记"
+    },
+    "SuntrapBrick": {
+      "DisplayName": "流沙日纹砖",
+      "Tooltip": "回潮滩 · 日蚀石林的建材"
+    },
+    "SuntrapLantern": {
+      "DisplayName": "滩灯·正午七日",
+      "Tooltip": "放在 3 格平地上。右键重读日蚀石林的末一行题记"
+    },
+    "RosebalconyBrick": {
+      "DisplayName": "丝绒玫瑰砖",
+      "Tooltip": "回潮滩 · 蔷薇露台的建材"
+    },
+    "RosebalconyLantern": {
+      "DisplayName": "滩灯·最后一舞",
+      "Tooltip": "放在 3 格平地上。右键重读蔷薇露台的末一行题记"
+    },
+    "NightwatchBrick": {
+      "DisplayName": "白塔盐蚀砖",
+      "Tooltip": "回潮滩 · 守夜白塔的建材"
+    },
+    "NightwatchLantern": {
+      "DisplayName": "滩灯·空船靠岸",
+      "Tooltip": "放在 3 格平地上。右键重读守夜白塔的末一行题记"
+    }
+  },
+  "Tiles": {
+    "KintsugiCourse": {
+      "MapEntry": "金缮青瓷砖"
+    },
+    "KintsugiLamp": {
+      "MapEntry": "滩灯·半个月亮"
+    },
+    "HartshoreCourse": {
+      "MapEntry": "雾凇青冰砖"
+    },
+    "HartshoreLamp": {
+      "MapEntry": "滩灯·踏雪来信"
+    },
+    "SuntrapCourse": {
+      "MapEntry": "流沙日纹砖"
+    },
+    "SuntrapLamp": {
+      "MapEntry": "滩灯·正午七日"
+    },
+    "RosebalconyCourse": {
+      "MapEntry": "丝绒玫瑰砖"
+    },
+    "RosebalconyLamp": {
+      "MapEntry": "滩灯·最后一舞"
+    },
+    "NightwatchCourse": {
+      "MapEntry": "白塔盐蚀砖"
+    },
+    "NightwatchLamp": {
+      "MapEntry": "滩灯·空船靠岸"
+    }
+  },
+  "Conditions": {
+    "Strand0": "点亮金缮窑庭；该处缺失时，完成对应远征",
+    "Strand1": "点亮雪鹿浅滩；该处缺失时，完成对应远征",
+    "Strand2": "点亮日蚀石林；该处缺失时，完成对应远征",
+    "Strand3": "点亮蔷薇露台；该处缺失时，完成对应远征",
+    "Strand4": "点亮守夜白塔；该处缺失时，完成对应远征"
+  },
+  "Walls": {
+    "StrandFresco": {
+      "MapEntry": "回潮滩壁画"
+    }
+  }
+}

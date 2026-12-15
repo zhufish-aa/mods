@@ -1,0 +1,122 @@
+{
+  "Items": {
+    "SailKit": {
+      "DisplayName": "西帆渡",
+      "Tooltip": "9×10 格。五台接通后，困难模式下从这里装船送鲤。再点一次停航"
+    },
+    "MillKit": {
+      "DisplayName": "翻水楼",
+      "Tooltip": "9×10 格。送鲤途中，踩右踏板蓄水、左踏板泄水，回中心刹住水轮"
+    },
+    "WellKit": {
+      "DisplayName": "下镜井",
+      "Tooltip": "9×10 格。鱼卵向天上浮，雨珠向井里落。错过了就等下一颗"
+    },
+    "SextantKit": {
+      "DisplayName": "问星台",
+      "Tooltip": "9×10 格。踏着金星的次序走，回程还有第四颗"
+    },
+    "ScalesKit": {
+      "DisplayName": "东衡坊",
+      "Tooltip": "9×10 格。右键放归幼鲤，再右键把称好的雨送回西帆渡"
+    },
+    "CloudStone": {
+      "DisplayName": "苔青悬岩",
+      "Tooltip": "悬河埠的根石。常有雨晶藏在岩缝中"
+    },
+    "RivetBlock": {
+      "DisplayName": "铜扣埠砖",
+      "Tooltip": "船工拿剩下的铆钉修了这条街"
+    },
+    "LacquerEave": {
+      "DisplayName": "丹漆筒瓦",
+      "Tooltip": "雨停以后，檐角还是红的"
+    },
+    "CypressPanel": {
+      "DisplayName": "柏木画板墙",
+      "Tooltip": "可作雨簿的底板。建在别处只显木纹，不会把原来的画一并带走"
+    },
+    "RisingRill": {
+      "DisplayName": "逆瀑墙",
+      "Tooltip": "站在逆瀑中按住上升，松开落下。按下穿过木台\n不产生液体，不会淹屋"
+    },
+    "WeatherBoard": {
+      "DisplayName": "雨簿",
+      "Tooltip": "挂在墙上，右键翻阅十则埠中旧事"
+    },
+    "RainSpar": {
+      "DisplayName": "雨晶",
+      "Tooltip": "悬河埠的矿晶。用熔岩镐或更好的镐开采，运送幼鲤与雨水也会获得"
+    },
+    "SunScale": {
+      "DisplayName": "日鳞",
+      "Tooltip": "初生的鱼把它留在东衡坊。每次送鲤都能拾到一枚"
+    },
+    "MoonScale": {
+      "DisplayName": "月鳞",
+      "Tooltip": "落雨时才肯浮起的鳞片。每次送雨回西帆渡都能获得"
+    },
+    "ClimbingKoi": {
+      "DisplayName": "攀河鲤",
+      "Tooltip": "单头抓钩，索长约 39 格。连逆流的水幕也能钩住"
+    }
+  },
+  "Tiles": {
+    "RainBasalt": {
+      "MapEntry": "苔青悬岩"
+    },
+    "CopperSill": {
+      "MapEntry": "铜扣埠砖"
+    },
+    "VermilionTile": {
+      "MapEntry": "丹漆筒瓦"
+    },
+    "RainSparVein": {
+      "MapEntry": "雨晶"
+    },
+    "SailLanding": {
+      "MapEntry": "西帆渡"
+    },
+    "CrownMill": {
+      "MapEntry": "翻水楼"
+    },
+    "MirrorCistern": {
+      "MapEntry": "下镜井"
+    },
+    "StarGlass": {
+      "MapEntry": "问星台"
+    },
+    "BalanceCrane": {
+      "MapEntry": "东衡坊"
+    },
+    "RainLedger": {
+      "MapEntry": "雨簿"
+    }
+  },
+  "Walls": {
+    "GalleryWall": {
+      "MapEntry": "柏木画板墙"
+    },
+    "UpflowWall": {
+      "MapEntry": "逆瀑墙"
+    }
+  },
+  "NPCs": {
+    "KiteKoi": {
+      "DisplayName": "纸鸢鲤"
+    }
+  },
+  "Bestiary": {
+    "KiteKoi": "从前船工用竹骨和纸糊了一条鱼，牵到最高的屋脊上放飞。下雨时，它带着一群小鱼回来了。"
+  },
+  "Biomes": {
+    "HangingRiver": {
+      "DisplayName": "悬河埠"
+    }
+  },
+  "Projectiles": {
+    "KoiLine": {
+      "DisplayName": "攀河鲤"
+    }
+  }
+}

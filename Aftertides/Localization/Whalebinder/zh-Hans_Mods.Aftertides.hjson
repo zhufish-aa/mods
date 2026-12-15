@@ -1,0 +1,56 @@
+NPCs: {
+	Whalebinder.DisplayName: 绾潮，缚鲸之蛇
+	WhalebinderSpine.DisplayName: 绾潮的脊鳞
+}
+
+Projectiles: {
+	WhalebinderQuill.DisplayName: 剪尾飞鳞
+	WhalebinderNote.DisplayName: 绾潮的织歌
+}
+
+Bestiary.Whalebinder: 水手说，鲸落谷里最后一头鲸是用缆绳牵回来的。退潮时侧耳去听，绳结里藏着一声低鸣，绳套外总有个细小的声音答应它。
+
+Items: {
+	WhalebinderCall: {
+		DisplayName: 鲸骨绳哨
+		Tooltip:
+			'''
+			在自选的开阔地召唤绾潮，不消耗
+			先击败月亮领主和沉管乐团
+			听完鲸落谷三声鲸歌，或在背包中放入鲸骨管风琴或空腔共鸣器
+			蛇口吸水时向侧面闪开，当心它转头追咬
+			避开朱红的鳞片。被围住时，击破金结或从两片青鳍之间冲出去
+			鲸歌响起时，攻击露出金光的蛇喉
+			'''
+	}
+
+	WhalebinderScale: {
+		DisplayName: 解潮鳞
+		Tooltip: 鳞片上还拴着一截领鲸回岸的绳。
+	}
+}
+
+Whalebinder: {
+	Quiet: 要活着才能吹响绳哨。
+	Moon: 先击败月亮领主。
+	Fugue: 先击败沉管乐团。
+	Chime: 听完鲸落谷的三声鲸歌，或把鲸骨管风琴、空腔共鸣器任选其一放进背包。
+	NoSurvey: 把沉管乐团掉落的鲸骨管风琴或空腔共鸣器放进背包。
+	Whistle: 背包需有鲸骨绳哨。秘银砧或山铜砧：6 八度墨晶、3 共鸣片。
+	OldWhistle: 背包需有鲸骨绳哨。秘银砧或山铜砧：6 八度墨晶、3 飞翔之魂。
+	Passage: 先结束当前航程。
+	Taken: 已有首领在场。
+	Crowded: 留不下整条蛇，等附近生灵散去再试。
+	Failed: 哨声被潮水吞没，鳞片已经散去。请稍后再试。
+	Legacy: 本世界没有天然倒海层航标
+	Rise: 绾潮应声而来。躲过第一口，当心它回头！
+	Gate: 绳套正在收紧！打断金结，或带幼鲸从两片青鳍之间钻出去！
+	Lay: 第二折 · 回声有结。潮水正从两边梳落，站进两道回声中间。
+	Home: 第三折 · 双影回岸。听见一高一低的两声吗？顺着它们之间的水路走。
+	Mother: 断缆里游出一头大鲸。它在等谁回答？绾潮露出了金喉。
+	Calf: 幼鲸跟着你钻出了绳套。趁绾潮扑空，击向金喉！
+	Duet: 一高一低，两声鲸歌终于合在了一起。绾潮迟迟没能合上喉甲。
+	Turn: 蛇尾张口了！往青鳍之间闪开！
+	Shear: 飞鳞张成了鲸尾，中央留了一条水路。
+	End: 最后一只绳结松开了。岸上传来了鲸歌。
+}

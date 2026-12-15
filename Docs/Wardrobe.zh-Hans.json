@@ -1,0 +1,1146 @@
+{
+  "Items": {
+    "AtelierBellbackGuardHelm": {
+      "DisplayName": "礁垒·螯盔",
+      "Tooltip": "近战攻速 +3%\n近战 · 礁垒",
+      "SetName": "礁垒",
+      "SetBonus": "双响：跃起并滞空至少 0.25 秒后落地\n防御 +3；距目标不超过 10 格，近战伤害 +10%\n持续 2 秒，结束后休整 3 秒"
+    },
+    "AtelierBellbackGuardCoat": {
+      "DisplayName": "礁垒·壳胄",
+      "Tooltip": "近战伤害 +5%\n近战 · 礁垒"
+    },
+    "AtelierBellbackGuardBoots": {
+      "DisplayName": "礁垒·踏浪履",
+      "Tooltip": "移动速度 +4%\n近战 · 礁垒"
+    },
+    "AtelierBellbackLookoutHelm": {
+      "DisplayName": "投石人·斜檐帽",
+      "Tooltip": "远程暴击率 +2%\n远程 · 投石人",
+      "SetName": "投石人",
+      "SetBonus": "双响：跃起并滞空至少 0.25 秒后落地\n移动速度 +9%；距目标至少 16 格，远程伤害 +12%\n持续 2 秒，结束后休整 3 秒"
+    },
+    "AtelierBellbackLookoutCoat": {
+      "DisplayName": "投石人·掷石衣",
+      "Tooltip": "远程伤害 +6%\n远程 · 投石人"
+    },
+    "AtelierBellbackLookoutBoots": {
+      "DisplayName": "投石人·沙汀鞋",
+      "Tooltip": "移动速度 +4%\n远程 · 投石人"
+    },
+    "AtelierBellbackMageHelm": {
+      "DisplayName": "听钟客·耳珰",
+      "Tooltip": "最大魔力 +20\n魔法 · 听钟客",
+      "SetName": "听钟客",
+      "SetBonus": "双响：跃起并滞空至少 0.25 秒后落地\n立即回复最多 10 点魔力一次；与目标高差不超过 4 格，魔法伤害 +12%\n持续 2 秒，结束后休整 3 秒"
+    },
+    "AtelierBellbackMageCoat": {
+      "DisplayName": "听钟客·回音袍",
+      "Tooltip": "魔法伤害 +6%\n魔法 · 听钟客"
+    },
+    "AtelierBellbackMageBoots": {
+      "DisplayName": "听钟客·钟摆屐",
+      "Tooltip": "移动速度 +4%\n魔法 · 听钟客"
+    },
+    "AtelierBellbackKeeperHelm": {
+      "DisplayName": "潮池保姆·幼蟹帽",
+      "Tooltip": "仆从上限 +1\n召唤 · 潮池保姆",
+      "SetName": "潮池保姆",
+      "SetBonus": "双响：跃起并滞空至少 0.25 秒后落地\n生命再生 +2；攻击指定目标时，召唤伤害 +12%\n持续 2 秒，结束后休整 3 秒"
+    },
+    "AtelierBellbackKeeperCoat": {
+      "DisplayName": "潮池保姆·兜袋衫",
+      "Tooltip": "召唤伤害 +5%\n召唤 · 潮池保姆"
+    },
+    "AtelierBellbackKeeperBoots": {
+      "DisplayName": "潮池保姆·拾潮靴",
+      "Tooltip": "移动速度 +4%\n召唤 · 潮池保姆"
+    },
+    "AtelierReedlightGuardHelm": {
+      "DisplayName": "守夜校尉·灯龛盔",
+      "Tooltip": "近战攻速 +4%\n近战 · 守夜校尉",
+      "SetName": "守夜校尉",
+      "SetBonus": "引路：3 秒内累计静立半秒再起步，或横向折返两次、两处相距至少 4 格\n免疫击退；目标在身前，近战伤害 +12%\n持续 3 秒，结束后休整 3 秒"
+    },
+    "AtelierReedlightGuardCoat": {
+      "DisplayName": "守夜校尉·紫穗甲",
+      "Tooltip": "近战伤害 +7%\n近战 · 守夜校尉"
+    },
+    "AtelierReedlightGuardBoots": {
+      "DisplayName": "守夜校尉·芦底靴",
+      "Tooltip": "移动速度 +5%\n近战 · 守夜校尉"
+    },
+    "AtelierReedlightLookoutHelm": {
+      "DisplayName": "雾渡·灯影兜帽",
+      "Tooltip": "远程暴击率 +3%\n远程 · 雾渡",
+      "SetName": "雾渡",
+      "SetBonus": "引路：3 秒内累计静立半秒再起步，或横向折返两次、两处相距至少 4 格\n感知敌人与陷阱；与目标高差不超过 4 格，远程伤害 +14%\n持续 3 秒，结束后休整 3 秒"
+    },
+    "AtelierReedlightLookoutCoat": {
+      "DisplayName": "雾渡·短披",
+      "Tooltip": "远程伤害 +8%\n远程 · 雾渡"
+    },
+    "AtelierReedlightLookoutBoots": {
+      "DisplayName": "雾渡·引航靴",
+      "Tooltip": "移动速度 +5%\n远程 · 雾渡"
+    },
+    "AtelierReedlightMageHelm": {
+      "DisplayName": "系灯女·折灯冠",
+      "Tooltip": "最大魔力 +20\n魔法 · 系灯女",
+      "SetName": "系灯女",
+      "SetBonus": "引路：3 秒内累计静立半秒再起步，或横向折返两次、两处相距至少 4 格\n魔力消耗 -14%；距目标至少 16 格，魔法伤害 +14%\n持续 3 秒，结束后休整 3 秒"
+    },
+    "AtelierReedlightMageCoat": {
+      "DisplayName": "系灯女·凝露衣",
+      "Tooltip": "魔法伤害 +9%\n魔法 · 系灯女"
+    },
+    "AtelierReedlightMageBoots": {
+      "DisplayName": "系灯女·护焰履",
+      "Tooltip": "移动速度 +5%\n魔法 · 系灯女"
+    },
+    "AtelierReedlightKeeperHelm": {
+      "DisplayName": "芦笛·夜雀冠",
+      "Tooltip": "仆从上限 +1\n召唤 · 芦笛",
+      "SetName": "芦笛",
+      "SetBonus": "引路：3 秒内累计静立半秒再起步，或横向折返两次、两处相距至少 4 格\n夜视并感知敌人；目标在身后，召唤伤害 +16%\n持续 3 秒，结束后休整 3 秒"
+    },
+    "AtelierReedlightKeeperCoat": {
+      "DisplayName": "芦笛·羽绒衣",
+      "Tooltip": "召唤伤害 +8%\n召唤 · 芦笛"
+    },
+    "AtelierReedlightKeeperBoots": {
+      "DisplayName": "芦笛·寻鸟屐",
+      "Tooltip": "移动速度 +5%\n召唤 · 芦笛"
+    },
+    "AtelierGaleKiteGuardHelm": {
+      "DisplayName": "断帆骑手·折翼盔",
+      "Tooltip": "近战攻速 +4%\n近战 · 断帆骑手",
+      "SetName": "断帆骑手",
+      "SetBonus": "换舷：在空中横向折返\n免疫摔落伤害；升降时，近战伤害 +12%\n持续 2.5 秒，结束后休整 3 秒"
+    },
+    "AtelierGaleKiteGuardCoat": {
+      "DisplayName": "断帆骑手·风压甲",
+      "Tooltip": "近战伤害 +7%\n近战 · 断帆骑手"
+    },
+    "AtelierGaleKiteGuardBoots": {
+      "DisplayName": "断帆骑手·平衡靴",
+      "Tooltip": "移动速度 +7%\n近战 · 断帆骑手"
+    },
+    "AtelierGaleKiteLookoutHelm": {
+      "DisplayName": "乘隙者·长翎帽",
+      "Tooltip": "远程暴击率 +3%\n远程 · 乘隙者",
+      "SetName": "乘隙者",
+      "SetBonus": "换舷：在空中横向折返\n本职业暴击率 +4%；横移速度至少 3 像素/帧，远程伤害 +13%\n持续 2.5 秒，结束后休整 3 秒"
+    },
+    "AtelierGaleKiteLookoutCoat": {
+      "DisplayName": "乘隙者·穿云衫",
+      "Tooltip": "远程伤害 +8%\n远程 · 乘隙者"
+    },
+    "AtelierGaleKiteLookoutBoots": {
+      "DisplayName": "乘隙者·舵翼履",
+      "Tooltip": "移动速度 +7%\n远程 · 乘隙者"
+    },
+    "AtelierGaleKiteMageHelm": {
+      "DisplayName": "裁云师·剪云尖帽",
+      "Tooltip": "最大魔力 +20\n魔法 · 裁云师",
+      "SetName": "裁云师",
+      "SetBonus": "换舷：在空中横向折返\n立即回复最多 12 点魔力一次；目标在上方，魔法伤害 +15%\n持续 2.5 秒，结束后休整 3 秒"
+    },
+    "AtelierGaleKiteMageCoat": {
+      "DisplayName": "裁云师·梯云袍",
+      "Tooltip": "魔法伤害 +9%\n魔法 · 裁云师"
+    },
+    "AtelierGaleKiteMageBoots": {
+      "DisplayName": "裁云师·曳风履",
+      "Tooltip": "移动速度 +7%\n魔法 · 裁云师"
+    },
+    "AtelierGaleKiteKeeperHelm": {
+      "DisplayName": "风巢·纸鸢冠",
+      "Tooltip": "仆从上限 +1\n召唤 · 风巢",
+      "SetName": "风巢",
+      "SetBonus": "换舷：在空中横向折返\n移动速度 +12%；距目标至少 16 格，召唤伤害 +13%\n持续 2.5 秒，结束后休整 3 秒"
+    },
+    "AtelierGaleKiteKeeperCoat": {
+      "DisplayName": "风巢·编绳衣",
+      "Tooltip": "召唤伤害 +8%\n召唤 · 风巢"
+    },
+    "AtelierGaleKiteKeeperBoots": {
+      "DisplayName": "风巢·系索靴",
+      "Tooltip": "移动速度 +7%\n召唤 · 风巢"
+    },
+    "AtelierKilnMothGuardHelm": {
+      "DisplayName": "锔瓷师·包金盔",
+      "Tooltip": "近战攻速 +5%\n近战 · 锔瓷师",
+      "SetName": "锔瓷师",
+      "SetBonus": "金缮：3 秒内命中三次，每针至少间隔 0.25 秒\n本职业护甲穿透 +5；距目标不超过 10 格，近战伤害 +13%\n持续 3 秒，结束后休整 4 秒"
+    },
+    "AtelierKilnMothGuardCoat": {
+      "DisplayName": "锔瓷师·天青甲",
+      "Tooltip": "近战伤害 +9%\n近战 · 锔瓷师"
+    },
+    "AtelierKilnMothGuardBoots": {
+      "DisplayName": "锔瓷师·锔钉靴",
+      "Tooltip": "移动速度 +6%\n近战 · 锔瓷师"
+    },
+    "AtelierKilnMothLookoutHelm": {
+      "DisplayName": "白窑·月缺帽",
+      "Tooltip": "远程暴击率 +4%\n远程 · 白窑",
+      "SetName": "白窑",
+      "SetBonus": "金缮：3 秒内命中三次，每针至少间隔 0.25 秒\n本职业暴击率 +5%；距目标 8 至 18 格，远程伤害 +15%\n持续 3 秒，结束后休整 4 秒"
+    },
+    "AtelierKilnMothLookoutCoat": {
+      "DisplayName": "白窑·落釉衣",
+      "Tooltip": "远程伤害 +10%\n远程 · 白窑"
+    },
+    "AtelierKilnMothLookoutBoots": {
+      "DisplayName": "白窑·匣钵鞋",
+      "Tooltip": "移动速度 +6%\n远程 · 白窑"
+    },
+    "AtelierKilnMothMageHelm": {
+      "DisplayName": "拈丝人·蚕月冠",
+      "Tooltip": "最大魔力 +30\n魔法 · 拈丝人",
+      "SetName": "拈丝人",
+      "SetBonus": "金缮：3 秒内命中三次，每针至少间隔 0.25 秒\n魔力消耗 -16%；与目标横距不超过 5 格，魔法伤害 +17%\n持续 3 秒，结束后休整 4 秒"
+    },
+    "AtelierKilnMothMageCoat": {
+      "DisplayName": "拈丝人·丝缕袍",
+      "Tooltip": "魔法伤害 +11%\n魔法 · 拈丝人"
+    },
+    "AtelierKilnMothMageBoots": {
+      "DisplayName": "拈丝人·飞梭履",
+      "Tooltip": "移动速度 +6%\n魔法 · 拈丝人"
+    },
+    "AtelierKilnMothKeeperHelm": {
+      "DisplayName": "釉偶·双髻冠",
+      "Tooltip": "仆从上限 +2\n召唤 · 釉偶",
+      "SetName": "釉偶",
+      "SetBonus": "金缮：3 秒内命中三次，每针至少间隔 0.25 秒\n防御 +4；攻击指定目标时，召唤伤害 +16%\n持续 3 秒，结束后休整 4 秒"
+    },
+    "AtelierKilnMothKeeperCoat": {
+      "DisplayName": "釉偶·戏衣",
+      "Tooltip": "召唤伤害 +9%\n召唤 · 釉偶"
+    },
+    "AtelierKilnMothKeeperBoots": {
+      "DisplayName": "釉偶·瓷珠屐",
+      "Tooltip": "移动速度 +6%\n召唤 · 釉偶"
+    },
+    "AtelierCalderaGuardHelm": {
+      "DisplayName": "熔鳞卫·蜷角盔",
+      "Tooltip": "近战攻速 +6%\n近战 · 熔鳞卫",
+      "SetName": "熔鳞卫",
+      "SetBonus": "开炉：2 秒内先后命中两次，再停火半秒或等到第 3 秒\n本职业攻速 +7%；目标生命不超过一半，近战伤害 +18%\n持续 3 秒，结束后休整 3 秒"
+    },
+    "AtelierCalderaGuardCoat": {
+      "DisplayName": "熔鳞卫·蜕鳞铠",
+      "Tooltip": "近战伤害 +11%\n近战 · 熔鳞卫"
+    },
+    "AtelierCalderaGuardBoots": {
+      "DisplayName": "熔鳞卫·赤铁足",
+      "Tooltip": "移动速度 +7%\n近战 · 熔鳞卫"
+    },
+    "AtelierCalderaLookoutHelm": {
+      "DisplayName": "赤潮哨·火山帽",
+      "Tooltip": "远程暴击率 +5%\n远程 · 赤潮哨",
+      "SetName": "赤潮哨",
+      "SetBonus": "开炉：2 秒内先后命中两次，再停火半秒或等到第 3 秒\n本职业护甲穿透 +6；距目标至少 16 格，远程伤害 +14%\n持续 3 秒，结束后休整 3 秒"
+    },
+    "AtelierCalderaLookoutCoat": {
+      "DisplayName": "赤潮哨·流火衣",
+      "Tooltip": "远程伤害 +12%\n远程 · 赤潮哨"
+    },
+    "AtelierCalderaLookoutBoots": {
+      "DisplayName": "赤潮哨·黑沙靴",
+      "Tooltip": "移动速度 +7%\n远程 · 赤潮哨"
+    },
+    "AtelierCalderaMageHelm": {
+      "DisplayName": "地肺·烟柱冠",
+      "Tooltip": "最大魔力 +40\n魔法 · 地肺",
+      "SetName": "地肺",
+      "SetBonus": "开炉：2 秒内先后命中两次，再停火半秒或等到第 3 秒\n立即回复最多 18 点魔力一次；魔力不超过一半，魔法伤害 +19%\n持续 3 秒，结束后休整 3 秒"
+    },
+    "AtelierCalderaMageCoat": {
+      "DisplayName": "地肺·沸泉袍",
+      "Tooltip": "魔法伤害 +13%\n魔法 · 地肺"
+    },
+    "AtelierCalderaMageBoots": {
+      "DisplayName": "地肺·温石履",
+      "Tooltip": "移动速度 +7%\n魔法 · 地肺"
+    },
+    "AtelierCalderaKeeperHelm": {
+      "DisplayName": "抱火人·暖巢冠",
+      "Tooltip": "仆从上限 +2\n召唤 · 抱火人",
+      "SetName": "抱火人",
+      "SetBonus": "开炉：2 秒内先后命中两次，再停火半秒或等到第 3 秒\n生命再生 +3；距目标不超过 10 格，召唤伤害 +15%\n持续 3 秒，结束后休整 3 秒"
+    },
+    "AtelierCalderaKeeperCoat": {
+      "DisplayName": "抱火人·硫花衣",
+      "Tooltip": "召唤伤害 +12%\n召唤 · 抱火人"
+    },
+    "AtelierCalderaKeeperBoots": {
+      "DisplayName": "抱火人·炉灰鞋",
+      "Tooltip": "移动速度 +7%\n召唤 · 抱火人"
+    },
+    "AtelierRimehartGuardHelm": {
+      "DisplayName": "凿冰人·分叉盔",
+      "Tooltip": "近战攻速 +8%\n近战 · 凿冰人",
+      "SetName": "凿冰人",
+      "SetBonus": "踏雪无痕：不折返地横移 14 格\n免疫击退；横移速度至少 3 像素/帧，近战伤害 +14%\n持续 3 秒，结束后休整 4 秒"
+    },
+    "AtelierRimehartGuardCoat": {
+      "DisplayName": "凿冰人·冻土甲",
+      "Tooltip": "近战伤害 +13%\n近战 · 凿冰人"
+    },
+    "AtelierRimehartGuardBoots": {
+      "DisplayName": "凿冰人·破冰靴",
+      "Tooltip": "移动速度 +8%\n近战 · 凿冰人"
+    },
+    "AtelierRimehartLookoutHelm": {
+      "DisplayName": "雪邮·雪线帽",
+      "Tooltip": "远程暴击率 +6%\n远程 · 雪邮",
+      "SetName": "雪邮",
+      "SetBonus": "踏雪无痕：不折返地横移 14 格\n本职业暴击率 +6%；目标在身前，远程伤害 +15%\n持续 3 秒，结束后休整 4 秒"
+    },
+    "AtelierRimehartLookoutCoat": {
+      "DisplayName": "雪邮·冬邮衣",
+      "Tooltip": "远程伤害 +14%\n远程 · 雪邮"
+    },
+    "AtelierRimehartLookoutBoots": {
+      "DisplayName": "雪邮·信使鞋",
+      "Tooltip": "移动速度 +8%\n远程 · 雪邮"
+    },
+    "AtelierRimehartMageHelm": {
+      "DisplayName": "霜签·白晶冠",
+      "Tooltip": "最大魔力 +40\n魔法 · 霜签",
+      "SetName": "霜签",
+      "SetBonus": "踏雪无痕：不折返地横移 14 格\n防御 +6；横移速度至少 3 像素/帧，魔法伤害 +16%\n持续 3 秒，结束后休整 4 秒"
+    },
+    "AtelierRimehartMageCoat": {
+      "DisplayName": "霜签·雪纹袍",
+      "Tooltip": "魔法伤害 +16%\n魔法 · 霜签"
+    },
+    "AtelierRimehartMageBoots": {
+      "DisplayName": "霜签·冰烛履",
+      "Tooltip": "移动速度 +8%\n魔法 · 霜签"
+    },
+    "AtelierRimehartKeeperHelm": {
+      "DisplayName": "冬眠曲·幼鹿兜帽",
+      "Tooltip": "仆从上限 +2\n召唤 · 冬眠曲",
+      "SetName": "冬眠曲",
+      "SetBonus": "踏雪无痕：不折返地横移 14 格\n感知敌人与陷阱；目标在身后，召唤伤害 +20%\n持续 3 秒，结束后休整 4 秒"
+    },
+    "AtelierRimehartKeeperCoat": {
+      "DisplayName": "冬眠曲·雪绒衣",
+      "Tooltip": "召唤伤害 +16%\n召唤 · 冬眠曲"
+    },
+    "AtelierRimehartKeeperBoots": {
+      "DisplayName": "冬眠曲·轻蹄靴",
+      "Tooltip": "移动速度 +8%\n召唤 · 冬眠曲"
+    },
+    "AtelierNautarchGuardHelm": {
+      "DisplayName": "摆轮·擒纵盔",
+      "Tooltip": "近战攻速 +10%\n近战 · 摆轮",
+      "SetName": "摆轮",
+      "SetBonus": "换齿：4 秒内命中两个不同方位的敌人，可为同一目标\n本职业攻速 +8%；距目标 8 至 18 格，近战伤害 +17%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierNautarchGuardCoat": {
+      "DisplayName": "摆轮·棘轮胄",
+      "Tooltip": "近战伤害 +16%\n近战 · 摆轮"
+    },
+    "AtelierNautarchGuardBoots": {
+      "DisplayName": "摆轮·机簧靴",
+      "Tooltip": "移动速度 +8%\n近战 · 摆轮"
+    },
+    "AtelierNautarchLookoutHelm": {
+      "DisplayName": "黄铜瞭手·镜目帽",
+      "Tooltip": "远程暴击率 +7%\n远程 · 黄铜瞭手",
+      "SetName": "黄铜瞭手",
+      "SetBonus": "换齿：4 秒内命中两个不同方位的敌人，可为同一目标\n本职业护甲穿透 +9；目标在上方，远程伤害 +17%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierNautarchLookoutCoat": {
+      "DisplayName": "黄铜瞭手·海图衫",
+      "Tooltip": "远程伤害 +17%\n远程 · 黄铜瞭手"
+    },
+    "AtelierNautarchLookoutBoots": {
+      "DisplayName": "黄铜瞭手·测深靴",
+      "Tooltip": "移动速度 +8%\n远程 · 黄铜瞭手"
+    },
+    "AtelierNautarchMageHelm": {
+      "DisplayName": "轨道匠·星盘冠",
+      "Tooltip": "最大魔力 +50\n魔法 · 轨道匠",
+      "SetName": "轨道匠",
+      "SetBonus": "换齿：4 秒内命中两个不同方位的敌人，可为同一目标\n立即回复最多 20 点魔力一次；与目标高差不超过 4 格，魔法伤害 +17%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierNautarchMageCoat": {
+      "DisplayName": "轨道匠·游丝袍",
+      "Tooltip": "魔法伤害 +19%\n魔法 · 轨道匠"
+    },
+    "AtelierNautarchMageBoots": {
+      "DisplayName": "轨道匠·踏星履",
+      "Tooltip": "移动速度 +8%\n魔法 · 轨道匠"
+    },
+    "AtelierNautarchKeeperHelm": {
+      "DisplayName": "船坞长·航标帽",
+      "Tooltip": "仆从上限 +3\n召唤 · 船坞长",
+      "SetName": "船坞长",
+      "SetBonus": "换齿：4 秒内命中两个不同方位的敌人，可为同一目标\n免疫击退；攻击指定目标时，召唤伤害 +17%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierNautarchKeeperCoat": {
+      "DisplayName": "船坞长·扳手衣",
+      "Tooltip": "召唤伤害 +19%\n召唤 · 船坞长"
+    },
+    "AtelierNautarchKeeperBoots": {
+      "DisplayName": "船坞长·船坞靴",
+      "Tooltip": "移动速度 +8%\n召唤 · 船坞长"
+    },
+    "AtelierRootOracleGuardHelm": {
+      "DisplayName": "红木卫·板根盔",
+      "Tooltip": "近战攻速 +10%\n近战 · 红木卫",
+      "SetName": "红木卫",
+      "SetBonus": "侧根：命中后 3 秒内离开原位置，横移至少 7 格\n生命再生 +4；距目标不超过 10 格，近战伤害 +16%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierRootOracleGuardCoat": {
+      "DisplayName": "红木卫·树皮铠",
+      "Tooltip": "近战伤害 +16%\n近战 · 红木卫"
+    },
+    "AtelierRootOracleGuardBoots": {
+      "DisplayName": "红木卫·硬壳足",
+      "Tooltip": "移动速度 +10%\n近战 · 红木卫"
+    },
+    "AtelierRootOracleLookoutHelm": {
+      "DisplayName": "青荚·卷叶帽",
+      "Tooltip": "远程暴击率 +7%\n远程 · 青荚",
+      "SetName": "青荚",
+      "SetBonus": "侧根：命中后 3 秒内离开原位置，横移至少 7 格\n移动速度 +15%；目标在身后，远程伤害 +21%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierRootOracleLookoutCoat": {
+      "DisplayName": "青荚·叶脉衣",
+      "Tooltip": "远程伤害 +17%\n远程 · 青荚"
+    },
+    "AtelierRootOracleLookoutBoots": {
+      "DisplayName": "青荚·飞种履",
+      "Tooltip": "移动速度 +10%\n远程 · 青荚"
+    },
+    "AtelierRootOracleMageHelm": {
+      "DisplayName": "听根人·气根冠",
+      "Tooltip": "最大魔力 +50\n魔法 · 听根人",
+      "SetName": "听根人",
+      "SetBonus": "侧根：命中后 3 秒内离开原位置，横移至少 7 格\n立即回复最多 22 点魔力一次；距目标至少 16 格，魔法伤害 +16%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierRootOracleMageCoat": {
+      "DisplayName": "听根人·年轮袍",
+      "Tooltip": "魔法伤害 +19%\n魔法 · 听根人"
+    },
+    "AtelierRootOracleMageBoots": {
+      "DisplayName": "听根人·根须履",
+      "Tooltip": "移动速度 +10%\n魔法 · 听根人"
+    },
+    "AtelierRootOracleKeeperHelm": {
+      "DisplayName": "林中寄客·共生花冠",
+      "Tooltip": "仆从上限 +3\n召唤 · 林中寄客",
+      "SetName": "林中寄客",
+      "SetBonus": "侧根：命中后 3 秒内离开原位置，横移至少 7 格\n防御 +7；与目标横距不超过 5 格，召唤伤害 +20%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierRootOracleKeeperCoat": {
+      "DisplayName": "林中寄客·藤结衣",
+      "Tooltip": "召唤伤害 +19%\n召唤 · 林中寄客"
+    },
+    "AtelierRootOracleKeeperBoots": {
+      "DisplayName": "林中寄客·兰花屐",
+      "Tooltip": "移动速度 +10%\n召唤 · 林中寄客"
+    },
+    "AtelierSunScarabGuardHelm": {
+      "DisplayName": "午门使·独角盔",
+      "Tooltip": "近战攻速 +11%\n近战 · 午门使",
+      "SetName": "午门使",
+      "SetBonus": "日悬：上升转为下落后的 1.5 秒内命中\n防御 +8；下落时，近战伤害 +22%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierSunScarabGuardCoat": {
+      "DisplayName": "午门使·蚀轮胸甲",
+      "Tooltip": "近战伤害 +19%\n近战 · 午门使"
+    },
+    "AtelierSunScarabGuardBoots": {
+      "DisplayName": "午门使·暗金靴",
+      "Tooltip": "移动速度 +10%\n近战 · 午门使"
+    },
+    "AtelierSunScarabLookoutHelm": {
+      "DisplayName": "追影人·日蚀帽",
+      "Tooltip": "远程暴击率 +8%\n远程 · 追影人",
+      "SetName": "追影人",
+      "SetBonus": "日悬：上升转为下落后的 1.5 秒内命中\n本职业暴击率 +7%；目标在下方，远程伤害 +18%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierSunScarabLookoutCoat": {
+      "DisplayName": "追影人·薄翼衣",
+      "Tooltip": "远程伤害 +20%\n远程 · 追影人"
+    },
+    "AtelierSunScarabLookoutBoots": {
+      "DisplayName": "追影人·黑曜鞋",
+      "Tooltip": "移动速度 +10%\n远程 · 追影人"
+    },
+    "AtelierSunScarabMageHelm": {
+      "DisplayName": "日珥·日环冠",
+      "Tooltip": "最大魔力 +60\n魔法 · 日珥",
+      "SetName": "日珥",
+      "SetBonus": "日悬：上升转为下落后的 1.5 秒内命中\n魔力消耗 -18%；目标在上方，魔法伤害 +18%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierSunScarabMageCoat": {
+      "DisplayName": "日珥·黑昼袍",
+      "Tooltip": "魔法伤害 +22%\n魔法 · 日珥"
+    },
+    "AtelierSunScarabMageBoots": {
+      "DisplayName": "日珥·金乌履",
+      "Tooltip": "移动速度 +10%\n魔法 · 日珥"
+    },
+    "AtelierSunScarabKeeperHelm": {
+      "DisplayName": "衔日者·羽甲冠",
+      "Tooltip": "仆从上限 +3\n召唤 · 衔日者",
+      "SetName": "衔日者",
+      "SetBonus": "日悬：上升转为下落后的 1.5 秒内命中\n免疫摔落伤害；升降时，召唤伤害 +16%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierSunScarabKeeperCoat": {
+      "DisplayName": "衔日者·光斑衣",
+      "Tooltip": "召唤伤害 +23%\n召唤 · 衔日者"
+    },
+    "AtelierSunScarabKeeperBoots": {
+      "DisplayName": "衔日者·曙色靴",
+      "Tooltip": "移动速度 +10%\n召唤 · 衔日者"
+    },
+    "AtelierSkywhaleGuardHelm": {
+      "DisplayName": "浮城卫·塔楼盔",
+      "Tooltip": "近战攻速 +12%\n近战 · 浮城卫",
+      "SetName": "浮城卫",
+      "SetBonus": "鲸跃：下潜 8 格，再于 3 秒内回升 4 格\n免疫击退；上升时，近战伤害 +22%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierSkywhaleGuardCoat": {
+      "DisplayName": "浮城卫·垛口甲",
+      "Tooltip": "近战伤害 +21%\n近战 · 浮城卫"
+    },
+    "AtelierSkywhaleGuardBoots": {
+      "DisplayName": "浮城卫·锚链靴",
+      "Tooltip": "移动速度 +11%\n近战 · 浮城卫"
+    },
+    "AtelierSkywhaleLookoutHelm": {
+      "DisplayName": "鲸脊驿·翼邮帽",
+      "Tooltip": "远程暴击率 +9%\n远程 · 鲸脊驿",
+      "SetName": "鲸脊驿",
+      "SetBonus": "鲸跃：下潜 8 格，再于 3 秒内回升 4 格\n为翅膀补充最多 30 帧飞行时间一次；距目标至少 16 格，远程伤害 +17%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierSkywhaleLookoutCoat": {
+      "DisplayName": "鲸脊驿·信封夹克",
+      "Tooltip": "远程伤害 +22%\n远程 · 鲸脊驿"
+    },
+    "AtelierSkywhaleLookoutBoots": {
+      "DisplayName": "鲸脊驿·投递靴",
+      "Tooltip": "移动速度 +11%\n远程 · 鲸脊驿"
+    },
+    "AtelierSkywhaleMageHelm": {
+      "DisplayName": "云海客·窗棂冠",
+      "Tooltip": "最大魔力 +60\n魔法 · 云海客",
+      "SetName": "云海客",
+      "SetBonus": "鲸跃：下潜 8 格，再于 3 秒内回升 4 格\n立即回复最多 26 点魔力一次；升降时，魔法伤害 +17%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierSkywhaleMageCoat": {
+      "DisplayName": "云海客·鲸歌袍",
+      "Tooltip": "魔法伤害 +24%\n魔法 · 云海客"
+    },
+    "AtelierSkywhaleMageBoots": {
+      "DisplayName": "云海客·雾梯鞋",
+      "Tooltip": "移动速度 +11%\n魔法 · 云海客"
+    },
+    "AtelierSkywhaleKeeperHelm": {
+      "DisplayName": "驮梦人·鲸尾冠",
+      "Tooltip": "仆从上限 +4\n召唤 · 驮梦人",
+      "SetName": "驮梦人",
+      "SetBonus": "鲸跃：下潜 8 格，再于 3 秒内回升 4 格\n为翅膀补充最多 36 帧飞行时间一次；攻击指定目标时，召唤伤害 +19%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierSkywhaleKeeperCoat": {
+      "DisplayName": "驮梦人·摇篮衣",
+      "Tooltip": "召唤伤害 +25%\n召唤 · 驮梦人"
+    },
+    "AtelierSkywhaleKeeperBoots": {
+      "DisplayName": "驮梦人·轻云屐",
+      "Tooltip": "移动速度 +11%\n召唤 · 驮梦人"
+    },
+    "AtelierWellIrisGuardHelm": {
+      "DisplayName": "守井人·井栏盔",
+      "Tooltip": "近战攻速 +13%\n近战 · 守井人",
+      "SetName": "守井人",
+      "SetBonus": "调焦：5 秒内分别命中 12 格内和 12 格外的目标\n本职业护甲穿透 +12；距目标不超过 10 格，近战伤害 +19%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierWellIrisGuardCoat": {
+      "DisplayName": "守井人·束瞳甲",
+      "Tooltip": "近战伤害 +23%\n近战 · 守井人"
+    },
+    "AtelierWellIrisGuardBoots": {
+      "DisplayName": "守井人·青石靴",
+      "Tooltip": "移动速度 +11%\n近战 · 守井人"
+    },
+    "AtelierWellIrisLookoutHelm": {
+      "DisplayName": "重瞳·月镜帽",
+      "Tooltip": "远程暴击率 +10%\n远程 · 重瞳",
+      "SetName": "重瞳",
+      "SetBonus": "调焦：5 秒内分别命中 12 格内和 12 格外的目标\n本职业暴击率 +8%；距目标至少 16 格，远程伤害 +19%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierWellIrisLookoutCoat": {
+      "DisplayName": "重瞳·望井衣",
+      "Tooltip": "远程伤害 +24%\n远程 · 重瞳"
+    },
+    "AtelierWellIrisLookoutBoots": {
+      "DisplayName": "重瞳·坠影鞋",
+      "Tooltip": "移动速度 +11%\n远程 · 重瞳"
+    },
+    "AtelierWellIrisMageHelm": {
+      "DisplayName": "万花镜·折光冠",
+      "Tooltip": "最大魔力 +80\n魔法 · 万花镜",
+      "SetName": "万花镜",
+      "SetBonus": "调焦：5 秒内分别命中 12 格内和 12 格外的目标\n魔力消耗 -20%；距目标 8 至 18 格，魔法伤害 +21%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierWellIrisMageCoat": {
+      "DisplayName": "万花镜·变焦袍",
+      "Tooltip": "魔法伤害 +27%\n魔法 · 万花镜"
+    },
+    "AtelierWellIrisMageBoots": {
+      "DisplayName": "万花镜·窥月履",
+      "Tooltip": "移动速度 +11%\n魔法 · 万花镜"
+    },
+    "AtelierWellIrisKeeperHelm": {
+      "DisplayName": "镜中蝶·蝶眼冠",
+      "Tooltip": "仆从上限 +4\n召唤 · 镜中蝶",
+      "SetName": "镜中蝶",
+      "SetBonus": "调焦：5 秒内分别命中 12 格内和 12 格外的目标\n感知敌人与陷阱；目标在上方，召唤伤害 +21%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierWellIrisKeeperCoat": {
+      "DisplayName": "镜中蝶·镜鳞衣",
+      "Tooltip": "召唤伤害 +30%\n召唤 · 镜中蝶"
+    },
+    "AtelierWellIrisKeeperBoots": {
+      "DisplayName": "镜中蝶·蓝鳞靴",
+      "Tooltip": "移动速度 +11%\n召唤 · 镜中蝶"
+    },
+    "AtelierLanternSaintGuardHelm": {
+      "DisplayName": "捧焰者·双烛盔",
+      "Tooltip": "近战攻速 +13%\n近战 · 捧焰者",
+      "SetName": "捧焰者",
+      "SetBonus": "交灯：5 秒内分别命中身左和身右的目标\n生命再生 +5；目标在身前，近战伤害 +19%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierLanternSaintGuardCoat": {
+      "DisplayName": "捧焰者·明暗甲",
+      "Tooltip": "近战伤害 +24%\n近战 · 捧焰者"
+    },
+    "AtelierLanternSaintGuardBoots": {
+      "DisplayName": "捧焰者·守灯靴",
+      "Tooltip": "移动速度 +11%\n近战 · 捧焰者"
+    },
+    "AtelierLanternSaintLookoutHelm": {
+      "DisplayName": "祈行者·烛泪帽",
+      "Tooltip": "远程暴击率 +11%\n远程 · 祈行者",
+      "SetName": "祈行者",
+      "SetBonus": "交灯：5 秒内分别命中身左和身右的目标\n本职业护甲穿透 +14；目标在身后，远程伤害 +24%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierLanternSaintLookoutCoat": {
+      "DisplayName": "祈行者·长途衣",
+      "Tooltip": "远程伤害 +25%\n远程 · 祈行者"
+    },
+    "AtelierLanternSaintLookoutBoots": {
+      "DisplayName": "祈行者·暮色鞋",
+      "Tooltip": "移动速度 +11%\n远程 · 祈行者"
+    },
+    "AtelierLanternSaintMageHelm": {
+      "DisplayName": "暗火司祭·祷词冠",
+      "Tooltip": "最大魔力 +80\n魔法 · 暗火司祭",
+      "SetName": "暗火司祭",
+      "SetBonus": "交灯：5 秒内分别命中身左和身右的目标\n立即回复最多 30 点魔力一次；魔力不超过一半，魔法伤害 +24%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierLanternSaintMageCoat": {
+      "DisplayName": "暗火司祭·祭火袍",
+      "Tooltip": "魔法伤害 +28%\n魔法 · 暗火司祭"
+    },
+    "AtelierLanternSaintMageBoots": {
+      "DisplayName": "暗火司祭·香灰履",
+      "Tooltip": "移动速度 +11%\n魔法 · 暗火司祭"
+    },
+    "AtelierLanternSaintKeeperHelm": {
+      "DisplayName": "安魂人·安魂龛",
+      "Tooltip": "仆从上限 +5\n召唤 · 安魂人",
+      "SetName": "安魂人",
+      "SetBonus": "交灯：5 秒内分别命中身左和身右的目标\n防御 +9；目标生命不超过一半，召唤伤害 +22%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierLanternSaintKeeperCoat": {
+      "DisplayName": "安魂人·灯油衣",
+      "Tooltip": "召唤伤害 +31%\n召唤 · 安魂人"
+    },
+    "AtelierLanternSaintKeeperBoots": {
+      "DisplayName": "安魂人·祈愿靴",
+      "Tooltip": "移动速度 +11%\n召唤 · 安魂人"
+    },
+    "AtelierChronorayGuardHelm": {
+      "DisplayName": "礁上迟客·砂漏盔",
+      "Tooltip": "近战攻速 +13%\n近战 · 礁上迟客",
+      "SetName": "礁上迟客",
+      "SetBonus": "潮汐倒影：命中 2 秒后，身处距当时位置至少 8 格处\n本职业攻速 +10%；横移速度至少 3 像素/帧，近战伤害 +19%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierChronorayGuardCoat": {
+      "DisplayName": "礁上迟客·倒刻甲",
+      "Tooltip": "近战伤害 +24%\n近战 · 礁上迟客"
+    },
+    "AtelierChronorayGuardBoots": {
+      "DisplayName": "礁上迟客·摆锤靴",
+      "Tooltip": "移动速度 +13%\n近战 · 礁上迟客"
+    },
+    "AtelierChronorayLookoutHelm": {
+      "DisplayName": "砂时计·刻针帽",
+      "Tooltip": "远程暴击率 +11%\n远程 · 砂时计",
+      "SetName": "砂时计",
+      "SetBonus": "潮汐倒影：命中 2 秒后，身处距当时位置至少 8 格处\n本职业暴击率 +9%；横移速度低于 0.5 像素/帧，远程伤害 +23%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierChronorayLookoutCoat": {
+      "DisplayName": "砂时计·沙痕衣",
+      "Tooltip": "远程伤害 +25%\n远程 · 砂时计"
+    },
+    "AtelierChronorayLookoutBoots": {
+      "DisplayName": "砂时计·回溯鞋",
+      "Tooltip": "移动速度 +13%\n远程 · 砂时计"
+    },
+    "AtelierChronorayMageHelm": {
+      "DisplayName": "逆流书吏·双砂冠",
+      "Tooltip": "最大魔力 +80\n魔法 · 逆流书吏",
+      "SetName": "逆流书吏",
+      "SetBonus": "潮汐倒影：命中 2 秒后，身处距当时位置至少 8 格处\n为翅膀补充最多 36 帧飞行时间一次；与目标横距不超过 5 格，魔法伤害 +23%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierChronorayMageCoat": {
+      "DisplayName": "逆流书吏·秒针袍",
+      "Tooltip": "魔法伤害 +28%\n魔法 · 逆流书吏"
+    },
+    "AtelierChronorayMageBoots": {
+      "DisplayName": "逆流书吏·刻度履",
+      "Tooltip": "移动速度 +13%\n魔法 · 逆流书吏"
+    },
+    "AtelierChronorayKeeperHelm": {
+      "DisplayName": "昨日侍从·魟尾冠",
+      "Tooltip": "仆从上限 +5\n召唤 · 昨日侍从",
+      "SetName": "昨日侍从",
+      "SetBonus": "潮汐倒影：命中 2 秒后，身处距当时位置至少 8 格处\n生命再生 +5；距目标至少 16 格，召唤伤害 +20%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierChronorayKeeperCoat": {
+      "DisplayName": "昨日侍从·回卷衣",
+      "Tooltip": "召唤伤害 +31%\n召唤 · 昨日侍从"
+    },
+    "AtelierChronorayKeeperBoots": {
+      "DisplayName": "昨日侍从·踏痕靴",
+      "Tooltip": "移动速度 +13%\n召唤 · 昨日侍从"
+    },
+    "AtelierFugueGuardHelm": {
+      "DisplayName": "沉钟手·管钟盔",
+      "Tooltip": "近战攻速 +14%\n近战 · 沉钟手",
+      "SetName": "沉钟手",
+      "SetBonus": "对拍：首次命中后，等到第 0.75 至 1.25 秒之间再次命中\n免疫击退；距目标不超过 10 格，近战伤害 +20%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierFugueGuardCoat": {
+      "DisplayName": "沉钟手·簧片甲",
+      "Tooltip": "近战伤害 +25%\n近战 · 沉钟手"
+    },
+    "AtelierFugueGuardBoots": {
+      "DisplayName": "沉钟手·重拍靴",
+      "Tooltip": "移动速度 +12%\n近战 · 沉钟手"
+    },
+    "AtelierFugueLookoutHelm": {
+      "DisplayName": "领奏者·谱架帽",
+      "Tooltip": "远程暴击率 +11%\n远程 · 领奏者",
+      "SetName": "领奏者",
+      "SetBonus": "对拍：首次命中后，等到第 0.75 至 1.25 秒之间再次命中\n本职业攻速 +10%；与目标高差不超过 4 格，远程伤害 +22%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierFugueLookoutCoat": {
+      "DisplayName": "领奏者·领奏服",
+      "Tooltip": "远程伤害 +26%\n远程 · 领奏者"
+    },
+    "AtelierFugueLookoutBoots": {
+      "DisplayName": "领奏者·节奏鞋",
+      "Tooltip": "移动速度 +12%\n远程 · 领奏者"
+    },
+    "AtelierFugueMageHelm": {
+      "DisplayName": "休止乐师·音栓冠",
+      "Tooltip": "最大魔力 +90\n魔法 · 休止乐师",
+      "SetName": "休止乐师",
+      "SetBonus": "对拍：首次命中后，等到第 0.75 至 1.25 秒之间再次命中\n立即回复最多 32 点魔力一次；横移速度低于 0.5 像素/帧，魔法伤害 +24%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierFugueMageCoat": {
+      "DisplayName": "休止乐师·风箱袍",
+      "Tooltip": "魔法伤害 +29%\n魔法 · 休止乐师"
+    },
+    "AtelierFugueMageBoots": {
+      "DisplayName": "休止乐师·音阶履",
+      "Tooltip": "移动速度 +12%\n魔法 · 休止乐师"
+    },
+    "AtelierFugueKeeperHelm": {
+      "DisplayName": "八重奏·八音冠",
+      "Tooltip": "仆从上限 +5\n召唤 · 八重奏",
+      "SetName": "八重奏",
+      "SetBonus": "对拍：首次命中后，等到第 0.75 至 1.25 秒之间再次命中\n本职业护甲穿透 +13；攻击指定目标时，召唤伤害 +22%\n持续 4 秒，结束后休整 4 秒"
+    },
+    "AtelierFugueKeeperCoat": {
+      "DisplayName": "八重奏·指挥衣",
+      "Tooltip": "召唤伤害 +32%\n召唤 · 八重奏"
+    },
+    "AtelierFugueKeeperBoots": {
+      "DisplayName": "八重奏·合声靴",
+      "Tooltip": "移动速度 +12%\n召唤 · 八重奏"
+    },
+    "AtelierRubyCourtGuardHelm": {
+      "DisplayName": "绯潮近卫·玫瑰盔",
+      "Tooltip": "近战攻速 +14%\n近战 · 绯潮近卫",
+      "SetName": "绯潮近卫",
+      "SetBonus": "三步舞：6 秒内命中三个不同方位，同一敌人也可起舞\n生命再生 +6；距目标 8 至 18 格，近战伤害 +22%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierRubyCourtGuardCoat": {
+      "DisplayName": "绯潮近卫·束腰甲",
+      "Tooltip": "近战伤害 +26%\n近战 · 绯潮近卫"
+    },
+    "AtelierRubyCourtGuardBoots": {
+      "DisplayName": "绯潮近卫·仪仗靴",
+      "Tooltip": "移动速度 +12%\n近战 · 绯潮近卫"
+    },
+    "AtelierRubyCourtLookoutHelm": {
+      "DisplayName": "夜宴使·舞会面罩",
+      "Tooltip": "远程暴击率 +12%\n远程 · 夜宴使",
+      "SetName": "夜宴使",
+      "SetBonus": "三步舞：6 秒内命中三个不同方位，同一敌人也可起舞\n本职业暴击率 +9%；横移速度至少 3 像素/帧，远程伤害 +19%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierRubyCourtLookoutCoat": {
+      "DisplayName": "夜宴使·绯绸衣",
+      "Tooltip": "远程伤害 +27%\n远程 · 夜宴使"
+    },
+    "AtelierRubyCourtLookoutBoots": {
+      "DisplayName": "夜宴使·绸缎鞋",
+      "Tooltip": "移动速度 +12%\n远程 · 夜宴使"
+    },
+    "AtelierRubyCourtMageHelm": {
+      "DisplayName": "珊瑚舞者·珊瑚冠",
+      "Tooltip": "最大魔力 +90\n魔法 · 珊瑚舞者",
+      "SetName": "珊瑚舞者",
+      "SetBonus": "三步舞：6 秒内命中三个不同方位，同一敌人也可起舞\n魔力消耗 -21%；魔力不超过一半，魔法伤害 +25%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierRubyCourtMageCoat": {
+      "DisplayName": "珊瑚舞者·回旋裙",
+      "Tooltip": "魔法伤害 +30%\n魔法 · 珊瑚舞者"
+    },
+    "AtelierRubyCourtMageBoots": {
+      "DisplayName": "珊瑚舞者·舞步履",
+      "Tooltip": "移动速度 +12%\n魔法 · 珊瑚舞者"
+    },
+    "AtelierRubyCourtKeeperHelm": {
+      "DisplayName": "末席客·扇羽冠",
+      "Tooltip": "仆从上限 +5\n召唤 · 末席客",
+      "SetName": "末席客",
+      "SetBonus": "三步舞：6 秒内命中三个不同方位，同一敌人也可起舞\n移动速度 +16%；目标生命超过一半，召唤伤害 +22%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierRubyCourtKeeperCoat": {
+      "DisplayName": "末席客·客礼服",
+      "Tooltip": "召唤伤害 +33%\n召唤 · 末席客"
+    },
+    "AtelierRubyCourtKeeperBoots": {
+      "DisplayName": "末席客·珠帘屐",
+      "Tooltip": "移动速度 +12%\n召唤 · 末席客"
+    },
+    "AtelierNoctilucaGuardHelm": {
+      "DisplayName": "夜莲卫·萼片盔",
+      "Tooltip": "近战攻速 +15%\n近战 · 夜莲卫",
+      "SetName": "夜莲卫",
+      "SetBonus": "逆雨：从下方命中后，在 4 秒内升高 10 格\n为翅膀补充最多 42 帧飞行时间一次；上升时，近战伤害 +25%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierNoctilucaGuardCoat": {
+      "DisplayName": "夜莲卫·水晶甲",
+      "Tooltip": "近战伤害 +27%\n近战 · 夜莲卫"
+    },
+    "AtelierNoctilucaGuardBoots": {
+      "DisplayName": "夜莲卫·莲房靴",
+      "Tooltip": "移动速度 +13%\n近战 · 夜莲卫"
+    },
+    "AtelierNoctilucaLookoutHelm": {
+      "DisplayName": "采星人·夜露帽",
+      "Tooltip": "远程暴击率 +12%\n远程 · 采星人",
+      "SetName": "采星人",
+      "SetBonus": "逆雨：从下方命中后，在 4 秒内升高 10 格\n夜视并感知敌人；升降时，远程伤害 +20%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierNoctilucaLookoutCoat": {
+      "DisplayName": "采星人·授粉衣",
+      "Tooltip": "远程伤害 +28%\n远程 · 采星人"
+    },
+    "AtelierNoctilucaLookoutBoots": {
+      "DisplayName": "采星人·花粉鞋",
+      "Tooltip": "移动速度 +13%\n远程 · 采星人"
+    },
+    "AtelierNoctilucaMageHelm": {
+      "DisplayName": "花雨师·嫩蕊冠",
+      "Tooltip": "最大魔力 +100\n魔法 · 花雨师",
+      "SetName": "花雨师",
+      "SetBonus": "逆雨：从下方命中后，在 4 秒内升高 10 格\n立即回复最多 34 点魔力一次；目标在下方，魔法伤害 +23%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierNoctilucaMageCoat": {
+      "DisplayName": "花雨师·花雨袍",
+      "Tooltip": "魔法伤害 +31%\n魔法 · 花雨师"
+    },
+    "AtelierNoctilucaMageBoots": {
+      "DisplayName": "花雨师·初绽履",
+      "Tooltip": "移动速度 +13%\n魔法 · 花雨师"
+    },
+    "AtelierNoctilucaKeeperHelm": {
+      "DisplayName": "流萤·蛹灯冠",
+      "Tooltip": "仆从上限 +5\n召唤 · 流萤",
+      "SetName": "流萤",
+      "SetBonus": "逆雨：从下方命中后，在 4 秒内升高 10 格\n生命再生 +6；与目标横距不超过 5 格，召唤伤害 +25%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierNoctilucaKeeperCoat": {
+      "DisplayName": "流萤·萤光衣",
+      "Tooltip": "召唤伤害 +34%\n召唤 · 流萤"
+    },
+    "AtelierNoctilucaKeeperBoots": {
+      "DisplayName": "流萤·荷露靴",
+      "Tooltip": "移动速度 +13%\n召唤 · 流萤"
+    },
+    "AtelierMeridianGuardHelm": {
+      "DisplayName": "立极者·四向盔",
+      "Tooltip": "近战攻速 +15%\n近战 · 立极者",
+      "SetName": "立极者",
+      "SetBonus": "绘经纬：6 秒内走出折角：先横移或纵移 8 格，再沿另一轴走 8 格\n本职业护甲穿透 +16；与目标高差不超过 4 格，近战伤害 +23%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierMeridianGuardCoat": {
+      "DisplayName": "立极者·陀螺甲",
+      "Tooltip": "近战伤害 +28%\n近战 · 立极者"
+    },
+    "AtelierMeridianGuardBoots": {
+      "DisplayName": "立极者·定向靴",
+      "Tooltip": "移动速度 +14%\n近战 · 立极者"
+    },
+    "AtelierMeridianLookoutHelm": {
+      "DisplayName": "望北使·经纬帽",
+      "Tooltip": "远程暴击率 +12%\n远程 · 望北使",
+      "SetName": "望北使",
+      "SetBonus": "绘经纬：6 秒内走出折角：先横移或纵移 8 格，再沿另一轴走 8 格\n本职业攻速 +11%；距目标至少 16 格，远程伤害 +21%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierMeridianLookoutCoat": {
+      "DisplayName": "望北使·测绘衣",
+      "Tooltip": "远程伤害 +29%\n远程 · 望北使"
+    },
+    "AtelierMeridianLookoutBoots": {
+      "DisplayName": "望北使·量地鞋",
+      "Tooltip": "移动速度 +14%\n远程 · 望北使"
+    },
+    "AtelierMeridianMageHelm": {
+      "DisplayName": "无岸·南针冠",
+      "Tooltip": "最大魔力 +100\n魔法 · 无岸",
+      "SetName": "无岸",
+      "SetBonus": "绘经纬：6 秒内走出折角：先横移或纵移 8 格，再沿另一轴走 8 格\n本职业暴击率 +10%；与目标横距不超过 5 格，魔法伤害 +25%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierMeridianMageCoat": {
+      "DisplayName": "无岸·风图袍",
+      "Tooltip": "魔法伤害 +32%\n魔法 · 无岸"
+    },
+    "AtelierMeridianMageBoots": {
+      "DisplayName": "无岸·浮标履",
+      "Tooltip": "移动速度 +14%\n魔法 · 无岸"
+    },
+    "AtelierMeridianKeeperHelm": {
+      "DisplayName": "引航燕·燕翼冠",
+      "Tooltip": "仆从上限 +5\n召唤 · 引航燕",
+      "SetName": "引航燕",
+      "SetBonus": "绘经纬：6 秒内走出折角：先横移或纵移 8 格，再沿另一轴走 8 格\n为翅膀补充最多 42 帧飞行时间一次；攻击指定目标时，召唤伤害 +23%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierMeridianKeeperCoat": {
+      "DisplayName": "引航燕·标旗衣",
+      "Tooltip": "召唤伤害 +35%\n召唤 · 引航燕"
+    },
+    "AtelierMeridianKeeperBoots": {
+      "DisplayName": "引航燕·绕极靴",
+      "Tooltip": "移动速度 +14%\n召唤 · 引航燕"
+    },
+    "AtelierOssuaryGuardHelm": {
+      "DisplayName": "负骨人·白肋盔",
+      "Tooltip": "近战攻速 +15%\n近战 · 负骨人",
+      "SetName": "负骨人",
+      "SetBonus": "长明：击倒敌人，或命中后无伤坚持 5 秒并在末秒命中\n防御 +11；自身生命不超过六成，近战伤害 +27%\n持续 5 秒，结束后休整 5 秒"
+    },
+    "AtelierOssuaryGuardCoat": {
+      "DisplayName": "负骨人·背骨铠",
+      "Tooltip": "近战伤害 +28%\n近战 · 负骨人"
+    },
+    "AtelierOssuaryGuardBoots": {
+      "DisplayName": "负骨人·骨节靴",
+      "Tooltip": "移动速度 +12%\n近战 · 负骨人"
+    },
+    "AtelierOssuaryLookoutHelm": {
+      "DisplayName": "守塔人·光束帽",
+      "Tooltip": "远程暴击率 +12%\n远程 · 守塔人",
+      "SetName": "守塔人",
+      "SetBonus": "长明：击倒敌人，或命中后无伤坚持 5 秒并在末秒命中\n夜视并感知敌人；与目标高差不超过 4 格，远程伤害 +23%\n持续 5 秒，结束后休整 5 秒"
+    },
+    "AtelierOssuaryLookoutCoat": {
+      "DisplayName": "守塔人·巡灯衣",
+      "Tooltip": "远程伤害 +29%\n远程 · 守塔人"
+    },
+    "AtelierOssuaryLookoutBoots": {
+      "DisplayName": "守塔人·守望鞋",
+      "Tooltip": "移动速度 +12%\n远程 · 守塔人"
+    },
+    "AtelierOssuaryMageHelm": {
+      "DisplayName": "岸边挽歌·骨焰冠",
+      "Tooltip": "最大魔力 +100\n魔法 · 岸边挽歌",
+      "SetName": "岸边挽歌",
+      "SetBonus": "长明：击倒敌人，或命中后无伤坚持 5 秒并在末秒命中\n立即回复最多 36 点魔力一次；目标生命不超过一半，魔法伤害 +25%\n持续 5 秒，结束后休整 5 秒"
+    },
+    "AtelierOssuaryMageCoat": {
+      "DisplayName": "岸边挽歌·悼念袍",
+      "Tooltip": "魔法伤害 +32%\n魔法 · 岸边挽歌"
+    },
+    "AtelierOssuaryMageBoots": {
+      "DisplayName": "岸边挽歌·烛灰履",
+      "Tooltip": "移动速度 +12%\n魔法 · 岸边挽歌"
+    },
+    "AtelierOssuaryKeeperHelm": {
+      "DisplayName": "无名氏·小塔冠",
+      "Tooltip": "仆从上限 +5\n召唤 · 无名氏",
+      "SetName": "无名氏",
+      "SetBonus": "长明：击倒敌人，或命中后无伤坚持 5 秒并在末秒命中\n免疫击退；距目标不超过 10 格，召唤伤害 +23%\n持续 5 秒，结束后休整 5 秒"
+    },
+    "AtelierOssuaryKeeperCoat": {
+      "DisplayName": "无名氏·慰魂衣",
+      "Tooltip": "召唤伤害 +35%\n召唤 · 无名氏"
+    },
+    "AtelierOssuaryKeeperBoots": {
+      "DisplayName": "无名氏·引魂靴",
+      "Tooltip": "移动速度 +12%\n召唤 · 无名氏"
+    },
+    "AtelierSyzygyGuardHelm": {
+      "DisplayName": "双潮骑士·日月盔",
+      "Tooltip": "近战攻速 +16%\n近战 · 双潮骑士",
+      "SetName": "双潮骑士",
+      "SetBonus": "潮汐相交：6 秒内分别命中上方和下方的敌人\n本职业攻速 +12%；升降时，近战伤害 +21%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierSyzygyGuardCoat": {
+      "DisplayName": "双潮骑士·合相甲",
+      "Tooltip": "近战伤害 +29%\n近战 · 双潮骑士"
+    },
+    "AtelierSyzygyGuardBoots": {
+      "DisplayName": "双潮骑士·潮纹靴",
+      "Tooltip": "移动速度 +14%\n近战 · 双潮骑士"
+    },
+    "AtelierSyzygyLookoutHelm": {
+      "DisplayName": "合朔·月鳍帽",
+      "Tooltip": "远程暴击率 +13%\n远程 · 合朔",
+      "SetName": "合朔",
+      "SetBonus": "潮汐相交：6 秒内分别命中上方和下方的敌人\n本职业暴击率 +10%；目标在上方，远程伤害 +24%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierSyzygyLookoutCoat": {
+      "DisplayName": "合朔·交昼衣",
+      "Tooltip": "远程伤害 +30%\n远程 · 合朔"
+    },
+    "AtelierSyzygyLookoutBoots": {
+      "DisplayName": "合朔·暮光鞋",
+      "Tooltip": "移动速度 +14%\n远程 · 合朔"
+    },
+    "AtelierSyzygyMageHelm": {
+      "DisplayName": "寒暑使·双鱼冠",
+      "Tooltip": "最大魔力 +100\n魔法 · 寒暑使",
+      "SetName": "寒暑使",
+      "SetBonus": "潮汐相交：6 秒内分别命中上方和下方的敌人\n魔力消耗 -22%；目标在下方，魔法伤害 +24%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierSyzygyMageCoat": {
+      "DisplayName": "寒暑使·春分袍",
+      "Tooltip": "魔法伤害 +33%\n魔法 · 寒暑使"
+    },
+    "AtelierSyzygyMageBoots": {
+      "DisplayName": "寒暑使·秋分履",
+      "Tooltip": "移动速度 +14%\n魔法 · 寒暑使"
+    },
+    "AtelierSyzygyKeeperHelm": {
+      "DisplayName": "洄游人·渡鱼冠",
+      "Tooltip": "仆从上限 +6\n召唤 · 洄游人",
+      "SetName": "洄游人",
+      "SetBonus": "潮汐相交：6 秒内分别命中上方和下方的敌人\n为翅膀补充最多 48 帧飞行时间一次；横移速度至少 3 像素/帧，召唤伤害 +22%\n持续 5 秒，结束后休整 4 秒"
+    },
+    "AtelierSyzygyKeeperCoat": {
+      "DisplayName": "洄游人·两河衣",
+      "Tooltip": "召唤伤害 +36%\n召唤 · 洄游人"
+    },
+    "AtelierSyzygyKeeperBoots": {
+      "DisplayName": "洄游人·溯游靴",
+      "Tooltip": "移动速度 +14%\n召唤 · 洄游人"
+    },
+    "AtelierLastTideGuardHelm": {
+      "DisplayName": "潮心卫·海翼盔",
+      "Tooltip": "近战攻速 +16%\n近战 · 潮心卫",
+      "SetName": "潮心卫",
+      "SetBonus": "百川：6 秒内在两两相隔至少 8 格的三处命中，或成功发动回潮\n防御 +12；距目标不超过 10 格，近战伤害 +24%\n持续 6 秒，结束后休整 4 秒"
+    },
+    "AtelierLastTideGuardCoat": {
+      "DisplayName": "潮心卫·归流铠",
+      "Tooltip": "近战伤害 +30%\n近战 · 潮心卫"
+    },
+    "AtelierLastTideGuardBoots": {
+      "DisplayName": "潮心卫·深潮靴",
+      "Tooltip": "移动速度 +15%\n近战 · 潮心卫"
+    },
+    "AtelierLastTideLookoutHelm": {
+      "DisplayName": "寄海人·鸿雁帽",
+      "Tooltip": "远程暴击率 +14%\n远程 · 寄海人",
+      "SetName": "寄海人",
+      "SetBonus": "百川：6 秒内在两两相隔至少 8 格的三处命中，或成功发动回潮\n本职业护甲穿透 +18；距目标至少 16 格，远程伤害 +24%\n持续 6 秒，结束后休整 4 秒"
+    },
+    "AtelierLastTideLookoutCoat": {
+      "DisplayName": "寄海人·信笺衣",
+      "Tooltip": "远程伤害 +31%\n远程 · 寄海人"
+    },
+    "AtelierLastTideLookoutBoots": {
+      "DisplayName": "寄海人·千里鞋",
+      "Tooltip": "移动速度 +15%\n远程 · 寄海人"
+    },
+    "AtelierLastTideMageHelm": {
+      "DisplayName": "百川织者·涌泉冠",
+      "Tooltip": "最大魔力 +100\n魔法 · 百川织者",
+      "SetName": "百川织者",
+      "SetBonus": "百川：6 秒内在两两相隔至少 8 格的三处命中，或成功发动回潮\n立即回复最多 40 点魔力一次；距目标 8 至 18 格，魔法伤害 +26%\n持续 6 秒，结束后休整 4 秒"
+    },
+    "AtelierLastTideMageCoat": {
+      "DisplayName": "百川织者·万流袍",
+      "Tooltip": "魔法伤害 +34%\n魔法 · 百川织者"
+    },
+    "AtelierLastTideMageBoots": {
+      "DisplayName": "百川织者·星汐履",
+      "Tooltip": "移动速度 +15%\n魔法 · 百川织者"
+    },
+    "AtelierLastTideKeeperHelm": {
+      "DisplayName": "故乡·归舟冠",
+      "Tooltip": "仆从上限 +6\n召唤 · 故乡",
+      "SetName": "故乡",
+      "SetBonus": "百川：6 秒内在两两相隔至少 8 格的三处命中，或成功发动回潮\n生命再生 +7；攻击指定目标时，召唤伤害 +25%\n持续 6 秒，结束后休整 4 秒"
+    },
+    "AtelierLastTideKeeperCoat": {
+      "DisplayName": "故乡·心海衣",
+      "Tooltip": "召唤伤害 +37%\n召唤 · 故乡"
+    },
+    "AtelierLastTideKeeperBoots": {
+      "DisplayName": "故乡·白沫靴",
+      "Tooltip": "移动速度 +15%\n召唤 · 故乡"
+    }
+  },
+  "WardrobeConditions": {
+    "Bellback": "在本世界击败摇铃礁蟹",
+    "Reedlight": "在本世界击败苇灯夫人",
+    "GaleKite": "在本世界击败断风鸢",
+    "KilnMoth": "在本世界击败青瓷偶师",
+    "Caldera": "在本世界击败熔海螭",
+    "Rimehart": "在本世界击败凝霜角鹿",
+    "Nautarch": "在本世界击败黄铜巡弋者",
+    "RootOracle": "在本世界击败红树先知",
+    "SunScarab": "在本世界击败食日圣甲",
+    "Skywhale": "在本世界击败负城鲸",
+    "WellIris": "在本世界击败万井之瞳",
+    "LanternSaint": "在本世界击败失火圣徒",
+    "Chronoray": "在本世界击败逆时魟",
+    "Fugue": "在本世界击败沉管乐团",
+    "RubyCourt": "在本世界击败绯潮女爵",
+    "Noctiluca": "在本世界击败夜光莲",
+    "Meridian": "在本世界击败无北之仪",
+    "Ossuary": "在本世界击败白骨灯塔",
+    "Syzygy": "在本世界击败日月洄游",
+    "LastTide": "在本世界击败归海之神·弥澜"
+  }
+}

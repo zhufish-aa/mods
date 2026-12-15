@@ -1,0 +1,60 @@
+GustShuttle: {
+	DisplayName: Gust Shuttle
+	Tooltip:
+		'''
+		Hold toward a solid wall as you fall to slide slowly
+		Once the feather catches, tap jump to kick away
+		One kick per landing. Seeds, hooks and ready wings take priority
+		'''
+}
+
+Bathybell: {
+	DisplayName: Bathybell
+	Tooltip:
+		'''
+		In air at full breath, store 20 air per second, up to 60
+		Stand still underwater to draw from the bell
+		Moving stops the flow. Water only. You must still surface
+		'''
+}
+
+VotiveLamp: {
+	DisplayName: Votive Lamp
+	Tooltip:
+		'''
+		Hold for a little light and a bearing to seeds, air or ribs
+		The fish shows a direction, not a way through stone
+		'''
+}
+
+SeamCase: {
+	DisplayName: Seam Case
+	Tooltip:
+		'''
+		Slide and kick off walls. Store air, then breathe at rest underwater
+		Carried light and a guide fish. Hide this accessory to douse it
+		Workshop: keep the tools. Hardmode anvils: use raw materials
+		'''
+}
+
+RibChart: {
+	DisplayName: Rib Chart
+	Heard: Hear all three notes in Whalefall
+	Tooltip:
+		'''
+		Carry to mark nearby living branches on the map
+		Amber for seeds, blue flowers for air, bells for returning tides
+		Take this and a Seam Case to a Lunar Crafting Station to make Daywhale
+		'''
+}
+
+DayWhale: {
+	DisplayName: Daywhale
+	Tooltip:
+		'''
+		Wear a Seam Case. Catch a seed, surface for air and ride a current
+		In any order. Hold to seek an unheard branch
+		Once complete, use to anchor. Use again to follow your turns home
+		Leaving, death or teleport breaks the trail. Crafting keeps case and chart
+		'''
+}

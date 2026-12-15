@@ -1,0 +1,14 @@
+Windstitch: {
+	DisplayName: 纺风绒
+	Tooltip: 风根林的绒线，摊在掌心也要找风。跳接纺巢鼯的风绒，或击败斜织螳。
+}
+
+BreathVesicle: {
+	DisplayName: 潮肺珠
+	Tooltip: 轻轻一捏，就能听到岸上的风。从下方接浮螺的珠，出水换气，或击败听浪旗鱼。
+}
+
+ColdfireWax: {
+	DisplayName: 鲸灯蜡
+	Tooltip: 在掌心是凉的，在鲸骨间会发亮。面朝母灯，金瓣开时松开下键，或击败裂唱骨喉。
+}

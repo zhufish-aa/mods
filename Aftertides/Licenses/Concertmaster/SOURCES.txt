@@ -1,0 +1,97 @@
+﻿Aftertides / Concertmaster | Original battle score | Single-note source credits
+回潮纪 · 原创战斗乐谱与最终混音 / 音源许可说明
+适用范围：本包下列每一个 Ogg 文件。所有曲目均由本工程独立创作、编排和渲染。
+原料为自行合成的音色和固定版本 CC0 1.0 单音、单次打击、男声元音录音。
+高声部是无词元音合成；歌唱声部不是歌手克隆或合唱团实录。未导入其他作品的乐句、歌曲或角色资产。
+下列授权适用于相应音源，不等同于将本项目的原创乐谱、混音、代码、商标或其他作品一并按 CC0 授权。
+下表列出可用素材池的所有许可，不代表每个乐段都使用了所有库。未打包音源库。
+Every mix listed below uses an original score, synthetic instruments, and/or CC0 1.0 isolated samples.
+All 11 licence texts here are verbatim files from the pinned revisions of the source libraries.
+CC0 applies to the specified sample sources, not to the project as a whole or to third-party works.
+Only the nylon and steel guitar systems of Meta Open Sound were selected.
+Thanks to the musicians, recordists, and maintainers of the sample libraries.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Source files / 对应原件、版本、许可全文与核验值：
+
+01-Meta-open-sound-nylon-CC0.txt
+https://github.com/facebookincubator/Meta-open-sound/blob/514c926efecdb3c7812bf00eedf8e5c8d61dd681/systems/instruments/meta-nylon-guitar/LICENSE
+Git blob SHA-1: 0e259d42c996742e9e3cba14c677129b2c1b6311
+SHA-256: a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+
+02-Meta-open-sound-steel-CC0.txt
+https://github.com/facebookincubator/Meta-open-sound/blob/514c926efecdb3c7812bf00eedf8e5c8d61dd681/systems/instruments/meta-steel-guitar/LICENSE
+Git blob SHA-1: 0e259d42c996742e9e3cba14c677129b2c1b6311
+SHA-256: a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+
+03-VCSL-CC0.txt
+https://github.com/sgossner/VCSL/blob/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/LICENSE
+Git blob SHA-1: 0e259d42c996742e9e3cba14c677129b2c1b6311
+SHA-256: a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+
+04-VSCO-2-CE-CC0.txt
+https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE
+Git blob SHA-1: 670154e3538863b2d9891fd5483160fbdfc89164
+SHA-256: 36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673
+
+05-electric-bass-YR-CC0.txt
+https://github.com/freepats/electric-bass-YR/blob/8dcb7ea9116f417273ef8c030d15e7b3aa654301/LICENSE.txt
+Git blob SHA-1: 0e259d42c996742e9e3cba14c677129b2c1b6311
+SHA-256: a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+
+06-electric-guitar-FSBS-clean-CC0.txt
+https://github.com/freepats/electric-guitar-FSBS-clean/blob/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91/LICENSE.txt
+Git blob SHA-1: 0e259d42c996742e9e3cba14c677129b2c1b6311
+SHA-256: a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+
+07-electric-guitar-FSBS-dist1-CC0.txt
+https://github.com/freepats/electric-guitar-FSBS-dist1/blob/bbae17f0ad16f5edd7ec22178d181f3e3f6696fa/LICENSE.txt
+Git blob SHA-1: 0e259d42c996742e9e3cba14c677129b2c1b6311
+SHA-256: a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+
+08-electric-guitar-FSBS-dist2-CC0.txt
+https://github.com/freepats/electric-guitar-FSBS-dist2/blob/21261b8bcb02d1cbf52dc02f1b1636df52d4a947/LICENSE.txt
+Git blob SHA-1: 0e259d42c996742e9e3cba14c677129b2c1b6311
+SHA-256: a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+
+09-karoryfer.big-rusty-drums-CC0.txt
+https://github.com/sfzinstruments/karoryfer.big-rusty-drums/blob/f07ce00df34a46b6b08375be56fe116cf15782bc/LICENSE
+Git blob SHA-1: 0e259d42c996742e9e3cba14c677129b2c1b6311
+SHA-256: a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+
+10-legato_vocal_tutorial-CC0.txt
+https://github.com/sfzinstruments/legato_vocal_tutorial/blob/fac6461ee4c7f498b23246eced644616fa58d2ec/LICENSE
+Git blob SHA-1: 0e259d42c996742e9e3cba14c677129b2c1b6311
+SHA-256: a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+
+11-virtuosity_drums-CC0.txt
+https://github.com/sfzinstruments/virtuosity_drums/blob/9f04cf9a734527edfbb0a4eee1f674e45bbf71bc/LICENSE
+Git blob SHA-1: 0e259d42c996742e9e3cba14c677129b2c1b6311
+SHA-256: a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+
+Audio coverage / 适用曲目：
+
+01.1   Bellback.ogg   摇铃礁蟹  /  盐在钟里  /  双响
+01.2   Bellback_2.ogg   摇铃礁蟹  /  盐在钟里  /  碎礁
+02.1   Reedlight.ogg   苇灯夫人  /  引灯歌  /  渡口
+02.2   Reedlight_2.ogg   苇灯夫人  /  引灯歌  /  熄岸
+03.1   GaleKite.ogg   断风鸢  /  白帆折翼  /  借风
+03.2   GaleKite_2.ogg   断风鸢  /  白帆折翼  /  断桅
+04.1   KilnMoth.ogg   青瓷偶师  /  裂釉  /  裂线
+04.2   KilnMoth_2.ogg   青瓷偶师  /  裂釉  /  满窑
+05.1   Caldera.ogg   熔海螭  /  有人在海底生火  /  炉口
+05.2   Caldera_2.ogg   熔海螭  /  有人在海底生火  /  熔珠
+06.1   Rimehart.ogg   凝霜角鹿  /  白霜出走  /  霜迹
+06.2   Rimehart_2.ogg   凝霜角鹿  /  白霜出走  /  白刺
+07.1   Nautarch.ogg   黄铜巡弋者  /  三十一齿  /  公转
+07.2   Nautarch_2.ogg   黄铜巡弋者  /  三十一齿  /  失齿
+08.1   RootOracle.ogg   红树先知  /  涨潮的树林  /  扎根
+08.2   RootOracle_2.ogg   红树先知  /  涨潮的树林  /  二次开花
+09.1   SunScarab.ogg   食日圣甲  /  正午以北  /  交日
+09.2   SunScarab_2.ogg   食日圣甲  /  正午以北  /  黑午
+10.1   Skywhale.ogg   负城鲸  /  在海之上再造一座城  /  云脊
+10.2   Skywhale_2.ogg   负城鲸  /  在海之上再造一座城  /  鲸落
+20.1   LastTide.ogg   归海之神·弥澜  /  我们终将重新涨潮  /  潮痕
+20.2   LastTide_2.ogg   归海之神·弥澜  /  我们终将重新涨潮  /  旧海
+20.3   LastTide_3.ogg   归海之神·弥澜  /  我们终将重新涨潮  /  深夜
+20.4   LastTide_4.ogg   归海之神·弥澜  /  我们终将重新涨潮  /  复潮

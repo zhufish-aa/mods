@@ -1,0 +1,14 @@
+Windstitch: {
+	DisplayName: Windstitch
+	Tooltip: Restless even in a closed fist. Catch a Spindle Glider’s tuft in midair or hunt a Hook Mantis.
+}
+
+BreathVesicle: {
+	DisplayName: Breath Vesicle
+	Tooltip: Squeeze it and hear the wind ashore. Swim up through an Airlung’s pearl and surface or hunt a Hushdart.
+}
+
+ColdfireWax: {
+	DisplayName: Coldfire Wax
+	Tooltip: Cool in the palm, luminous among whale bones. Answer a lantern fry as its petals turn gold or hunt a Rib Cantor.
+}

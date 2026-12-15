@@ -1,0 +1,1146 @@
+{
+  "Items": {
+    "AtelierBellbackGuardHelm": {
+      "DisplayName": "Breakwater Pincer Helm",
+      "Tooltip": "+3% melee attack speed\nMelee · Breakwater",
+      "SetName": "Breakwater",
+      "SetBonus": "Afterbell: Land after a jump of at least 0.25s\n+3 defense\n+10% melee damage within 10 tiles\nLasts 2s, then rest for 3s"
+    },
+    "AtelierBellbackGuardCoat": {
+      "DisplayName": "Breakwater Carapace",
+      "Tooltip": "+5% melee damage\nMelee · Breakwater"
+    },
+    "AtelierBellbackGuardBoots": {
+      "DisplayName": "Breakwater Breakers",
+      "Tooltip": "+4% movement speed\nMelee · Breakwater"
+    },
+    "AtelierBellbackLookoutHelm": {
+      "DisplayName": "Skipper Skew Cap",
+      "Tooltip": "+2% ranged critical chance\nRanged · Skipper",
+      "SetName": "Skipper",
+      "SetBonus": "Afterbell: Land after a jump of at least 0.25s\n+9% movement speed\n+12% ranged damage at 16 tiles or more\nLasts 2s, then rest for 3s"
+    },
+    "AtelierBellbackLookoutCoat": {
+      "DisplayName": "Skipper Skipping Jacket",
+      "Tooltip": "+6% ranged damage\nRanged · Skipper"
+    },
+    "AtelierBellbackLookoutBoots": {
+      "DisplayName": "Skipper Sand Shoes",
+      "Tooltip": "+4% movement speed\nRanged · Skipper"
+    },
+    "AtelierBellbackMageHelm": {
+      "DisplayName": "Bell Listener Ear Bells",
+      "Tooltip": "+20 maximum mana\nMagic · Bell Listener",
+      "SetName": "Bell Listener",
+      "SetBonus": "Afterbell: Land after a jump of at least 0.25s\nRestore up to 10 mana once\n+12% magic damage within 4 tiles of target height\nLasts 2s, then rest for 3s"
+    },
+    "AtelierBellbackMageCoat": {
+      "DisplayName": "Bell Listener Echo Robe",
+      "Tooltip": "+6% magic damage\nMagic · Bell Listener"
+    },
+    "AtelierBellbackMageBoots": {
+      "DisplayName": "Bell Listener Pendulum Clogs",
+      "Tooltip": "+4% movement speed\nMagic · Bell Listener"
+    },
+    "AtelierBellbackKeeperHelm": {
+      "DisplayName": "Tidepool Nurse Larval Cap",
+      "Tooltip": "+1 minion slot\nSummon · Tidepool Nurse",
+      "SetName": "Tidepool Nurse",
+      "SetBonus": "Afterbell: Land after a jump of at least 0.25s\n+2 life regeneration\n+12% summon damage against your designated minion target\nLasts 2s, then rest for 3s"
+    },
+    "AtelierBellbackKeeperCoat": {
+      "DisplayName": "Tidepool Nurse Carrier Smock",
+      "Tooltip": "+5% summon damage\nSummon · Tidepool Nurse"
+    },
+    "AtelierBellbackKeeperBoots": {
+      "DisplayName": "Tidepool Nurse Puddle Boots",
+      "Tooltip": "+4% movement speed\nSummon · Tidepool Nurse"
+    },
+    "AtelierReedlightGuardHelm": {
+      "DisplayName": "Vigil Brazier Helm",
+      "Tooltip": "+4% melee attack speed\nMelee · Vigil",
+      "SetName": "Vigil",
+      "SetBonus": "Lamplight: In 3s, rest 0.5s in total then stride, or turn twice at least 4 tiles apart\nKnockback immunity\n+12% melee damage against foes in front of you\nLasts 3s, then rest for 3s"
+    },
+    "AtelierReedlightGuardCoat": {
+      "DisplayName": "Vigil Spikelet Mail",
+      "Tooltip": "+7% melee damage\nMelee · Vigil"
+    },
+    "AtelierReedlightGuardBoots": {
+      "DisplayName": "Vigil Reed Boots",
+      "Tooltip": "+5% movement speed\nMelee · Vigil"
+    },
+    "AtelierReedlightLookoutHelm": {
+      "DisplayName": "Mist Pilot Lamp Hood",
+      "Tooltip": "+3% ranged critical chance\nRanged · Mist Pilot",
+      "SetName": "Mist Pilot",
+      "SetBonus": "Lamplight: In 3s, rest 0.5s in total then stride, or turn twice at least 4 tiles apart\nSense foes and hazards\n+14% ranged damage within 4 tiles of target height\nLasts 3s, then rest for 3s"
+    },
+    "AtelierReedlightLookoutCoat": {
+      "DisplayName": "Mist Pilot Boat Cape",
+      "Tooltip": "+8% ranged damage\nRanged · Mist Pilot"
+    },
+    "AtelierReedlightLookoutBoots": {
+      "DisplayName": "Mist Pilot Pilot Boots",
+      "Tooltip": "+5% movement speed\nRanged · Mist Pilot"
+    },
+    "AtelierReedlightMageHelm": {
+      "DisplayName": "Wickbinder Paper Crown",
+      "Tooltip": "+20 maximum mana\nMagic · Wickbinder",
+      "SetName": "Wickbinder",
+      "SetBonus": "Lamplight: In 3s, rest 0.5s in total then stride, or turn twice at least 4 tiles apart\n14% lower mana cost\n+14% magic damage at 16 tiles or more\nLasts 3s, then rest for 3s"
+    },
+    "AtelierReedlightMageCoat": {
+      "DisplayName": "Wickbinder Dew Gown",
+      "Tooltip": "+9% magic damage\nMagic · Wickbinder"
+    },
+    "AtelierReedlightMageBoots": {
+      "DisplayName": "Wickbinder Ember Shoes",
+      "Tooltip": "+5% movement speed\nMagic · Wickbinder"
+    },
+    "AtelierReedlightKeeperHelm": {
+      "DisplayName": "Reed Piper Finch Crown",
+      "Tooltip": "+1 minion slot\nSummon · Reed Piper",
+      "SetName": "Reed Piper",
+      "SetBonus": "Lamplight: In 3s, rest 0.5s in total then stride, or turn twice at least 4 tiles apart\nNight vision and creature sense\n+16% summon damage against foes behind you\nLasts 3s, then rest for 3s"
+    },
+    "AtelierReedlightKeeperCoat": {
+      "DisplayName": "Reed Piper Down Coat",
+      "Tooltip": "+8% summon damage\nSummon · Reed Piper"
+    },
+    "AtelierReedlightKeeperBoots": {
+      "DisplayName": "Reed Piper Whistling Clogs",
+      "Tooltip": "+5% movement speed\nSummon · Reed Piper"
+    },
+    "AtelierGaleKiteGuardHelm": {
+      "DisplayName": "Torn Sail Wing Helm",
+      "Tooltip": "+4% melee attack speed\nMelee · Torn Sail",
+      "SetName": "Torn Sail",
+      "SetBonus": "New Tack: Reverse horizontal movement in midair\nFall damage immunity\n+12% melee damage while rising or falling\nLasts 2.5s, then rest for 3s"
+    },
+    "AtelierGaleKiteGuardCoat": {
+      "DisplayName": "Torn Sail Squall Mail",
+      "Tooltip": "+7% melee damage\nMelee · Torn Sail"
+    },
+    "AtelierGaleKiteGuardBoots": {
+      "DisplayName": "Torn Sail Trim Boots",
+      "Tooltip": "+7% movement speed\nMelee · Torn Sail"
+    },
+    "AtelierGaleKiteLookoutHelm": {
+      "DisplayName": "Crosswind Plume",
+      "Tooltip": "+3% ranged critical chance\nRanged · Crosswind",
+      "SetName": "Crosswind",
+      "SetBonus": "New Tack: Reverse horizontal movement in midair\n+4% class critical chance\n+13% ranged damage while moving sideways at 3+ px/tick\nLasts 2.5s, then rest for 3s"
+    },
+    "AtelierGaleKiteLookoutCoat": {
+      "DisplayName": "Crosswind Cloud Vest",
+      "Tooltip": "+8% ranged damage\nRanged · Crosswind"
+    },
+    "AtelierGaleKiteLookoutBoots": {
+      "DisplayName": "Crosswind Rudder Shoes",
+      "Tooltip": "+7% movement speed\nRanged · Crosswind"
+    },
+    "AtelierGaleKiteMageHelm": {
+      "DisplayName": "Cloud Cutter Shear Hat",
+      "Tooltip": "+20 maximum mana\nMagic · Cloud Cutter",
+      "SetName": "Cloud Cutter",
+      "SetBonus": "New Tack: Reverse horizontal movement in midair\nRestore up to 12 mana once\n+15% magic damage against foes above you\nLasts 2.5s, then rest for 3s"
+    },
+    "AtelierGaleKiteMageCoat": {
+      "DisplayName": "Cloud Cutter Gale Robe",
+      "Tooltip": "+9% magic damage\nMagic · Cloud Cutter"
+    },
+    "AtelierGaleKiteMageBoots": {
+      "DisplayName": "Cloud Cutter Slipstream Shoes",
+      "Tooltip": "+7% movement speed\nMagic · Cloud Cutter"
+    },
+    "AtelierGaleKiteKeeperHelm": {
+      "DisplayName": "Kite Nest Paper Crown",
+      "Tooltip": "+1 minion slot\nSummon · Kite Nest",
+      "SetName": "Kite Nest",
+      "SetBonus": "New Tack: Reverse horizontal movement in midair\n+12% movement speed\n+13% summon damage at 16 tiles or more\nLasts 2.5s, then rest for 3s"
+    },
+    "AtelierGaleKiteKeeperCoat": {
+      "DisplayName": "Kite Nest Cord Coat",
+      "Tooltip": "+8% summon damage\nSummon · Kite Nest"
+    },
+    "AtelierGaleKiteKeeperBoots": {
+      "DisplayName": "Kite Nest Tether Boots",
+      "Tooltip": "+7% movement speed\nSummon · Kite Nest"
+    },
+    "AtelierKilnMothGuardHelm": {
+      "DisplayName": "Gold Repairer Gilt Helm",
+      "Tooltip": "+5% melee attack speed\nMelee · Gold Repairer",
+      "SetName": "Gold Repairer",
+      "SetBonus": "Join the Cracks: Land 3 hits in 3s, at least 0.25s apart\n+5 class armor penetration\n+13% melee damage within 10 tiles\nLasts 3s, then rest for 4s"
+    },
+    "AtelierKilnMothGuardCoat": {
+      "DisplayName": "Gold Repairer Celadon Mail",
+      "Tooltip": "+9% melee damage\nMelee · Gold Repairer"
+    },
+    "AtelierKilnMothGuardBoots": {
+      "DisplayName": "Gold Repairer Rivet Boots",
+      "Tooltip": "+6% movement speed\nMelee · Gold Repairer"
+    },
+    "AtelierKilnMothLookoutHelm": {
+      "DisplayName": "Chalk Kiln Chipped Cap",
+      "Tooltip": "+4% ranged critical chance\nRanged · Chalk Kiln",
+      "SetName": "Chalk Kiln",
+      "SetBonus": "Join the Cracks: Land 3 hits in 3s, at least 0.25s apart\n+5% class critical chance\n+15% ranged damage at 8–18 tiles\nLasts 3s, then rest for 4s"
+    },
+    "AtelierKilnMothLookoutCoat": {
+      "DisplayName": "Chalk Kiln Glaze Coat",
+      "Tooltip": "+10% ranged damage\nRanged · Chalk Kiln"
+    },
+    "AtelierKilnMothLookoutBoots": {
+      "DisplayName": "Chalk Kiln Saggar Shoes",
+      "Tooltip": "+6% movement speed\nRanged · Chalk Kiln"
+    },
+    "AtelierKilnMothMageHelm": {
+      "DisplayName": "Filament Moth Crown",
+      "Tooltip": "+30 maximum mana\nMagic · Filament",
+      "SetName": "Filament",
+      "SetBonus": "Join the Cracks: Land 3 hits in 3s, at least 0.25s apart\n16% lower mana cost\n+17% magic damage within 5 tiles of target X\nLasts 3s, then rest for 4s"
+    },
+    "AtelierKilnMothMageCoat": {
+      "DisplayName": "Filament Filigree Robe",
+      "Tooltip": "+11% magic damage\nMagic · Filament"
+    },
+    "AtelierKilnMothMageBoots": {
+      "DisplayName": "Filament Shuttle Shoes",
+      "Tooltip": "+6% movement speed\nMagic · Filament"
+    },
+    "AtelierKilnMothKeeperHelm": {
+      "DisplayName": "Glazed Doll Twin Knots",
+      "Tooltip": "+2 minion slots\nSummon · Glazed Doll",
+      "SetName": "Glazed Doll",
+      "SetBonus": "Join the Cracks: Land 3 hits in 3s, at least 0.25s apart\n+4 defense\n+16% summon damage against your designated minion target\nLasts 3s, then rest for 4s"
+    },
+    "AtelierKilnMothKeeperCoat": {
+      "DisplayName": "Glazed Doll Stage Costume",
+      "Tooltip": "+9% summon damage\nSummon · Glazed Doll"
+    },
+    "AtelierKilnMothKeeperBoots": {
+      "DisplayName": "Glazed Doll Beaded Clogs",
+      "Tooltip": "+6% movement speed\nSummon · Glazed Doll"
+    },
+    "AtelierCalderaGuardHelm": {
+      "DisplayName": "Magma Guard Coiled Helm",
+      "Tooltip": "+6% melee attack speed\nMelee · Magma Guard",
+      "SetName": "Magma Guard",
+      "SetBonus": "Uncap: Hit twice in 2s, then pause hits for 0.5s or wait until 3s\n+7% class attack speed\n+18% melee damage against foes at half life or less\nLasts 3s, then rest for 3s"
+    },
+    "AtelierCalderaGuardCoat": {
+      "DisplayName": "Magma Guard Molted Plate",
+      "Tooltip": "+11% melee damage\nMelee · Magma Guard"
+    },
+    "AtelierCalderaGuardBoots": {
+      "DisplayName": "Magma Guard Iron Greaves",
+      "Tooltip": "+7% movement speed\nMelee · Magma Guard"
+    },
+    "AtelierCalderaLookoutHelm": {
+      "DisplayName": "Lava Scout Caldera Cap",
+      "Tooltip": "+5% ranged critical chance\nRanged · Lava Scout",
+      "SetName": "Lava Scout",
+      "SetBonus": "Uncap: Hit twice in 2s, then pause hits for 0.5s or wait until 3s\n+6 class armor penetration\n+14% ranged damage at 16 tiles or more\nLasts 3s, then rest for 3s"
+    },
+    "AtelierCalderaLookoutCoat": {
+      "DisplayName": "Lava Scout Cinder Coat",
+      "Tooltip": "+12% ranged damage\nRanged · Lava Scout"
+    },
+    "AtelierCalderaLookoutBoots": {
+      "DisplayName": "Lava Scout Black Sand Boots",
+      "Tooltip": "+7% movement speed\nRanged · Lava Scout"
+    },
+    "AtelierCalderaMageHelm": {
+      "DisplayName": "Earthbreath Smoke Crest",
+      "Tooltip": "+40 maximum mana\nMagic · Earthbreath",
+      "SetName": "Earthbreath",
+      "SetBonus": "Uncap: Hit twice in 2s, then pause hits for 0.5s or wait until 3s\nRestore up to 18 mana once\n+19% magic damage at half mana or less\nLasts 3s, then rest for 3s"
+    },
+    "AtelierCalderaMageCoat": {
+      "DisplayName": "Earthbreath Fumarole Robe",
+      "Tooltip": "+13% magic damage\nMagic · Earthbreath"
+    },
+    "AtelierCalderaMageBoots": {
+      "DisplayName": "Earthbreath Warmstone Shoes",
+      "Tooltip": "+7% movement speed\nMagic · Earthbreath"
+    },
+    "AtelierCalderaKeeperHelm": {
+      "DisplayName": "Hearthbearer Warm Nest",
+      "Tooltip": "+2 minion slots\nSummon · Hearthbearer",
+      "SetName": "Hearthbearer",
+      "SetBonus": "Uncap: Hit twice in 2s, then pause hits for 0.5s or wait until 3s\n+3 life regeneration\n+15% summon damage within 10 tiles\nLasts 3s, then rest for 3s"
+    },
+    "AtelierCalderaKeeperCoat": {
+      "DisplayName": "Hearthbearer Sulfur Bloom Coat",
+      "Tooltip": "+12% summon damage\nSummon · Hearthbearer"
+    },
+    "AtelierCalderaKeeperBoots": {
+      "DisplayName": "Hearthbearer Ash Shoes",
+      "Tooltip": "+7% movement speed\nSummon · Hearthbearer"
+    },
+    "AtelierRimehartGuardHelm": {
+      "DisplayName": "Glacier Crier Forked Helm",
+      "Tooltip": "+8% melee attack speed\nMelee · Glacier Crier",
+      "SetName": "Glacier Crier",
+      "SetBonus": "Unbroken Trail: Travel 14 tiles horizontally without doubling back\nKnockback immunity\n+14% melee damage while moving sideways at 3+ px/tick\nLasts 3s, then rest for 4s"
+    },
+    "AtelierRimehartGuardCoat": {
+      "DisplayName": "Glacier Crier Frozen Plate",
+      "Tooltip": "+13% melee damage\nMelee · Glacier Crier"
+    },
+    "AtelierRimehartGuardBoots": {
+      "DisplayName": "Glacier Crier Tundra Boots",
+      "Tooltip": "+8% movement speed\nMelee · Glacier Crier"
+    },
+    "AtelierRimehartLookoutHelm": {
+      "DisplayName": "Snow Courier Snow Cap",
+      "Tooltip": "+6% ranged critical chance\nRanged · Snow Courier",
+      "SetName": "Snow Courier",
+      "SetBonus": "Unbroken Trail: Travel 14 tiles horizontally without doubling back\n+6% class critical chance\n+15% ranged damage against foes in front of you\nLasts 3s, then rest for 4s"
+    },
+    "AtelierRimehartLookoutCoat": {
+      "DisplayName": "Snow Courier Winter Jacket",
+      "Tooltip": "+14% ranged damage\nRanged · Snow Courier"
+    },
+    "AtelierRimehartLookoutBoots": {
+      "DisplayName": "Snow Courier Dispatch Shoes",
+      "Tooltip": "+8% movement speed\nRanged · Snow Courier"
+    },
+    "AtelierRimehartMageHelm": {
+      "DisplayName": "Frost Scribe Crystal Crown",
+      "Tooltip": "+40 maximum mana\nMagic · Frost Scribe",
+      "SetName": "Frost Scribe",
+      "SetBonus": "Unbroken Trail: Travel 14 tiles horizontally without doubling back\n+6 defense\n+16% magic damage while moving sideways at 3+ px/tick\nLasts 3s, then rest for 4s"
+    },
+    "AtelierRimehartMageCoat": {
+      "DisplayName": "Frost Scribe Frost Robe",
+      "Tooltip": "+16% magic damage\nMagic · Frost Scribe"
+    },
+    "AtelierRimehartMageBoots": {
+      "DisplayName": "Frost Scribe Candle Shoes",
+      "Tooltip": "+8% movement speed\nMagic · Frost Scribe"
+    },
+    "AtelierRimehartKeeperHelm": {
+      "DisplayName": "Hibernal Fawn Hood",
+      "Tooltip": "+2 minion slots\nSummon · Hibernal",
+      "SetName": "Hibernal",
+      "SetBonus": "Unbroken Trail: Travel 14 tiles horizontally without doubling back\nSense foes and hazards\n+20% summon damage against foes behind you\nLasts 3s, then rest for 4s"
+    },
+    "AtelierRimehartKeeperCoat": {
+      "DisplayName": "Hibernal Snow Fleece",
+      "Tooltip": "+16% summon damage\nSummon · Hibernal"
+    },
+    "AtelierRimehartKeeperBoots": {
+      "DisplayName": "Hibernal Soft Hooves",
+      "Tooltip": "+8% movement speed\nSummon · Hibernal"
+    },
+    "AtelierNautarchGuardHelm": {
+      "DisplayName": "Balance Wheel Ratchet Helm",
+      "Tooltip": "+10% melee attack speed\nMelee · Balance Wheel",
+      "SetName": "Balance Wheel",
+      "SetBonus": "Escapement: Hit in 2 different compass sectors within 4s; same foe counts\n+8% class attack speed\n+17% melee damage at 8–18 tiles\nLasts 4s, then rest for 4s"
+    },
+    "AtelierNautarchGuardCoat": {
+      "DisplayName": "Balance Wheel Cog Mail",
+      "Tooltip": "+16% melee damage\nMelee · Balance Wheel"
+    },
+    "AtelierNautarchGuardBoots": {
+      "DisplayName": "Balance Wheel Spring Boots",
+      "Tooltip": "+8% movement speed\nMelee · Balance Wheel"
+    },
+    "AtelierNautarchLookoutHelm": {
+      "DisplayName": "Brazen Pilot Lens Cap",
+      "Tooltip": "+7% ranged critical chance\nRanged · Brazen Pilot",
+      "SetName": "Brazen Pilot",
+      "SetBonus": "Escapement: Hit in 2 different compass sectors within 4s; same foe counts\n+9 class armor penetration\n+17% ranged damage against foes above you\nLasts 4s, then rest for 4s"
+    },
+    "AtelierNautarchLookoutCoat": {
+      "DisplayName": "Brazen Pilot Chart Jacket",
+      "Tooltip": "+17% ranged damage\nRanged · Brazen Pilot"
+    },
+    "AtelierNautarchLookoutBoots": {
+      "DisplayName": "Brazen Pilot Lead Boots",
+      "Tooltip": "+8% movement speed\nRanged · Brazen Pilot"
+    },
+    "AtelierNautarchMageHelm": {
+      "DisplayName": "Orbit Smith Orrery",
+      "Tooltip": "+50 maximum mana\nMagic · Orbit Smith",
+      "SetName": "Orbit Smith",
+      "SetBonus": "Escapement: Hit in 2 different compass sectors within 4s; same foe counts\nRestore up to 20 mana once\n+17% magic damage within 4 tiles of target height\nLasts 4s, then rest for 4s"
+    },
+    "AtelierNautarchMageCoat": {
+      "DisplayName": "Orbit Smith Spring Robe",
+      "Tooltip": "+19% magic damage\nMagic · Orbit Smith"
+    },
+    "AtelierNautarchMageBoots": {
+      "DisplayName": "Orbit Smith Star Shoes",
+      "Tooltip": "+8% movement speed\nMagic · Orbit Smith"
+    },
+    "AtelierNautarchKeeperHelm": {
+      "DisplayName": "Dockmaster Buoy Cap",
+      "Tooltip": "+3 minion slots\nSummon · Dockmaster",
+      "SetName": "Dockmaster",
+      "SetBonus": "Escapement: Hit in 2 different compass sectors within 4s; same foe counts\nKnockback immunity\n+17% summon damage against your designated minion target\nLasts 4s, then rest for 4s"
+    },
+    "AtelierNautarchKeeperCoat": {
+      "DisplayName": "Dockmaster Winch Jacket",
+      "Tooltip": "+19% summon damage\nSummon · Dockmaster"
+    },
+    "AtelierNautarchKeeperBoots": {
+      "DisplayName": "Dockmaster Dock Boots",
+      "Tooltip": "+8% movement speed\nSummon · Dockmaster"
+    },
+    "AtelierRootOracleGuardHelm": {
+      "DisplayName": "Heartwood Buttress Helm",
+      "Tooltip": "+10% melee attack speed\nMelee · Heartwood",
+      "SetName": "Heartwood",
+      "SetBonus": "Running Roots: Within 3s of a hit, move 7 tiles left or right\n+4 life regeneration\n+16% melee damage within 10 tiles\nLasts 4s, then rest for 4s"
+    },
+    "AtelierRootOracleGuardCoat": {
+      "DisplayName": "Heartwood Bark Armor",
+      "Tooltip": "+16% melee damage\nMelee · Heartwood"
+    },
+    "AtelierRootOracleGuardBoots": {
+      "DisplayName": "Heartwood Hard Greaves",
+      "Tooltip": "+10% movement speed\nMelee · Heartwood"
+    },
+    "AtelierRootOracleLookoutHelm": {
+      "DisplayName": "Winged Seed Leaf Cap",
+      "Tooltip": "+7% ranged critical chance\nRanged · Winged Seed",
+      "SetName": "Winged Seed",
+      "SetBonus": "Running Roots: Within 3s of a hit, move 7 tiles left or right\n+15% movement speed\n+21% ranged damage against foes behind you\nLasts 4s, then rest for 4s"
+    },
+    "AtelierRootOracleLookoutCoat": {
+      "DisplayName": "Winged Seed Vein Jacket",
+      "Tooltip": "+17% ranged damage\nRanged · Winged Seed"
+    },
+    "AtelierRootOracleLookoutBoots": {
+      "DisplayName": "Winged Seed Seed Shoes",
+      "Tooltip": "+10% movement speed\nRanged · Winged Seed"
+    },
+    "AtelierRootOracleMageHelm": {
+      "DisplayName": "Root Reader Aerial Roots",
+      "Tooltip": "+50 maximum mana\nMagic · Root Reader",
+      "SetName": "Root Reader",
+      "SetBonus": "Running Roots: Within 3s of a hit, move 7 tiles left or right\nRestore up to 22 mana once\n+16% magic damage at 16 tiles or more\nLasts 4s, then rest for 4s"
+    },
+    "AtelierRootOracleMageCoat": {
+      "DisplayName": "Root Reader Heartwood Robe",
+      "Tooltip": "+19% magic damage\nMagic · Root Reader"
+    },
+    "AtelierRootOracleMageBoots": {
+      "DisplayName": "Root Reader Root Shoes",
+      "Tooltip": "+10% movement speed\nMagic · Root Reader"
+    },
+    "AtelierRootOracleKeeperHelm": {
+      "DisplayName": "Epiphyte Orchid Crown",
+      "Tooltip": "+3 minion slots\nSummon · Epiphyte",
+      "SetName": "Epiphyte",
+      "SetBonus": "Running Roots: Within 3s of a hit, move 7 tiles left or right\n+7 defense\n+20% summon damage within 5 tiles of target X\nLasts 4s, then rest for 4s"
+    },
+    "AtelierRootOracleKeeperCoat": {
+      "DisplayName": "Epiphyte Vine Coat",
+      "Tooltip": "+19% summon damage\nSummon · Epiphyte"
+    },
+    "AtelierRootOracleKeeperBoots": {
+      "DisplayName": "Epiphyte Petal Clogs",
+      "Tooltip": "+10% movement speed\nSummon · Epiphyte"
+    },
+    "AtelierSunScarabGuardHelm": {
+      "DisplayName": "Sun Gate Sun Horn",
+      "Tooltip": "+11% melee attack speed\nMelee · Sun Gate",
+      "SetName": "Sun Gate",
+      "SetBonus": "High Noon: Hit within 1.5s after turning from ascent to descent\n+8 defense\n+22% melee damage while descending\nLasts 4s, then rest for 4s"
+    },
+    "AtelierSunScarabGuardCoat": {
+      "DisplayName": "Sun Gate Eclipse Plate",
+      "Tooltip": "+19% melee damage\nMelee · Sun Gate"
+    },
+    "AtelierSunScarabGuardBoots": {
+      "DisplayName": "Sun Gate Umber Boots",
+      "Tooltip": "+10% movement speed\nMelee · Sun Gate"
+    },
+    "AtelierSunScarabLookoutHelm": {
+      "DisplayName": "Shadow Chaser Umbra Cap",
+      "Tooltip": "+8% ranged critical chance\nRanged · Shadow Chaser",
+      "SetName": "Shadow Chaser",
+      "SetBonus": "High Noon: Hit within 1.5s after turning from ascent to descent\n+7% class critical chance\n+18% ranged damage against foes below you\nLasts 4s, then rest for 4s"
+    },
+    "AtelierSunScarabLookoutCoat": {
+      "DisplayName": "Shadow Chaser Elytron Jacket",
+      "Tooltip": "+20% ranged damage\nRanged · Shadow Chaser"
+    },
+    "AtelierSunScarabLookoutBoots": {
+      "DisplayName": "Shadow Chaser Glass Shoes",
+      "Tooltip": "+10% movement speed\nRanged · Shadow Chaser"
+    },
+    "AtelierSunScarabMageHelm": {
+      "DisplayName": "Prominence Corona",
+      "Tooltip": "+60 maximum mana\nMagic · Prominence",
+      "SetName": "Prominence",
+      "SetBonus": "High Noon: Hit within 1.5s after turning from ascent to descent\n18% lower mana cost\n+18% magic damage against foes above you\nLasts 4s, then rest for 4s"
+    },
+    "AtelierSunScarabMageCoat": {
+      "DisplayName": "Prominence Black Noon Robe",
+      "Tooltip": "+22% magic damage\nMagic · Prominence"
+    },
+    "AtelierSunScarabMageBoots": {
+      "DisplayName": "Prominence Sunbird Shoes",
+      "Tooltip": "+10% movement speed\nMagic · Prominence"
+    },
+    "AtelierSunScarabKeeperHelm": {
+      "DisplayName": "Sunbearer Beetle Crown",
+      "Tooltip": "+3 minion slots\nSummon · Sunbearer",
+      "SetName": "Sunbearer",
+      "SetBonus": "High Noon: Hit within 1.5s after turning from ascent to descent\nFall damage immunity\n+16% summon damage while rising or falling\nLasts 4s, then rest for 4s"
+    },
+    "AtelierSunScarabKeeperCoat": {
+      "DisplayName": "Sunbearer Sunspot Coat",
+      "Tooltip": "+23% summon damage\nSummon · Sunbearer"
+    },
+    "AtelierSunScarabKeeperBoots": {
+      "DisplayName": "Sunbearer Dawn Boots",
+      "Tooltip": "+10% movement speed\nSummon · Sunbearer"
+    },
+    "AtelierSkywhaleGuardHelm": {
+      "DisplayName": "Citadel Tower Helm",
+      "Tooltip": "+12% melee attack speed\nMelee · Citadel",
+      "SetName": "Citadel",
+      "SetBonus": "Sound and Rise: Descend 8 tiles and rise 4 within the next 3s\nKnockback immunity\n+22% melee damage while ascending\nLasts 4s, then rest for 4s"
+    },
+    "AtelierSkywhaleGuardCoat": {
+      "DisplayName": "Citadel Rampart Plate",
+      "Tooltip": "+21% melee damage\nMelee · Citadel"
+    },
+    "AtelierSkywhaleGuardBoots": {
+      "DisplayName": "Citadel Chain Boots",
+      "Tooltip": "+11% movement speed\nMelee · Citadel"
+    },
+    "AtelierSkywhaleLookoutHelm": {
+      "DisplayName": "Sky Post Mail Cap",
+      "Tooltip": "+9% ranged critical chance\nRanged · Sky Post",
+      "SetName": "Sky Post",
+      "SetBonus": "Sound and Rise: Descend 8 tiles and rise 4 within the next 3s\nRestore up to 30 ticks of wing time once\n+17% ranged damage at 16 tiles or more\nLasts 4s, then rest for 4s"
+    },
+    "AtelierSkywhaleLookoutCoat": {
+      "DisplayName": "Sky Post Envelope Jacket",
+      "Tooltip": "+22% ranged damage\nRanged · Sky Post"
+    },
+    "AtelierSkywhaleLookoutBoots": {
+      "DisplayName": "Sky Post Parcel Boots",
+      "Tooltip": "+11% movement speed\nRanged · Sky Post"
+    },
+    "AtelierSkywhaleMageHelm": {
+      "DisplayName": "Cloudtenant Window Crest",
+      "Tooltip": "+60 maximum mana\nMagic · Cloudtenant",
+      "SetName": "Cloudtenant",
+      "SetBonus": "Sound and Rise: Descend 8 tiles and rise 4 within the next 3s\nRestore up to 26 mana once\n+17% magic damage while rising or falling\nLasts 4s, then rest for 4s"
+    },
+    "AtelierSkywhaleMageCoat": {
+      "DisplayName": "Cloudtenant Whalesong Robe",
+      "Tooltip": "+24% magic damage\nMagic · Cloudtenant"
+    },
+    "AtelierSkywhaleMageBoots": {
+      "DisplayName": "Cloudtenant Mist Shoes",
+      "Tooltip": "+11% movement speed\nMagic · Cloudtenant"
+    },
+    "AtelierSkywhaleKeeperHelm": {
+      "DisplayName": "Dream Carrier Fluke Crown",
+      "Tooltip": "+4 minion slots\nSummon · Dream Carrier",
+      "SetName": "Dream Carrier",
+      "SetBonus": "Sound and Rise: Descend 8 tiles and rise 4 within the next 3s\nRestore up to 36 ticks of wing time once\n+19% summon damage against your designated minion target\nLasts 4s, then rest for 4s"
+    },
+    "AtelierSkywhaleKeeperCoat": {
+      "DisplayName": "Dream Carrier Cradle Coat",
+      "Tooltip": "+25% summon damage\nSummon · Dream Carrier"
+    },
+    "AtelierSkywhaleKeeperBoots": {
+      "DisplayName": "Dream Carrier Cloud Clogs",
+      "Tooltip": "+11% movement speed\nSummon · Dream Carrier"
+    },
+    "AtelierWellIrisGuardHelm": {
+      "DisplayName": "Well Warden Curb Helm",
+      "Tooltip": "+13% melee attack speed\nMelee · Well Warden",
+      "SetName": "Well Warden",
+      "SetBonus": "Refocus: Hit both within and beyond 12 tiles in 5s\n+12 class armor penetration\n+19% melee damage within 10 tiles\nLasts 4s, then rest for 4s"
+    },
+    "AtelierWellIrisGuardCoat": {
+      "DisplayName": "Well Warden Pupil Plate",
+      "Tooltip": "+23% melee damage\nMelee · Well Warden"
+    },
+    "AtelierWellIrisGuardBoots": {
+      "DisplayName": "Well Warden Stone Boots",
+      "Tooltip": "+11% movement speed\nMelee · Well Warden"
+    },
+    "AtelierWellIrisLookoutHelm": {
+      "DisplayName": "Double Iris Lunar Lens",
+      "Tooltip": "+10% ranged critical chance\nRanged · Double Iris",
+      "SetName": "Double Iris",
+      "SetBonus": "Refocus: Hit both within and beyond 12 tiles in 5s\n+8% class critical chance\n+19% ranged damage at 16 tiles or more\nLasts 4s, then rest for 4s"
+    },
+    "AtelierWellIrisLookoutCoat": {
+      "DisplayName": "Double Iris Gaze Jacket",
+      "Tooltip": "+24% ranged damage\nRanged · Double Iris"
+    },
+    "AtelierWellIrisLookoutBoots": {
+      "DisplayName": "Double Iris Shadow Shoes",
+      "Tooltip": "+11% movement speed\nRanged · Double Iris"
+    },
+    "AtelierWellIrisMageHelm": {
+      "DisplayName": "Kaleidoscope Prism Crown",
+      "Tooltip": "+80 maximum mana\nMagic · Kaleidoscope",
+      "SetName": "Kaleidoscope",
+      "SetBonus": "Refocus: Hit both within and beyond 12 tiles in 5s\n20% lower mana cost\n+21% magic damage at 8–18 tiles\nLasts 4s, then rest for 4s"
+    },
+    "AtelierWellIrisMageCoat": {
+      "DisplayName": "Kaleidoscope Focus Robe",
+      "Tooltip": "+27% magic damage\nMagic · Kaleidoscope"
+    },
+    "AtelierWellIrisMageBoots": {
+      "DisplayName": "Kaleidoscope Moon Shoes",
+      "Tooltip": "+11% movement speed\nMagic · Kaleidoscope"
+    },
+    "AtelierWellIrisKeeperHelm": {
+      "DisplayName": "Mirror Moth Eyespot Crown",
+      "Tooltip": "+4 minion slots\nSummon · Mirror Moth",
+      "SetName": "Mirror Moth",
+      "SetBonus": "Refocus: Hit both within and beyond 12 tiles in 5s\nSense foes and hazards\n+21% summon damage against foes above you\nLasts 4s, then rest for 4s"
+    },
+    "AtelierWellIrisKeeperCoat": {
+      "DisplayName": "Mirror Moth Mirror Coat",
+      "Tooltip": "+30% summon damage\nSummon · Mirror Moth"
+    },
+    "AtelierWellIrisKeeperBoots": {
+      "DisplayName": "Mirror Moth Scale Boots",
+      "Tooltip": "+11% movement speed\nSummon · Mirror Moth"
+    },
+    "AtelierLanternSaintGuardHelm": {
+      "DisplayName": "Votive Taper Helm",
+      "Tooltip": "+13% melee attack speed\nMelee · Votive",
+      "SetName": "Votive",
+      "SetBonus": "Passing Flame: Hit on both your left and your right within 5s\n+5 life regeneration\n+19% melee damage against foes in front of you\nLasts 4s, then rest for 4s"
+    },
+    "AtelierLanternSaintGuardCoat": {
+      "DisplayName": "Votive Chancel Mail",
+      "Tooltip": "+24% melee damage\nMelee · Votive"
+    },
+    "AtelierLanternSaintGuardBoots": {
+      "DisplayName": "Votive Lamp Boots",
+      "Tooltip": "+11% movement speed\nMelee · Votive"
+    },
+    "AtelierLanternSaintLookoutHelm": {
+      "DisplayName": "Pilgrim Wax Cap",
+      "Tooltip": "+11% ranged critical chance\nRanged · Pilgrim",
+      "SetName": "Pilgrim",
+      "SetBonus": "Passing Flame: Hit on both your left and your right within 5s\n+14 class armor penetration\n+24% ranged damage against foes behind you\nLasts 4s, then rest for 4s"
+    },
+    "AtelierLanternSaintLookoutCoat": {
+      "DisplayName": "Pilgrim Wayfarer Coat",
+      "Tooltip": "+25% ranged damage\nRanged · Pilgrim"
+    },
+    "AtelierLanternSaintLookoutBoots": {
+      "DisplayName": "Pilgrim Dusk Shoes",
+      "Tooltip": "+11% movement speed\nRanged · Pilgrim"
+    },
+    "AtelierLanternSaintMageHelm": {
+      "DisplayName": "Cold Vespers Prayer Crown",
+      "Tooltip": "+80 maximum mana\nMagic · Cold Vespers",
+      "SetName": "Cold Vespers",
+      "SetBonus": "Passing Flame: Hit on both your left and your right within 5s\nRestore up to 30 mana once\n+24% magic damage at half mana or less\nLasts 4s, then rest for 4s"
+    },
+    "AtelierLanternSaintMageCoat": {
+      "DisplayName": "Cold Vespers Vesper Robe",
+      "Tooltip": "+28% magic damage\nMagic · Cold Vespers"
+    },
+    "AtelierLanternSaintMageBoots": {
+      "DisplayName": "Cold Vespers Incense Shoes",
+      "Tooltip": "+11% movement speed\nMagic · Cold Vespers"
+    },
+    "AtelierLanternSaintKeeperHelm": {
+      "DisplayName": "Soul Tender Votive Hood",
+      "Tooltip": "+5 minion slots\nSummon · Soul Tender",
+      "SetName": "Soul Tender",
+      "SetBonus": "Passing Flame: Hit on both your left and your right within 5s\n+9 defense\n+22% summon damage against foes at half life or less\nLasts 4s, then rest for 4s"
+    },
+    "AtelierLanternSaintKeeperCoat": {
+      "DisplayName": "Soul Tender Vigil Coat",
+      "Tooltip": "+31% summon damage\nSummon · Soul Tender"
+    },
+    "AtelierLanternSaintKeeperBoots": {
+      "DisplayName": "Soul Tender Prayer Boots",
+      "Tooltip": "+11% movement speed\nSummon · Soul Tender"
+    },
+    "AtelierChronorayGuardHelm": {
+      "DisplayName": "Late Arrival Glass Helm",
+      "Tooltip": "+13% melee attack speed\nMelee · Late Arrival",
+      "SetName": "Late Arrival",
+      "SetBonus": "Second Self: Be at least 8 tiles from your starting point 2s after a hit\n+10% class attack speed\n+19% melee damage while moving sideways at 3+ px/tick\nLasts 4s, then rest for 4s"
+    },
+    "AtelierChronorayGuardCoat": {
+      "DisplayName": "Late Arrival Reverse Plate",
+      "Tooltip": "+24% melee damage\nMelee · Late Arrival"
+    },
+    "AtelierChronorayGuardBoots": {
+      "DisplayName": "Late Arrival Pendulum Boots",
+      "Tooltip": "+13% movement speed\nMelee · Late Arrival"
+    },
+    "AtelierChronorayLookoutHelm": {
+      "DisplayName": "Sandglass Dial Cap",
+      "Tooltip": "+11% ranged critical chance\nRanged · Sandglass",
+      "SetName": "Sandglass",
+      "SetBonus": "Second Self: Be at least 8 tiles from your starting point 2s after a hit\n+9% class critical chance\n+23% ranged damage below 0.5 px/tick horizontally\nLasts 4s, then rest for 4s"
+    },
+    "AtelierChronorayLookoutCoat": {
+      "DisplayName": "Sandglass Sand Coat",
+      "Tooltip": "+25% ranged damage\nRanged · Sandglass"
+    },
+    "AtelierChronorayLookoutBoots": {
+      "DisplayName": "Sandglass Retrace Shoes",
+      "Tooltip": "+13% movement speed\nRanged · Sandglass"
+    },
+    "AtelierChronorayMageHelm": {
+      "DisplayName": "Rewind Twin Vials",
+      "Tooltip": "+80 maximum mana\nMagic · Rewind",
+      "SetName": "Rewind",
+      "SetBonus": "Second Self: Be at least 8 tiles from your starting point 2s after a hit\nRestore up to 36 ticks of wing time once\n+23% magic damage within 5 tiles of target X\nLasts 4s, then rest for 4s"
+    },
+    "AtelierChronorayMageCoat": {
+      "DisplayName": "Rewind Second Robe",
+      "Tooltip": "+28% magic damage\nMagic · Rewind"
+    },
+    "AtelierChronorayMageBoots": {
+      "DisplayName": "Rewind Notched Shoes",
+      "Tooltip": "+13% movement speed\nMagic · Rewind"
+    },
+    "AtelierChronorayKeeperHelm": {
+      "DisplayName": "Yesterday Ray Crown",
+      "Tooltip": "+5 minion slots\nSummon · Yesterday",
+      "SetName": "Yesterday",
+      "SetBonus": "Second Self: Be at least 8 tiles from your starting point 2s after a hit\n+5 life regeneration\n+20% summon damage at 16 tiles or more\nLasts 4s, then rest for 4s"
+    },
+    "AtelierChronorayKeeperCoat": {
+      "DisplayName": "Yesterday Scroll Coat",
+      "Tooltip": "+31% summon damage\nSummon · Yesterday"
+    },
+    "AtelierChronorayKeeperBoots": {
+      "DisplayName": "Yesterday Trace Boots",
+      "Tooltip": "+13% movement speed\nSummon · Yesterday"
+    },
+    "AtelierFugueGuardHelm": {
+      "DisplayName": "Belfry Chime Helm",
+      "Tooltip": "+14% melee attack speed\nMelee · Belfry",
+      "SetName": "Belfry",
+      "SetBonus": "Answering Voice: Hit, then land another hit 0.75–1.25s later\nKnockback immunity\n+20% melee damage within 10 tiles\nLasts 4s, then rest for 4s"
+    },
+    "AtelierFugueGuardCoat": {
+      "DisplayName": "Belfry Reed Mail",
+      "Tooltip": "+25% melee damage\nMelee · Belfry"
+    },
+    "AtelierFugueGuardBoots": {
+      "DisplayName": "Belfry Downbeat Boots",
+      "Tooltip": "+12% movement speed\nMelee · Belfry"
+    },
+    "AtelierFugueLookoutHelm": {
+      "DisplayName": "First Chair Stand Cap",
+      "Tooltip": "+11% ranged critical chance\nRanged · First Chair",
+      "SetName": "First Chair",
+      "SetBonus": "Answering Voice: Hit, then land another hit 0.75–1.25s later\n+10% class attack speed\n+22% ranged damage within 4 tiles of target height\nLasts 4s, then rest for 4s"
+    },
+    "AtelierFugueLookoutCoat": {
+      "DisplayName": "First Chair Concert Jacket",
+      "Tooltip": "+26% ranged damage\nRanged · First Chair"
+    },
+    "AtelierFugueLookoutBoots": {
+      "DisplayName": "First Chair Pulse Shoes",
+      "Tooltip": "+12% movement speed\nRanged · First Chair"
+    },
+    "AtelierFugueMageHelm": {
+      "DisplayName": "Rest Weaver Stop Crown",
+      "Tooltip": "+90 maximum mana\nMagic · Rest Weaver",
+      "SetName": "Rest Weaver",
+      "SetBonus": "Answering Voice: Hit, then land another hit 0.75–1.25s later\nRestore up to 32 mana once\n+24% magic damage below 0.5 px/tick horizontally\nLasts 4s, then rest for 4s"
+    },
+    "AtelierFugueMageCoat": {
+      "DisplayName": "Rest Weaver Bellows Robe",
+      "Tooltip": "+29% magic damage\nMagic · Rest Weaver"
+    },
+    "AtelierFugueMageBoots": {
+      "DisplayName": "Rest Weaver Scale Shoes",
+      "Tooltip": "+12% movement speed\nMagic · Rest Weaver"
+    },
+    "AtelierFugueKeeperHelm": {
+      "DisplayName": "Octet Pipe Crown",
+      "Tooltip": "+5 minion slots\nSummon · Octet",
+      "SetName": "Octet",
+      "SetBonus": "Answering Voice: Hit, then land another hit 0.75–1.25s later\n+13 class armor penetration\n+22% summon damage against your designated minion target\nLasts 4s, then rest for 4s"
+    },
+    "AtelierFugueKeeperCoat": {
+      "DisplayName": "Octet Conductor Coat",
+      "Tooltip": "+32% summon damage\nSummon · Octet"
+    },
+    "AtelierFugueKeeperBoots": {
+      "DisplayName": "Octet Chord Boots",
+      "Tooltip": "+12% movement speed\nSummon · Octet"
+    },
+    "AtelierRubyCourtGuardHelm": {
+      "DisplayName": "Vermilion Guard Rose Helm",
+      "Tooltip": "+14% melee attack speed\nMelee · Vermilion Guard",
+      "SetName": "Vermilion Guard",
+      "SetBonus": "Coral Waltz: Hit in 3 compass sectors within 6s; same foe counts\n+6 life regeneration\n+22% melee damage at 8–18 tiles\nLasts 5s, then rest for 4s"
+    },
+    "AtelierRubyCourtGuardCoat": {
+      "DisplayName": "Vermilion Guard Court Mail",
+      "Tooltip": "+26% melee damage\nMelee · Vermilion Guard"
+    },
+    "AtelierRubyCourtGuardBoots": {
+      "DisplayName": "Vermilion Guard Parade Boots",
+      "Tooltip": "+12% movement speed\nMelee · Vermilion Guard"
+    },
+    "AtelierRubyCourtLookoutHelm": {
+      "DisplayName": "Masque Ball Mask",
+      "Tooltip": "+12% ranged critical chance\nRanged · Masque",
+      "SetName": "Masque",
+      "SetBonus": "Coral Waltz: Hit in 3 compass sectors within 6s; same foe counts\n+9% class critical chance\n+19% ranged damage while moving sideways at 3+ px/tick\nLasts 5s, then rest for 4s"
+    },
+    "AtelierRubyCourtLookoutCoat": {
+      "DisplayName": "Masque Satin Jacket",
+      "Tooltip": "+27% ranged damage\nRanged · Masque"
+    },
+    "AtelierRubyCourtLookoutBoots": {
+      "DisplayName": "Masque Velvet Shoes",
+      "Tooltip": "+12% movement speed\nRanged · Masque"
+    },
+    "AtelierRubyCourtMageHelm": {
+      "DisplayName": "Coral Dancer Reef Crown",
+      "Tooltip": "+90 maximum mana\nMagic · Coral Dancer",
+      "SetName": "Coral Dancer",
+      "SetBonus": "Coral Waltz: Hit in 3 compass sectors within 6s; same foe counts\n21% lower mana cost\n+25% magic damage at half mana or less\nLasts 5s, then rest for 4s"
+    },
+    "AtelierRubyCourtMageCoat": {
+      "DisplayName": "Coral Dancer Spiral Gown",
+      "Tooltip": "+30% magic damage\nMagic · Coral Dancer"
+    },
+    "AtelierRubyCourtMageBoots": {
+      "DisplayName": "Coral Dancer Dance Shoes",
+      "Tooltip": "+12% movement speed\nMagic · Coral Dancer"
+    },
+    "AtelierRubyCourtKeeperHelm": {
+      "DisplayName": "Last Guest Fan Crest",
+      "Tooltip": "+5 minion slots\nSummon · Last Guest",
+      "SetName": "Last Guest",
+      "SetBonus": "Coral Waltz: Hit in 3 compass sectors within 6s; same foe counts\n+16% movement speed\n+22% summon damage against foes above half life\nLasts 5s, then rest for 4s"
+    },
+    "AtelierRubyCourtKeeperCoat": {
+      "DisplayName": "Last Guest Evening Coat",
+      "Tooltip": "+33% summon damage\nSummon · Last Guest"
+    },
+    "AtelierRubyCourtKeeperBoots": {
+      "DisplayName": "Last Guest Pearl Clogs",
+      "Tooltip": "+12% movement speed\nSummon · Last Guest"
+    },
+    "AtelierNoctilucaGuardHelm": {
+      "DisplayName": "Night Bloom Calyx Helm",
+      "Tooltip": "+15% melee attack speed\nMelee · Night Bloom",
+      "SetName": "Night Bloom",
+      "SetBonus": "Rainfall Inverted: Strike from below, then rise 10 tiles within 4s\nRestore up to 42 ticks of wing time once\n+25% melee damage while ascending\nLasts 5s, then rest for 4s"
+    },
+    "AtelierNoctilucaGuardCoat": {
+      "DisplayName": "Night Bloom Crystal Mail",
+      "Tooltip": "+27% melee damage\nMelee · Night Bloom"
+    },
+    "AtelierNoctilucaGuardBoots": {
+      "DisplayName": "Night Bloom Seed Boots",
+      "Tooltip": "+13% movement speed\nMelee · Night Bloom"
+    },
+    "AtelierNoctilucaLookoutHelm": {
+      "DisplayName": "Star Picker Dew Cap",
+      "Tooltip": "+12% ranged critical chance\nRanged · Star Picker",
+      "SetName": "Star Picker",
+      "SetBonus": "Rainfall Inverted: Strike from below, then rise 10 tiles within 4s\nNight vision and creature sense\n+20% ranged damage while rising or falling\nLasts 5s, then rest for 4s"
+    },
+    "AtelierNoctilucaLookoutCoat": {
+      "DisplayName": "Star Picker Pollen Jacket",
+      "Tooltip": "+28% ranged damage\nRanged · Star Picker"
+    },
+    "AtelierNoctilucaLookoutBoots": {
+      "DisplayName": "Star Picker Stamen Shoes",
+      "Tooltip": "+13% movement speed\nRanged · Star Picker"
+    },
+    "AtelierNoctilucaMageHelm": {
+      "DisplayName": "Uprain Stamen Crown",
+      "Tooltip": "+100 maximum mana\nMagic · Uprain",
+      "SetName": "Uprain",
+      "SetBonus": "Rainfall Inverted: Strike from below, then rise 10 tiles within 4s\nRestore up to 34 mana once\n+23% magic damage against foes below you\nLasts 5s, then rest for 4s"
+    },
+    "AtelierNoctilucaMageCoat": {
+      "DisplayName": "Uprain Blossom Robe",
+      "Tooltip": "+31% magic damage\nMagic · Uprain"
+    },
+    "AtelierNoctilucaMageBoots": {
+      "DisplayName": "Uprain Bud Shoes",
+      "Tooltip": "+13% movement speed\nMagic · Uprain"
+    },
+    "AtelierNoctilucaKeeperHelm": {
+      "DisplayName": "Firefly Pupa Crest",
+      "Tooltip": "+5 minion slots\nSummon · Firefly",
+      "SetName": "Firefly",
+      "SetBonus": "Rainfall Inverted: Strike from below, then rise 10 tiles within 4s\n+6 life regeneration\n+25% summon damage within 5 tiles of target X\nLasts 5s, then rest for 4s"
+    },
+    "AtelierNoctilucaKeeperCoat": {
+      "DisplayName": "Firefly Lantern Coat",
+      "Tooltip": "+34% summon damage\nSummon · Firefly"
+    },
+    "AtelierNoctilucaKeeperBoots": {
+      "DisplayName": "Firefly Dew Boots",
+      "Tooltip": "+13% movement speed\nSummon · Firefly"
+    },
+    "AtelierMeridianGuardHelm": {
+      "DisplayName": "True Pole Cardinal Helm",
+      "Tooltip": "+15% melee attack speed\nMelee · True Pole",
+      "SetName": "True Pole",
+      "SetBonus": "Chart a Bearing: Go 8 tiles along either axis, then 8 on the other within 6s\n+16 class armor penetration\n+23% melee damage within 4 tiles of target height\nLasts 5s, then rest for 4s"
+    },
+    "AtelierMeridianGuardCoat": {
+      "DisplayName": "True Pole Gyro Mail",
+      "Tooltip": "+28% melee damage\nMelee · True Pole"
+    },
+    "AtelierMeridianGuardBoots": {
+      "DisplayName": "True Pole Bearing Boots",
+      "Tooltip": "+14% movement speed\nMelee · True Pole"
+    },
+    "AtelierMeridianLookoutHelm": {
+      "DisplayName": "Northwatch Compass Cap",
+      "Tooltip": "+12% ranged critical chance\nRanged · Northwatch",
+      "SetName": "Northwatch",
+      "SetBonus": "Chart a Bearing: Go 8 tiles along either axis, then 8 on the other within 6s\n+11% class attack speed\n+21% ranged damage at 16 tiles or more\nLasts 5s, then rest for 4s"
+    },
+    "AtelierMeridianLookoutCoat": {
+      "DisplayName": "Northwatch Survey Jacket",
+      "Tooltip": "+29% ranged damage\nRanged · Northwatch"
+    },
+    "AtelierMeridianLookoutBoots": {
+      "DisplayName": "Northwatch Chart Shoes",
+      "Tooltip": "+14% movement speed\nRanged · Northwatch"
+    },
+    "AtelierMeridianMageHelm": {
+      "DisplayName": "Uncharted Needle Crown",
+      "Tooltip": "+100 maximum mana\nMagic · Uncharted",
+      "SetName": "Uncharted",
+      "SetBonus": "Chart a Bearing: Go 8 tiles along either axis, then 8 on the other within 6s\n+10% class critical chance\n+25% magic damage within 5 tiles of target X\nLasts 5s, then rest for 4s"
+    },
+    "AtelierMeridianMageCoat": {
+      "DisplayName": "Uncharted Windmap Robe",
+      "Tooltip": "+32% magic damage\nMagic · Uncharted"
+    },
+    "AtelierMeridianMageBoots": {
+      "DisplayName": "Uncharted Buoy Shoes",
+      "Tooltip": "+14% movement speed\nMagic · Uncharted"
+    },
+    "AtelierMeridianKeeperHelm": {
+      "DisplayName": "Guide Tern Tern Crown",
+      "Tooltip": "+5 minion slots\nSummon · Guide Tern",
+      "SetName": "Guide Tern",
+      "SetBonus": "Chart a Bearing: Go 8 tiles along either axis, then 8 on the other within 6s\nRestore up to 42 ticks of wing time once\n+23% summon damage against your designated minion target\nLasts 5s, then rest for 4s"
+    },
+    "AtelierMeridianKeeperCoat": {
+      "DisplayName": "Guide Tern Signal Coat",
+      "Tooltip": "+35% summon damage\nSummon · Guide Tern"
+    },
+    "AtelierMeridianKeeperBoots": {
+      "DisplayName": "Guide Tern Polar Boots",
+      "Tooltip": "+14% movement speed\nSummon · Guide Tern"
+    },
+    "AtelierOssuaryGuardHelm": {
+      "DisplayName": "Pallbearer Rib Helm",
+      "Tooltip": "+15% melee attack speed\nMelee · Pallbearer",
+      "SetName": "Pallbearer",
+      "SetBonus": "Keep the Light: Defeat a foe, or hit and stay unhurt for 5s, hitting in the last second\n+11 defense\n+27% melee damage at 60% life or less\nLasts 5s, then rest for 5s"
+    },
+    "AtelierOssuaryGuardCoat": {
+      "DisplayName": "Pallbearer Spine Armor",
+      "Tooltip": "+28% melee damage\nMelee · Pallbearer"
+    },
+    "AtelierOssuaryGuardBoots": {
+      "DisplayName": "Pallbearer Joint Boots",
+      "Tooltip": "+12% movement speed\nMelee · Pallbearer"
+    },
+    "AtelierOssuaryLookoutHelm": {
+      "DisplayName": "Lightkeeper Beam Cap",
+      "Tooltip": "+12% ranged critical chance\nRanged · Lightkeeper",
+      "SetName": "Lightkeeper",
+      "SetBonus": "Keep the Light: Defeat a foe, or hit and stay unhurt for 5s, hitting in the last second\nNight vision and creature sense\n+23% ranged damage within 4 tiles of target height\nLasts 5s, then rest for 5s"
+    },
+    "AtelierOssuaryLookoutCoat": {
+      "DisplayName": "Lightkeeper Watch Jacket",
+      "Tooltip": "+29% ranged damage\nRanged · Lightkeeper"
+    },
+    "AtelierOssuaryLookoutBoots": {
+      "DisplayName": "Lightkeeper Signal Shoes",
+      "Tooltip": "+12% movement speed\nRanged · Lightkeeper"
+    },
+    "AtelierOssuaryMageHelm": {
+      "DisplayName": "Landfall Elegy Flame Crown",
+      "Tooltip": "+100 maximum mana\nMagic · Landfall Elegy",
+      "SetName": "Landfall Elegy",
+      "SetBonus": "Keep the Light: Defeat a foe, or hit and stay unhurt for 5s, hitting in the last second\nRestore up to 36 mana once\n+25% magic damage against foes at half life or less\nLasts 5s, then rest for 5s"
+    },
+    "AtelierOssuaryMageCoat": {
+      "DisplayName": "Landfall Elegy Mourning Robe",
+      "Tooltip": "+32% magic damage\nMagic · Landfall Elegy"
+    },
+    "AtelierOssuaryMageBoots": {
+      "DisplayName": "Landfall Elegy Cinder Shoes",
+      "Tooltip": "+12% movement speed\nMagic · Landfall Elegy"
+    },
+    "AtelierOssuaryKeeperHelm": {
+      "DisplayName": "Nameless Lamp Tower",
+      "Tooltip": "+5 minion slots\nSummon · Nameless",
+      "SetName": "Nameless",
+      "SetBonus": "Keep the Light: Defeat a foe, or hit and stay unhurt for 5s, hitting in the last second\nKnockback immunity\n+23% summon damage within 10 tiles\nLasts 5s, then rest for 5s"
+    },
+    "AtelierOssuaryKeeperCoat": {
+      "DisplayName": "Nameless Solace Coat",
+      "Tooltip": "+35% summon damage\nSummon · Nameless"
+    },
+    "AtelierOssuaryKeeperBoots": {
+      "DisplayName": "Nameless Guide Boots",
+      "Tooltip": "+12% movement speed\nSummon · Nameless"
+    },
+    "AtelierSyzygyGuardHelm": {
+      "DisplayName": "Twin Tide Twin Helm",
+      "Tooltip": "+16% melee attack speed\nMelee · Twin Tide",
+      "SetName": "Twin Tide",
+      "SetBonus": "Confluence: Hit both above and below you within 6s\n+12% class attack speed\n+21% melee damage while rising or falling\nLasts 5s, then rest for 4s"
+    },
+    "AtelierSyzygyGuardCoat": {
+      "DisplayName": "Twin Tide Conjunction Plate",
+      "Tooltip": "+29% melee damage\nMelee · Twin Tide"
+    },
+    "AtelierSyzygyGuardBoots": {
+      "DisplayName": "Twin Tide Current Boots",
+      "Tooltip": "+14% movement speed\nMelee · Twin Tide"
+    },
+    "AtelierSyzygyLookoutHelm": {
+      "DisplayName": "New Moon Fin Cap",
+      "Tooltip": "+13% ranged critical chance\nRanged · New Moon",
+      "SetName": "New Moon",
+      "SetBonus": "Confluence: Hit both above and below you within 6s\n+10% class critical chance\n+24% ranged damage against foes above you\nLasts 5s, then rest for 4s"
+    },
+    "AtelierSyzygyLookoutCoat": {
+      "DisplayName": "New Moon Meridian Jacket",
+      "Tooltip": "+30% ranged damage\nRanged · New Moon"
+    },
+    "AtelierSyzygyLookoutBoots": {
+      "DisplayName": "New Moon Twilight Shoes",
+      "Tooltip": "+14% movement speed\nRanged · New Moon"
+    },
+    "AtelierSyzygyMageHelm": {
+      "DisplayName": "Equinox Pisces Crown",
+      "Tooltip": "+100 maximum mana\nMagic · Equinox",
+      "SetName": "Equinox",
+      "SetBonus": "Confluence: Hit both above and below you within 6s\n22% lower mana cost\n+24% magic damage against foes below you\nLasts 5s, then rest for 4s"
+    },
+    "AtelierSyzygyMageCoat": {
+      "DisplayName": "Equinox Spring Robe",
+      "Tooltip": "+33% magic damage\nMagic · Equinox"
+    },
+    "AtelierSyzygyMageBoots": {
+      "DisplayName": "Equinox Autumn Shoes",
+      "Tooltip": "+14% movement speed\nMagic · Equinox"
+    },
+    "AtelierSyzygyKeeperHelm": {
+      "DisplayName": "Homeward River Crown",
+      "Tooltip": "+6 minion slots\nSummon · Homeward",
+      "SetName": "Homeward",
+      "SetBonus": "Confluence: Hit both above and below you within 6s\nRestore up to 48 ticks of wing time once\n+22% summon damage while moving sideways at 3+ px/tick\nLasts 5s, then rest for 4s"
+    },
+    "AtelierSyzygyKeeperCoat": {
+      "DisplayName": "Homeward Estuary Coat",
+      "Tooltip": "+36% summon damage\nSummon · Homeward"
+    },
+    "AtelierSyzygyKeeperBoots": {
+      "DisplayName": "Homeward Upstream Boots",
+      "Tooltip": "+14% movement speed\nSummon · Homeward"
+    },
+    "AtelierLastTideGuardHelm": {
+      "DisplayName": "Heart of the Sea Sea Wings",
+      "Tooltip": "+16% melee attack speed\nMelee · Heart of the Sea",
+      "SetName": "Heart of the Sea",
+      "SetBonus": "Many Rivers: Hit from 3 positions at least 8 tiles apart in 6s, or use Countertide\n+12 defense\n+24% melee damage within 10 tiles\nLasts 6s, then rest for 4s"
+    },
+    "AtelierLastTideGuardCoat": {
+      "DisplayName": "Heart of the Sea Current Armor",
+      "Tooltip": "+30% melee damage\nMelee · Heart of the Sea"
+    },
+    "AtelierLastTideGuardBoots": {
+      "DisplayName": "Heart of the Sea Depth Boots",
+      "Tooltip": "+15% movement speed\nMelee · Heart of the Sea"
+    },
+    "AtelierLastTideLookoutHelm": {
+      "DisplayName": "Ocean Letter Goose Cap",
+      "Tooltip": "+14% ranged critical chance\nRanged · Ocean Letter",
+      "SetName": "Ocean Letter",
+      "SetBonus": "Many Rivers: Hit from 3 positions at least 8 tiles apart in 6s, or use Countertide\n+18 class armor penetration\n+24% ranged damage at 16 tiles or more\nLasts 6s, then rest for 4s"
+    },
+    "AtelierLastTideLookoutCoat": {
+      "DisplayName": "Ocean Letter Letter Coat",
+      "Tooltip": "+31% ranged damage\nRanged · Ocean Letter"
+    },
+    "AtelierLastTideLookoutBoots": {
+      "DisplayName": "Ocean Letter Voyage Shoes",
+      "Tooltip": "+15% movement speed\nRanged · Ocean Letter"
+    },
+    "AtelierLastTideMageHelm": {
+      "DisplayName": "River Weaver Spring Crown",
+      "Tooltip": "+100 maximum mana\nMagic · River Weaver",
+      "SetName": "River Weaver",
+      "SetBonus": "Many Rivers: Hit from 3 positions at least 8 tiles apart in 6s, or use Countertide\nRestore up to 40 mana once\n+26% magic damage at 8–18 tiles\nLasts 6s, then rest for 4s"
+    },
+    "AtelierLastTideMageCoat": {
+      "DisplayName": "River Weaver River Robe",
+      "Tooltip": "+34% magic damage\nMagic · River Weaver"
+    },
+    "AtelierLastTideMageBoots": {
+      "DisplayName": "River Weaver Starlit Shoes",
+      "Tooltip": "+15% movement speed\nMagic · River Weaver"
+    },
+    "AtelierLastTideKeeperHelm": {
+      "DisplayName": "Where Rivers End Sail Crown",
+      "Tooltip": "+6 minion slots\nSummon · Where Rivers End",
+      "SetName": "Where Rivers End",
+      "SetBonus": "Many Rivers: Hit from 3 positions at least 8 tiles apart in 6s, or use Countertide\n+7 life regeneration\n+25% summon damage against your designated minion target\nLasts 6s, then rest for 4s"
+    },
+    "AtelierLastTideKeeperCoat": {
+      "DisplayName": "Where Rivers End Heartsea Coat",
+      "Tooltip": "+37% summon damage\nSummon · Where Rivers End"
+    },
+    "AtelierLastTideKeeperBoots": {
+      "DisplayName": "Where Rivers End Foam Boots",
+      "Tooltip": "+15% movement speed\nSummon · Where Rivers End"
+    }
+  },
+  "WardrobeConditions": {
+    "Bellback": "Defeat Bellback, the Shoal Hermit in this world",
+    "Reedlight": "Defeat Lady of the Reed Lamps in this world",
+    "GaleKite": "Defeat Breakwind Kite in this world",
+    "KilnMoth": "Defeat The Porcelain Weaver in this world",
+    "Caldera": "Defeat Caldera Wyrm in this world",
+    "Rimehart": "Defeat Rimehart in this world",
+    "Nautarch": "Defeat Nautarch, the Gilded Pilot in this world",
+    "RootOracle": "Defeat Mangrove Oracle in this world",
+    "SunScarab": "Defeat Eclipse Scarab in this world",
+    "Skywhale": "Defeat Skyvault Leviathan in this world",
+    "WellIris": "Defeat Iris of the Wells in this world",
+    "LanternSaint": "Defeat Saint of the Unlit Sea in this world",
+    "Chronoray": "Defeat Hourglass Ray in this world",
+    "Fugue": "Defeat The Drowned Fugue in this world",
+    "RubyCourt": "Defeat The Vermilion Court in this world",
+    "Noctiluca": "Defeat Noctiluca in Bloom in this world",
+    "Meridian": "Defeat The Lost Meridian in this world",
+    "Ossuary": "Defeat Ossuary Beacon in this world",
+    "Syzygy": "Defeat Syzygy, the Twin Current in this world",
+    "LastTide": "Defeat Mirane, the Returning Sea in this world"
+  }
+}

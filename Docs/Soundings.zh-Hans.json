@@ -1,0 +1,96 @@
+{
+  "Items": {
+    "ShellMarl": {
+      "DisplayName": "贝灰岩",
+      "Tooltip": "挖自汐肺窟。石块和沙块也能在工作台上混成贝灰岩\n用它做鱼篓、风轮和灯盏，就能在家修一座洄游池\n三件家具、24 块贝灰岩和 1 块息胆矿，能建出小型汐肺窟"
+    },
+    "Rustroot": {
+      "DisplayName": "锈根化石",
+      "Tooltip": "冒出水面的根须替树呼吸"
+    },
+    "KilnStone": {
+      "DisplayName": "焙潮页岩",
+      "Tooltip": "老盐炉的余温留在层理里"
+    },
+    "FluteStone": {
+      "DisplayName": "鸣孔石",
+      "Tooltip": "以前有虫住在里头。现在是风"
+    },
+    "BreathingLens": {
+      "DisplayName": "息胆矿",
+      "Tooltip": "浸在水下，站在它的气泡里能补气和游泳\n水柱不超过 8 格。气泡最密时起跳，能再跃高一点"
+    },
+    "NurseryKit": {
+      "DisplayName": "抱卵鱼篓",
+      "Tooltip": "3×4 格。白昼右键接幼鱼，入水沾湿鱼鳃，再转风轮，最后去灯盏放流\n夜里是归鱼的终点"
+    },
+    "GillwheelKit": {
+      "DisplayName": "换息风轮",
+      "Tooltip": "3×4 格。白天先沾水再右键转轮，夜里先转轮再沾水\n站进清水里，等鱼尾下的六颗水珠填满"
+    },
+    "HomingKit": {
+      "DisplayName": "洄游灯盏",
+      "Tooltip": "3×4 格。夜里右键接归鱼，先转风轮再沾水，送回鱼篓\n白天是幼鱼的终点"
+    },
+    "GillPearl": {
+      "DisplayName": "息珠",
+      "Tooltip": "洄游池的回礼。每天每个方向首趟得两颗，之后每趟一颗\n可在工作台制成息胆矿或洄游鳃"
+    },
+    "MigrantGill": {
+      "DisplayName": "洄游鳃",
+      "Tooltip": "可以在水中游泳\n浸水时移动速度提高 12%，能发现周围的宝藏"
+    },
+    "SoundingLead": {
+      "DisplayName": "听潮铅",
+      "Tooltip": "举起它，标出汐肺窟的海岸吊索。入洞后指示洄游下一步\n用攀爬绳进出；水下找吐泡的绿矿补气"
+    }
+  },
+  "Tiles": {
+    "MarlBed": {
+      "MapEntry": "贝灰岩"
+    },
+    "RootBed": {
+      "MapEntry": "锈根化石"
+    },
+    "ClinkerBed": {
+      "MapEntry": "焙潮页岩"
+    },
+    "FluteBed": {
+      "MapEntry": "鸣孔石"
+    },
+    "BreathingSeam": {
+      "MapEntry": "息胆矿"
+    },
+    "BroodBasket": {
+      "MapEntry": "抱卵鱼篓"
+    },
+    "AerationWheel": {
+      "MapEntry": "换息风轮"
+    },
+    "WakeLamp": {
+      "MapEntry": "洄游灯盏"
+    }
+  },
+  "Walls": {
+    "BrineLace": {
+      "MapEntry": "古汐岩壁"
+    }
+  },
+  "Biomes": {
+    "BreathingKarst": {
+      "DisplayName": "汐肺窟"
+    }
+  },
+  "NPCs": {
+    "BailerRay": {
+      "DisplayName": "瓢鳐"
+    },
+    "SpindleCrab": {
+      "DisplayName": "梭钳蟹"
+    }
+  },
+  "Bestiary": {
+    "BailerRay": "瓢鳐把胸鳍合成两只小瓢，从石缝里舀气。水池里多了一双脚，它便跟过来，像是在等人领路。",
+    "SpindleCrab": "退潮后，梭钳蟹会捡起半截风化的管壳，用大钳子敲给同伴听。人一走近，演奏便告结束。"
+  }
+}

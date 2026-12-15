@@ -1,0 +1,96 @@
+{
+  "Items": {
+    "ShellMarl": {
+      "DisplayName": "Shell Marl",
+      "Tooltip": "Found in the Breathing Karst, or mixed from stone and sand at a work bench\nCraft the creel, wheel and lantern to build a fish pass beside any pond\nPlace all three stations, 24 Shell Marl blocks and one Breathing Lens to raise a miniature karst"
+    },
+    "Rustroot": {
+      "DisplayName": "Rustroot Fossil",
+      "Tooltip": "Roots that once drew breath above the waterline"
+    },
+    "KilnStone": {
+      "DisplayName": "Kiln Slate",
+      "Tooltip": "Still warm from the old salt kiln"
+    },
+    "FluteStone": {
+      "DisplayName": "Pipe Fossil",
+      "Tooltip": "Once home to tubeworms, now home to the wind"
+    },
+    "BreathingLens": {
+      "DisplayName": "Breathing Lens",
+      "Tooltip": "Swim and regain breath in up to 8 tiles of water above a submerged lens\nJump as its bubbles gather to rise a little higher"
+    },
+    "NurseryKit": {
+      "DisplayName": "Nursery Creel",
+      "Tooltip": "3×4. By day, take a fry, wet its gills, turn the wheel and release it at the lantern\nAt night this is the way home"
+    },
+    "GillwheelKit": {
+      "DisplayName": "Gillwheel",
+      "Tooltip": "3×4. Turn after bathing by day, before bathing at night\nStand in water until all six bubbles under the fish fill up"
+    },
+    "HomingKit": {
+      "DisplayName": "Homing Lantern",
+      "Tooltip": "3×4. At night, turn the wheel, wet the returning fish and take it to the creel\nBy day this is where the fry settle"
+    },
+    "GillPearl": {
+      "DisplayName": "Gill Pearl",
+      "Tooltip": "Earn two on the first run in each direction per day, then one per trip\nCraft Breathing Lenses or the Migrant Gill at a work bench"
+    },
+    "MigrantGill": {
+      "DisplayName": "Migrant Gill",
+      "Tooltip": "Allows swimming\nIn water, gain 12% movement speed and reveal nearby treasure"
+    },
+    "SoundingLead": {
+      "DisplayName": "Sounding Lead",
+      "Tooltip": "Use to locate the coastal rope or check the next stop inside the karst\nClimb the ropes both ways; breathe over bubbling green deposits"
+    }
+  },
+  "Tiles": {
+    "MarlBed": {
+      "MapEntry": "Shell Marl"
+    },
+    "RootBed": {
+      "MapEntry": "Rustroot Fossil"
+    },
+    "ClinkerBed": {
+      "MapEntry": "Kiln Slate"
+    },
+    "FluteBed": {
+      "MapEntry": "Pipe Fossil"
+    },
+    "BreathingSeam": {
+      "MapEntry": "Breathing Lens"
+    },
+    "BroodBasket": {
+      "MapEntry": "Nursery Creel"
+    },
+    "AerationWheel": {
+      "MapEntry": "Gillwheel"
+    },
+    "WakeLamp": {
+      "MapEntry": "Homing Lantern"
+    }
+  },
+  "Walls": {
+    "BrineLace": {
+      "MapEntry": "Fossil Tideline"
+    }
+  },
+  "Biomes": {
+    "BreathingKarst": {
+      "DisplayName": "Breathing Karst"
+    }
+  },
+  "NPCs": {
+    "BailerRay": {
+      "DisplayName": "Bailer Ray"
+    },
+    "SpindleCrab": {
+      "DisplayName": "Spindle Crab"
+    }
+  },
+  "Bestiary": {
+    "BailerRay": "It cups its fins around bubbles escaping the rock. Wade into its pool and it will follow your heels, waiting to be shown the way.",
+    "SpindleCrab": "At low tide the crab picks up a weathered shell and taps a message to its neighbours. Approach and the concert is over."
+  }
+}
