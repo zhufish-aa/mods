@@ -37,7 +37,7 @@ internal static class VFXShaders
     internal static void Prism(GraphicsDevice g,Vector4 time){
         g.Textures[0]=Ink.Art("Ossuary/Glaze");
         g.Textures[1]=Ink.Art("Ossuary/Bias");
-        g.Textures[2]=Ink.Art("Ossuary/Carving");
+        g.Textures[2]=Ink.Art(time.Y switch {4=>"Armory/VesperLoomAtlas",3=>"Armory/ColdVotiveAtlas",2=>"Armory/ShotBrush",1=>"SandGlass/SecondLight",_=>"Ossuary/Carving"});
         g.SamplerStates[2]=SamplerState.LinearClamp;
         previous=-1;
         water.SetValue(time);

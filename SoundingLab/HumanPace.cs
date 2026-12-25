@@ -80,6 +80,7 @@ public sealed partial class Probe {
             actor.armor[3]=new Item(ItemID.HermesBoots);actor.armor[4]=new Item(ItemID.CloudinaBottle);
             actor.selectedItem=1;
             T.screenWidth=W;T.screenHeight=H;
+            if(Environment.GetEnvironmentVariable("AFTERTIDES_WEAPON") is string spec){WeaponStudio(home,spec);return;}
             string extended=Environment.GetEnvironmentVariable("AFTERTIDES_POST");
             if(extended=="whalebinder"){WhaleAtSea(home,collision);return;}
             if(!String.IsNullOrWhiteSpace(extended)){OpenSea(home,collision,extended);return;}

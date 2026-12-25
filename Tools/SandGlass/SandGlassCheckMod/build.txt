@@ -1,0 +1,4 @@
+displayName = Belated Second disposable QA
+author = Aftertides Studio
+version = 0.0.1
+modReferences = Aftertides

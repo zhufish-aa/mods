@@ -60,7 +60,7 @@ public abstract class Gift:CargoItem
             case 10:
                 if((++player.Chords&1)==0)Cast(at,velocity*1.1f,1.32f,0,-1);
                 else for(int j=-1;j<=1;j++)Cast(at,velocity.RotatedBy(.101f*j),.66f,0,j+2);break;
-            case 12:case 16:for(int j=-1;j<=1;j++)Cast(at,velocity.RotatedBy((Index==12?.122f:.24f)*j),Index==12?.81f:.69f,0,j);break;
+            case 16:for(int j=-1;j<=1;j++)Cast(at,velocity.RotatedBy(.24f*j),.69f,0,j);break;
             case 13:
                 int tone=(++player.Chords)%3;
                 if(tone==0)for(int j=-2;j<=2;j++)Cast(at+normal*j*9,velocity.RotatedBy(j*.102f),.68f,0,j);
@@ -72,11 +72,11 @@ public abstract class Gift:CargoItem
     }
 }
 
-public sealed class Spark:ModProjectile
+public sealed partial class Spark:ModProjectile
 {
     public override string Texture=>"Aftertides/Assets/FX/Seed";
     int Id=>(int)Projectile.ai[0];
-    int Mode=>(int)Projectile.ai[1];
+    int Mode=>Id==4?0:(int)Projectile.ai[1];
     float Arg=>Projectile.ai[2];
     int T;
     Vector2 initial;
@@ -92,21 +92,28 @@ public sealed class Spark:ModProjectile
     }
     public override void OnSpawn(IEntitySource src)
     {
-        if((uint)Id>=20){Projectile.active=false;return;}
+        if((uint)Id>=20||Id==12){Projectile.active=false;return;}
         initial=Projectile.velocity;Projectile.DamageType=Atlas.Rewards[Id].Class;
         if(Mode==0)switch(Id){
             case 0:Projectile.penetrate=-1;Projectile.localNPCHitCooldown=22;Projectile.tileCollide=false;break;
-            case 4:Projectile.penetrate=4;Projectile.Resize(34,34);break;
+            case 4:
+                Projectile.penetrate=-1;Projectile.localNPCHitCooldown=-1;
+                Projectile.tileCollide=false;Projectile.ownerHitCheck=true;
+                break;
             case 6:Projectile.penetrate=5;Projectile.timeLeft=140;break;
-            case 8:case 12:Projectile.penetrate=3;Projectile.tileCollide=false;break;
+            case 8:Projectile.penetrate=3;Projectile.tileCollide=false;break;
             case 10:Projectile.penetrate=Arg<0?5:2;break;
             case 17:Projectile.penetrate=6;Projectile.extraUpdates=1;Projectile.timeLeft=88;break;
             case 18:Projectile.penetrate=3;break;
         }
         if(Mode==1)Projectile.timeLeft=53;
     }
-    public override bool ShouldUpdatePosition()=>!(Id==0&&Mode==0&&T<=5);
-    public override bool? CanDamage()=>Id==0&&Mode==0&&T<=5?false:null;
+    public override bool ShouldUpdatePosition()=>Id!=4&&!(Id==0&&Mode==0&&T<=5);
+    public override bool? CanDamage()=>Id switch{
+        4 when Arg is <3 or >10=>false,
+        0 when Mode==0&&T<=5=>false,
+        _=>null
+    };
     public override void SendExtraAI(System.IO.BinaryWriter w){
         if(Id==0&&Mode==0){w.Write((byte)Math.Clamp(T,0,255));w.Write(initial.X);w.Write(initial.Y);}
     }
@@ -141,6 +148,7 @@ public sealed class Spark:ModProjectile
     {
         if((uint)Id>=20||(uint)Projectile.owner>=Main.maxPlayers){Projectile.Kill();return;}
         T++;ref Vector2 v=ref Projectile.velocity;
+        if(Id==4){FangSwing(Main.player[Projectile.owner]);return;}
         Projectile.rotation=v.ToRotation();
         if(Mode==1){
             if(Id==14){v=v.RotatedBy(.107f);v*=.984f;}
@@ -169,7 +177,6 @@ public sealed class Spark:ModProjectile
                 break;
             case 1:if(T>=9)Home(.112f);break;
             case 2: if(T==18)v=initial.RotatedBy(Arg*.105f);break;
-            case 4:v.Y+=.07f;break;
             case 5:
                 if(T>4&&T<12)v*=.73f;
                 if(T==12){v=initial*1.43f;Home(.31f);}break;
@@ -179,12 +186,6 @@ public sealed class Spark:ModProjectile
                 v=initial+perp*(Arg*Cos(T*(Id==18?.314f:.206f))*(Id==13?2.65f:6.8f));break;
             case 10: if(Arg<0&&T>=13&&T<34)Home(.055f);break;
             case 11:case 15:case 16:case 19:if(T>5)Home(Id==16?.107f:.078f);break;
-            case 12:
-                if(T==27)v=Vector2.Zero;
-                if(T==35)v=-initial*1.33f;
-                if(T>62)Projectile.Kill();
-                Projectile.rotation=initial.ToRotation()+T*.034f;
-                break;
             case 14:Projectile.rotation=T*.166f;break;
         }
         if(!Main.dedServ&&T%3==0){
@@ -228,6 +229,7 @@ public sealed class Spark:ModProjectile
         }
     }
     public override void OnKill(int left){
+        if(Id==4){EndFang();return;}
         Split();
         if(Id==0&&Mode==0){if(landed)WakeImpacts.Add(Projectile.Center,Projectile.velocity,0,false,1);return;}
         if((uint)Id<20&&!contacted)WakeImpacts.Add(Projectile.Center,Projectile.velocity,TideCut.Slot(Id),false,2);
@@ -235,6 +237,7 @@ public sealed class Spark:ModProjectile
     public override bool PreDraw(ref Color color)
     {
         if((uint)Id>=20)return false;
+        if(Id==4){DrawFang(color);return false;}
         if(Id==0&&Mode==0)BellHornStroke.Paint(Projectile,T,initial);else TideCut.Paint(Projectile,T,initial,Id,Arg,Mode);return false;
     }
 }

@@ -22,7 +22,7 @@ public sealed class LanternSaintCarillon: Carillon { public override int Index=>
 
 [AutoloadBossHead]
 public sealed class Chronoray: TideLord { public override int Index=>12; protected override void Dance(){} }
-public sealed class SandGlass: Gift { public override int Index=>12; }
+public sealed partial class SandGlass: Gift { public override int Index=>12; }
 public sealed class Slipstream: Token { public override int Index=>12; }
 public sealed class ChronorayCache: UndertowCache { public override int Index=>12; }
 public sealed class ChronorayShell: Souvenir { public override int Index=>12; }

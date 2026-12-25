@@ -26,6 +26,7 @@ internal static class AbyssalCinema
     internal static readonly Spectrum CrimsonToll = new(new Color(210, 56, 108), new Color(255, 118, 152), new Color(255, 240, 234));
     internal static readonly Spectrum VoidRift = new(new Color(108, 72, 240), new Color(168, 142, 255), new Color(245, 248, 255));
     internal static readonly Spectrum DawnGold = new(new Color(235, 152, 54), new Color(255, 218, 128), new Color(255, 254, 242));
+    internal static readonly Spectrum BurningAmber = new(new Color(216, 68, 22), new Color(255, 138, 48), new Color(255, 248, 212));
 
     // Dedicated clean Additive sprite draw queue (flushed smoothly in TidalRenderer, zero black-mud shader corruption!).
     struct GlowCard
@@ -65,6 +66,28 @@ internal static class AbyssalCinema
         public Color Tint;
     }
 
+    struct CurvedBeamEntry
+    {
+        public int Offset, Count;
+        public float Width, Alpha, ScrollSpeed;
+        public Spectrum Palette;
+        public bool TaperEnds;
+    }
+
+    struct DiamondNeedleEntry
+    {
+        public Vector2 Center;
+        public float Length, Width, Angle, Alpha, LockFlash, Seed;
+        public Spectrum Palette;
+    }
+
+    struct HookFeatherEntry
+    {
+        public Vector2 Center;
+        public float Length, Width, Angle, CurlSign, Alpha, Seed;
+        public Spectrum Palette;
+    }
+
     struct ShockPulse { public Vector2 Pos; public float StartR, EndR; public int Age, Life; public Spectrum Palette; public bool DoubleRing; }
     struct SlashBurst { public Vector2 Pos; public float Radius, Angle; public int Age, Life; public Spectrum Palette; public bool Flip; }
     struct FlareBurst { public Vector2 Pos; public float Size, Angle; public int Age, Life; public Spectrum Palette; }
@@ -82,6 +105,14 @@ internal static class AbyssalCinema
     static int spearCount;
     static readonly LightningArc[] lightningArcs = new LightningArc[256];
     static int lightningCount;
+    static readonly CurvedBeamEntry[] curvedBeams = new CurvedBeamEntry[128];
+    static int curvedBeamCount;
+    static readonly Vector2[] curvedBeamPts = new Vector2[4096];
+    static int curvedBeamPtCount;
+    static readonly DiamondNeedleEntry[] diamondNeedles = new DiamondNeedleEntry[256];
+    static int diamondNeedleCount;
+    static readonly HookFeatherEntry[] hookFeathers = new HookFeatherEntry[256];
+    static int hookFeatherCount;
     static readonly VertexPositionColorTexture[] beamVerts = new VertexPositionColorTexture[128];
     static BasicEffect beamEffect;
 
@@ -106,6 +137,10 @@ internal static class AbyssalCinema
         crescentCount = 0;
         spearCount = 0;
         lightningCount = 0;
+        curvedBeamCount = 0;
+        curvedBeamPtCount = 0;
+        diamondNeedleCount = 0;
+        hookFeatherCount = 0;
         Array.Clear(shocks);
         Array.Clear(slashes);
         Array.Clear(flares);
@@ -923,13 +958,192 @@ internal static class AbyssalCinema
         }
     }
 
+    /// <summary>Queues a 3-pass Dual-Panner flowing plasma GPU beam along ANY curved path (Logarithmic Rhumb-Lines, Mercator Arcs, Sextant Arms!).</summary>
+    internal static void QueueCurvedBeam(ReadOnlySpan<Vector2> pts, float width, Spectrum palette, float alpha, float scrollSpeed = 4.2f, bool taperEnds = true)
+    {
+        int n = pts.Length;
+        if (n < 2 || n > 60 || alpha <= 0.008f || width <= 0.5f) return;
+        if (curvedBeamCount >= curvedBeams.Length || curvedBeamPtCount + n > curvedBeamPts.Length) return;
+        int off = curvedBeamPtCount;
+        for (int i = 0; i < n; i++) curvedBeamPts[off + i] = pts[i];
+        curvedBeamPtCount += n;
+        curvedBeams[curvedBeamCount++] = new CurvedBeamEntry
+        {
+            Offset = off,
+            Count = n,
+            Width = width,
+            Alpha = alpha,
+            ScrollSpeed = scrollSpeed,
+            Palette = palette,
+            TaperEnds = taperEnds
+        };
+    }
+
+    /// <summary>Queues an asymmetric winged Diamond Compass Needle GPU Mesh (sharp North spike + beveled collar + trailing South feather).</summary>
+    internal static void QueueDiamondNeedle(Vector2 centerScreen, float length, float width, float angle, Spectrum palette, float alpha, float lockFlash = 0f, float seed = 0f)
+    {
+        if (diamondNeedleCount >= diamondNeedles.Length || alpha <= 0.008f) return;
+        if (!TideFX.InRange(centerScreen, length * 1.3f)) return;
+        diamondNeedles[diamondNeedleCount++] = new DiamondNeedleEntry
+        {
+            Center = centerScreen,
+            Length = length,
+            Width = width,
+            Angle = angle,
+            Alpha = alpha,
+            LockFlash = lockFlash,
+            Seed = seed,
+            Palette = palette
+        };
+    }
+
+    /// <summary>Queues an aerodynamic curved Hook-Feather / Coriolis Wind-Vane GPU Mesh curving asymmetrically in curlSign (±1).</summary>
+    internal static void QueueHookFeather(Vector2 centerScreen, float length, float width, float angle, float curlSign, Spectrum palette, float alpha, float seed = 0f)
+    {
+        if (hookFeatherCount >= hookFeathers.Length || alpha <= 0.008f) return;
+        if (!TideFX.InRange(centerScreen, length * 1.4f)) return;
+        hookFeathers[hookFeatherCount++] = new HookFeatherEntry
+        {
+            Center = centerScreen,
+            Length = length,
+            Width = width,
+            Angle = angle,
+            CurlSign = curlSign >= 0 ? 1f : -1f,
+            Alpha = alpha,
+            Seed = seed,
+            Palette = palette
+        };
+    }
+
+    static void DrawCurvedBeamGPU(GraphicsDevice g, ref readonly CurvedBeamEntry cb, Texture2D plasmaTex, Texture2D flowTex, float time, int idx)
+    {
+        int n = cb.Count;
+        int off = cb.Offset;
+        float totalLen = 0f;
+        Span<float> cum = stackalloc float[n];
+        cum[0] = 0f;
+        for (int i = 1; i < n; i++)
+        {
+            totalLen += Vector2.Distance(curvedBeamPts[off + i - 1], curvedBeamPts[off + i]);
+            cum[i] = totalLen;
+        }
+        if (totalLen < 4f) return;
+
+        for (int passIdx = 0; passIdx < 3; passIdx++)
+        {
+            float baseHW = passIdx == 0 ? cb.Width * 1.05f : passIdx == 1 ? cb.Width * 0.62f : cb.Width * 0.25f;
+            float tile = passIdx == 0 ? 340f : passIdx == 1 ? 260f : 220f;
+            float sp = cb.ScrollSpeed * (passIdx == 0 ? 0.85f : passIdx == 1 ? 1.45f : 2.15f);
+            Color tint = passIdx == 0 ? cb.Palette.Edge : passIdx == 1 ? cb.Palette.Body : cb.Palette.Core;
+            float al = cb.Alpha * (passIdx == 0 ? 0.56f : passIdx == 1 ? 0.90f : 0.98f);
+            bool flipV = passIdx == 1;
+
+            for (int i = 0; i < n; i++)
+            {
+                Vector2 p = curvedBeamPts[off + i];
+                Vector2 tang = i == 0 ? (curvedBeamPts[off + 1] - p)
+                    : i == n - 1 ? (p - curvedBeamPts[off + i - 1])
+                    : (curvedBeamPts[off + i + 1] - curvedBeamPts[off + i - 1]);
+                if (tang.LengthSquared() < 0.0001f) tang = Vector2.UnitX;
+                else tang.Normalize();
+                Vector2 perp = new(-tang.Y, tang.X);
+
+                float dist = cum[i];
+                float f = dist / totalLen;
+                float endFade = cb.TaperEnds ? Min(Unit(f / 0.06f), Unit((1f - f) / 0.12f)) : 1f;
+                float wave = 1f + 0.14f * Sin(dist * 0.022f - time * (16f + passIdx * 5f));
+                float hw = baseHW * wave * (0.25f + 0.75f * endFade);
+                float u = dist / tile - time * sp + idx * 0.31f;
+                Color vc = AddColor(tint, al * endFade);
+                beamVerts[i * 2] = new VertexPositionColorTexture(new Vector3(p - perp * hw, 0f), vc, new Vector2(u, flipV ? 1f : 0f));
+                beamVerts[i * 2 + 1] = new VertexPositionColorTexture(new Vector3(p + perp * hw, 0f), vc, new Vector2(u, flipV ? 0f : 1f));
+            }
+            beamEffect.Texture = passIdx == 1 ? flowTex : plasmaTex;
+            foreach (EffectPass pass in beamEffect.CurrentTechnique.Passes) { pass.Apply(); g.DrawUserPrimitives(PrimitiveType.TriangleStrip, beamVerts, 0, (n - 1) * 2); }
+        }
+    }
+
+    static void DrawDiamondNeedleGPU(GraphicsDevice g, ref readonly DiamondNeedleEntry dn, Texture2D plasmaTex, Texture2D flowTex, float time)
+    {
+        const int segs = 12;
+        Vector2 dir = dn.Angle.ToRotationVector2();
+        Vector2 perp = new(-dir.Y, dir.X);
+        float len = dn.Length;
+        float maxHW = dn.Width * 0.5f * (1f + 0.25f * dn.LockFlash);
+        Vector2 tip = dn.Center + dir * (len * 0.54f);
+        float a = dn.Alpha;
+        float ph = dn.Seed * 0.53f;
+
+        // Asymmetric compass-needle diamond silhouette: sharp North point (u=0..0.34), wide winged collar (u=0.34), long slender South feather (u=0.34..1.0)
+        for (int passIdx = 0; passIdx < 2; passIdx++)
+        {
+            float wMul = passIdx == 0 ? 1.18f : 0.42f;
+            for (int i = 0; i <= segs; i++)
+            {
+                float u = i / (float)segs;
+                float prof = u < 0.34f
+                    ? Pow(u / 0.34f, 0.78f)
+                    : Pow(1f - (u - 0.34f) / 0.66f, 1.15f);
+                float hw = maxHW * wMul * prof;
+                Vector2 c = tip - dir * (len * u);
+                // Distinct North/South polarity coloring: bright blazing North point -> deep indigo/amber South feather!
+                Color tint = passIdx == 1
+                    ? Color.Lerp(dn.Palette.Core, Color.White, 0.45f + 0.50f * dn.LockFlash)
+                    : (u < 0.38f ? dn.Palette.Body : Color.Lerp(dn.Palette.Body, dn.Palette.Edge, (u - 0.38f) / 0.62f));
+                float fade = 1f - 0.35f * Pow(u, 2f);
+                Color vc = AddColor(tint, a * (passIdx == 0 ? 0.90f : 0.98f) * fade);
+                float su = u * 2.0f - time * (passIdx == 0 ? 5.5f : 9.0f) + ph;
+                beamVerts[i * 2] = new VertexPositionColorTexture(new Vector3(c - perp * hw, 0f), vc, new Vector2(su, 0.05f));
+                beamVerts[i * 2 + 1] = new VertexPositionColorTexture(new Vector3(c + perp * hw, 0f), vc, new Vector2(su, 0.95f));
+            }
+            beamEffect.Texture = passIdx == 0 ? flowTex : plasmaTex;
+            foreach (EffectPass pass in beamEffect.CurrentTechnique.Passes) { pass.Apply(); g.DrawUserPrimitives(PrimitiveType.TriangleStrip, beamVerts, 0, segs * 2); }
+        }
+    }
+
+    static void DrawHookFeatherGPU(GraphicsDevice g, ref readonly HookFeatherEntry hf, Texture2D plasmaTex, Texture2D flowTex, float time)
+    {
+        const int segs = 14;
+        Vector2 dir = hf.Angle.ToRotationVector2();
+        Vector2 perp = new Vector2(-dir.Y, dir.X) * hf.CurlSign;
+        float len = hf.Length;
+        float maxHW = hf.Width * 0.5f;
+        float a = hf.Alpha;
+        float ph = hf.Seed * 0.67f;
+
+        // Curved wind-vane sickle feather: bows gracefully toward curlSign, razor leading tip, feathery curved tail!
+        for (int passIdx = 0; passIdx < 2; passIdx++)
+        {
+            float wMul = passIdx == 0 ? 1.12f : 0.38f;
+            for (int i = 0; i <= segs; i++)
+            {
+                float u = i / (float)segs;
+                float arch = Sin(PI * u);
+                float bow = len * 0.28f * Pow(u, 1.45f) * (1f + 0.14f * Sin(u * 12f - time * 18f + ph));
+                Vector2 c = hf.Center + dir * (len * (0.45f - u)) + perp * bow;
+                float prof = Pow(arch, 0.72f) * (1f - 0.30f * u);
+                float hw = maxHW * wMul * prof;
+                // Offset inner edge slightly more than outer edge for asymmetric sickle-blade bevel
+                Vector2 n = perp;
+                Color tint = passIdx == 0 ? Color.Lerp(hf.Palette.Body, hf.Palette.Edge, u) : hf.Palette.Core;
+                Color vc = AddColor(tint, a * (passIdx == 0 ? 0.88f : 0.98f) * (1f - 0.35f * u));
+                float su = u * 2.4f - time * (passIdx == 0 ? 6.2f : 9.6f) + ph;
+                beamVerts[i * 2] = new VertexPositionColorTexture(new Vector3(c - n * (hw * 0.65f), 0f), vc, new Vector2(su, 0.05f));
+                beamVerts[i * 2 + 1] = new VertexPositionColorTexture(new Vector3(c + n * (hw * 1.35f), 0f), vc, new Vector2(su, 0.95f));
+            }
+            beamEffect.Texture = passIdx == 0 ? flowTex : plasmaTex;
+            foreach (EffectPass pass in beamEffect.CurrentTechnique.Passes) { pass.Apply(); g.DrawUserPrimitives(PrimitiveType.TriangleStrip, beamVerts, 0, segs * 2); }
+        }
+    }
+
     static void FlushBeams()
     {
-        if (beamCount == 0 && crescentCount == 0 && spearCount == 0 && lightningCount == 0) return;
+        if (beamCount == 0 && crescentCount == 0 && spearCount == 0 && lightningCount == 0 &&
+            curvedBeamCount == 0 && diamondNeedleCount == 0 && hookFeatherCount == 0) return;
         SpriteBatch batch = Main.spriteBatch;
-        if (batch == null) { beamCount = crescentCount = spearCount = lightningCount = 0; return; }
+        if (batch == null) { beamCount = crescentCount = spearCount = lightningCount = curvedBeamCount = curvedBeamPtCount = diamondNeedleCount = hookFeatherCount = 0; return; }
         GraphicsDevice g = batch.GraphicsDevice;
-        if (g == null || g.IsDisposed) { beamCount = crescentCount = spearCount = lightningCount = 0; return; }
+        if (g == null || g.IsDisposed) { beamCount = crescentCount = spearCount = lightningCount = curvedBeamCount = curvedBeamPtCount = diamondNeedleCount = hookFeatherCount = 0; return; }
 
         if (beamEffect == null || beamEffect.IsDisposed || beamEffect.GraphicsDevice != g)
         {
@@ -977,11 +1191,20 @@ internal static class AbyssalCinema
                 DrawFlowingStrip(g, plasmaTex, b.Start, b.End, b.Width * 0.30f, 260f, time * 9.8f + i * 0.19f, 0.028f, 0.16f, 28f, b.Palette.Core, b.Alpha * 0.98f, false);
             }
 
+            for (int i = 0; i < curvedBeamCount; i++)
+                DrawCurvedBeamGPU(g, ref curvedBeams[i], plasmaTex, flowTex, time, i);
+
             for (int i = 0; i < crescentCount; i++)
                 DrawCrescentGPU(g, ref crescents[i], plasmaTex, flowTex, noise2DTex, time);
 
             for (int i = 0; i < spearCount; i++)
                 DrawSpearGPU(g, ref spears[i], plasmaTex, flowTex, time);
+
+            for (int i = 0; i < diamondNeedleCount; i++)
+                DrawDiamondNeedleGPU(g, ref diamondNeedles[i], plasmaTex, flowTex, time);
+
+            for (int i = 0; i < hookFeatherCount; i++)
+                DrawHookFeatherGPU(g, ref hookFeathers[i], plasmaTex, flowTex, time);
 
             for (int i = 0; i < lightningCount; i++)
                 DrawLightningGPU(g, ref lightningArcs[i], plasmaTex);
@@ -997,6 +1220,10 @@ internal static class AbyssalCinema
             crescentCount = 0;
             spearCount = 0;
             lightningCount = 0;
+            curvedBeamCount = 0;
+            curvedBeamPtCount = 0;
+            diamondNeedleCount = 0;
+            hookFeatherCount = 0;
         }
     }
 

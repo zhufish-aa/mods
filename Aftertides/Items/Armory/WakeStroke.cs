@@ -111,7 +111,7 @@ public abstract partial class WakeFigure
     public override bool PreDraw(ref Color lightColor)
     {
         if(!WakeBook.Valid(Slot)||ribbons==null)return false;
-        using var aperture=new TideFX.Courtesy(Slot is 12 or 44);
+        using var aperture=new TideFX.Courtesy(false);
         var batch=Main.spriteBatch;
         var camera=Main.screenPosition;
         var work=score[Slot];
@@ -126,6 +126,7 @@ public abstract partial class WakeFigure
         float ownerWeight=Projectile.owner==Main.myPlayer?1f:.74f;
         float strength=Unit(Opacity)*ownerWeight;
         float ink=strength*(companion?Max(.33f,1/(1+.23f*Projectile.minionPos)):1f);
+        if(DrawCustomVFX(camera,ink,quiet))return false;
         float sep=companion?0f:EaseInOutQuint((Frame-(Spec.Duration-6))/7f);
         float taper=EaseInCubic((note+1)/6f);
         float unfurl=EaseOutExpo((t<0?note:t+1)*.142857f);

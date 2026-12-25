@@ -130,10 +130,10 @@ Mods: {
 			}
 
 			WickPost: {
-				DisplayName: Wick Letter
+				DisplayName: Briar Bow
 				Tooltip:
 					'''
-					Unfold a letter into two sidelights at the cursor
+					Loose a swift shallow-arc briar arrow that bursts into leaves on hit
 					Uses no ammo
 					'''
 			}
@@ -148,10 +148,10 @@ Mods: {
 			}
 
 			LeewardKnot: {
-				DisplayName: Leeward Knot
+				DisplayName: Copper Dirks
 				Tooltip:
 					'''
-					Flick left and right. Tie a double loop every third flick
+					Alternate forehand and backhand copper slashes; add a counter-slash on every third strike
 					+24% damage on every third primary cast
 					'''
 			}
@@ -175,11 +175,11 @@ Mods: {
 			}
 
 			KintsugiFan: {
-				DisplayName: Mended Fan
+				DisplayName: Shale Mallet
 				Tooltip:
 					'''
-					Open a fan. Its golden ribs sweep back as it closes
-					Right-click / Fold: Trade the broad fan for a long, narrow thrust
+					Slam a heavy shale mallet to unleash a golden shockwave at the impact point
+					Right-click / Cleave: Trade width for a longer, focused straight smash
 					'''
 			}
 
@@ -193,8 +193,8 @@ Mods: {
 			}
 
 			GlazeSeal: {
-				DisplayName: A Kiln of Rain
-				Tooltip: Stamp porcelain at the cursor. Cracks spread twice
+				DisplayName: Tidepearl Staff
+				Tooltip: Arc a luminous tide pearl that splashes on impact and bounces once to a nearby foe
 			}
 
 			PumicePod: {
@@ -207,11 +207,11 @@ Mods: {
 			}
 
 			MantleCup: {
-				DisplayName: Mantle Tea
+				DisplayName: Bramble Grimoire
 				Tooltip:
 					'''
-					A spring opens underfoot and erupts twice at the cursor
-					Right-click / Hotbed: Call two springs to your sides instead of the cursor
+					Drive a piercing crimson bramble lance straight ahead, blooming into a rosette at its tip
+					Right-click / Twin Lances: Fire two flanking crimson lances converging through the cursor
 					'''
 			}
 
@@ -225,16 +225,16 @@ Mods: {
 			}
 
 			Hoarfork: {
-				DisplayName: First Frost
-				Tooltip: Grow a branching frost antler along your arm
+				DisplayName: Rime Glaive
+				Tooltip: Whip a revolving frost blade out and back, cutting foes on both passes
 			}
 
 			GlacierComb: {
-				DisplayName: Glacier Comb
+				DisplayName: Silkthread Crossbow
 				Tooltip:
 					'''
-					Draw a frost lane. The wind combs it back
-					Right-click / Upside Down: Rake up and down across the cursor
+					Fire a violet silk bolt that wraps the struck foe in a web, damaging nearby enemies
+					Right-click / Vertical Loom: Stitch a violet silk bolt down and back up across the cursor
 					Uses no ammo
 					'''
 			}
@@ -287,19 +287,19 @@ Mods: {
 			}
 
 			RingReader: {
-				DisplayName: Book of Rings
+				DisplayName: Fluorite Staff
 				Tooltip:
 					'''
-					Unroll a growth ring, then sound the heartwood
-					Right-click / Transplant: Plant both rings where you stand and move away
+					Arc a glowing fluorite wisp on alternating high and low curves that shatters into a crystal blast
+					Right-click / Twin Geode: Launch two counter-curving wisps that converge and shatter together
 					'''
 			}
 
 			NoonShutter: {
-				DisplayName: Noonday Shutter
+				DisplayName: Flint Blunderbuss
 				Tooltip:
 					'''
-					Close a shutter. Every third cast lights the way back
+					Blast a five-pellet flintlock spread; every third shot fires farther with boosted power
 					+24% damage on every third primary cast · Uses no ammo
 					'''
 			}
@@ -5072,7 +5072,7 @@ Mods: {
 
 			LavaFang: {
 				DisplayName: Smoldering Fang
-				Tooltip: Launch a crest of burning magma with every swing
+				Tooltip: Swing to ignite foes. Hold right-click to charge, then release to unleash a molten arc
 			}
 
 			Gills: {
@@ -5272,7 +5272,7 @@ Mods: {
 
 			SandGlass: {
 				DisplayName: Belated Second
-				Tooltip: Three time scars stand still, then turn back
+				Tooltip: Left: swing, then your past hand cuts again. Hold and release right: meet your future blade in a seam of time.
 			}
 
 			Slipstream: {
@@ -5809,6 +5809,17 @@ Mods: {
 			OssuaryCrescent.DisplayName: Ossuary Crescent
 			OssuaryPillar.DisplayName: Ossuary Pillar
 			OssuarySpear.DisplayName: Ossuary Spear
+			MeridianConstellation.DisplayName: Meridian Constellation
+			MeridianFeather.DisplayName: Meridian Feather
+			MeridianLattice.DisplayName: Meridian Lattice
+			MeridianNeedle.DisplayName: Meridian Needle
+			MeridianRhumbSpiral.DisplayName: Meridian Rhumb Spiral
+			MeridianSextant.DisplayName: Meridian Sextant
+			NoctilucaCalyxJaw.DisplayName: Noctiluca Calyx Jaw
+			NoctilucaMoonbud.DisplayName: Noctiluca Moonbud
+			NoctilucaOpalBeam.DisplayName: Noctiluca Opal Beam
+			NoctilucaPetalBlade.DisplayName: Noctiluca Petal Blade
+			NoctilucaUpdrop.DisplayName: Noctiluca Updrop
 		}
 
 		Bestiary: {
@@ -5942,6 +5953,54 @@ Mods: {
 				QuietTrails: {
 					Label: Quiet trails
 					Tooltip: Use shorter player trails and fewer decorative particles
+				}
+			}
+
+			EffectSettings: {
+				DisplayName: Effekseer real-time effects
+
+				Quality: {
+					Label: Quality
+					Tooltip: Adjust Effekseer resolution and optional particle budgets
+				}
+
+				EditorMatch: {
+					Label: Match Effekseer editor
+					Tooltip: Use editor shaders, texture sampling and highlight compositing. Overrides highlight protection. Use High quality for comparison. Requires a mod reload
+				}
+
+				ProtectHighlights: {
+					Label: Preserve highlight colors
+					Tooltip: Reduce washout on bright backgrounds. Disable for original compositing. Does not affect linear color or diagnostic backgrounds
+				}
+
+				LinearColor: {
+					Label: Linear color space
+					Tooltip: For effects authored in linear space. Requires a mod reload
+				}
+			}
+
+			EffectQuality: {
+				Tooltip: Relative to the game viewport
+
+				Low: {
+					Label: Low
+					Tooltip: 0.75x with fewer secondary particles
+				}
+
+				Medium: {
+					Label: Medium
+					Tooltip: 1x with single sampling
+				}
+
+				High: {
+					Label: High
+					Tooltip: 1x with four samples for edges and built-in materials when supported
+				}
+
+				Ultra: {
+					Label: Ultra
+					Tooltip: 2x supersampling. Higher GPU memory use
 				}
 			}
 		}

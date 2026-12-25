@@ -7,13 +7,13 @@ using static System.MathF;
 namespace Aftertides;
 
 internal readonly record struct Spectrum(Color Edge,Color Body,Color Core);
-internal enum Sigil { SoftGlow, SharpSpark, NoiseRibbon, TornRing, SlashArc, ImpactStar, SmokePuff, RuneCircle, Shard, Foam, Petal, Feather, Fissure, Crest, TimeEye, Ghostlight, TideFish, Hoarfrost, Conch, Meridian, Calyx, Oracle, Regalia, Mantle, Gavel, Veil, Belfry, Viaduct, Solfish, Lunafish, Quillon, Fuller, Billow, Aegis, Ruffle, Hibiscus, Tourmaline, Farol, Pommel, Mangrove, Glasswing, Cantor, Rank, Bellmouth, Lattice, Sepal, ChoirBell, ChoirRoof, ChoirHeart, ChoirKeel, Leaper, Spindrift, Pleura, Elver, Wick, Scythe, Crazing, Furnace, ChoirBeacon, ChoirGear, ChoirJack, ChoirKiln, ChoirKite, ChoirLens, ChoirLotus, ChoirMoth, ChoirPipe, ChoirPod, ChoirPrint, ChoirQuill, ChoirReed, ChoirShrine, ChoirSun, ChoirTern, ChoirTwin, Limb, Boreal, Remontoire, Pennon, IrisGate, Thurible, HibiscusTrain, Diorama, TempestMaw, SunTalon, HailJewel, Vanefire, WhaleKnot, WhaleGape, WhaleShed, WhaleFluke, Shuttle, Plume, Lintel, Moire, Chanter, Cresset, Leeward, Kintsugi, WhaleCalf, WhalePaddle, WhaleSleeve, WhaleSpout, Crestveil, Rackstay, Graftseal, Umbrastake, Portico, Tine, Skipper, Plumule, Heirloom, Breakwater, Stamen, MauveIris, VotiveLantern, Clepsydra, Whistle, RuchedTrain, Moonbud, SextantSail, PrismCage, EclipseTails, Firmament, Minute, Swing, Trefoil, Horologium, Hour0, Hour1, Hour2, Hour3, Hour4, Hour5, Hour6, Hour7, Hour8, Hour9, Hour10, Hour11, DoubleReed, CourtClasp, Updrop, DumbKey, LaceCard, Binate, Limbus, Lacuna, Pontil, Silkfin, Panache, Floriated, Clerestory, Trunnion, Watchfire, Voyager, Navette, Oblation, Spindle, Vane, Chronolith, Interval, Noctant, CompassVane, ObeliskRib, Aphelion, BellTide, Effigy, Gyrfalcon, FanShard, CalderaVault, SunDog, FuneralBarge, Horary, CoronaComb, GreatDiapason, WaterOpal, Heliofern, RoseFinial, StarSepal, UE5_FlowNoise, UE5_BeamRibbon, UE5_SlashArc, UE5_AstrolabeCircle, UE5_ShockwaveRing, UE5_VortexSwirl, UE5_AnamorphicFlare, UE5_SpatialRift, UE5_VolumetricSmoke, UE5_TidalSpear }
+internal enum Sigil { SoftGlow, SharpSpark, NoiseRibbon, TornRing, SlashArc, ImpactStar, SmokePuff, RuneCircle, Shard, Foam, Petal, Feather, Fissure, Crest, TimeEye, Ghostlight, TideFish, Hoarfrost, Conch, Meridian, Calyx, Oracle, Regalia, Mantle, Gavel, Veil, Belfry, Viaduct, Solfish, Lunafish, Quillon, Fuller, Billow, Aegis, Ruffle, Hibiscus, Tourmaline, Farol, Pommel, Mangrove, Glasswing, Cantor, Rank, Bellmouth, Lattice, Sepal, ChoirBell, ChoirRoof, ChoirHeart, ChoirKeel, Leaper, Spindrift, Pleura, Elver, Wick, Scythe, Crazing, Furnace, ChoirBeacon, ChoirGear, ChoirJack, ChoirKiln, ChoirKite, ChoirLens, ChoirLotus, ChoirMoth, ChoirPipe, ChoirPod, ChoirPrint, ChoirQuill, ChoirReed, ChoirShrine, ChoirSun, ChoirTern, ChoirTwin, Limb, Boreal, Remontoire, Pennon, IrisGate, Thurible, HibiscusTrain, Diorama, TempestMaw, SunTalon, HailJewel, Vanefire, WhaleKnot, WhaleGape, WhaleShed, WhaleFluke, Shuttle, Plume, Lintel, Moire, Chanter, Cresset, Leeward, Kintsugi, WhaleCalf, WhalePaddle, WhaleSleeve, WhaleSpout, Crestveil, Rackstay, Graftseal, Umbrastake, Portico, Tine, Skipper, Plumule, Heirloom, Breakwater, Stamen, MauveIris, VotiveLantern, Clepsydra, Whistle, RuchedTrain, Moonbud, SextantSail, PrismCage, EclipseTails, Firmament, Minute, Swing, Trefoil, Horologium, Hour0, Hour1, Hour2, Hour3, Hour4, Hour5, Hour6, Hour7, Hour8, Hour9, Hour10, Hour11, DoubleReed, CourtClasp, Updrop, DumbKey, LaceCard, Binate, Limbus, Lacuna, Pontil, Silkfin, Panache, Floriated, Clerestory, Trunnion, Watchfire, Voyager, Navette, Oblation, Spindle, Vane, Chronolith, Interval, Noctant, CompassVane, ObeliskRib, Aphelion, BellTide, Effigy, Gyrfalcon, FanShard, CalderaVault, SunDog, FuneralBarge, Horary, CoronaComb, GreatDiapason, WaterOpal, Heliofern, RoseFinial, StarSepal, CausticLotus, LotusTendril, RoseWindowHalo, CoralLaceRibbon, CoralSpire, CourtChandelier, GrandFanArc, VelvetSlashBlade, UE5_FlowNoise, UE5_BeamRibbon, UE5_SlashArc, UE5_AstrolabeCircle, UE5_ShockwaveRing, UE5_VortexSwirl, UE5_AnamorphicFlare, UE5_SpatialRift, UE5_VolumetricSmoke, UE5_TidalSpear }
 
 // Per-layer screen-space queue. No immediate calls made during any NPC/projectile PreDraw.
 // The particle queues are in world space and run once, in the front layer.
 internal static partial class TideFX
 {
-    readonly record struct Draw(Sigil shape,int head,int count,Spectrum hue,Vector4 flow,float ink,float energy,short[] faces=null);
+    readonly record struct Draw(Sigil shape,int head,int count,Spectrum hue,Vector4 flow,float ink,float energy,short[] faces=null,int indexCount=0);
     const int Capacity=3072;
     static readonly VertexPositionColorTexture[] page=new VertexPositionColorTexture[65536];
     static readonly Draw[] entries=new Draw[Capacity];
@@ -34,10 +34,10 @@ internal static partial class TideFX
     }
     internal static void Trail(ReadOnlySpan<Vector2> path,float width,Spectrum color,float alpha,float scroll=0,float dissolve=0,bool beam=false,Vector2? refuge=null,float radius=0)
         =>Ribbon(path,width,color,alpha,scroll,dissolve,Sigil.NoiseRibbon,beam,.88f,1.05f,refuge,radius);
-    internal static void Ribbon(ReadOnlySpan<Vector2> path,float width,Spectrum color,float alpha,float scroll=0,float dissolve=0,Sigil shape=Sigil.UE5_BeamRibbon,bool beam=true,float ink=.95f,float energy=1.30f,Vector2? refuge=null,float radius=0)
+    internal static void Ribbon(ReadOnlySpan<Vector2> path,float width,Spectrum color,float alpha,float scroll=0,float dissolve=0,Sigil shape=Sigil.UE5_BeamRibbon,bool beam=true,float ink=.95f,float energy=1.30f,Vector2? refuge=null,float radius=0,bool sharpEnds=false)
     {
         if(path.Length<2||width<.35f||!float.IsFinite(width)||!Ready(PrimitiveTrail.MaxVertices,alpha,scroll,dissolve))return;
-        int n=PrimitiveTrail.Write(path,Min(width,1200),color,VFXEasing.Unit(alpha),scroll,beam,page.AsSpan(cursor),refuge,radius);
+        int n=PrimitiveTrail.Write(path,Min(width,1200),color,VFXEasing.Unit(alpha),scroll,beam,page.AsSpan(cursor),refuge,radius,sharpEnds);
         if(n<4)return;
         entries[top++]=new(shape,cursor,n,color,new Vector4(scroll,Max(0,dissolve),0,1),ink,energy);
         cursor+=n;
@@ -78,7 +78,10 @@ internal static partial class TideFX
     }
     internal static void Flush(GraphicsDevice device,Matrix transform){
         GaleSmith.Submit(Main.screenPosition);
-        WakeImpacts.Submit(Main.screenPosition);Drain(device,transform,true);
+        WakeImpacts.Submit(Main.screenPosition);
+        SubmitColdVotiveAftermath(Main.screenPosition);
+        SubmitVesperLoomAftermath(Main.screenPosition);
+        Drain(device,transform,true);
     }
     internal static void Drain(GraphicsDevice g,Matrix transform,bool particles)
     {
@@ -103,7 +106,8 @@ internal static partial class TideFX
                     if(d.faces!=null){
                         if((pass==0&&d.energy>0)||(pass==1&&d.energy<=0))continue;
                         VFXShaders.Prism(g,d.flow);
-                        g.DrawUserIndexedPrimitives(PrimitiveType.TriangleList,page,d.head,d.count,d.faces,0,d.faces.Length/3);
+                        int prims=(d.indexCount>0?d.indexCount:d.faces.Length)/3;
+                        if(prims>0)g.DrawUserIndexedPrimitives(PrimitiveType.TriangleList,page,d.head,d.count,d.faces,0,prims);
                         continue;
                     }
                     VFXShaders.Apply(g,pass,d.shape,d.hue,d.flow,d.ink,d.energy);
@@ -121,7 +125,7 @@ internal static partial class TideFX
             g.RasterizerState=oldRaster;g.DepthStencilState=oldDepth;g.BlendState=oldBlend;
         }
     }
-    internal static void Reset(){CuePocket.Reset();CueSkin.Reset();top=cursor=Overflow=0;CustomParticleSystem.Reset();WakeImpacts.Reset();}
+    internal static void Reset(){CuePocket.Reset();CueSkin.Reset();top=cursor=Overflow=0;CustomParticleSystem.Reset();WakeImpacts.Reset();ResetColdVotiveAftermath();ResetVesperLoomAftermath();}
 }
 
 // DrawProjectiles owns its own batch on the supported tML release. Its normal return

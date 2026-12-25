@@ -81,6 +81,9 @@ public abstract partial class TideLord: ModNPC
             if(Index==19&&MiraneDeathFreeze) speed=0;
             else if(Index==18&&SyzygyDeathFreeze) speed=0;
             else if(Index==17&&OssuaryDeathFreeze) speed=0;
+            else if(Index==16&&MeridianDeathFreeze) speed=0;
+            else if(Index==15&&NoctilucaDeathFreeze) speed=0;
+            else if(Index==14&&RubyCourtDeathFreeze) speed=0;
             else if(Bill.Arrest) speed*=.32+.68*Bill.ToBeat/(double)Bill.Hold;
             else if(Tick is >=-42 and <=-22&&Phase>0)speed*=.32;
         }
@@ -110,7 +113,7 @@ public abstract partial class TideLord: ModNPC
     int lastMusicStage;
     protected int Phase => (int)NPC.ai[1];
     internal static float Threshold(int index,int movement)=>(index,movement) switch {
-        (19,0)=>.60f, (19,1)=>.20f, (19,_)=>-1f, (18,0)=>.65f, (18,1)=>.25f, (18,_)=>-1f, (>=10,0)=>.62f, (>=10,1)=>.27f,
+        (19,0)=>.60f, (19,1)=>.20f, (19,_)=>-1f, (18,0)=>.65f, (18,1)=>.25f, (18,_)=>-1f, (16,0)=>.66f, (16,1)=>.33f, (16,_)=>-1f, (15,0)=>.65f, (15,1)=>.30f, (15,_)=>-1f, (14,0)=>.65f, (14,1)=>.30f, (14,_)=>-1f, (>=10,0)=>.62f, (>=10,1)=>.27f,
         (_,0)=>.5f, _=>-1f
     };
     protected bool Awake=>Phase>0;
@@ -231,6 +234,9 @@ public abstract partial class TideLord: ModNPC
     public override void AI()
     {
         if(Index==17&&ossuaryDeath>=0){OssuaryDeathTick();return;}
+        if(Index==16&&meridianDeath>=0){MeridianDeathTick();return;}
+        if(Index==15&&noctilucaDeath>=0){NoctilucaDeathTick();return;}
+        if(Index==14&&rubyDeath>=0){RubyCourtDeathTick();return;}
         if(Index==19&&miraneDeath>=0){MiraneDeathTick();return;}
         if(Index==18&&syzygyDeath>=0){SyzygyDeathTick();return;}
         if(!NPC.HasValidTarget||Tick%60==0) NPC.TargetClosest(false);
@@ -238,6 +244,9 @@ public abstract partial class TideLord: ModNPC
         {
             ChoirReset();
             if(Index==17&&escaping==0)ClearOssuaryProjectiles();
+            if(Index==16&&escaping==0)ClearMeridianProjectiles();
+            if(Index==15&&escaping==0)ClearNoctilucaProjectiles();
+            if(Index==14&&escaping==0)ClearRubyCourtProjectiles();
             escaping++; NPC.velocity=Vector2.Lerp(NPC.velocity,new Vector2(0,-12),.08f);
             NPC.Opacity=Math.Max(.025f,1f-escaping/105f); contact=false;
             if(escaping>108 && Authority){NPC.active=false;NPC.netUpdate=true;}
@@ -253,6 +262,9 @@ public abstract partial class TideLord: ModNPC
         if(Index==19){MiraneAI();return;}
         if(Index==18){SyzygyAI();return;}
         if(Index==17){OssuaryAI();return;}
+        if(Index==16){MeridianAI();return;}
+        if(Index==15){NoctilucaAI();return;}
+        if(Index==14){RubyCourtAI();return;}
         if(Tick==0&&Phase==0) {
             NPC.ai[0]=-79f; Mark=P; NPC.Opacity=.03f;
             if(!Main.dedServ){TideHud.Announce(Index);SoundEngine.PlaySound(Soundboard.Overture,C);}

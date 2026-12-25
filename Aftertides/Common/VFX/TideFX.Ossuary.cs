@@ -28,7 +28,7 @@ internal static partial class TideFX
         return (vertices,faces);
     }
 
-    static void SubmitSubMesh(VertexPositionColorTexture[] mesh,short[] indices,float energy,int frame,
+    static void SubmitSubMesh(VertexPositionColorTexture[] mesh,short[] indices,float energy,Vector4 flow,
         Vector2 origin,Vector2 x,Vector2 y,float opacity,ReadOnlySpan<Vector2> offset,float tip)
     {
         if(mesh.Length==0||indices.Length==0||!Ready(mesh.Length,opacity,0,0))return;
@@ -44,14 +44,16 @@ internal static partial class TideFX
             color.A=(byte)(color.A*opacity);
             page[cursor++]=new(new Vector3(p,0),color,v.TextureCoordinate);
         }
-        entries[top++]=new(default,begin,mesh.Length,default,new Vector4(frame/60f,0,0,0),0,energy,indices);
+        entries[top++]=new(default,begin,mesh.Length,default,flow,0,energy,indices);
     }
 
     internal static void Prism(string name,int frame,Vector2 origin,Vector2 axis,Vector2 scale,float opacity=1,
         ReadOnlySpan<Vector2> offset=default,float tip=0)
     {
+        bool shot=name.StartsWith("Shot_",StringComparison.Ordinal);
         if(!glassModels.TryGetValue(name,out var frames)){
-            using var raw=new MemoryStream(ModContent.GetInstance<Aftertides>().GetFileBytes("Assets/Ossuary/"+name+".mesh"));
+            string folder=shot?"Assets/Armory/":"Assets/Ossuary/";
+            using var raw=new MemoryStream(ModContent.GetInstance<Aftertides>().GetFileBytes(folder+name+".mesh"));
             using var reader=new BinaryReader(raw);
             int header=reader.ReadInt32();
             bool dual=header==-2;
@@ -68,7 +70,12 @@ internal static partial class TideFX
         ref readonly var f=ref frames[frame];
         var x=axis*scale.X;
         var y=new Vector2(-axis.Y,axis.X)*scale.Y;
-        SubmitSubMesh(f.AlphaV,f.AlphaI,0,frame,origin,x,y,opacity,offset,tip);
-        SubmitSubMesh(f.AddV,f.AddI,1,frame,origin,x,y,opacity,offset,tip);
+        var flow=new Vector4(frame/60f,shot?2:name.StartsWith("SG_",StringComparison.Ordinal)?1:0,0,0);
+        SubmitSubMesh(f.AlphaV,f.AlphaI,0,flow,origin,x,y,opacity,offset,tip);
+        if(shot){
+            if(Glass.Quiet)return;
+            opacity*=Glass.Flash;
+        }
+        SubmitSubMesh(f.AddV,f.AddI,1,flow,origin,x,y,opacity,offset,tip);
     }
 }

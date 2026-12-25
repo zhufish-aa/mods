@@ -97,6 +97,58 @@ public sealed partial class Probe {
                             int dt=(i+1)*5;
                             if(op.Threatens(body,dt)||op.Threatens(body,dt+16))weight=Math.Max(weight,lead*(charged?240:135));
                             else { body.Inflate(24,24); if(op.Threatens(body,dt))weight=Math.Max(weight,lead*(charged?64:36)); }
+                        }else if(cn is RubyGrandFan rgf){
+                            int dt=(i+1)*5;
+                            if(rgf.Threatens(body,dt)||rgf.Threatens(body,dt+14))weight=Math.Max(weight,lead*(charged?250:140));
+                            else { body.Inflate(24,24); if(rgf.Threatens(body,dt))weight=Math.Max(weight,lead*(charged?66:34)); }
+                        }else if(cn is RubyCoralSpire rcs){
+                            int dt=(i+1)*5;
+                            if(rcs.Threatens(body,dt)||rcs.Threatens(body,dt+14))weight=Math.Max(weight,lead*(charged?240:135));
+                            else { body.Inflate(22,22); if(rcs.Threatens(body,dt))weight=Math.Max(weight,lead*(charged?62:34)); }
+                        }else if(cn is RubyVelvetWave rvw){
+                            int dt=(i+1)*5;
+                            if(rvw.Threatens(body,dt)||rvw.Threatens(body,dt+12))weight=Math.Max(weight,lead*(charged?245:130));
+                            else { body.Inflate(22,22); if(rvw.Threatens(body,dt))weight=Math.Max(weight,lead*(charged?60:32)); }
+                        }else if(cn is RubyRibbonRope rrr){
+                            int dt=(i+1)*5;
+                            if(rrr.Threatens(body,dt)||rrr.Threatens(body,dt+12))weight=Math.Max(weight,lead*(charged?250:140));
+                            else { body.Inflate(20,20); if(rrr.Threatens(body,dt))weight=Math.Max(weight,lead*(charged?64:34)); }
+                        }else if(cn is RubyMarionetteThread rmt){
+                            int dt=(i+1)*5;
+                            if(rmt.Threatens(body,dt)||rmt.Threatens(body,dt+14))weight=Math.Max(weight,lead*(charged?245:130));
+                            else { body.Inflate(20,20); if(rmt.Threatens(body,dt))weight=Math.Max(weight,lead*(charged?58:30)); }
+                        }else if(cn is RubyChandelier rch){
+                            int dt=(i+1)*5;
+                            if(rch.Threatens(body,dt)||rch.Threatens(body,dt+14))weight=Math.Max(weight,lead*(charged?250:140));
+                            else { body.Inflate(24,24); if(rch.Threatens(body,dt))weight=Math.Max(weight,lead*(charged?66:34)); }
+                        }else if(cn is NoctilucaOpalBeam nob){
+                            int dt=(i+1)*5;
+                            if(nob.Threatens(body,dt)||nob.Threatens(body,dt+16))weight=Math.Max(weight,lead*(charged?260:145));
+                            else { body.Inflate(26,26); if(nob.Threatens(body,dt))weight=Math.Max(weight,lead*(charged?70:38)); }
+                        }else if(cn is NoctilucaMoonbud nmb){
+                            int dt=(i+1)*5;
+                            if(nmb.Threatens(body,dt)||nmb.Threatens(body,dt+14))weight=Math.Max(weight,lead*(charged?225:125));
+                            else { body.Inflate(20,20); if(nmb.Threatens(body,dt))weight=Math.Max(weight,lead*(charged?56:30)); }
+                        }else if(cn is NoctilucaCalyxJaw ncj){
+                            int dt=(i+1)*5;
+                            if(ncj.Threatens(body,dt)||ncj.Threatens(body,dt+14))weight=Math.Max(weight,lead*(charged?235:130));
+                            else { body.Inflate(22,22); if(ncj.Threatens(body,dt))weight=Math.Max(weight,lead*(charged?60:32)); }
+                        }else if(cn is MeridianRhumbSpiral mrs){
+                            int dt=(i+1)*5;
+                            if(mrs.Threatens(body,dt)||mrs.Threatens(body,dt+16))weight=Math.Max(weight,lead*(charged?260:145));
+                            else { body.Inflate(26,26); if(mrs.Threatens(body,dt))weight=Math.Max(weight,lead*(charged?72:40)); }
+                        }else if(cn is MeridianLattice ml){
+                            int dt=(i+1)*5;
+                            if(ml.Threatens(body,dt)||ml.Threatens(body,dt+16))weight=Math.Max(weight,lead*(charged?240:135));
+                            else { body.Inflate(20,20); if(ml.Threatens(body,dt))weight=Math.Max(weight,lead*(charged?60:34)); }
+                        }else if(cn is MeridianConstellation mc){
+                            int dt=(i+1)*5;
+                            if(mc.Threatens(body,dt)||mc.Threatens(body,dt+14))weight=Math.Max(weight,lead*(charged?220:120));
+                            else { body.Inflate(20,20); if(mc.Threatens(body,dt))weight=Math.Max(weight,lead*(charged?56:30)); }
+                        }else if(cn is MeridianSextant ms){
+                            int dt=(i+1)*5;
+                            if(ms.Threatens(body,dt)||ms.Threatens(body,dt+14))weight=Math.Max(weight,lead*(charged?235:130));
+                            else { body.Inflate(22,22); if(ms.Threatens(body,dt))weight=Math.Max(weight,lead*(charged?62:34)); }
                         }else if(cn is MiraneBeam mb){
                             int dt=(i+1)*5;
                             if(mb.Threatens(body,dt)||mb.Threatens(body,dt+18))weight=Math.Max(weight,lead*(charged?260:145));
@@ -456,7 +508,6 @@ public sealed partial class Probe {
                 if(actor.statLife<=maxlife-threshold&&actor.potionDelay<=0&&k%9==0)actor.QuickHeal();
                 if(Environment.GetEnvironmentVariable("AFTERTIDES_SHOWCASE")=="1"){
                     if(actor.statLife<maxlife*0.42f)actor.statLife=maxlife;
-                    if(k%3==0&&n.active&&n.life>1&&!n.dontTakeDamage)n.life=Math.Max(1,n.life-420);
                 }
                 int hp=actor.statLife;
                 T.myPlayer=255;actor.Update(0);T.myPlayer=255;

@@ -1,0 +1,4 @@
+displayName = Aftertides Effekseer isolated client check
+author = Aftertides
+version = 0.1
+modReferences = Aftertides

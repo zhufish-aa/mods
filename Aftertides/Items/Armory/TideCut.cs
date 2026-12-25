@@ -90,7 +90,7 @@ internal static class TideCut
         int slot=Slot(id),key=0x1260000+p.whoAmI*11;
         var primary=(id==18&&branch>0||id==8&&branch<0||returning&&branch!=0)?Foil(slot):palette[id];
         var accent=primary.Equals(palette[id])?Foil(slot):palette[id];
-        float radius=id switch{1=>23,2=>28,3=>23,4=>51,5=>33,6=>37,7=>34,8=>39,9=>42,10=>branch<0?46:26,
+        float radius=id switch{1=>23,2=>28,3=>23,5=>33,6=>37,7=>34,8=>39,9=>42,10=>branch<0?46:26,
                                11=>26,12=>branch==0?47:33,13=>32,14=>47,15=>29,16=>36,17=>37,18=>44,_=>23};
         float w=radius*size;
         if(!rest){
@@ -114,7 +114,7 @@ internal static class TideCut
                 count++;
             }
             if(count>1){
-                float sw=w*(id switch{4=>.48f,3=>.25f,8=>.39f,12=>.29f,17=>.4f,_=>.34f})*release;
+                float sw=w*(id switch{3=>.25f,8=>.39f,12=>.29f,17=>.4f,_=>.34f})*release;
                 TideFX.Trail(points[..count],sw,primary,.83f*density,scroll,.057f+erosion);
                 if(!quiet&&!secondary&&count>2)
                     TideFX.Trail(fine[..count],sw*.32f,id is 3 or 18 or 12?accent:primary,.68f*density,-1.27f*scroll,.12f+erosion);
@@ -143,10 +143,6 @@ internal static class TideCut
             case 3:
                 Pen(Sigil.Shard,at,1.02f,.83f,r+.64f+.18f*beat,.99f);
                 Pen(Sigil.Crest,at-dir*4,.6f,.87f,r-.33f,.76f,true);break;
-            case 4:
-                Pen(Sigil.SlashArc,at-dir*4,1,.97f,r-.23f,.99f,false,.04f,true);
-                Pen(Sigil.Fissure,at+dir*4,.78f,.43f,r+beat*.17f,.87f,false,.12f);
-                Pen(Sigil.SlashArc,at-dir*11,.71f,.65f,r+.36f,.66f,true,.16f,true);break;
             case 5:
                 float hold=tick<12?EaseInCubic((tick-3)*.125f):0;
                 Pen(Sigil.Hoarfrost,at,1,.86f,r+.72f-.25f*hold);
@@ -181,20 +177,6 @@ internal static class TideCut
             case 11:
                 Pen(Sigil.Ghostlight,at,1,.91f,r+PI*.5f+beat*.15f);
                 Pen(Sigil.Fissure,at-dir*10,.98f,.52f,r,.73f,true,.13f);break;
-            case 12:
-                if(rest){
-                    float z=1.96f-1.1f*rewind;
-                    Pen(Sigil.Crest,at,z,z*.81f,r-1.13f+1.43f*rewind,.39f+.56f*rewind,true,.07f,true);
-                    Pen(Sigil.SharpSpark,at,.75f+.81f*rewind,.21f,r+PI*rewind,.82f);
-                }
-                if(branch==0){
-                    Pen(Sigil.TimeEye,at,1,.81f,r+.28f*beat,1);
-                    Pen(Sigil.SharpSpark,at+dir*4,.86f,.16f,r-.23f,.89f,true);
-                }else{
-                    Pen(Sigil.SlashArc,at-dir*4,.72f,1.19f,r+side*(.57f+.24f*beat),.93f,false,.08f,true);
-                    Pen(Sigil.SharpSpark,at,.98f,.23f,r,.84f,true);
-                }
-                break;
             case 13:
                 Pen(Sigil.Crest,at,.73f,1.16f,r+beat*.26f,1,false,.04f,true);
                 Pen(Sigil.Crest,at-dir*6,.62f,.87f,r+beat*.43f,.61f,true,.14f,true);

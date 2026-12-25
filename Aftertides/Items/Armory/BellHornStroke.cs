@@ -57,6 +57,11 @@ internal static class WakeImpacts
             if(age>34){queue[i]=default;continue;}
             var center=s.at-camera;
             if(!TideFX.InRange(center,155))continue;
+            if(s.code==0&&s.victim>=0&&s.gear is 10 or 13){
+                TideFX.Prism(s.gear==10?"Shot_GaleHit":"Shot_GlazeHit",(int)age,center,
+                    s.v.SafeNormalize(Vector2.UnitX),new Vector2(s.scale));
+                continue;
+            }
             // Only genuine fan/loom/familiar contacts. Misses, weather, every enemy
             // pass and all other players' classes retain their original draw.
             bool answer=s.code==0&&s.victim>=0&&(s.gear is (12 or 44)||((uint)s.gear<80&&(s.gear&3)==3));

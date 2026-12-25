@@ -245,7 +245,11 @@ public abstract partial class WakeFigure : ModProjectile
             }
             best=dist;impact=Vector2.Clamp(at,target.position,target.position+target.Size);
         }
+        if(Slot==46||WakeTrace.IsFluxSlot(Slot)){OnColdVotiveHit(target,impact);return;}
+        if(Slot==44){TideFX.SpawnVesperLoomHit(impact,Ray(tilt),Projectile.identity*79+target.whoAmI*17+Frame);return;}
         WakeImpacts.Add(impact,Ray(tilt),Slot,hit.Crit,0,target.whoAmI);
     }
+    protected virtual void OnColdVotiveHit(NPC target,Vector2 at){}
+    protected virtual bool DrawCustomVFX(Vector2 camera,float ink,bool quiet)=>false;
     protected virtual void DrawBody(SpriteBatch batch,float alpha){}
 }

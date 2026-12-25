@@ -35,14 +35,14 @@ public sealed partial class WakeTrace
                 break;
             }
             case 10: { // Each gust goes through the named point, rather than just missing it
-                // by the offset of a quadratic control. The head leads two silk streamers.
+                // by the offset of a quadratic control. The first edges drive the curved wake.
                 float run=Ease(Window(phase,0,Verse==0?.95f:.78f));
                 Vector2 Wind(float w)=>There(sign*(126*(w-.5f)+31*Sin(w*Tau)),sign*264*(w-.5f));
                 var head=Wind(run);
                 float tail=Max(0,run-.51f+.35f*Ease(Window(phrase,.77f,1)));
                 var last=Wind(tail);
-                for(int j=1;j<=9&&run>0;j++){
-                    var next=Wind(tail+(run-tail)*j/9);
+                for(int j=1;j<=GustSegments&&run>0;j++){
+                    var next=Wind(tail+(run-tail)*j/GustSegments);
                     Thread(last,next,12+j,Verse==0?1:0);
                     last=next;
                 }
@@ -52,10 +52,7 @@ public sealed partial class WakeTrace
                 for(int j=-1;j<=1;j+=2) {
                     var feather=shoulder+wing*j;
                     Bend(head,shoulder,feather,12,3,4);
-                    Bend(feather,Wind((tail+run)*.5f)+wing*j,Wind(tail),-1.7f,1,5);
                 }
-                Band(15,Wind(tail),shoulder,33,.68f,false);
-                Seal(2,head,79,56,flutter,.91f,true);
                 Pin(head,.65f,flutter,1,23);
                 break;
             }
@@ -205,6 +202,8 @@ public sealed partial class WakeTrace
                 var dir=Ray(a);
                 float pour=Ease(Window(U,.29f,.93f));
                 var tip=Focus+dir*(23+256*pour);
+                if(n!=null){ votiveLocked=true;votiveTarget=n.Center;votiveNpc=n.whoAmI; }
+                else if(!votiveLocked){ votiveTarget=Focus+dir*235f;votiveNpc=-1; }
                 Arc(Focus,38,29,a,-PI/2,PI,16,4);
                 var elbow=Focus+dir*(16+81*pour)-y*21;
                 Bend(Focus,elbow,tip,23,1);

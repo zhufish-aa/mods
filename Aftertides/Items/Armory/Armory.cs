@@ -130,7 +130,7 @@ public abstract class WakeArt : ModItem
         }
         // Save the distance, not the cursor. Spectators and late frames must not read their own mouse.
         // The direction supplied by tML remains authoritative, including gamepad lock-on.
-        float distance=Math.Clamp(delta.Length(),24f,Slot%4==2?740f:840f);
+        float distance=Math.Clamp(delta.Length(),24f,Slot==20?1000f:Slot%4==2?740f:840f);
         int mode=owner.altFunctionUse==2&&WakeBook.HasRefrain(Slot)?4096:0;
         int phase=owner.GetModPlayer<WakeMusician>().Strike(Slot|mode);
         int code=(int)MathF.Round(distance)+1024*(phase%3)+mode+(phase>=3?8192:0);

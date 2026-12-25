@@ -28,7 +28,7 @@ internal static class PrimitiveTrail
     static Vector2 Right(Vector2 v)=>new(-v.Y,v.X);
 
     internal static int Write(ReadOnlySpan<Vector2> path,float width,Spectrum s,float intensity,float flow,
-        bool beam,Span<VertexPositionColorTexture> buffer,Vector2? refuge=null,float radius=0)
+        bool beam,Span<VertexPositionColorTexture> buffer,Vector2? refuge=null,float radius=0,bool sharpEnds=false)
     {
         Span<Vector2> p=stackalloc Vector2[Samples];
         int n=0;
@@ -63,7 +63,7 @@ internal static class PrimitiveTrail
         float inverse=1f/len[c-1],rate=1f/Math.Clamp(width*6.6f,48,216);
         // The cutting edge lies at the actual head. Shape its first arc length
         // into a rolled shoulder rather than capping the ribbon with a flat edge.
-        float shoulder=beam?0:Min(width*.43f,len[c-1]*.048f);
+        float shoulder=(beam||sharpEnds)?0:Min(width*.43f,len[c-1]*.048f);
         if(shoulder>.03f){
             Vector2 head=q[0];
             float reach=Min(shoulder,len[1]*.83f);
@@ -84,20 +84,23 @@ internal static class PrimitiveTrail
             if(Vector2.Dot(normal,last)<0)normal=-normal;
             last=normal;
             float bevel=.23f+.77f*Sqrt(Max(0,.5f+dot*.5f));
-            float wake=beam?.78f+.22f*Sin(t*MathF.PI):Pow(Max(0,1-t),.73f)*(1+.11f*Sin(6.3f*t));
-            if(!beam&&shoulder>.03f&&len[i]<shoulder){
+            float sinPi=Sin(t*MathF.PI);
+            float wake=sharpEnds?Pow(Max(0,sinPi),.68f):beam?.78f+.22f*sinPi:Pow(Max(0,1-t),.73f)*(1+.11f*Sin(6.3f*t));
+            if(!beam&&!sharpEnds&&shoulder>.03f&&len[i]<shoulder){
                 float r=1-len[i]/shoulder;
                 wake*=Sqrt(Max(0,1-r*r));
             }
-            float rip=1+.08f*Sin(len[i]*.082f+flow*6.283f)+.04f*Cos(len[i]*.20f-flow*12.56f);
+            float rip=sharpEnds?(1+.035f*Sin(t*6.283f-flow*4.5f)):(1+.08f*Sin(len[i]*.082f+flow*6.283f)+.04f*Cos(len[i]*.20f-flow*12.56f));
             Vector2 side=normal*(.76f*width*bevel*wake*rip);
-            Color dye=Color.Lerp(s.Body,s.Edge,(beam?.075f:.64f)*t*t);
-            if(t<.1f&&!beam)dye=Color.Lerp(dye,s.Core,.34f*(1-t*10));
+            Color dye=sharpEnds?Color.Lerp(s.Edge,s.Body,.35f+.65f*Max(0,sinPi)):Color.Lerp(s.Body,s.Edge,(beam?.075f:.64f)*t*t);
+            if(sharpEnds&&sinPi>.5f)dye=Color.Lerp(dye,s.Core,.32f*(sinPi-.5f)*2f);
+            else if(t<.1f&&!beam&&!sharpEnds)dye=Color.Lerp(dye,s.Core,.34f*(1-t*10));
             // Only shade the foreground layer through a protected subject. The
             // actual danger axis stays present at every point along the stroke.
             float gain=refuge.HasValue&&radius>0&&Finite(refuge.Value)
                 ?(radius>=97f?.27f:.39f)+(radius>=97f?.73f:.61f)*VFXEasing.EaseInOutQuint(Vector2.Distance(q[i],refuge.Value)/radius):1;
-            dye.A=(byte)(255*intensity*gain*(beam?1:1-.8f*t*t));
+            float alphaCurve=sharpEnds?Pow(Max(0,sinPi),.42f):(beam?1:1-.8f*t*t);
+            dye.A=(byte)(255*intensity*gain*alphaCurve);
             buffer[i*2]=new(new Vector3(q[i]-side,0),dye,new Vector2(len[i]*rate,0));
             buffer[i*2+1]=new(new Vector3(q[i]+side,0),dye,new Vector2(len[i]*rate,1));
         }

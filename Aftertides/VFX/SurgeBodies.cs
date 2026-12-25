@@ -15,6 +15,9 @@ internal static partial class Surge
     {
         var npc=lord.NPC;
         if(npc==null||!npc.active||npc.IsABestiaryIconDummy||npc.Opacity<.015f)return;
+        if(lord.Index==14){if(!lord.RubyCourtGone)lord.RubyCourtBackdrop(camera);return;}
+        if(lord.Index==15){if(!lord.NoctilucaGone)lord.NoctilucaBackdrop(camera);return;}
+        if(lord.Index==16){if(!lord.MeridianGone)lord.MeridianBackdrop(camera);return;}
         if(lord.Index==17){lord.OssuaryBackdrop(camera);return;}
         if(lord.Index==19){if(!lord.MiraneGone)lord.MiraneBackdrop(camera);return;}
         if(lord.Index==18){if(!lord.SyzygyGone)lord.SyzygyBackdrop(camera);return;}
@@ -31,6 +34,9 @@ internal static partial class Surge
     internal static void Perform(TideLord lord,SpriteBatch batch,Texture2D tex,Rectangle src,SpriteEffects fx,
         Vector2 camera,Color drawColor)
     {
+        if(lord.Index==14){lord.RubyCourtFigure(batch,tex,src,fx,camera,drawColor);return;}
+        if(lord.Index==15){lord.NoctilucaFigure(batch,tex,src,fx,camera,drawColor);return;}
+        if(lord.Index==16){lord.MeridianFigure(batch,tex,src,fx,camera,drawColor);return;}
         if(lord.Index==19){lord.MiraneFigure(batch,tex,src,fx,camera,drawColor);return;}
         if(lord.Index==18){lord.SyzygyFigure(batch,tex,src,fx,camera,drawColor);return;}
         var rig=new Rig(lord,camera,tex.Width);

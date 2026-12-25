@@ -130,10 +130,10 @@ Mods: {
 			}
 
 			WickPost: {
-				DisplayName: 灯笺
+				DisplayName: 青芽弓
 				Tooltip:
 					'''
-					递出灯笺，信封在指向处向两边展开
+					浅弧射出青芽箭矢，命中敌人后绽开嫩叶荆棘
 					无需弹药
 					'''
 			}
@@ -148,10 +148,10 @@ Mods: {
 			}
 
 			LeewardKnot: {
-				DisplayName: 兜风
+				DisplayName: 赤铜短刃
 				Tooltip:
 					'''
-					左右交替抖开帆索，第三下结成双环
+					正反手交替挥出赤铜弧斩，第三下追加反手双斩
 					左键第三拍伤害 +24%
 					'''
 			}
@@ -175,11 +175,11 @@ Mods: {
 			}
 
 			KintsugiFan: {
-				DisplayName: 金缮折扇
+				DisplayName: 碎岩锤
 				Tooltip:
 					'''
-					折扇徐徐张开，合扇时金线扫过扇面
-					右键 · 合扇：合拢扇骨，换取更长、更窄的一击
+					蓄势砸下碎岩重锤，在落点震出金色冲击波
+					右键 · 破岩：收窄冲击面，打出更远距离的直线裂地重锤
 					'''
 			}
 
@@ -193,8 +193,8 @@ Mods: {
 			}
 
 			GlazeSeal: {
-				DisplayName: 烧成一朵雨
-				Tooltip: 在指向处印一枚瓷章，裂纹从中央生长两次
+				DisplayName: 潮泡杖
+				Tooltip: 弧线掷出流光潮泡，命中溅起水花并弹向附近另一名敌人
 			}
 
 			PumicePod: {
@@ -207,11 +207,11 @@ Mods: {
 			}
 
 			MantleCup: {
-				DisplayName: 地心茶盏
+				DisplayName: 绯棘书
 				Tooltip:
 					'''
-					热泉先在脚下开口，再在指向处喷发两次
-					右键 · 温床：把热泉搬到身边，依次涌向左右两侧
+					向前方直刺出一道贯穿绯棘枪芒，在末端绽开绯红花影
+					右键 · 双棘贯刺：从左右两翼齐发双道绯棘穿刺并交汇于指向处
 					'''
 			}
 
@@ -225,16 +225,16 @@ Mods: {
 			}
 
 			Hoarfork: {
-				DisplayName: 一枝白霜
-				Tooltip: 冰枝沿手臂抽长，前端分出两叉
+				DisplayName: 霜旋刃
+				Tooltip: 掷出回旋霜刃绕弧往返斩击，去程与回程均可命中敌人
 			}
 
 			GlacierComb: {
-				DisplayName: 风雪梳
+				DisplayName: 蛛丝弩
 				Tooltip:
 					'''
-					霜梳划出一条冰道，下一阵风将它吹回
-					右键 · 倒梳：把冰道立起，让霜梳在指向处上下划过
+					疾射紫色蛛丝弩箭，命中后在目标身上结网并收紧震伤周围敌人
+					右键 · 竖织：令紫色光丝在指向处上下往返穿刺两次
 					无需弹药
 					'''
 			}
@@ -287,19 +287,19 @@ Mods: {
 			}
 
 			RingReader: {
-				DisplayName: 树龄书
+				DisplayName: 萤石杖
 				Tooltip:
 					'''
-					年轮从内向外扩张，树心稍后再响
-					右键 · 移栽：把年轮种在出手的位置，离开后仍会再响
+					上下交替绕弧放出流光萤火，触敌或到达落点时晶裂成范围星尘
+					右键 · 双星晶爆：同时放出上下两枚萤火绕弧交汇，在落点引发大范围晶爆
 					'''
 			}
 
 			NoonShutter: {
-				DisplayName: 午门
+				DisplayName: 燧火铳
 				Tooltip:
 					'''
-					光圈在指向处闭合，第三次照亮整条来路
+					轰出五路燧火霰弹扇面，第三枪射程更远且伤害更高
 					左键第三拍伤害 +24% · 无需弹药
 					'''
 			}
@@ -4957,7 +4957,7 @@ Mods: {
 
 			LavaFang: {
 				DisplayName: 赤熔牙
-				Tooltip: 挥斩送出炽热的拱形熔浪，使敌人着火
+				Tooltip: 左键挥剑，按住右键蓄力，松开向前斩出熔浪。命中点燃敌人
 			}
 
 			Gills: {
@@ -5157,7 +5157,7 @@ Mods: {
 
 			SandGlass: {
 				DisplayName: 迟到的秒针
-				Tooltip: 斩出三道时痕，悬停后倒转
+				Tooltip: 左键「迟拍」：向上挥剑，过去的你在原地补斩。长按右键「借来一秒」：松手与未来的你交叉切时。
 			}
 
 			Slipstream: {
@@ -5694,6 +5694,17 @@ Mods: {
 			// OssuaryCrescent.DisplayName: Ossuary Crescent
 			// OssuaryPillar.DisplayName: Ossuary Pillar
 			// OssuarySpear.DisplayName: Ossuary Spear
+			// MeridianConstellation.DisplayName: Meridian Constellation
+			// MeridianFeather.DisplayName: Meridian Feather
+			// MeridianLattice.DisplayName: Meridian Lattice
+			// MeridianNeedle.DisplayName: Meridian Needle
+			// MeridianRhumbSpiral.DisplayName: Meridian Rhumb Spiral
+			// MeridianSextant.DisplayName: Meridian Sextant
+			// NoctilucaCalyxJaw.DisplayName: Noctiluca Calyx Jaw
+			// NoctilucaMoonbud.DisplayName: Noctiluca Moonbud
+			// NoctilucaOpalBeam.DisplayName: Noctiluca Opal Beam
+			// NoctilucaPetalBlade.DisplayName: Noctiluca Petal Blade
+			// NoctilucaUpdrop.DisplayName: Noctiluca Updrop
 		}
 
 		Bestiary: {
@@ -5827,6 +5838,54 @@ Mods: {
 				QuietTrails: {
 					Label: 精简粒子
 					Tooltip: 减轻友方技能拖尾和环境粒子的视觉负担
+				}
+			}
+
+			EffectSettings: {
+				DisplayName: Effekseer 实时特效
+
+				Quality: {
+					Label: 效果画质
+					Tooltip: 只调整 Effekseer 特效的清晰度和次要粒子预算
+				}
+
+				EditorMatch: {
+					Label: 编辑器还原
+					Tooltip: 使用 Effekseer 编辑器的内置着色器、纹理采样和高光合成，暂停高光颜色保护。建议选高画质，重载模组后生效
+				}
+
+				ProtectHighlights: {
+					Label: 保留高光颜色
+					Tooltip: 在亮背景上减少彩色强光泛白。关闭后按原工程合成。线性色彩空间和调试底色不受影响
+				}
+
+				LinearColor: {
+					Label: 线性色彩空间
+					Tooltip: 为在线性空间制作的工程启用。重载模组后生效
+				}
+			}
+
+			EffectQuality: {
+				Tooltip: 按实际游戏视口分辨率计算
+
+				Low: {
+					Label: 低
+					Tooltip: 0.75 倍，减少次要粒子
+				}
+
+				Medium: {
+					Label: 中
+					Tooltip: 1 倍，单次采样
+				}
+
+				High: {
+					Label: 高
+					Tooltip: 1 倍，设备支持时对特效边缘和内置材质进行四重采样
+				}
+
+				Ultra: {
+					Label: 极高
+					Tooltip: 2 倍超采样，显存开销较大
 				}
 			}
 		}

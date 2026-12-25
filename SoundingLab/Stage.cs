@@ -9,6 +9,7 @@ using System.Linq;
 using Terraria;
 using Terraria.ModLoader;
 using Aftertides;
+using Aftertides.Effects;
 using T=Terraria.Main;
 namespace SoundingLab;
 // Private hidden FNA game-render test. Base pass: no XNB textures. Additional private actor pass in NativePace.cs; no Steam, real saves or desktop capture.
@@ -65,6 +66,7 @@ public sealed partial class Probe {
     void Teardown(){
         if(device==null)return;
         FinishMovie();
+        EffectManager.BindOffscreen(null,null);
         if(batch==null)return;batch?.Dispose();target?.Dispose();if(maps!=null){foreach(var map in maps.Values)map?.Dispose();maps.Clear();}device.Dispose();
         if(window!=IntPtr.Zero)Function<DestroyWindow>(sdl,"SDL_DestroyWindow")(window);
     }

@@ -40,7 +40,6 @@ public sealed class KilnMothCarillon: Carillon { public override int Index=>3; }
 
 [AutoloadBossHead]
 public sealed class Caldera: TideLord { public override int Index=>4; protected override void Dance()=>CalderaDance(); }
-public sealed class LavaFang: Gift { public override int Index=>4; }
 public sealed class Gills: Token { public override int Index=>4; }
 public sealed class CalderaCache: UndertowCache { public override int Index=>4; }
 public sealed class CalderaShell: Souvenir { public override int Index=>4; }

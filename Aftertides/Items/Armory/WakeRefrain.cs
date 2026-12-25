@@ -10,8 +10,8 @@ public sealed partial class WakeTrace
 {
     bool reprise;
     float RefrainPower()=>Slot switch {
-        1=>.94f,4=>.93f,10=>1.58f,12=>.89f,18=>1.32f,21=>.92f,24=>.96f,
-        30=>1.07f,34=>.89f,37=>.90f,40=>.93f,46=>.96f,50=>2.08f,
+        1=>.94f,4=>.93f,10=>1.58f,12=>1.05f,18=>1.15f,21=>.78f,24=>.96f,
+        30=>1.12f,34=>.89f,37=>.90f,40=>.93f,46=>.96f,50=>2.08f,
         53=>.95f,56=>.9f,62=>1.12f,65=>.94f,69=>.92f,72=>.94f,77=>.95f,_=>1
     };
     void Refrain()
@@ -57,7 +57,6 @@ public sealed partial class WakeTrace
                     Opacity=.47f*(1-tail);
                     for(int j=-1;j<=1;j+=2){
                         var feather=There(98+47*tail,34*j*Ease(tail));
-                        Bend(Focus,There(84,7*j),feather,-1.75f,1);
                         Seal(2,feather,63-29*tail,41-18*tail,angle+j*tail,.88f,true);
                     }
                     return;
@@ -69,8 +68,6 @@ public sealed partial class WakeTrace
                     var a=L(Origin,tip,Sat(e*1.4f));
                     Arc(a,35,23,angle,j*1.78f,-j*1.77f,11,3,7);
                 }
-                Band(15,L(Origin,tip,.46f),tip,39,.85f);
-                Seal(2,tip,103,72,angle,.91f,true);
                 Pin(tip,.77f,angle);Opacity=1-.64f*e;break;
             }
             case 12: {
@@ -170,6 +167,7 @@ public sealed partial class WakeTrace
                 Cameo(10,Focus,70,78,0,.91f);
                 Pin(Focus,.66f,angle,0,33);
                 float h=241*Ease(Window(U,.09f,.62f));
+                votiveSpan=h;
                 for(int j=-1;j<=1;j+=2) {
                     var end=Focus+y*h*j;
                     Thread(Focus,end,22,1);

@@ -6,6 +6,7 @@ namespace Aftertides;
 
 public sealed partial class WakeTrace
 {
+    float FlightTicks=>Math.Clamp(Round(reach/38f),5,14);
     // Flight is swept, not sampled: fast deliveries do not skip thin enemies between updates.
     void Flight(float frames,int dye=0,float width=16)
     {
@@ -13,7 +14,7 @@ public sealed partial class WakeTrace
         Vector2 h=L(Origin,Focus,u),tail=L(Origin,Focus,(Frame-1.8f)/frames);
         Thread(tail,h,width,dye);
         Thread(L(Origin,Focus,(Frame-4)/frames),tail,-2,dye);
-        int mark=Slot switch {5 or 37=>43,13=>25,17=>26,29=>8,33=>31,53=>33,69=>19,_=>-1};
+        int mark=Slot switch {5 or 37=>43,17=>26,29=>8,33=>31,53=>33,69=>19,_=>-1};
         if(mark>=0){
             float tilt=Slot is 5 or 37 or 69?D.Y*.27f:angle;
             Seal(mark,h,Slot is 5 or 37?64:54,47,tilt,.88f,true);
@@ -22,7 +23,7 @@ public sealed partial class WakeTrace
     }
     void LongPhrase()
     {
-        float flight=Math.Clamp(Round(reach/38f),5,14);
+        float flight=FlightTicks;
         float f=Window(Frame,flight,Spec.Duration);
         float g=Ease(f);
         var up=-Vector2.UnitY;
@@ -66,13 +67,11 @@ public sealed partial class WakeTrace
                         Vector2 point=Focus+Ray(a)*(12+101*g);
                         Thread(point,Focus+Ray(a+Tau/3)*(12+101*g),14,1);
                         Thread(Focus,point,11);
-                        Seal(25,point,52,49,a,.86f,true);
                         Pin(point,.57f,a);
                     }
                 } else {
                     var chip=There(116*g,turn*37*Sin(f*PI));
                     Bend(Focus,There(55*g,turn*47),chip,17);
-                    Seal(25,chip,73,67,angle+turn*f*3,.93f,true);
                     Pin(chip,.61f,angle+turn*f*3);
                 }
                 break;

@@ -18,15 +18,15 @@ public abstract partial class TideLord
     internal int ChoirAge => choir.Age;
     internal Counterphrase Phrase => choir;
 
-    public override void SendExtraAI(BinaryWriter w){choir.WriteTo(w);if(Index==19)WriteMirane(w);if(Index==18)WriteSyzygy(w);if(Index==17)WriteOssuary(w);w.Write(curtainSide);if(Index is >=5 and <=9)WriteHighScore(w);if(Index is >=10 and <=12)WriteCanticle(w);if(Index is >=13 and <=15)WriteMasque(w);if(Index==16)WriteZenith(w);}
+    public override void SendExtraAI(BinaryWriter w){choir.WriteTo(w);if(Index==19)WriteMirane(w);if(Index==18)WriteSyzygy(w);if(Index==17)WriteOssuary(w);if(Index==16)WriteMeridian(w);if(Index==15)WriteNoctiluca(w);if(Index==14)WriteRubyCourt(w);w.Write(curtainSide);if(Index is >=5 and <=9)WriteHighScore(w);if(Index is >=10 and <=12)WriteCanticle(w);if(Index==13)WriteMasque(w);}
     public override void ReceiveExtraAI(BinaryReader r)
     {
         Counterphrase incoming = Counterphrase.ReadFrom(r);
-        if(Index==19)ReadMirane(r);if(Index==18)ReadSyzygy(r);if(Index==17)ReadOssuary(r);NoteSide(r.ReadSByte());
-        if(Index is >=5 and <=9)ReadHighScore(r);if(Index is >=10 and <=12)ReadCanticle(r);if(Index is >=13 and <=15)ReadMasque(r);if(Index==16)ReadZenith(r);
+        if(Index==19)ReadMirane(r);if(Index==18)ReadSyzygy(r);if(Index==17)ReadOssuary(r);if(Index==16)ReadMeridian(r);if(Index==15)ReadNoctiluca(r);if(Index==14)ReadRubyCourt(r);NoteSide(r.ReadSByte());
+        if(Index is >=5 and <=9)ReadHighScore(r);if(Index is >=10 and <=12)ReadCanticle(r);if(Index==13)ReadMasque(r);
         if (Authority) return;
         bool change = incoming.Part != choir.Part || incoming.Player != choir.Player || incoming.Beat != choir.Beat;
-        choir = Index is not (3 or 18 or 19) && (uint)incoming.Player < Main.maxPlayers ? incoming : default;
+        choir = Index is not (3 or 14 or 15 or 16 or 17 or 18 or 19) && (uint)incoming.Player < Main.maxPlayers ? incoming : default;
         if (change && choir.Playing && !Main.dedServ) CounterpointInk.Cue(Index, choir);
     }
 

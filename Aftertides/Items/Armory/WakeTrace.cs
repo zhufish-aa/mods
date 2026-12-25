@@ -13,6 +13,10 @@ public sealed partial class WakeTrace : WakeFigure
     int beat;
     float reach,angle,turn;
     Vector2 anchor;
+    Vector2 votiveTarget;
+    float votiveSpan;
+    int votiveNpc=-1;
+    bool votiveLocked,votiveAftermathSent;
     public override void SetStaticDefaults()=>ProjectileID.Sets.DrawScreenCheckFluff[Type]=1300;
     public override void SetDefaults()
     {
@@ -30,7 +34,7 @@ public sealed partial class WakeTrace : WakeFigure
         Projectile.DamageType=WakeBook.Class(Slot%4);
         reprise=(((int)Projectile.ai[1]&4096)!=0)&&WakeBook.HasRefrain(Slot);
         beat=Math.Clamp(((int)Projectile.ai[1]>>10)&3,0,2);
-        reach=Math.Clamp((int)Projectile.ai[1]&1023,24,840);
+        reach=Math.Clamp((int)Projectile.ai[1]&1023,24,Slot==20?1000:840);
         turn=((beat==1)^(((int)Projectile.ai[1]&8192)!=0))?-1:1;
         anchor=Projectile.Center;
         bool fixedEcho=(Slot is 28 or 44)&&frame>Spec.Repeat;
@@ -41,7 +45,8 @@ public sealed partial class WakeTrace : WakeFigure
         Opacity=.08f+.92f*VFXEasing.EaseInOutQuint((Spec.Duration+1-frame)/6f);
         // Older sustained casts fade behind a fresh release; do not cut their remaining contacts.
         if(Spec.Duration>Spec.Interval+6)Opacity*=1-.20f*Ease((Frame-Spec.Interval+2)/9f);
-        if(reprise)Refrain();
+        if(IsFluxSlot(Slot))FluxScore(owner);
+        else if(reprise)Refrain();
         else switch(Slot%4) {
             case 0:ClosePhrase();break;
             case 1:LongPhrase();break;
@@ -55,6 +60,52 @@ public sealed partial class WakeTrace : WakeFigure
         if(reprise)modifiers.SourceDamage*=RefrainPower();
         else if(beat==2&&WakeBook.ThirdBeat(Slot))
             modifiers.SourceDamage*=1.24f;
+    }
+    protected override void OnColdVotiveHit(NPC target,Vector2 at)
+    {
+        if(IsFluxSlot(Slot)){OnFluxHit(target,at);return;}
+        votiveLocked=true;
+        votiveNpc=target.whoAmI;
+        votiveTarget=target.Center;
+    }
+    protected override bool DrawCustomVFX(Vector2 camera,float ink,bool quiet)
+    {
+        if(IsFluxSlot(Slot)&&fluxReady)return true;
+        if(Slot==44){
+            int seed=211+Projectile.identity*89+((int)Projectile.ai[1]&4095)*17;
+            float ownerWeight=Projectile.owner==Main.myPlayer?1f:.74f;
+            TideFX.DrawVesperLoomSlash(camera,Frame,Verse,Origin,anchor,D,seed,ownerWeight,quiet);
+            return true;
+        }
+        if(Slot!=46)return false;
+        int cvSeed=101+Projectile.identity*97+((int)Projectile.ai[1]&4095)*13;
+        Vector2 tgt=votiveTarget;
+        bool hasEnemy=votiveLocked;
+        if(hasEnemy&&(uint)votiveNpc<Main.maxNPCs&&Main.npc[votiveNpc].active)
+            tgt=Main.npc[votiveNpc].Center;
+        float cvOwnerWeight=Projectile.owner==Main.myPlayer?1f:.74f;
+        TideFX.DrawColdVotiveCast(camera,Frame-1f,Focus,tgt,hasEnemy,reprise,votiveSpan,cvSeed,cvOwnerWeight,quiet);
+        return true;
+    }
+    public override void OnKill(int timeLeft)
+    {
+        if(IsFluxSlot(Slot)){StopFluxEffects();return;}
+        if(Slot==44&&!votiveAftermathSent&&Frame>=20){
+            votiveAftermathSent=true;
+            int seed=211+Projectile.identity*89+((int)Projectile.ai[1]&4095)*17;
+            float ownerWeight=Projectile.owner==Main.myPlayer?1f:.74f;
+            TideFX.SpawnVesperLoomAftermath(anchor,D,seed,MathF.Max(27f,Frame),ownerWeight);
+            return;
+        }
+        if(Slot==46&&!votiveAftermathSent&&Frame>=30){
+            votiveAftermathSent=true;
+            int seed=101+Projectile.identity*97+((int)Projectile.ai[1]&4095)*13;
+            Vector2 tgt=votiveTarget;
+            if(votiveLocked&&(uint)votiveNpc<Main.maxNPCs&&Main.npc[votiveNpc].active)
+                tgt=Main.npc[votiveNpc].Center;
+            float ownerWeight=Projectile.owner==Main.myPlayer?1f:.74f;
+            TideFX.SpawnColdVotiveAftermath(Focus,tgt,votiveLocked,votiveNpc,seed,MathF.Max(35f,Frame),ownerWeight);
+        }
     }
     void ClosePhrase()
     {

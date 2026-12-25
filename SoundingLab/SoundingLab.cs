@@ -275,7 +275,12 @@ public sealed partial class Probe : ModSystem {
             foreach(var p in T.ActiveProjectiles)p.active=false;
             var source=new EntitySource_ItemUse_WithAmmo(actor,g,0);
             var v=(boss.Center-actor.Center).SafeNormalize(Vector2.UnitX)*g.shootSpeed;
+            if(g.ModItem is LavaFang)Check(g.ModItem.CanUseItem(actor)&&!g.noMelee,"normal sword swing");
             g.ModItem.Shoot(actor,source,actor.Center,v,g.shoot,g.damage,g.knockBack);
+            if(g.ModItem is LavaFang){
+                Check(!T.projectile.Any(p=>p.active&&p.ModProjectile is Spark),"no projectile on normal swing");
+                return 0;
+            }
             Check(T.projectile.Any(z=>z.active&&z.owner==0&&(z.ModProjectile is Spark or Chorus)),"spawn gear "+i);
             int result=0;
             for(int k=0;k<115;k++){

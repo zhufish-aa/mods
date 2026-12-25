@@ -111,6 +111,9 @@ public abstract partial class TideLord
 
     public override bool CheckDead()
     {
+        if (Index == 14) return RubyCourtCheckDead();
+        if (Index == 15) return NoctilucaCheckDead();
+        if (Index == 16) return MeridianCheckDead();
         if (Index == 17) return OssuaryCheckDead();
         if (Index == 18) return HandleSyzygyCheckDead();
         if (Index != 19 || miraneLoot) return true;
