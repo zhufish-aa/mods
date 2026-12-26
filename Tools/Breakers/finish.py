@@ -57,32 +57,15 @@ class Paint(surface.Paint):
             if far:self.sprite('Hawk','Bird',p,a*facing,79*facing,23.7,.58,.55)
 
     def film(self,name,a,b,ink,alpha,edge=1,seed=0):
-        if name in ('Blade','Pressure','Radiance'):
+        if name=='Blade':
             u=sample(len(a))[:,None]
             v=sample(10)[None,:]
             grid=a[:,None,:]+(b-a)[:,None,:]*v[...,None]
             c=tones[ink]
-            if name=='Blade':
-                # One clean rim. The inside is lit through the surface, with
-                # no strip, streak, or second curved outline along the back.
-                opacity=[0,.10,.19,.3,.4,.54,.72,.86,1,1]
-                tones_at=c[[0,0,1,1,1,2,2,2,3,4]]
-            elif name=='Pressure':
-                opacity=[0,.24,.46,.79,1,1,.73,.48,.16,0]
-                tones_at=c[[1,1,2,3,4,4,3,2,1,1]]
-            else:
-                opacity=[.94,.59,.31,.15,.07,.035,.015,0,0,0]
-                tones_at=c[[3,3,3,2,2,2,2,2,3,4]]
+            opacity=[0,.10,.19,.3,.4,.54,.72,.86,1,1]
+            tones_at=c[[0,0,1,1,1,2,2,2,3,4]]
             strength=np.asarray(alpha)[...,None]
             self.page(name).grid(*grid.transpose(2,0,1),0,0,tones_at,strength*opacity)
-            if name=='Radiance':
-                # Low light on the ground. Higher up only the released
-                # fragments should remain, with air between the fragments.
-                self.page('Sunstones','Strokes',2).grid(*grid.transpose(2,0,1),
-                    .31+.61*v-.019*(self.t-6)+.039*np.sin(7*u),
-                    .788+.139*u+.01*np.sin(v*9+u*14-.64*self.t),c[3],
-                    strength*(1-v)**2*.81)
-                return
             self.page('Transmission','Rill').grid(*grid.transpose(2,0,1),
                 .83*u-.037*self.t,.82*v+.05+.03*np.sin(6*u-self.t*.41),
                 c[[1,2,2,2,2,3,3,3,3,4]],.42*strength*bulge(v,.59))
@@ -141,7 +124,7 @@ def events(name):
             yield t,p,(p-b.claw(t-.38,i))*.25,'blood',.48
     if name in b.swords:
         i=b.swords[name]
-        for j in range([4,3,6][i]):
+        for j in range(b.fissure_counts[i]):
             t=b.start[i]+1+j
             p,q,g=b.fissure(t,i,j)
             yield t,p,(q-p)*.24,'dawn',.84
@@ -157,8 +140,10 @@ def events(name):
             yield t,b.fly(t),.2*(b.fly(t)-b.fly(t-1)),'feather',.13
 
 def particles(name):
-    nodes=[emitter(f'{ink} spray {j}',t,p,v,2.8,g,tones[ink][3],8,2 if name in (*b.hooks,*b.swords,'Drain','Rayburst') else 3,
-                    j%4==0 and name not in (*b.hooks,*b.swords,'Drain','Rayburst'))
+    # The sword emits chips directly from each moving fissure in daybreak.py.
+    if name in b.swords:return []
+    nodes=[emitter(f'{ink} spray {j}',t,p,v,2.8,g,tones[ink][3],8,2 if name in (*b.hooks,'Drain','Rayburst') else 3,
+                    j%4==0 and name not in (*b.hooks,'Drain','Rayburst'))
             for j,(t,p,v,ink,g) in enumerate(events(name)) if j%2==0 and name not in b.hooks]
     if name=='Reaping':nodes.extend(scarlet.particles())
     return nodes

@@ -7,7 +7,7 @@ createServer((req,res)=>{
   if(!['GET','HEAD'].includes(req.method))return error(405);
   let path=req.url.split('?')[0];
   if(path==='/')path='/index.html';
-  if(!/^\/((Scarlet|Swell|Shoal|Breakwater|Flare|Tempest|Breakers|Rush|Impact|Jet|Surge|Undertow)\.(png|mp4)|packs\/[A-Za-z]+\.js|index\.html|effects\.html|players\/w\d{1,2}\.html|(Swell-Polish|Swell-Compare|Swell-Reference|Swell-Minions|Shoal-Compare|Shoal-Reference|Shoal-Revision|Shoal-Minions|Breakwater-83|Breakwater-Compare|Breakwater-Reference|Katana|Flare-Minions|Flare-Compare|Tempest-Compare|Tempest-Range|Surge-Range)\.mp4|Overture\.png|Grip\.(png|mp4)|Aftertides-Studio\.html|media\/[wb]\d{1,2}\.mp4)$/.test(path))return error(404);
+  if(!/^\/((Dawnbreaker|Scarlet|Swell|Shoal|Breakwater|Flare|Tempest|Breakers|Rush|Impact|Jet|Surge|Undertow)\.(png|mp4)|packs\/[A-Za-z]+\.js|index\.html|effects\.html|players\/w\d{1,2}\.html|(Swell-Polish|Swell-Compare|Swell-Reference|Swell-Minions|Shoal-Compare|Shoal-Reference|Shoal-Revision|Shoal-Minions|Breakwater-83|Breakwater-Compare|Breakwater-Reference|Katana|Flare-Minions|Flare-Compare|Tempest-Compare|Tempest-Range|Surge-Range)\.mp4|Overture\.png|Grip\.(png|mp4)|Aftertides-Studio\.html|media\/[wb]\d{1,2}\.mp4)$/.test(path))return error(404);
   const file=new URL(path==='/Aftertides-Studio.html'?'.'+path:'./public'+path,import.meta.url);
   const size=statSync(file,{throwIfNoEntry:false})?.size;
   if(!size)return error(404);

@@ -6,6 +6,7 @@ from Stage import V,rot,side,key,phase,unit,delta
 from motion import X,Y,O,sample,along,bend,curve,bulge
 from rush import beam,shard,norm
 import scarlet
+import daybreak
 
 def wake(m,guide,t,start,span,w,ink,hot,kind='Fire',f=1,seed=0):
     if t<=start or f<=.005:return
@@ -158,6 +159,7 @@ wrists=[
  [(0,1.03),(3,.43),(6,-.74),(9,-1.48),(16,-1.39)],
  [(0,-1.39),(5,-1.99),(7,-1.09),(10,.63),(13,.76),(16,-.39)]]
 start=[8,6,10]
+fissure_counts=(4,3,6)
 def fissure(t,i,j):
     g=t-start[i]-1.14*j
     p=V(113+53*j,23-3*sin(3*j))
@@ -167,52 +169,9 @@ def fissure(t,i,j):
 
 def sword(m,t,i):
     n=list(swords)[i]
-    g=t-start[i]
-    u=sample(29)
-    tip=socket(n,t)
-    if g<0:
-        a=phase(t,0,start[i]-1)
-        q=tip*(.3+.7*a)
-        m.flare(q,13+22*a,pose(n,t)[0],'dawn')
-        beam(m,q*.44,q,13*a,'dawn',1,'Steel')
-    if -4<g<6:
-        s=np.linspace(max(start[i]-4,t-3.6),min(t,start[i]+3),len(u))
-        blade=np.stack([socket(n,x) for x in s])
-        f=1-phase(g,1,6)
-        m.film('Blade',blade*(.24+.5*(1-u)**2)[:,None],blade,'dawn',bulge(u,.36)*f)
-        m.flare(tip,26*f,pose(n,t)[0],'bone')
-    if g<0:return
-    count=(4,3,6)[i]
-    # The low pulse spreads from the cutting point. The former separate
-    # columns now sample the height of one advancing sheet of light.
-    strength=1-phase(g,count*1.14,count*1.14+4)
-    front=V(100+count*54*unit((g+.5)/(count*1.14+1)),21)
-    if strength>.002:
-        m.flow('Pressure',along(V(72,21),front,u),18*bulge(u,.54),'dawn',strength)
-        m.flare(front,26*strength,0,'dawn')
-    j=(count-1)*u
-    elapsed=g-1.14*j
-    lift=phase(elapsed,-.6,3.35)*(1-phase(elapsed,3.1,6))
-    if max(lift)<.001:return
-    foot=np.column_stack((113+53*j,23-3*np.sin(3*j)))
-    h=(89,62,144)[i]*(.98+.075*np.cos(4.2*j))
-    crest=foot+np.column_stack(((48+8*np.sin(4.73*j))*lift,-h*lift))
-    m.film('Radiance',foot,crest,'dawn',bulge(u,.38)*lift**.55)
-    for j in range(count):
-        p,q,h=fissure(t,i,j)
-        if not .05<h<5.7:continue
-        # A sliver breaks away from each contact and travels up the
-        # fissure. Progressively shorten it as the tip loses momentum.
-        f=1-phase(h,1.8,5.7)
-        d=norm(q-p)
-        extent=min(np.linalg.norm(q-p),(34+17*sin(j*4.6+i))*f)
-        s=sample(8)
-        mid=q+np.outer(s-1,d)*extent
-        width=(4+6*cos(j*2+i)**2)*bulge(s,.76)*f
-        faces=mid[:,None,:]+side(d)*width[:,None,None]*np.array([-.58,.12,.42])[None,:,None]
-        m.page('Spangles').grid(*faces.transpose(2,0,1),0,0,
-            [(148,64,13),(255,202,70),(255,255,217)],f*bulge(s,.36)[:,None])
-        m.flare(p,21*f,0,'dawn')
+    daybreak.swing(m,t,i,start[i],lambda f:socket(n,f))
+    for j in range(fissure_counts[i]):
+        daybreak.break_ground(m,i,j,*fissure(t,i,j))
 
 # 55. A slanted, accelerating comet. Outer streams lag the hard head, collapse
 # along its flight vector and scatter obliquely when it reaches the cursor.
@@ -356,7 +315,7 @@ def collisions(n,t):
             for s in np.linspace(t-1,t,5):
                 q=socket(n,s)
                 yield q*.12,q,24
-        for j in range((4,3,6)[i]):
+        for j in range(fissure_counts[i]):
             p,q,h=fissure(t,i,j)
             if 0<=h<5:yield p,q,34
     if n in ('Starfall','Bolide'):
