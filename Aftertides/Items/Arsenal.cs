@@ -33,19 +33,23 @@ public abstract class Gift:CargoItem
         Item.UseSound=Soundboard.Call(Index);
         Item.shootSpeed=s.Speed;
         Item.shoot=pact?ModContent.ProjectileType<Chorus>():ModContent.ProjectileType<Spark>();
-        if(Index is 13 or 16){
+        if(Index is 5 or 8 or 9 or 13 or 16){
             Item.noMelee=true;Item.UseSound=null;
             Item.shoot=ModContent.ProjectileType<WakeTrace>();
         }
         if(pact)Item.buffType=Bond.For(Index);
+        if(Index is 7 or 11){
+            Item.shoot=ModContent.ProjectileType<WakeFriend>();
+            Item.UseSound=null;
+        }
     }
     public override void OnHitNPC(Player p,NPC n,NPC.HitInfo hit,int damageDone)
         =>WakeImpacts.Add(Vector2.Clamp(p.Center,n.position,n.position+n.Size),n.Center-p.Center,TideCut.Slot(Index),hit.Crit,0,n.whoAmI);
     public override bool Shoot(Player owner,EntitySource_ItemUse_WithAmmo src,Vector2 at,Vector2 velocity,int type,int damage,float knockback)
     {
         if(owner.whoAmI!=Main.myPlayer)return false;
-        if(Index is 13 or 16){
-            int slot=Index==13?54:64;
+        if(Index is 5 or 8 or 9 or 13 or 16){
+            int slot=Index switch {5=>22,8=>32,9=>38,13=>54,_=>64};
             int phase=owner.GetModPlayer<WakeMusician>().Strike(slot)%3;
             float distance=Vector2.Distance(Main.MouseWorld,owner.MountedCenter);
             int code=(int)Math.Clamp(float.IsFinite(distance)?distance:200,24,740)+1024*phase;
@@ -57,7 +61,8 @@ public abstract class Gift:CargoItem
             owner.AddBuff(Item.buffType,4);
             Vector2 delta=Main.MouseWorld-owner.Center;
             if(delta.LengthSquared()>500*500)delta=delta.SafeNormalize(Vector2.UnitY)*500;
-            int id=Projectile.NewProjectile(src,owner.Center+delta,Vector2.Zero,type,damage,knockback,owner.whoAmI,Index);
+            int id=Projectile.NewProjectile(src,owner.Center+delta,Vector2.Zero,type,damage,knockback,
+                owner.whoAmI,Index is 7 or 11?Index*4+3:Index);
             if(id>=0&&id<Main.maxProjectiles)Main.projectile[id].originalDamage=Item.damage;
             return false;
         }
@@ -68,8 +73,7 @@ public abstract class Gift:CargoItem
         switch(Index) {
             case 1: for(int j=-1;j<=1;j+=2)Cast(at+normal*j*7,velocity.RotatedBy(j*.49f),.76f,0,j);break;
             case 2: for(int j=-1;j<=1;j++)Cast(at+normal*j*23,velocity.RotatedBy(-j*.093f),j==0?.92f:.66f,0,j);break;
-            case 5: for(int j=-1;j<=1;j++)Cast(at,velocity.RotatedBy(j*.132f),j==0?.95f:.78f,0,j);break;
-            case 8: case 18:for(int j=-1;j<=1;j+=2)Cast(at+normal*(j*6),velocity,Index==8?1.03f:.8f,0,j);break;
+            case 18:for(int j=-1;j<=1;j+=2)Cast(at+normal*(j*6),velocity,.8f,0,j);break;
             case 10:
                 if((++player.Chords&1)==0)Cast(at,velocity*1.1f,1.32f,0,-1);
                 else for(int j=-1;j<=1;j++)Cast(at,velocity.RotatedBy(.101f*j),.66f,0,j+2);break;

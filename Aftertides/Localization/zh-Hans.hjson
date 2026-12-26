@@ -4981,8 +4981,8 @@ Mods: {
 			}
 
 			FrostLyre: {
-				DisplayName: 霜弦
-				Tooltip: 三根冰弦依次散开并滞留后向前刺出
+				DisplayName: 极霜法杖
+				Tooltip: 先后射出三支贯穿冰枪，第三支更重。命中造成霜火
 			}
 
 			ColdStep: {
@@ -5031,8 +5031,8 @@ Mods: {
 			}
 
 			Orchid: {
-				DisplayName: 寄生兰
-				Tooltip: 召唤一株流浪兰，投放会分裂的种球
+				DisplayName: 碧牙蛇杖
+				Tooltip: 召唤碧蛇，蓄势扑咬使猎物中毒。占用一个仆从栏位，右键指定目标
 			}
 
 			Pollen: {
@@ -5056,8 +5056,8 @@ Mods: {
 			}
 
 			SunArc: {
-				DisplayName: 蚀日双弧
-				Tooltip: 两轮日弧反向旋绕，穿透敌人
+				DisplayName: 烬山巨剑
+				Tooltip: 上挑、横斩、重劈，三击各斩出一道贯穿敌群的巨型剑气
 			}
 
 			Corona: {
@@ -5081,8 +5081,8 @@ Mods: {
 			}
 
 			SkyHorn: {
-				DisplayName: 云海号角
-				Tooltip: 命中时震出一圈浮空声波
+				DisplayName: 暴风权杖
+				Tooltip: 在指向处卷起龙卷风，风刃先后撕裂敌人两次
 			}
 
 			AirPocket: {
@@ -5131,8 +5131,8 @@ Mods: {
 			}
 
 			SaintBell: {
-				DisplayName: 无火龛
-				Tooltip: 召唤一座巡游灵龛，定时放出三束灯焰
+				DisplayName: 冥锋剑杖
+				Tooltip: 召唤一柄灵剑，穿过猎物再从上方坠击。占用一个仆从栏位，右键指定目标
 			}
 
 			AshHalo: {
@@ -5651,12 +5651,12 @@ Mods: {
 			}
 
 			OrchidBond: {
-				DisplayName: 兰种
+				DisplayName: 碧牙
 				Description: 共鸣仍在继续
 			}
 
 			ShrineBond: {
-				DisplayName: 龛火
+				DisplayName: 冥锋
 				Description: 共鸣仍在继续
 			}
 

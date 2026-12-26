@@ -5096,8 +5096,8 @@ Mods: {
 			}
 
 			FrostLyre: {
-				DisplayName: Rime Strings
-				Tooltip: Release a triad of ice notes that pause, then lunge
+				DisplayName: Glacier Spire
+				Tooltip: Fire three piercing ice lances in succession. The final lance hits harder. Inflicts Frostburn
 			}
 
 			ColdStep: {
@@ -5146,8 +5146,8 @@ Mods: {
 			}
 
 			Orchid: {
-				DisplayName: Symbiont Orchid
-				Tooltip: A wandering orchid fires splitting seedpods
+				DisplayName: Emerald Viper Staff
+				Tooltip: Summon a viper that coils up and delivers a poisonous bite. Uses one minion slot. Right-click to mark prey
 			}
 
 			Pollen: {
@@ -5171,8 +5171,8 @@ Mods: {
 			}
 
 			SunArc: {
-				DisplayName: Eclipse Arcs
-				Tooltip: Twin solar arcs corkscrew through enemies
+				DisplayName: Cinderpeak
+				Tooltip: Rise, sweep and slam. Each swing launches a massive blade of fire that cleaves through enemies
 			}
 
 			Corona: {
@@ -5196,8 +5196,8 @@ Mods: {
 			}
 
 			SkyHorn: {
-				DisplayName: Cloudhorn
-				Tooltip: Sound a note that bursts into a ring on impact
+				DisplayName: Galeheart
+				Tooltip: Raise a tornado at the cursor that shears through enemies twice
 			}
 
 			AirPocket: {
@@ -5246,8 +5246,8 @@ Mods: {
 			}
 
 			SaintBell: {
-				DisplayName: Unlit Shrine
-				Tooltip: A wandering shrine releases a trinity of seeking lights
+				DisplayName: Wraithblade Scepter
+				Tooltip: Summon a spectral sword to pierce its prey and plunge from above. Uses one minion slot. Right-click to mark prey
 			}
 
 			AshHalo: {
@@ -5766,12 +5766,12 @@ Mods: {
 			}
 
 			OrchidBond: {
-				DisplayName: Wanderbloom
+				DisplayName: Emerald Viper
 				Description: Your companion is near
 			}
 
 			ShrineBond: {
-				DisplayName: Procession
+				DisplayName: Wraithblade
 				Description: Your companion is near
 			}
 

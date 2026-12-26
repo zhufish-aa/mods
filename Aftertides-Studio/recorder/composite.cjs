@@ -111,6 +111,11 @@ async function main(){
         if(req.url==='/?render'){
             res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html);return;
         }
+        if(/^\/packs\/[A-Za-z]+\.js(\?|$)/.test(req.url)){
+            res.setHeader('content-type','text/javascript');
+            fs.createReadStream(path.join(root,'public',req.url.split('?')[0])).on('error',()=>res.end()).pipe(res);
+            return;
+        }
         const match=req.url.match(/^\/(background|frame)\/(\d+)$/);
         if(!match||Number(match[2])!==received){res.writeHead(404);res.end();return;}
         if(match[1]==='background'){

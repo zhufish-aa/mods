@@ -6,6 +6,11 @@ const catalog = data.weapons.flatMap((weapon, id) =>
 const byName = name => catalog.find(item => item.name === name);
 // Poster frame and camera fit (zoom, x, y) for each standalone project.
 const fit = {
+    Dragcut:[17,1.05,5.47,.5], Stoke:[17,1.03,5.52,.37], Caldera:[22,1.04,5.26,1.03],
+    Sunrise:[10,1.19,6.54,.54], Brand:[10,1.19,6.35,.24], Landslide:[10,1.16,6.1,1.05],
+    Revenant:[11,2.21,.08,.46], Vigil:[6,5.8,0,0], Sidewinder:[14,2.67,-1.23,.07], Nest:[9,3.8,-.31,0],
+    Maelstrom:[14,2.74,0,.75], Zephyr:[6,4.75,.64,.36], Serac:[14,1.91,3.37,0],
+    Scoria:[2,4.9,0,0], Riposte:[2,4.9,0,0], Venom:[2,4.9,0,0], Gust:[2,4.9,0,0], Splinterice:[2,4.9,0,0],
     Brimstone:[9,2.45,1.3,.55], Hooklift:[7,2.85,.45,0], Rend:[7,2.85,.45,0],
     Reaping:[11,2.65,.7,.02], Bloodwheel:[9,2.38,1.84,0],
     Sunfall:[11,2.95,1.1,.28], Sunsurge:[9,2.88,.85,.3], Daystar:[14,2.72,1.56,.37],
@@ -60,7 +65,8 @@ const fit = {
     Blunder:[3,1.4,-.1,0], Cinder:[1,3.2,.55,-.1]
 };
 // In the game, the fireball moves from the muzzle to the chosen point.
-const joins = {Booster:['Detonation',16], Battery:['Detonation',16], Discharge:['Capacitor',0],
+const joins = {Dragcut:['Sunrise',8], Stoke:['Brand',8], Caldera:['Landslide',12],
+    Booster:['Detonation',16], Battery:['Detonation',16], Discharge:['Capacitor',0],
     Fulmination:['Capacitor',0], Hailshot:['Bowstring',0], Whiteout:['Bowstring',0],
     Forgefall:['Fault',0], Breach:['Blast',0], Spring:['Wellcast',0],
     Judgment:['Invoke',0], Decree:['Invoke',0], Gravity:['Collapse',13], Twister:['Nock',0], Daybreak:['Primer',0],
@@ -129,6 +135,19 @@ async function load(name) {
 }
 async function openProject(item) {
     const name=item.name;
+    // A local file can load sibling scripts even when fetch(file:) is disabled.
+    // Per-weapon pages and offline exports already contain their own data.
+    if (data.bundles && !data.files[item.key]) {
+        const script=document.createElement('script');
+        script.src=data.bundles[item.pack];
+        try {
+            await new Promise((resolve,reject)=>{
+                script.onload=resolve;
+                script.onerror=()=>reject(Error('无法载入特效资源 '+item.pack));
+                document.head.append(script);
+            });
+        } finally { script.remove(); }
+    }
     const bytes = await resource(item.key);
     // Cached dependencies can make the runtime call onload before loadEffect returns.
     // Read its return value only after both operations have finished.
@@ -175,7 +194,7 @@ function render(next) {
             handle.setLocation(x*Math.cos(angle),x*Math.sin(angle),0);
             handle.setRotation(0,0,angle+(back?Math.PI:0));
         }
-        if(current.pack==='Breakers' && !tick) handle.setRotation(0,0,settings.aim||0);
+        if((current.pack==='Breakers'||current.pack==='Tempest') && !tick) handle.setRotation(0,0,settings.aim||0);
         if(current.pack==='Rush'){
             const a=settings.aim||0, c=Math.cos(a), s=Math.sin(a);
             if(!tick && current.name!=='Fulmination')handle.setRotation(0,0,a);
@@ -229,10 +248,10 @@ function render(next) {
             else handle.setRotation(0,0,settings.aim);
         }
         // Match the zero-delta first tick in Bridge.cpp, even when seeking.
-        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush'||current.pack==='Breakers') && !tick)handle.setSpeed(0);
+        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush'||(current.pack==='Breakers'||current.pack==='Tempest')) && !tick)handle.setSpeed(0);
         if(joined && tick===current.join.tick)joined.setSpeed(0);
         ctx.update(1);
-        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush'||current.pack==='Breakers') && !tick)handle.setSpeed(1);
+        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush'||(current.pack==='Breakers'||current.pack==='Tempest')) && !tick)handle.setSpeed(1);
         if(joined && tick===current.join.tick)joined.setSpeed(1);
         if(nozzle && !tick)nozzle.setSpeed(1);
         frame++;

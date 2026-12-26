@@ -7,7 +7,7 @@ using Aftertides;
 using T=Terraria.Main;
 namespace CloudStage;
 public sealed partial class Studio {
-    void Draw(NPC n,bool boss,int family,int tick,Matrix transform,Item item,int id){
+    void Draw(NPC n,bool boss,int family,int tick,Matrix transform,Item item,int id,NPC far){
         var random=T.rand;
         try{
             T.dedServ=false;T.myPlayer=0;
@@ -23,7 +23,8 @@ public sealed partial class Studio {
             Begin();
             if(boss)n.ModNPC.PreDraw(batch,screen,Color.White);
             else Call("Ink","Seal",batch,n.Center-screen,30f,new Color(252,195,123),.52f,tick*.008f,4);
-            var at=home-screen;
+            if(far!=null)Call("Ink","Seal",batch,far.Center-screen,30f,new Color(252,195,123),.52f,tick*.008f,4);
+            var at=(boss?home:player.Center)-screen;
             var glow=maps["FX/Halo"];
             var feet=at+new Vector2(0,22);
             batch.Draw(glow,feet,null,new Color(94,201,242,0)*.72f,0,glow.Size()*.5f,new Vector2(110f/glow.Width,20f/glow.Height),SpriteEffects.None,0);
@@ -33,7 +34,7 @@ public sealed partial class Studio {
             string kit="Wardrobe/Atelier"+suit+outfit;
             void Layer(string part,int col=0,int row=0)=>batch.Draw(maps[kit+part],at-new Vector2(20,30),new Rectangle(col*40,row*56,40,56),Color.White);
             Layer("Boots_Legs");
-            Vector3 stance = !boss && id is 41 or 45 or 55 or 57 or 65 or 68 && player.itemAnimation > 0
+            Vector3 stance = !boss && id is 33 or 48 or 32 or 39 or 23 or 41 or 45 or 55 or 57 or 65 or 68 && player.itemAnimation > 0
                 ? (Vector3)Call("ParticleTrace","CutStance",player) : Vector3.Zero;
             var shift = new Vector2(stance.X,stance.Y);
             if (stance != Vector3.Zero) {

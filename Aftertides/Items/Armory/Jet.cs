@@ -5,11 +5,27 @@ using static System.MathF;
 
 namespace Aftertides;
 
-public sealed partial class WakeTrace
+public abstract partial class WakeFigure
 {
     // Contacts are sampled in the same local basis and tick as the Effekseer mesh.
     // A dedicated server only evaluates these bars, never a particle or texture.
-    readonly record struct JetBar(Vector2 A, Vector2 B, float Width);
+    protected readonly record struct JetBar(Vector2 A, Vector2 B, float Width);
+
+    protected void JetTrace(JetBar[][] path, int age, Vector2 pivot, float rotation, Vector2 scale, Vector2 travel)
+    {
+        if ((uint)age >= path.Length) return;
+        Vector2 x = Ray(rotation), y = Side(x);
+        Vector2 World(Vector2 v) => pivot + x * (v.X * scale.X) + y * (v.Y * scale.Y);
+        foreach (var bar in path[age]) {
+            Vector2 a = World(bar.A) - travel, b = World(bar.B);
+            Thread(a, b, bar.Width);
+            Pin(b, .68f, (b - a).ToRotation());
+        }
+    }
+}
+
+public sealed partial class WakeTrace
+{
     EffectInstance jet, jetAux;
     internal static bool IsJet(int slot) => slot is 24 or 45 or 61 or 65 or 69;
     const float BowPort = 62, GravityPort = 55, CannonPort = 74, KnifePort = 46;
@@ -32,18 +48,6 @@ public sealed partial class WakeTrace
         float kick = Slot == 69 && !reprise ? 0 : Slot == 61 ? .26f : .14f;
         axis = Ray(angle - Facing * kick * Sin(PI * Sat(t / 10f)));
         radius = Slot == 61 ? GravityPort : Slot == 65 ? BowPort : CannonPort;
-    }
-
-    void JetTrace(JetBar[][] path, int age, Vector2 pivot, float rotation, Vector2 scale, Vector2 travel)
-    {
-        if ((uint)age >= path.Length) return;
-        Vector2 x = Ray(rotation), y = Side(x);
-        Vector2 World(Vector2 v) => pivot + x * (v.X * scale.X) + y * (v.Y * scale.Y);
-        foreach (var bar in path[age]) {
-            Vector2 a = World(bar.A) - travel, b = World(bar.B);
-            Thread(a, b, bar.Width);
-            Pin(b, .68f, (b - a).ToRotation());
-        }
     }
 
     void JetPlay(ref EffectInstance instance, string project, int age, Vector2 pivot,

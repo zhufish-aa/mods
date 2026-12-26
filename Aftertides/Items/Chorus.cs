@@ -12,7 +12,9 @@ namespace Aftertides;
 public abstract class Bond:ModBuff
 {
     public abstract int Index{get;}
-    public override string Texture=>"Aftertides/Assets/Boss/"+Atlas.Data[Index].Key+"_Head_Boss";
+    public override string Texture=>Index is 7 or 11
+        ? "Aftertides/Assets/Armory/Weapons/"+Atlas.Rewards[Index].Key+"Pact"
+        : "Aftertides/Assets/Boss/"+Atlas.Data[Index].Key+"_Head_Boss";
     public static int For(int i)=>i switch {
         3=>ModContent.BuffType<CeramicBond>(),7=>ModContent.BuffType<OrchidBond>(),
         11=>ModContent.BuffType<ShrineBond>(),15=>ModContent.BuffType<LotusBond>(),
@@ -21,7 +23,9 @@ public abstract class Bond:ModBuff
     public override void SetStaticDefaults(){Main.buffNoSave[Type]=true;Main.buffNoTimeDisplay[Type]=true;}
     public override void Update(Player p,ref int slot){
         foreach(var q in Main.ActiveProjectiles)
-            if(q.owner==p.whoAmI&&q.ModProjectile is Chorus&&(int)q.ai[0]==Index){
+            if(q.owner==p.whoAmI&&(Index is 7 or 11
+                ? q.ModProjectile is WakeFriend && (int)q.ai[0]==Index*4+3
+                : q.ModProjectile is Chorus && (int)q.ai[0]==Index)){
                 p.buffTime[slot]=18000;return;
             }
         p.DelBuff(slot);slot--;

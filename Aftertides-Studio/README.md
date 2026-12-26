@@ -1,8 +1,10 @@
 # 回潮纪 · 武器和 Boss 动态图鉴
 
-[进入本期五把武器](https://zhufish-aa.github.io/mods/#w45) · [原速有声合集](public/Breakers.mp4) · [十二张实帧](public/Breakers.png) · [动作与材质对比](previews/Breakers-ABC.mp4) · [连发与判定](previews/Breakers-Hits.mp4)
+[进入本期五把武器](https://zhufish-aa.github.io/mods/#w33) · [原速有声合集](public/Tempest.mp4) · [巨剑 60 帧双靶穿透](public/Tempest-Range.mp4) · [十二张实帧](public/Tempest.png) · [动作与材质对比](previews/Tempest-ABC.mp4) · [连发与判定](previews/Tempest-Hits.mp4)
 
-[上期五把武器](https://zhufish-aa.github.io/mods/#w41) · [原速有声合集](public/Rush.mp4) · [太刀 60 帧近景](public/Katana.mp4) · [十二张实帧](public/Rush.png) · [分层、转向和中断](previews/Rush-ABC.mp4) · [连发与判定](previews/Rush-Hits.mp4)
+[进入上期五把武器](https://zhufish-aa.github.io/mods/#w45) · [原速有声合集](public/Breakers.mp4) · [十二张实帧](public/Breakers.png) · [动作与材质对比](previews/Breakers-ABC.mp4) · [连发与判定](previews/Breakers-Hits.mp4)
+
+[绯烬太刀等五把](https://zhufish-aa.github.io/mods/#w41) · [原速有声合集](public/Rush.mp4) · [太刀 60 帧近景](public/Katana.mp4) · [十二张实帧](public/Rush.png) · [分层、转向和中断](previews/Rush-ABC.mp4) · [连发与判定](previews/Rush-Hits.mp4)
 
 [圣铸巨锤等五把](https://zhufish-aa.github.io/mods/#w61) · [原速有声合集](public/Impact.mp4) · [十张实帧](public/Impact.png) · [分层、转向和中断](previews/Impact-ABC.mp4) · [连发与判定](previews/Impact-Hits.mp4)
 
@@ -14,11 +16,11 @@
 
 [打开 GitHub Pages 图鉴](https://zhufish-aa.github.io/mods/) · [查看城阙行舟](https://zhufish-aa.github.io/mods/#w37) · [战斗画面](public/Overture.png) · [九把武器原速与慢放](public/Grip.mp4) · [九件持武原画](previews/Weapons-9.png) · [11 个工程的分层与中断对比](previews/Overture-ABC.mp4)
 
-本期在模组 v0.4.0 上重做了[熔狱链锤、烈羽猎隼、绯月战镰、破晓圣剑和星陨魔典](../Tools/Breakers/README.md)。可按旧名搜索这五把武器。上期的[绯烬太刀、岚牙飞斧、紫霆权杖、白磷火箭筒和霜翎长弓](../Tools/Rush/README.md)、[圣铸巨锤、爆裂拳铠、翠隼狙击枪、沧泉杖和夜裁魔剑](../Tools/Impact/README.md)、[逐岚弩、熔日重炮、蚀夜榴弹炮、绯羽飞刀和霆击长枪](../Tools/Jet/README.md)、[翠风刀、霜月大剑、冰棘杖、雷铜重铳和陨火杖](../Tools/Surge/README.md)、[怒潮权杖、霜焰双杖、燧砂霰弹枪、引雷枝、燎原杖](../Tools/Undertow/README.md)和[四把武器与沉管乐团](../Tools/Overture/Plan.md)仍可查看。含 84 把武器、21 位 Boss 和 105 段独立录像。最近三期共十五段可开启音效，其余 90 段无声。武器按近战、远程、魔法、召唤排序，前 80 把对应 20 位主线 Boss，最后 4 把对应支线绾潮。
+本期在模组 v0.4.0 上重做了[烬山巨剑、冥锋剑杖、碧牙蛇杖、暴风权杖和极霜法杖](../Tools/Tempest/README.md)。五把都保持原职业，支持用旧名搜索。此前的[熔狱链锤、烈羽猎隼、绯月战镰、破晓圣剑和星陨魔典](../Tools/Breakers/README.md)、[绯烬太刀、岚牙飞斧、紫霆权杖、白磷火箭筒和霜翎长弓](../Tools/Rush/README.md)、[圣铸巨锤、爆裂拳铠、翠隼狙击枪、沧泉杖和夜裁魔剑](../Tools/Impact/README.md)、[逐岚弩、熔日重炮、蚀夜榴弹炮、绯羽飞刀和霆击长枪](../Tools/Jet/README.md)、[翠风刀、霜月大剑、冰棘杖、雷铜重铳和陨火杖](../Tools/Surge/README.md)、[怒潮权杖、霜焰双杖、燧砂霰弹枪、引雷枝、燎原杖](../Tools/Undertow/README.md)和[四把武器与沉管乐团](../Tools/Overture/Plan.md)仍可查看。含 84 把武器、21 位 Boss 和 105 段独立录像。最近四期共二十段可开启音效，其余 85 段无声。武器按近战、远程、魔法、召唤排序，前 80 把对应 20 位主线 Boss，最后 4 把对应支线绾潮。
 
 ## 怎么看
 
-下载本分支或克隆仓库，双击 [public/index.html](public/index.html) 即可在浏览器中打开。请保留同目录的 media、players 文件夹与 effects.html。GitHub 文件页面会显示源码，需在本地打开网页或将 public 目录部署到静态网站。
+下载本分支或克隆仓库，双击 [public/index.html](public/index.html) 即可在浏览器中打开。请保留同目录的 media、players、packs 文件夹与 effects.html。GitHub 文件页面会显示源码，需在本地打开网页或将 public 目录部署到静态网站。
 
 | 武器 | Boss |
 | --- | --- |
@@ -31,23 +33,23 @@
 ## 画面和数据来源
 
 - CloudStage 是一个独立的 tModLoader 测试模组，只在专用离屏录制进程和一次性测试世界副本内工作。请勿将它安装进日常游戏。录制使用 SDL2、FNA3D、Mesa OpenGL 和 FFmpeg。主模组、原测试世界与原仓库文件均保留。
-- 武器由 WakeBook 和 Whalebinder 系列注册表取得。测试角色在固定距离调用物品的 Shoot，推进投射物、召唤物 AI 与命中判定，在支持的条目里按时序尝试右键。人物使用模组套装图层。47 件 WakeTrace 武器、烈羽猎隼的召唤杖和 2 件 BladeHand 武器从游戏动作读取持武姿势，图鉴补画简化前臂。其他武器保留各自的投射物绘制或简化施法动作。光圈标出固定靶位。画面不包含完整游戏人物动作。靶位命中数值不作为实战伤害或 DPS。
+- 武器由 WakeBook 和 Whalebinder 系列注册表取得。测试角色在固定距离调用物品的 Shoot，推进投射物、召唤物 AI 与命中判定，在支持的条目里按时序尝试右键。人物使用模组套装图层。50 件 WakeTrace 武器、烈羽猎隼、冥锋剑杖、碧牙蛇杖和 1 件 BladeHand 武器从游戏动作读取持武姿势，图鉴补画简化前臂。其他武器保留各自的投射物绘制或简化施法动作。光圈标出固定靶位。画面不包含完整游戏人物动作。靶位命中数值不作为实战伤害或 DPS。
 - Boss 由 Atlas 和 Whalebinder 注册，运行 AI、FindFrame 与 PreDraw，展示战斗中的一小段。角色、相机和场地属于试验环境，片段不覆盖所有阶段或难度。使用原模组天气背景、弹幕及绘制通道。视频为 800 × 450、30 fps，逻辑每秒 60 次更新。
 - 攻击、魔力和使用时间来自无词缀物品。使用时间单位为游戏逻辑帧。Boss 基础值来自 Ledger.cs 与 Whalebinder.cs。说明文字、图标和名称提取自项目的本地化文件和贴图。
-- 44 把武器与 14 号 Boss 的战斗片段和「独立特效」共用 146 个原始工程和 Effekseer for WebGL 1.80.8。白磷火箭筒按发射、飞行、引爆的顺序播放，霜翎长弓同步播放弓弦和箭矢。逐岚弩、熔日重炮的右键会同步显示发射端与落点，蚀夜榴弹炮会连续播放抛射和坍缩。独立特效还会显示第三刀的风刃、大剑的冲击、法杖起手和重铳枪口焰，也会把霜焰双杖的两发、霰弹枪的双响和火球与爆燃按实际时间差串起来。其余可按单个工程播放，采用适配画面的镜头与固定随机种子。战斗片段由模组的动作、命中、角度、缩放和随机种子驱动。WebGL 渲染和 Windows 原生 DX11 的颜色、层级、采样会有差异。使用时需要 WebGL 2、WASM 和 DecompressionStream。运行库的 MIT 许可见 effects.html。独立特效窗口不播放音频。
+- 49 把武器与 14 号 Boss 的战斗片段和「独立特效」共用 164 个原始工程和 Effekseer for WebGL 1.80.8。烬山巨剑的三次挥砍分别在第 8、8、12 帧释放独立的远行剑气。白磷火箭筒按发射、飞行、引爆的顺序播放，霜翎长弓同步播放弓弦和箭矢。逐岚弩、熔日重炮的右键会同步显示发射端与落点，蚀夜榴弹炮会连续播放抛射和坍缩。独立特效还会显示第三刀的风刃、大剑的冲击、法杖起手和重铳枪口焰，也会把霜焰双杖的两发、霰弹枪的双响和火球与爆燃按实际时间差串起来。其余可按单个工程播放，采用适配画面的镜头与固定随机种子。战斗片段由模组的动作、命中、角度、缩放和随机种子驱动。WebGL 渲染和 Windows 原生 DX11 的颜色、层级、采样会有差异。使用时需要 WebGL 2、WASM 和 DecompressionStream。运行库的 MIT 许可见 effects.html。独立特效窗口不播放音频。
 
 ## 录制和独立预览的关系
 
-在线打开最近四期共二十把武器的独立特效时，播放器按武器加载 public/players 下的小页面。每份约 2.2–8.5 MB，包含这把武器的主攻、变招和命中工程。直接打开本地文件或单文件离线版仍使用完整播放器。
+在线打开最近五期共二十五把武器的独立特效时，播放器按武器加载 public/players 下的小页面。每份约 2.0–8.5 MB，包含这把武器的主攻、变招和命中工程。通用播放器 effects.html 按需加载 packs 目录里的工程包，直接从本地打开也要保留该目录。运行 `python3 publish.py --offline` 可将播放器、工程和视频全部嵌入单文件版。
 
 以 13 号碎岩锤为例，挥锤发出 Mallet，主攻击在逻辑帧 4 至 7 判定，实际命中再触发 Shale。通过独立窗口可逐一查看「震地重击」和「碎岩迸裂」。打开独立窗口会暂停并卸载底层视频解码器，关闭后恢复进度和播放状态。主视频和独立画布的控制条都放在画面外。
 
 录像流程由 `capture.sh` 串联，适用于 `full` 和 `missing`。在录制环境准备 Chromium、playwright-core 和约 1.5 GB 临时磁盘空间。
 
-1. `recorder/prepare.py` 从仓库复制一份临时模组，只把 WakeFlux、LavaFang、Overture、Undertow、Surge、Jet、Impact、Rush、Breakers 和 OrganPipe 的特效调用转给 `ParticleTrace.cs`。霜旋刃收回时的坐标修正由游戏和录制共用。临时副本单独打包，不覆盖游戏模组。
+1. `recorder/prepare.py` 从仓库复制一份临时模组，只把 WakeFlux、LavaFang、Overture、Undertow、Surge、Jet、Impact、Rush、Breakers、Tempest 和 OrganPipe 的特效调用转给 `ParticleTrace.cs`。霜旋刃收回时的坐标修正由游戏和录制共用。临时副本单独打包，不覆盖游戏模组。
 2. CloudStage 将对应武器的 FNA 场景像素和特效调用分别写入 `build/fx`。包括实际命中、停止发射、附着位置和变换。每次录制前清理上次的临时帧与轨迹。
 3. `recorder/composite.cjs` 用同一套 WebGL 资源按每秒 60 次更新重放事件，以每秒 30 帧合成视频。特效按层和优先级排序，叠在简化的 FNA 场景上，未模拟客户端的全部前后景遮挡。导出时检查每段的帧数、WebGL 状态和粒子造成的像素变化。
-4. 最近三期共十五把武器的施放和命中音效由 `recorder/mix.py` 根据逐帧事件合成，保留游戏音量与时差。
+4. 最近四期共二十把武器的施放和命中音效由 `recorder/mix.py` 根据逐帧事件合成，保留游戏音量与时差。
 5. 查看录制日志中每把武器的工程名称、单帧最大变化采样点数和可见帧数。需要用相同轨迹重新导出时运行 `node recorder/composite.cjs w13` 和 `python3 publish.py`。
 
 ## 在云端运行
@@ -73,6 +75,8 @@
 
     cd /workspace/mods/Aftertides-Studio
     bash rebuild.sh
+
+用 `bash capture.sh w33 detail` 录制巨剑穿过 10 格和 68 格两处目标的 60 帧远景。运行 `python3 ../Tools/Tempest/verify.py --range` 核对六次命中和离手后的位置，再用 `bash ../Tools/Tempest/range.sh` 生成原速与慢放对照。
 
 用 `bash capture.sh w41 detail` 保留太刀动作的全部 60 Hz 采样，输出到 `build/fx/w41-60.mp4`。在下次录制前运行 `bash ../Tools/Rush/katana.sh`，即可生成有声原速和静音近景慢放。
 

@@ -17,6 +17,11 @@ WEBGL = 'https://github.com/effekseer/Effekseer/releases/download/1808/Effekseer
 LICENSE = 'https://raw.githubusercontent.com/effekseer/EffekseerForWebGL/accb827e32e60d3986fe9924237ebe81d98b55f0/LICENSE'
 # Display order, inventory icon and the effect names used by LavaFang.cs and WakeFlux.cs.
 WEAPONS = [
+    ('烬山巨剑','Armory/Weapons/SunArc','Dragcut 拖刃上挑 Stoke 贯穿横斩 Caldera 崩山重劈 Sunrise 上挑剑气 Brand 横斩剑气 Landslide 重劈剑气 Scoria 碎岩'),
+    ('冥锋剑杖','Armory/Weapons/SaintBell','Revenant 灵剑突刺与坠击 Vigil 待命 Riposte 剑锋命中'),
+    ('碧牙蛇杖','Armory/Weapons/Orchid','Sidewinder 蓄势扑咬 Nest 游弋 Venom 毒牙命中'),
+    ('暴风权杖','Armory/Weapons/SkyHorn','Maelstrom 龙卷 Zephyr 引风 Gust 风压'),
+    ('极霜法杖','Armory/Weapons/FrostLyre','Serac 三连冰枪 Splinterice 冰裂'),
     ('熔狱链锤','Armory/Weapons/VesperLoom','Brimstone 抛锤与回拉 Clang 锤击'),
     ('烈羽猎隼','Armory/Weapons/LongitudeTern','Stooping 双俯冲 Soaring 振翅 Talon 扑击'),
     ('绯月战镰','Armory/Weapons/CourtyardWaltz','Hooklift 上挑 Rend 回劈 Reaping 旋斩与刃风 Bloodwheel 右键回旋镰 Drain 撕裂'),
@@ -121,7 +126,7 @@ def build(assets, out):
         js = z.read('effekseer.min.js').decode()
         wasm = b64(zlib.compress(z.read('effekseer.wasm')))
     files, projects, weapons = {}, {}, []
-    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush'), ('Breakers','Breakers')]:
+    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush'), ('Breakers','Breakers'), ('Tempest','Tempest')]:
         with ZipFile(assets/'Effekseer'/f'{name}.efkpack') as z:
             for path in z.namelist():
                 data = z.read(path)

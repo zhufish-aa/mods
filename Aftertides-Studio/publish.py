@@ -17,10 +17,14 @@ EFFECTS = {17:'LavaFang', 6:'Briar', 9:'Copper', 13:'Mallet', 15:'Pearl',
            66:'Shear', 70:'Sunjet', 62:'Gravity', 46:'Downpour', 25:'Overload',
            69:'Forgefall',61:'Knockout',38:'Sabot',3:'Spring',63:'Judgment',
            41:'Unsheathe',29:'Tomahawk',47:'Discharge',78:'Battery',14:'Whiteout',
-           45:'Brimstone',68:'Stooping',57:'Reaping',65:'Daystar',55:'Starfall'}
+           45:'Brimstone',68:'Stooping',57:'Reaping',65:'Daystar',55:'Starfall',
+           33:'Caldera',48:'Revenant',32:'Sidewinder',39:'Maelstrom',23:'Serac'}
 
 # Old saves keep the same item IDs. Keep their former display names searchable.
 ALIASES = {
+    33: ['蚀日双弧', 'Eclipse Arcs'], 48: ['无火龛', 'Unlit Shrine'],
+    32: ['寄生兰', 'Symbiont Orchid'], 39: ['云海号角', 'Cloudhorn'],
+    23: ['霜弦', 'Rime Strings'],
     45: ['晚祷织机', 'Vesper Loom'], 68: ['经线燕鸥', 'Meridian Tern'],
     57: ['珊瑚华尔兹', 'Coral Waltz'], 65: ['寻北针', 'Northseeker'],
     55: ['鲸骨管风琴', 'Cetacean Organ'],
@@ -92,13 +96,24 @@ def weapon_players(fx, rows):
     header, footer = page[:start], page[end:]
     data = json.loads(page[start:end])
     files = data['files']
+    # The monolithic render page has grown beyond the GitHub blob limit.
+    # Reconstruct it from a clean checkout when exporting an offline copy.
+    prefix = b'Object.assign(data.files,'
+    if 'bundles' in data:
+        for pack,uri in data.pop('bundles').items():
+            chunk = (PUBLIC/uri.split('?')[0]).read_bytes()
+            if not chunk.startswith(prefix) or not chunk.endswith(b');'):
+                raise ValueError('Invalid asset bundle '+pack)
+            files.update(json.loads(chunk[len(prefix):-2]))
+        fx = BUILD/'viewer.html'
+        fx.write_bytes(header+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').encode()+footer)
     for target,key in data.get('aliases',{}).items():
         files[target] = files[key]
     players = PUBLIC/'players'
     players.mkdir(exist_ok=True)
     for weapon in data['weapons']:
         pack = weapon['effects'][0]['pack']
-        if pack not in ('Jet','Impact','Rush','Breakers'):
+        if pack not in ('Jet','Impact','Rush','Breakers','Tempest'):
             continue
         names = {e['name'] for e in weapon['effects']}
         row, = [r for r in rows if r.get('effect') in names]
@@ -108,6 +123,10 @@ def weapon_players(fx, rows):
         for key, value in files.items():
             if not key.startswith(pack+'/'):
                 continue
+            if pack == 'Tempest':
+                part = {'Wraith.png':'Revenant','Cobra.png':'Sidewinder','Scales.png':'Sidewinder','Icicle.png':'Serac'}
+                if part.get(Path(key).name, row['effect']) not in names:
+                    continue
             if pack == 'Breakers':
                 part = {'Ball.png':'Brimstone','Hook.png':'Bloodwheel','Bird.png':'Stooping','Wing.png':'Stooping'}
                 dependency = part.get(Path(key).name)
@@ -131,23 +150,38 @@ def weapon_players(fx, rows):
         dest = players/(row['clip']+'.html')
         dest.write_bytes(header+encoded+footer)
         row['player'] = dest.relative_to(PUBLIC).as_posix()
-        if pack in ('Impact','Rush','Breakers'):row['sound']=True
+        if pack in ('Impact','Rush','Breakers','Tempest'):row['sound']=True
+
+    groups = {}
+    for key,value in files.items():
+        groups.setdefault(key.split('/')[0],{})[key] = value
+    folder = PUBLIC/'packs'
+    folder.mkdir(exist_ok=True)
+    links = {}
+    for pack,assets in groups.items():
+        dest = folder/(pack+'.js')
+        chunk = prefix+json.dumps(assets,separators=(',',':')).encode()+b');'
+        dest.write_bytes(chunk)
+        links[pack] = 'packs/'+dest.name+'?v='+hashlib.sha256(chunk).hexdigest()[:12]
+    small = dict(weapons=data['weapons'],files={},wasm=data['wasm'],bundles=links)
+    encoded = json.dumps(small,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').encode()
+    (PUBLIC/'effects.html').write_bytes(header+encoded+footer)
+    return fx
 
 def generate(args):
     PUBLIC.mkdir(exist_ok=True)
     BUILD.mkdir(exist_ok=True)
     data = catalog(args.repo)
     fx = PUBLIC/'effects.html'
-    if args.viewer.exists():
-        fx.write_bytes(args.viewer.read_bytes())
-    if not fx.exists():
+    source = args.viewer if args.viewer.exists() else fx
+    if not source.exists():
         raise RuntimeError('Missing the Effekseer viewer. Run python3 viewer/build.py first.')
     # GitHub Pages caches unchanged URLs. Version media by content, including
     # the inspector, so an updated page cannot accidentally show an old clip.
     def version(path):
         return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    standalone = weapon_players(source, data['weapons'])
     data['fxVersion'] = version(fx)
-    weapon_players(fx, data['weapons'])
     for row in data['weapons']+data['bosses']:
         row['version'] = version(PUBLIC/'media'/(row['clip']+'.mp4'))
     index = (ROOT/'site.html').read_text()
@@ -168,7 +202,7 @@ def generate(args):
             for entry in data['weapons']+data['bosses']:
                 clip=entry['clip']
                 embed(clip,PUBLIC/'media'/(clip+'.mp4'))
-            embed('effects',PUBLIC/'effects.html')
+            embed('effects',standalone)
             f.write(after)
         (BUILD/'offline.tmp').replace(out)
         print('Offline HTML',out.stat().st_size)
