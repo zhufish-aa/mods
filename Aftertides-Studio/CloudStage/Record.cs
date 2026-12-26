@@ -99,9 +99,15 @@ public sealed partial class Studio {
         var scale=Matrix.CreateScale(W/(float)vw,H/(float)vh,1);
         var src=new EntitySource_ItemUse_WithAmmo(player,item,0);
         var path=root+"/build/"+key+".mp4";
+        bool trace=!boss && !test && id is 6 or 9 or 13 or 15 or 17 or 19 or 21 or 22 or 31 or 34;
+        // Keep the final emission and recovery, then loop without a long idle tail.
+        if(trace)length=alt?second+(charge?98:54):period*3+54;
+        if(trace)Call("ParticleTrace","Begin");
         var seen=new HashSet<string>();
         Log($"Begin {key} {(boss?n.ModNPC.Name:item.ModItem.Name)} alt={alt} {length}");
-        using var proc=Process.Start(new ProcessStartInfo("ffmpeg",$"-nostdin -v error -y -f rawvideo -pix_fmt rgba -s {W}x{H} -r 30 -i pipe:0 -an -c:v libx264 -threads 2 -preset veryfast -crf 20 -pix_fmt yuv420p -movflags +faststart {path}"){UseShellExecute=false,RedirectStandardInput=true});
+        // Retain uncompressed game pixels until the WebGL pass has finished.
+        using var background=trace?File.Create(root+"/build/fx/"+key+".rgba"):null;
+        using var proc=trace?null:Process.Start(new ProcessStartInfo("ffmpeg",$"-nostdin -v error -y -f rawvideo -pix_fmt rgba -s {W}x{H} -r 30 -i pipe:0 -an -c:v libx264 -threads 2 -preset veryfast -crf 20 -pix_fmt yuv420p -movflags +faststart {path}"){UseShellExecute=false,RedirectStandardInput=true});
         try{
             for(int k=0;k<start+length;k++){
                 clock++;
@@ -143,13 +149,17 @@ public sealed partial class Studio {
                     seen.Add(p.ModProjectile?.Name??"vanilla");p.Update(q);
                 }
                 Call("AbyssalCinema","TickDirector");
+                if(trace)Call("ParticleTrace","Tick");
                 if(k<start||(k-start)%(test?12:2)!=0)continue;
                 Draw(n,boss,family,k,scale,item,id);
-                target.GetData(pixels);proc.StandardInput.BaseStream.Write(pixels);
+                target.GetData(pixels);
+                if(trace)background.Write(pixels);
+                else proc.StandardInput.BaseStream.Write(pixels);
             }
-        }finally{proc.StandardInput.Close();proc.WaitForExit();}
-        if(proc.ExitCode!=0||(!boss&&seen.Count==0))throw new Exception("No shot or encoder failed");
-        if(!test)File.Move(path,root+"/public/media/"+key+".mp4",true);
+        }finally{proc?.StandardInput.Close();proc?.WaitForExit();}
+        if((proc!=null && proc.ExitCode!=0)||(!boss&&seen.Count==0))throw new Exception("No shot or encoder failed");
+        if(trace)Call("ParticleTrace","Finish",root+"/build/fx/"+key+".json");
+        else if(!test)File.Move(path,root+"/public/media/"+key+".mp4",true);
         Log($"Done {key} {watch.Elapsed.TotalSeconds:0.0}s {n.lifeMax-n.life} {string.Join(",",seen)}");
     }
 }

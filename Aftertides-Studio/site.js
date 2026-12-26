@@ -45,7 +45,7 @@ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pad=n=>String(n).padStart(2,'0');
 const last={w:sets.w[0],b:sets.b[0]};
 const kindOf=row=>row.school===undefined?(row.id===21?'支线':'主线'):schools[row.school];
-let tab, current, activeFilter=0, results=[], url, playingBeforeFx=false, fxURL;
+let tab, current, activeFilter=0, results=[], url, suspended=null, fxURL;
 function drawer(open){
   document.body.classList.toggle('open',open&&mobile.matches);
   $('openShelf').setAttribute('aria-expanded',String(open&&mobile.matches));
@@ -153,14 +153,38 @@ function show(row){
   fillInfo(row);refresh();
   video.pause();
   if(url?.startsWith('blob:'))URL.revokeObjectURL(url);
-  url=asset(row.clip,'media/'+row.clip+'.mp4','video/mp4');
+  url=asset(row.clip,'media/'+row.clip+'.mp4?v='+row.version,'video/mp4');
   $('save').href=url;$('save').download=pad(row.id)+'-'+row.name+'.mp4';
   $('error').hidden=true;
-  video.src=url;video.muted=true;
-  video.playbackRate=Number($('speed').value);
-  if(!reduced)play();
-  else sync();
+  if(!suspended)loadVideo(!reduced);
   if(location.hash!=='#'+row.clip) history.replaceState(null,'','#'+row.clip);
+}
+function loadVideo(resume,time=0){
+  video.muted=true;
+  video.src=url;
+  video.playbackRate=Number($('speed').value);
+  if(time>0)video.currentTime=time;
+  if(resume)play();
+  else sync();
+}
+// Some Android browsers place native video in an overlay above any dialog.
+// Release the source and detach the element before opening another surface.
+function suspendFilm(){
+  if(suspended)return;
+  suspended={url,time:video.currentTime,playing:!video.paused&&!video.ended};
+  cancelAnimationFrame(animation);
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+  video.remove();
+}
+function resumeFilm(){
+  if(!suspended||document.querySelector('dialog[open]'))return;
+  const saved=suspended;
+  suspended=null;
+  $('film').prepend(video);
+  if(url===saved.url)loadVideo(saved.playing,saved.time);
+  else loadVideo(!reduced);
 }
 function play(){
   video.play().catch(()=>sync());
@@ -190,7 +214,7 @@ let animation=0;
 video.onplay=()=>{sync();cancelAnimationFrame(animation);animation=requestAnimationFrame(progress);};
 video.onpause=video.onended=video.onloadedmetadata=sync;
 video.onseeked=updateTime;
-video.onerror=()=>{$('error').hidden=false;sync();};
+video.onerror=()=>{if(!suspended){$('error').hidden=false;sync();}};
 $('retry').onclick=()=>show(current);
 $('play').onclick=$('centerPlay').onclick=video.onclick=toggle;
 $('restart').onclick=()=>{video.currentTime=0;play();};
@@ -213,7 +237,8 @@ $('full').onclick=()=>{
   else if(player.requestFullscreen)player.requestFullscreen();
   else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
 };
-$('help').onclick=()=>$('guide').showModal();
+$('help').onclick=()=>{suspendFilm();$('guide').showModal();};
+$('guide').onclose=resumeFilm;
 document.querySelectorAll('dialog').forEach(d=>{
   d.querySelector('.dismiss').onclick=()=>d.close();
   d.onclick=e=>{if(e.target===d) {
@@ -222,15 +247,15 @@ document.querySelectorAll('dialog').forEach(d=>{
   }};
 });
 $('effects').onclick=()=>{
-  playingBeforeFx=!video.paused;video.pause();
+  suspendFilm();
   const frame=el('iframe');frame.name=current.effect;frame.title='Effekseer 特效播放器';
-  fxURL=asset('effects','effects.html','text/html;charset=utf-8');
-  frame.src=fxURL;$('frame').replaceChildren(frame);$('laboratory').showModal();
+  fxURL=asset('effects','effects.html?v='+catalog.fxVersion,'text/html;charset=utf-8');
+  frame.src=fxURL+'#'+current.effect;$('frame').replaceChildren(frame);$('laboratory').showModal();
 };
 $('laboratory').onclose=()=>{
   $('frame').replaceChildren();
   if(fxURL?.startsWith('blob:'))URL.revokeObjectURL(fxURL);
-  if(playingBeforeFx)play();
+  resumeFilm();
 };
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;

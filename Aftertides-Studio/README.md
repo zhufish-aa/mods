@@ -1,5 +1,7 @@
 # 回潮纪 · 武器和 Boss 动态图鉴
 
+[打开 GitHub Pages 图鉴](https://zhufish-aa.github.io/mods/) · [查看碎岩锤](https://zhufish-aa.github.io/mods/#w13)
+
 对应 zhufish-aa/mods 的 8beec4b，模组 v0.4.0。含 84 把武器、21 位 Boss 和 105 段独立无声录像。武器按近战、远程、魔法、召唤排序，前 80 把对应 20 位主线 Boss，最后 4 把对应支线绾潮。
 
 ## 怎么看
@@ -20,7 +22,18 @@
 - 武器由 WakeBook 和 Whalebinder 系列注册表取得。测试角色在固定距离调用物品的 Shoot，推进投射物、召唤物 AI 与命中判定，在支持的条目里按时序尝试右键。人物使用模组套装图层和简化的持物姿势，光圈标出固定靶位。画面不包含完整游戏人物动作。靶位命中数值不作为实战伤害或 DPS。
 - Boss 由 Atlas 和 Whalebinder 注册，运行 AI、FindFrame 与 PreDraw，展示战斗中的一小段。角色、相机和场地属于试验环境，片段不覆盖所有阶段或难度。使用原模组天气背景、弹幕及绘制通道。视频为 800 × 450、30 fps，逻辑每秒 60 次更新。
 - 攻击、魔力和使用时间来自无词缀物品。使用时间单位为游戏逻辑帧。Boss 基础值来自 Ledger.cs 与 Whalebinder.cs。说明文字、图标和名称提取自项目的本地化文件和贴图。
-- 录制未启用 Windows 原生 DX11 特效桥，部分粒子沿用模组备用显示。10 把武器另有「独立特效」按钮，调用内置 Effekseer for WebGL 1.80.8，查看 26 个原始工程。使用时需要 WebGL 2、WASM 和 DecompressionStream。运行库的 MIT 许可见 effects.html。网站不包含音乐或音效。
+- 10 把武器的战斗片段与「独立特效」共用 26 个原始工程和 Effekseer for WebGL 1.80.8。独立特效按单个工程播放，采用适配画面的镜头与固定随机种子。战斗片段由模组的动作、命中、角度、缩放和随机种子驱动。WebGL 渲染和 Windows 原生 DX11 的颜色、层级、采样会有差异。使用时需要 WebGL 2、WASM 和 DecompressionStream。运行库的 MIT 许可见 effects.html。网站不包含音乐或音效。
+
+## 录制和独立预览的关系
+
+以 13 号碎岩锤为例，挥锤发出 Mallet，主攻击在逻辑帧 4 至 7 判定，实际命中再触发 Shale。通过独立窗口可逐一查看「震地重击」和「碎岩迸裂」。打开独立窗口会暂停并卸载底层视频解码器，关闭后恢复进度和播放状态。主视频和独立画布的控制条都放在画面外。
+
+录像流程由 `capture.sh` 串联，适用于 `full` 和 `missing`。在录制环境准备 Chromium、playwright-core 和约 1.5 GB 临时磁盘空间。
+
+1. `recorder/prepare.py` 从仓库复制一份临时模组，只把 WakeFlux 和 LavaFang 的特效调用转给 `ParticleTrace.cs`。临时副本对霜旋刃收尾帧的正弦值取非负下限，避免单精度舍入后对负数取分数次幂，产生无效坐标。原模组源码和正常游戏包保留。
+2. CloudStage 将对应武器的 FNA 场景像素和特效调用分别写入 `build/fx`。包括实际命中、停止发射、附着位置和变换。每次录制前清理上次的临时帧与轨迹。
+3. `recorder/composite.cjs` 用同一套 WebGL 资源按每秒 60 次更新重放事件，以每秒 30 帧合成视频。特效按层和优先级排序，叠在简化的 FNA 场景上，未模拟客户端的全部前后景遮挡。导出时检查每段的帧数、WebGL 状态和粒子造成的像素变化。
+4. 查看录制日志中每把武器的工程名称、单帧最大变化采样点数和可见帧数。需要用相同轨迹重新导出时运行 `node recorder/composite.cjs w13` 和 `python3 publish.py`。
 
 ## 在云端运行
 
@@ -55,4 +68,5 @@
 
     node inspect.cjs
     node inspect.cjs --offline
+    node mobile.cjs
     node verify.cjs

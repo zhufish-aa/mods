@@ -215,6 +215,7 @@ function wire() {
         e.preventDefault();
     });
     canvas.addEventListener('webglcontextlost',()=>error(Error('WebGL 上下文已丢失，请刷新页面。')));
-    select(catalog[0].name);
+    document.body.classList.toggle('embedded',window.parent!==window);
+    select(byName(location.hash.slice(1))?.name || byName(window.name)?.name || catalog[0].name);
 }
 if(!new URLSearchParams(location.search).has('render')) wire();

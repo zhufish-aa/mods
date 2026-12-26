@@ -41,9 +41,12 @@
       </div>
     </div>
     <section id="player" aria-label="动作预览">
-      <video playsinline muted preload="auto" loop disablepictureinpicture></video>
-      <div id="error" hidden>视频加载失败，请检查媒体文件或浏览器的 H.264 支持。<button id="retry">重试</button></div>
-      <button id="centerPlay" aria-label="播放" hidden><i data-i="play"></i></button>
+      <div id="film">
+        <video playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5-page"
+          muted preload="auto" loop disablepictureinpicture disableremoteplayback></video>
+        <div id="error" hidden>视频加载失败，请检查媒体文件或浏览器的 H.264 支持。<button id="retry">重试</button></div>
+        <button id="centerPlay" aria-label="播放" hidden><i data-i="play"></i></button>
+      </div>
       <div id="controls">
         <input type="range" id="seek" min="0" max="1" step="any" value="0" aria-label="播放进度">
         <div class="transport">
@@ -71,7 +74,7 @@
 <dialog id="guide"><div class="dialogbar"><h2>预览说明</h2><button class="dismiss" aria-label="关闭说明"><i data-i="close"></i></button></div>
   <p>回潮纪 v0.4.0 · 84 把武器与 21 位 Boss。可按中文名、英文名、代码名或编号搜索。点击关联条目，在 Boss 和对应武器间切换。</p>
   <p>无声片段由 Linux 离屏运行模组逻辑与绘制代码生成。武器对准固定靶位，人物采用模组套装示意。Boss 展示一段攻击，数值为基础值。</p>
-  <p>部分粒子使用模组的备用绘制路径，画面与游戏客户端可能有差异。支持独立特效的 10 把武器可以打开 Effekseer 播放器，查看共 26 个原始工程。</p>
+  <p>10 把武器使用共 26 个 Effekseer 工程。录像按施放、移动和命中时机组合这些特效。独立特效一次展示一个工程，便于放大查看。WebGL 与 Windows 游戏客户端的渲染可能有差异。</p>
   <p>画面含快速闪光。可以暂停、逐帧查看或降低播放速度。</p>
   <div class="keys"><kbd>空格</kbd>播放或暂停<kbd>← →</kbd>逐帧<kbd>↑ ↓</kbd>切换条目<kbd>/</kbd>搜索<kbd>F</kbd>全屏<kbd>R</kbd>重播</div>
 </dialog>

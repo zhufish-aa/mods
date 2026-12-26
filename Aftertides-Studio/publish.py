@@ -1,6 +1,7 @@
 """Assemble the locally hosted and self-contained editions of the preview gallery."""
 import argparse
 import base64
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -67,16 +68,22 @@ def generate(args):
     PUBLIC.mkdir(exist_ok=True)
     BUILD.mkdir(exist_ok=True)
     data = catalog(args.repo)
+    fx = PUBLIC/'effects.html'
+    if args.viewer.exists():
+        fx.write_bytes(args.viewer.read_bytes())
+    if not fx.exists():
+        raise RuntimeError('Missing the Effekseer viewer. Run python3 viewer/build.py first.')
+    # GitHub Pages caches unchanged URLs. Version media by content, including
+    # the inspector, so an updated page cannot accidentally show an old clip.
+    def version(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    data['fxVersion'] = version(fx)
+    for row in data['weapons']+data['bosses']:
+        row['version'] = version(PUBLIC/'media'/(row['clip']+'.mp4'))
     index = (ROOT/'site.html').read_text()
     index = index.replace('/*STYLE*/',(ROOT/'site.css').read_text())
     index = index.replace('/*CODE*/',(ROOT/'site.js').read_text())
     index = index.replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
-    if args.viewer.exists():
-        fx = args.viewer.read_text()
-        fx = fx.replace('select(catalog[0].name);','select(byName(window.name)?.name || catalog[0].name);')
-        (PUBLIC/'effects.html').write_text(fx)
-    if not (PUBLIC/'effects.html').exists():
-        raise RuntimeError('Missing the original Effekseer viewer. Run python3 viewer/build.py first.')
     marker = '<!--MEDIA-->'
     (PUBLIC/'index.html').write_text(index.replace(marker,''))
     if args.offline:

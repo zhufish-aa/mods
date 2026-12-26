@@ -10,11 +10,21 @@ export STUDIO_SET="${1:-w1,b1}" STUDIO_MODE="${2:-test}"
 save="$PWD/build/save"
 mkdir -p "$save"/{Worlds,Players,Mods,EmptyWorkshop} public/media
 cp /workspace/.aftertides/fixture/Driftglass07.{wld,twld} "$save/Worlds/"
-if [[ ! -f "$save/Mods/Aftertides.tmod" ]]; then ln -s /workspace/.aftertides/lab/Mods/Aftertides.tmod "$save/Mods/Aftertides.tmod"; fi
+# Keep this test-only package separate from the normal mod build.
+if [[ -L "$save/Mods/Aftertides.tmod" ]]; then unlink "$save/Mods/Aftertides.tmod"; fi
+mkdir -p build/fx
+rm -f build/fx/w*.json build/fx/w*.rgba
 cd "$TMLRoot"
 args=(tModLoader.dll -server -nosteam -tmlsavedirectory "$save" -steamworkshopfolder "$save/EmptyWorkshop" -modpath "$save/Mods")
+python3 "$STUDIO_ROOT/recorder/prepare.py" dotnet "${args[@]}"
 if [[ ! -f "$save/Mods/CloudStage.tmod" || -n "$(find "$STUDIO_ROOT/CloudStage" -newer "$save/Mods/CloudStage.tmod" -print -quit)" ]]; then
   dotnet "${args[@]}" -build "$STUDIO_ROOT/CloudStage"
 fi
 echo '["Aftertides","CloudStage"]' > "$save/Mods/enabled.json"
 dotnet "${args[@]}" -world "$save/Worlds/Driftglass07.wld" -noupnp -noprompt -ip 127.0.0.1 -port 17794 -maxplayers 1
+cd "$STUDIO_ROOT"
+# Always use the current viewer resources, including newly built packs.
+if compgen -G 'build/fx/w*.json' >/dev/null; then
+    node recorder/composite.cjs
+    python3 publish.py
+fi
