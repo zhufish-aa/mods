@@ -1,6 +1,6 @@
 # 回潮纪 · 武器和 Boss 动态图鉴
 
-[进入本期五把武器](https://zhufish-aa.github.io/mods/#w33) · [原速有声合集](public/Tempest.mp4) · [巨剑 60 帧双靶穿透](public/Tempest-Range.mp4) · [十二张实帧](public/Tempest.png) · [动作与材质对比](previews/Tempest-ABC.mp4) · [连发与判定](previews/Tempest-Hits.mp4)
+[进入本期五把武器](https://zhufish-aa.github.io/mods/#w33) · [新旧同帧对比](public/Tempest-Compare.mp4) · [原速有声合集](public/Tempest.mp4) · [巨剑 60 帧双靶穿透](public/Tempest-Range.mp4) · [十二张实帧](public/Tempest.png) · [动作与材质对比](previews/Tempest-ABC.mp4) · [连发与判定](previews/Tempest-Hits.mp4)
 
 [进入上期五把武器](https://zhufish-aa.github.io/mods/#w45) · [原速有声合集](public/Breakers.mp4) · [十二张实帧](public/Breakers.png) · [动作与材质对比](previews/Breakers-ABC.mp4) · [连发与判定](previews/Breakers-Hits.mp4)
 

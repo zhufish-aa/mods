@@ -1,5 +1,7 @@
 'use strict';
 const canvas = document.getElementById('stage');
+const capture = new URLSearchParams(location.search).has('render');
+const compact = matchMedia('(max-width: 600px)');
 for (const [target,key] of Object.entries(data.aliases||{})) data.files[target]=data.files[key];
 const catalog = data.weapons.flatMap((weapon, id) =>
     weapon.effects.map(effect => ({...effect, weapon: weapon.name, group: id})));
@@ -10,7 +12,9 @@ const fit = {
     Sunrise:[10,1.19,6.54,.54], Brand:[10,1.19,6.35,.24], Landslide:[10,1.16,6.1,1.05],
     Revenant:[11,2.21,.08,.46], Vigil:[6,5.8,0,0], Sidewinder:[14,2.67,-1.23,.07], Nest:[9,3.8,-.31,0],
     Maelstrom:[14,2.74,0,.75], Zephyr:[6,4.75,.64,.36], Serac:[14,1.91,3.37,0],
-    Scoria:[2,4.9,0,0], Riposte:[2,4.9,0,0], Venom:[2,4.9,0,0], Gust:[2,4.9,0,0], Splinterice:[2,4.9,0,0],
+    // Frame the late debris as well as the flash, in local attack space.
+    Scoria:[3,3.25,.24,-.12], Riposte:[3,4.36,0,-.04], Venom:[3,3.78,.1,-.12],
+    Gust:[4,3.73,.3,0], Splinterice:[3,3.37,0,-.11],
     Brimstone:[9,2.45,1.3,.55], Hooklift:[7,2.85,.45,0], Rend:[7,2.85,.45,0],
     Reaping:[11,2.65,.7,.02], Bloodwheel:[9,2.38,1.84,0],
     Sunfall:[11,2.95,1.1,.28], Sunsurge:[9,2.88,.85,.3], Daystar:[14,2.72,1.56,.37],
@@ -100,7 +104,11 @@ async function resource(path) {
     finally { URL.revokeObjectURL(image.src); }
 }
 async function init() {
-    gl = canvas.getContext('webgl2',{alpha:false, antialias:true, preserveDrawingBuffer:true});
+    const options = {alpha:false, antialias:true, preserveDrawingBuffer:true};
+    // The narrow player already supersamples the displayed area. Avoid
+    // multisampling every transparent layer on top of that.
+    if (!capture && compact.matches) options.antialias = false;
+    gl = canvas.getContext('webgl2',options);
     if (!gl) throw Error('需要 WebGL 2。请使用支持 WebGL 2 的新版浏览器。');
     const url = URL.createObjectURL(new Blob([await inflate(data.wasm)], {type:'application/wasm'}));
     try {
@@ -279,6 +287,7 @@ window.viewer = {ready:init(), catalog, fit, load, render, settings, canvas, get
 
 function wire() {
     const $ = id => document.getElementById(id);
+    const fullWidth = canvas.width;
     let busy = true, playing = false, loop = true, last = 0, carry = 0, animation;
     const pressed = (button, active) => button.setAttribute('aria-pressed', String(active));
     function lock(value, message) {
@@ -293,6 +302,19 @@ function wire() {
         $('seek').style.setProperty('--played', (n/(current.frames-1)*100)+'%');
         $('time').innerHTML = '<b>'+String(n).padStart(2,'0')+'</b> / '+(current.frames-1)+' 帧';
     }
+    // Use a smaller buffer only during playback on small screens. Restore
+    // the same 1280 × 720 frame for inspection, stepping and PNG export.
+    function resizePlayer() {
+        if (busy || frame < 0 || gl.isContextLost()) return;
+        const density = Math.min(2.5,Math.max(2,devicePixelRatio));
+        const preview = Math.max(640,16*Math.ceil(canvas.clientWidth*density/16));
+        const width = playing && compact.matches ? Math.min(fullWidth,preview) : fullWidth;
+        if (width === canvas.width) return;
+        canvas.width = width;
+        canvas.height = width*9/16;
+        render(frame);
+    }
+    window.addEventListener('resize',resizePlayer);
     function tick(now) {
         if (!playing) return;
         carry += Math.max(0,Math.min(120,now-last))*.06*Number($('speed').value);
@@ -312,6 +334,7 @@ function wire() {
     function play(value) {
         cancelAnimationFrame(animation);
         playing = value;
+        resizePlayer();
         $('playicon').setAttribute('d',value?'M6 4h4v16H6zM14 4h4v16h-4z':'M6 4v16l14-8z');
         $('play').setAttribute('aria-label',value?'暂停':'播放');
         if (!value) return;
@@ -399,4 +422,4 @@ function wire() {
     document.body.classList.toggle('embedded',window.parent!==window);
     select(byName(location.hash.slice(1))?.name || byName(window.name)?.name || catalog[0].name);
 }
-if(!new URLSearchParams(location.search).has('render')) wire();
+if(!capture) wire();

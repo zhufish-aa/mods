@@ -61,6 +61,19 @@ const entries={...tempest,...breakers,...rush,...impact,...jet,...surge,w79:'Tid
                 await inspector.locator('#seek').evaluate((x,v)=>{x.value=v;x.dispatchEvent(new Event('input'));},clip==='w45'||clip==='w41'?9:16);
                 await page.screenshot({path:clip==='w33'?'build/tempest-inspector.png':clip==='w45'?'build/breakers-inspector.png':clip==='w41'?'build/rush-inspector.png':'build/impact-inspector.png'});
             }
+            if(clip==='w39'){
+                // Export during slow motion. Both the paused canvas and
+                // the PNG must recover the original full-size buffer.
+                const size=()=>inspector.locator('#stage').evaluate(c=>[c.width,c.height]);
+                await inspector.locator('#restart').tap();
+                const [width,height]=await size();
+                assert.ok(width>=640 && width<1280 && width*9===height*16);
+                const download=page.waitForEvent('download');
+                await inspector.locator('#export').tap();
+                const png=fs.readFileSync(await (await download).path());
+                assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1280,720]);
+                assert.deepEqual(await size(),[1280,720]);
+            }
             if(clip==='w62'){
                 await inspector.locator('#seek').evaluate(x=>{x.value=18;x.dispatchEvent(new Event('input'));});
                 await page.screenshot({path:'build/jet-inspector.png'});

@@ -33,6 +33,17 @@ def punch(low,gain):
     slide(.002,556,low*2,.38*gain,.038)
     dust(0,[250,1850],.42*gain,.019)
     dust(.001,[2800,8400],.27*gain,.013)
+def scatter(seed,start,span,count,band,gain,decay):
+    # Secondary contacts lose high frequencies and energy as the cloud
+    # spreads. Give each material its own stream so changing it doesn't
+    # alter any of the other recordings.
+    random=np.random.default_rng(seed)
+    for u in np.sort(random.random(count)):
+        f=random.uniform(*band)*(1-.31*u)
+        wet=sosfilt(butter(2,[.62*f,1.4*f],btype='bandpass',fs=rate,output='sos'),
+                    random.normal(size=rate))
+        add(wet/wet.std(),start+u*span,gain*(1-.82*u),.0006,decay*random.uniform(.55,1.3))
+
 def export(name,length,room=.091):
     dry=mix.copy()
     for i,d in enumerate([.019,.037,.061,.099]):
@@ -59,7 +70,9 @@ arc(0,1.13,.043)
 slide(.016,274,88,.24,.061,.033)
 dust(.06,[85,347],.24,.111,.04,16)
 dust(.07,[1455,4976],.142,.11,.027,21)
-export('Broadside',.366)
+scatter(12,.083,.186,16,(760,3700),.053,.017)
+slide(.069,498,146,.082,.094,.068)
+export('Broadside',.386)
 arc(0,.93,.033)
 dust(.025,[409,3181],.212,.057,.009,47)
 dust(.029,[183,655],.27,.132,.06,9)
@@ -70,13 +83,18 @@ for i in range(16):
     d=rng.uniform(0,.177)
     dust(d,[121,1967],.17,.012)
     slide(d,rng.uniform(287,680),rng.uniform(99,238),.13,.019)
-export('Rupture',.379)
+slide(.023,193,54,.43,.114,.027)
+scatter(31,.054,.252,23,(104,1730),.133,.029)
+export('Rupture',.532,.16)
 punch(63,.91)
 tick(.001,716,.143,.071)
 for d in (.006,.012,.033,.053,.093):
     dust(d,[373,3832],.218,.011)
     slide(d,335,91,.24,.021)
-export('Scoria',.293,.16)
+slide(.024,137,64,.42,.088,.021)
+tick(.003,1111,.099,.113)
+scatter(71,.028,.184,21,(379,4270),.103,.019)
+export('Scoria',.374,.16)
 
 # A thin resonating blade floating in air, two passing whistles, a sharp metal stop.
 dust(0,[2000,6500],.19,.066,.016)
@@ -97,7 +115,9 @@ tick(.003,1642,.12,.068)
 dust(.012,[2290,8700],.16,.043,.007)
 slide(.003,1704,1191,.055,.053,.032)
 slide(.007,885,279,.15,.037)
-export('Riposte',.18,.086)
+tick(.018,2131,.059,.115)
+scatter(98,.021,.094,8,(1720,5100),.051,.017)
+export('Riposte',.284,.14)
 
 # Dry scales, sharp hiss at the neck, wet bite separate from the pass.
 dust(0,[3010,8330],.22,.088,.031,43)
@@ -118,7 +138,9 @@ for i in range(9):
     d=rng.uniform(0,.055)
     slide(d,rng.uniform(120,328),rng.uniform(541,1214),.178,.022,.012)
     dust(d,[460,3153],.136,.007)
-export('Venom',.323,.12)
+scatter(44,.039,.169,14,(1105,5318),.097,.018)
+slide(.088,521,178,.085,.078,.021)
+export('Venom',.351,.12)
 
 dust(0,[157,890],.32,.104,.059)
 dust(.01,[2000,5300],.126,.085,.074,11)
@@ -137,7 +159,8 @@ dust(0,[180,1090],.22,.04)
 dust(.003,[1760,8080],.19,.048,.004)
 slide(0,1069,435,.122,.044,.029)
 dust(.009,[384,3210],.176,.061,.008)
-export('Gust',.207)
+scatter(29,.024,.124,9,(195,1545),.102,.046)
+export('Gust',.259)
 
 # Frost grows at the socket, shears off in succession and cracks on contact.
 for j in range(6):
@@ -157,4 +180,6 @@ for j in range(10):
     d=rng.uniform(0,.082)
     tick(d,rng.uniform(1420,3720),.093,.061)
     dust(d,[2726,9341],.189,.006)
-export('Splinterice',.182,.13)
+scatter(23,.012,.116,14,(1770,7304),.072,.007)
+tick(.039,1667,.081,.086)
+export('Splinterice',.229,.13)

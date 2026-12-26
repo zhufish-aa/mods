@@ -12,12 +12,12 @@ shots(){
     ffmpeg -loglevel error -y -i "$clip" -vf "select=eq(n\\,$2),scale=600:-2:flags=lanczos,$(caption "$4")" -frames:v 1 -threads 1 "build/Tempest/${prefix}a.png"
     ffmpeg -loglevel error -y -i "$clip" -vf "select=eq(n\\,$3),scale=600:-2:flags=lanczos,$(caption "$5")" -frames:v 1 -threads 1 "build/Tempest/${prefix}b.png"
 }
-shots 33 7 18 '33   烬山巨剑   ·   上挑剑气' '横斩   ·   贯穿'
-shots 33 27 31 '第三击   ·   重劈' '离刃   ·   破阵' 33alt
-shots 48 5 14 '48   冥锋剑杖   ·   飞剑穿刺' '凌空折返   ·   俯冲'
-shots 32 4 6 '32   碧牙蛇杖   ·   蓄势' '扑咬   ·   毒牙'
-shots 39 3 8 '39   暴风权杖   ·   起风' '风眼   ·   二段卷击'
-shots 23 4 10 '23   极霜法杖   ·   首发' '第三发   ·   重冰枪'
+shots 33 8 18 '33   烬山巨剑   ·   上挑剑气' '横斩   ·   贯穿'
+shots 33 27 30 '第三击   ·   重劈' '离刃   ·   破阵' 33alt
+shots 48 6 13 '48   冥锋剑杖   ·   飞剑穿刺' '凌空折返   ·   俯冲'
+shots 32 5 7 '32   碧牙蛇杖   ·   蓄势' '扑咬   ·   毒牙'
+shots 39 4 8 '39   暴风权杖   ·   起风' '风眼   ·   二段卷击'
+shots 23 5 10 '23   极霜法杖   ·   首发' '第三发   ·   重冰枪'
 montage build/Tempest/{33,33alt,48,32,39,23}{a,b}.png -background '#152535' -tile 2x -geometry +1+2 public/Tempest.png
 # Trim each decoded AAC pad to the corresponding 30 fps video frame count.
 tracks=

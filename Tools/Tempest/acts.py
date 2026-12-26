@@ -6,13 +6,6 @@ from Stage import V,rot,side,key,phase,unit,delta
 from motion import X,Y,O,sample,along,bend,curve,bulge
 from rush import norm,beam,shard
 
-def stroke(m,k,width,ink,hot,alpha=1,kind='Fire',seed=0):
-    if alpha<.002:return
-    u=sample(len(k))
-    w=width*bulge(u,.52)*(.48+u)
-    m.flow(kind,k,w,ink,alpha,seed)
-    m.flow('Edge',k,w*.126,hot,alpha*.94)
-
 def fling(m,p,v,h,l,ink,i,gravity=.63):
     if not 0<=h<10:return
     f=1-phase(h,3,10)
@@ -21,7 +14,7 @@ def fling(m,p,v,h,l,ink,i,gravity=.63):
     shard(m,q,d,l*f,l*.48*f,ink,f,i)
     if i%2==0:beam(m,q-d*l*f,q,1.7*f,'spark' if ink=='coal' else 'snow',f)
 
-# 33. Scrape the underside, lever it up, brace for a thrust and shoulder the
+# 33. Scrape the underside, lever it up, cut back across and shoulder the
 # weight for a final cleave. Each follow-through lands in the next guard.
 great=['Dragcut','Stoke','Caldera']
 turns=[
@@ -91,99 +84,161 @@ def crest(t,i,u):
         lag=(244-82*v+31*sin(.38*t))*v*v*r-94*v*r
     return np.stack((x-lag,y),axis=-1)
 
+def windage(t,i,u):
+    # The cold half is still carried along the collision edge. The hot half
+    # accelerates past it. Reverse the direction of the roll on the return.
+    s=1-u if i==0 else u
+    q=crest(t,i,s)
+    a=phase(t,0,4)
+    lean=np.sin(11*u-1.2*t+i)*1.2+np.sin(24*u-.7*t)*.6
+    return q+(Y*lean[...,None]+X*(lean*.83)[...,None])*a
+
+def wake(m,k,width,ink,f,seed,style='Comb'):
+    # Breaks out of a moving feature of a larger wave. Keep the base in
+    # place while the free end lengthens and cools.
+    u=sample(len(k))
+    w=width*bulge(u,.67)
+    m.flow(style,k,w,ink,f,seed)
+    if style=='Comb':
+        m.flow('Razor',k,w*.066,ink,f*np.minimum(1,1.5-u),seed)
+
 def wave(m,t,i):
     end=(26,22,27)[i]
-    u=sample(34)
-    q=crest(t,i,u)
-    r=phase(t,-1,5)
+    release=phase(t,-1,4)
     decay=phase(t,end-6,end-1)
-    f=(1-decay)*(.71+.29*r)
-    nose=crest(t,i,.5)
-    # The edge stays continuous while a second, darker sheet tears open
-    # from the back, rolling through the centre of the stroke.
-    sharp=bulge(u,.69)
-    bias=(u-.5)*(2 if i==0 else -1.7)
-    reach=(.25+.75*r)*(109 if i==0 else 175 if i==1 else 146)
-    depth=sharp*(1+.24*bias+.15*np.sin(10*u-.49*t)+.052*np.sin(32*u+.94*t))
-    back=q-X*(depth*reach)[:,None]
-    back+=Y*((.5-u)*sharp*reach*.58*(1+np.sin(8*u+.43*t)))[:,None]
-    if f>0:
-        m.film('Slash',back,q,'lava',f*bulge(u,.32))
-        m.flow('Soot',along(q,back,.85),39*sharp,'coal',f*.83)
-        m.flow('Fire',along(q,back,.27),(32+16*r)*sharp,'lava',f,3*i)
-        m.flow('Edge',q,(6+3*r)*bulge(u,.41),'spark',f)
-        m.flow('Edge',along(q,back,.15),3.5*sharp,'snow',f*.89)
-        # Slipstream strips peel from actual locations on the bevel.
-        for j in range(4 if i!=2 else 5):
-            age=(t*.096+j*.256)%1
-            size=bulge(age,.71)
-            s=sample(15)
-            sign=1 if j%2 else -1
-            z=.49+sign*(.14+.31*age)
-            angle=-1 if i==2 else 1
-            slip=crest(t,i,z)
-            wind=(131+173*sin(j*5.36+age*1.9)**2)*(.21+.79*r)
-            tip=slip-X*wind+Y*(cos(j*4.7)*31-23*angle)
-            end=crest(t,i,z-sign*(.21+.06*size))
-            k=curve(tip,along(tip,slip,.49)+Y*(43*sign),slip-X*(r*58),end,s)
-            m.flow('Cinder',k,bulge(s,.8)*(27+17*cos(j)**2)*size,'lava',f*size*.97,j)
-            if j%2==0:m.flow('Edge',k,bulge(s)*3.2*size,'spark',f*size*.91)
-        # A white-hot chip races along the edge, then separates at the tip.
-        spot=crest(t,i,.77-.6*((t*.095)%1) if i==0 else .25+.57*((t*.078)%1))
-        m.flare(spot,63*f,delta(O,spot),'spark')
-        if i==1:
-            q=nose+X*13
-            k=along(nose-X*(327*r+92),q,u)
-            m.flow('Steel',k,bulge(u)*31,'spark',f)
-            m.flow('Edge',k,bulge(u)*7,'snow',f)
-            m.flare(q,59*f,0,'spark')
-        if i==2:
-            k=curve(nose+V(-364*r,128*r),nose+V(-185*r,137*r),nose+V(-51*r,130*r),crest(t,i,.73),u)
-            m.flow('Cinder',k,bulge(u)*41,'lava',f)
-            m.flow('Edge',k,bulge(u)*6,'spark',f)
-    for j in range(34):
-        launch=j*.56
-        h=t-launch
-        if not 0<=h<10:continue
-        z=.08+.84*((j*.619)%1)
-        p=crest(launch,i,z)
-        vel=(p-crest(launch-.25,i,z))*.76+V(-4,(-1)**j*(3+9*sin(28*j)**2))
-        fling(m,p,vel,h,14+29*cos(19.74*j)**2,'spark' if j%4==0 else 'lava',j,.45)
+    f=(1-decay)*(.49+.51*release)
+    if f<=0:return
+    u=sample(43)
+    q=windage(t,i,u)
+    # Tangent and inward normal are measured on the actual curved front.
+    # Its thickness is independent of the direction of flight, even at the
+    # overhanging tips. The hot spot travels from heel to toe.
+    tangent=np.gradient(q,axis=0)
+    tangent/=np.maximum(np.linalg.norm(tangent,axis=1)[:,None],.01)
+    normal=np.column_stack([-tangent[:,1],tangent[:,0]])*(-1 if i==0 else 1)
+    centre=.39+.26*phase(t,-1,7)-.17*phase(t,9,21)
+    heat=np.exp(-((u-centre)/(.27 if i!=2 else .29))**2)
+    z=bulge(u,.44)
+    cresting=.22+.78*release
+    chop=np.sin(19*u-.84*t)+.55*np.sin(36*u-1.12*t+i)+.31*np.sin(57*u-.5*t)
+    size=(81,59,111)[i]*cresting*z*(.51+.69*heat+.094*chop)
+    inside=q+normal*(size*.55)[:,None]-X*(size*.29)[:,None]
+    edge=q-normal*(size*(.26+.08*chop))[:,None]
+    v=sample(15)
+    sign=-1 if i==0 else 1
+    # Shear in the wake. The oldest part slips back along the previous
+    # front, then separates into hot tongues with a cool, transparent gap.
+    for j in range(5):
+        a=(.077*t+.379*j)%1
+        power=bulge(a)
+        b=.24+.125*j+.15*a
+        base=windage(t,i,b)
+        d=norm(base-windage(t,i,b-.02))
+        lift=(36+93*a)*cresting
+        drift=X*((130+111*cos(4*j)**2)*cresting*(.35+.74*a))
+        k=curve(base,base+d*lift*.7,base-drift*.68+Y*sign*lift*.52,base-drift+d*lift*.6,v)
+        wake(m,k,(51+53*a)*power*cresting,'coal' if j%3==0 else 'lava',f*power,j,'Smoke')
+        if j!=0:
+            wake(m,k,(33+21*a)*power*cresting,'lava',f*power*.94,j,'Foam')
+    # A crosscut throws a long, low jet. The finisher throws material down
+    # and back along its lower lip instead of firing another pointed bolt.
+    if i==1:
+        p=windage(t,i,.56)
+        back=p-X*(100+349*release)
+        span=32*release
+        k=curve(p,p-X*113+Y*span,back+X*95-Y*(span*.73),back+Y*span*.27,u)
+        wake(m,k,88*cresting,'lava',f,2,'Foam')
+        wake(m,k,19*cresting,'spark',f*.59,1)
+    if i==2:
+        p=windage(t,i,.68)
+        k=curve(p,p+V(-41,92)*release,p+V(-188,98)*release,p+V(-382,33)*release,u)
+        wake(m,k,104*cresting,'coal',f,2,'Smoke')
+        wake(m,k,48*cresting,'lava',f,3)
+    # Cool heel of the wave. Keep the contact surface visible as its light
+    # separates into a few torn filaments. The heel has less energy than the
+    # driven end and should never read as a second pointed sword.
+    erosion=phase(t,1,6)*(1-phase(u,.04,.34))
+    crack=unit(.44+.59*np.sin(u*49+t*.91)+.24*np.sin(78*u+.43*t))
+    broken=1-erosion*(.44+.53*crack)
+    if t>=2:
+        heel=sample(19)
+        for j in (-1,1):
+            a=.05+.09*sin(t*.39+j)+.27*heel
+            k=windage(t,i,unit(a))
+            age=(1-heel)*release
+            drift=age*(21+14*np.sin(heel*6-t*.55+j))
+            k=k+Y*(j*drift)[:,None]-X*(age*61)[:,None]
+            wake(m,k,52*release,'spark' if j==1 else 'lava',f*release*.85,j,'Foam')
+    m.film('Plume',inside,edge,'lava',f*z*(.56+.44*heat)*broken,seed=i)
+    # Tapered, interrupted blade light. A small moving hot core should
+    # survive the suppression of glow. Leave the trailing half see-through.
+    m.flow('Foam',q,size*1.48,'spark',f*z*(.59+.41*heat),i)
+    cut=along(q,edge,.17)
+    m.flow('Comb',cut,size*.37,'spark',f*z*broken,i)
+    m.flow('Razor',cut,(4.6+11*heat+2*chop)*z*cresting,'spark',f*z*(.44+.56*heat)*broken**2,i)
+    # The toe turns back into the slipstream. Throw the illuminated spray
+    # tangent to the crest, then let the air shear it towards the cold side.
+    # Do not project a straight continuation above the tip of the weapon.
+    for j in range(4):
+        age=(.073*t+.271*j)%1
+        a=.51+.28*age+.062*sin(j*2)
+        base=windage(t,i,a)
+        d=norm(base-windage(t,i,a-.03))
+        outward=side(d)*(-sign)
+        lift=26+45*age+16*sin(j*4.63)
+        tip=base+(d*(27+44*age)+Y*sign*lift-X*(58+126*age))*cresting
+        k=curve(base,base+(d*65+outward*14)*cresting,
+                tip+(X*89+Y*sign*7)*cresting,tip,v)
+        wake(m,k,(46+46*age)*cresting,'spark' if j%2 else 'lava',f*bulge(age),j+3,'Foam')
+    m.flare(windage(t,i,centre),42*f,sign*1.05,'spark')
 
 def sword(m,t,i):
     n=great[i]
-    tip=point(n,t)
-    u=sample(34)
-    strike=[8,8,12][i]
+    strike=(8,8,12)[i]
     g=t-strike
-    if g<=1:
-        a=phase(t,-1,strike)
-        q=tip*(.33+.68*a)
-        m.flare(q,15+19*a,delta(O,q),'spark')
-        beam(m,q*.6,q,15*a,'lava',a,'Fire')
+    tip=point(n,t)
+    u=sample(31)
+    if g<=0:
+        # Temperature races up the blade. A brief glint breaks the pause
+        # before the shoulder and edge accelerate.
+        a=phase(t,-1,strike-3)
+        q=tip*(.26+.74*a)
+        beam(m,tip*.17,q,4+9*a,'lava',a,'Steel')
+        m.flare(q,12+40*bulge(a)+21*a,delta(O,q),'spark')
         if i==0:
-            for j in range(7):
-                p=point(n,j)*.88
+            for j in range(6):
+                p=point(n,j)*.89
                 fling(m,p,V(-6-6*cos(j)**2,-3-3*sin(j)**2),t-j,11,'lava',j,.43)
-    if -3<g<7:
-        f=1-phase(g,1.1,7)
-        samples=np.linspace(max(strike-3.8,t-5),min(t,strike+(1 if i==2 else 4)),len(u))
-        rim=np.stack([point(n,s) for s in samples])
-        # The incandescent edge grows from the moving steel, with the
-        # release side attached all the way through the follow-through.
-        outer=rim*(1.03+.39*bulge(u)*phase(g,-3,1))[:,None]
-        inner=.18+.67*(1-u)**2
-        m.film('Slash',rim*inner[:,None],outer,'lava',f*bulge(u,.37))
-        m.flow('Soot',rim*.73,54*bulge(u),'coal',f*.82)
-        stroke(m,outer*.93,49 if i!=2 else 61,'lava','spark',f,'Fire')
-        m.flow('Edge',outer,6*bulge(u,.58),'spark',f)
-        m.flare(rim[-1],44*f,delta(O,tip),'spark')
+    if -4<g<10:
+        f=phase(g,-3.6,-.2)*(1-phase(g,1,7))
+        times=np.linspace(max(strike-3.5,t-6.5),min(t,strike+(1 if i==2 else 3.7)),len(u))
+        rim=np.stack([point(n,s) for s in times])
+        h=np.maximum(0,t-times)
+        # Old positions retain angular momentum instead of moving with the
+        # hand. The leading end is always pinned to the actual blade tip.
+        v=np.stack([point(n,s)-point(n,s-.23) for s in times])
+        sweep=phase(g,-3,2)
+        extent=.3+.22*sweep if i!=2 else .49+.32*sweep
+        outside=rim*(1+extent*bulge(u)*sweep)[:,None]+v*(.34*h)[:,None]
+        inside=rim*(.58+.19*u**4)[:,None]
+        m.film('Plume',inside,outside,'lava',f*bulge(u,.51)*.94,seed=i)
+        m.flow('Foam',outside,(31+53*sweep)*bulge(u),'spark',f*.9,i+3)
+        m.flow('Razor',outside,9.5*bulge(u),'spark',f,i)
+        for j in range(3):
+            a=times[len(u)//4+j*6]
+            age=t-a
+            p=point(n,a)
+            d=norm(point(n,a+.12)-p)
+            k=bend(p,p+d*age*14,p+d*age*23+norm(p)*age*9,u[::2])
+            wake(m,k,39,'lava',f*bulge(age/9),j,'Foam')
+        m.flare(rim[-1],57*f,delta(O,tip),'spark')
     if i==2 and g>=0:
         contact=point(n,strike)
-        m.burst(contact,g,'lava',98)
-        for j in range(13):
+        m.burst(contact,g,'lava',79)
+        for j in range(12):
             v=V(-12+21*sin(j*5)**2,-6-15*cos(j*1.25)**2)
             fling(m,contact,v,g-.21*j,19+10*sin(3*j)**2,'coal' if j%3 else 'lava',j,1.44)
+
 
 
 # 23. The crystal grows backwards from its point. Splinters leave the flanks
@@ -199,49 +254,75 @@ def needle(t,j):
     return tip,axis,age
 def winter(m,t):
     u=sample(17)
+    p=point('Serac',t)
     for j in range(3):
         q,d,g=needle(t,j)
-        if g<(-5 if j==0 else -9) or g>8:continue
-        p=point('Serac',t)
-        h=phase(g,-5 if j==0 else -9,-1.5)
-        k=bend(p,p+V(14,(-33,33,10)[j]),q,u)
-        if g<=0:stroke(m,k,13,'cobalt','snow',bulge(h),'Frost',j)
-        q=along(p,q,h)
-        f=h*(1-phase(g,4.7,6.5))
-        w=(1.06 if j!=2 else 1.36)*f
+        birth=-5 if j==0 else -9
+        if g<birth or g>10:continue
+        h=phase(g,birth,-1.5)
         a=delta(O,d)
-        tail=q-d*81*w
-        if g>0:
-            back=needle(t-min(2.4,g),j)[0]-d*46
-            k=bend(back,along(back,q,.52),q,u)
-            stroke(m,k,30*w,'cobalt','snow',f,'Frost',j)
+        q=along(p,q,h)
+        n=side(d)
+        weight=1 if j!=2 else 1.36
+        f=h*(.56+.44*phase(g,-3,1))*(1-phase(g,4.9,7))
+        w=weight*f
+        if g<=0:
+            # Condense from two sides of the staff. Detach each crystal at
+            # full extension. The vanishing mist marks the recoil.
+            k=curve(p,p+V(36,(-23,18,6)[j]),q-d*53+n*37*(1-j),q,u)
+            wake(m,k,32,'mist',bulge(h),j,'Comb')
+            for i in (-1,1):
+                v=q-42*d+n*i*51
+                b=bend(v,q-d*89-n*i*14,q,u)
+                wake(m,b,19,'snow',bulge(h),i,'Foam')
+        if g>=0:
+            # Trail lags the penetrating point, opening out into frozen
+            # vapour. Split off facets where the cold front overtook them.
+            fade=1-phase(g,4,10)
+            back=needle(t-min(4.3,g),j)[0]-d*30
+            span=phase(g,-1,4)
+            k=bend(q,along(back,q,.49)+n*8,back,u)
+            wake(m,k,(34+43*span)*weight,'mist',fade,j,'Smoke')
             for s in (-1,1):
-                fin=bend(q,q-41*d+side(d)*s*14*w,back+side(d)*s*(18+7*cos(j))*w,u)
-                stroke(m,fin[::-1],9*w,'mist','snow',f,'Frost',s)
+                fin=curve(q,q-d*63+n*s*17*w,back+d*47+n*s*(36*span),back-n*s*31*span,u)
+                m.flow('IceDust',fin,weight*(19+36*u)*bulge(u),'snow',fade*.95,j+s)
+            wake(m,k,23*w,'cobalt',f,j)
+            for i in range(9):
+                age=g-i*.55
+                if not 0<=age<6:continue
+                z=needle(t-age,j)[0]-d*(31+14*sin(i))
+                s=(-1)**i
+                v=(d*(8+17*cos(i*4)**2)+n*s*(6+6*sin(i*13)**2))
+                tip=z+v*age*(1-.066*age)
+                size=bulge((age+.4)/6.4)
+                shard(m,tip,norm(d+n*s*.53),39*size*weight,10*size,'cobalt',size,i)
         if w>.02:
-            if hasattr(m,'rigid'):m.rigid('Crystal','Icicle',q,a,89*w,25*w,1,.51)
-            else:shard(m,q,d,84*w,25*w,'cobalt',1)
-            beam(m,tail+side(d)*5*w,q,3*w,'snow',.76)
-            m.flare(q,22*w,a,'snow')
-        for i in range(5):
-            z=g-i*.93
-            v=V(-3-4*sin(i)**2,(-1)**i*(4+3*cos(j+.6*i)))
-            pos=needle(t-z,j)[0]-d*38
-            fling(m,pos,v,z,11+4*cos(i),'cobalt',i,.28)
-    m.flare(point('Serac',t),15*(1-phase(t,17,22)),0,'snow')
+            # The shaft grows backwards from the point. Auxiliary facets
+            # separate on release. Keep the white line along its upper face.
+            for i in (-1,1):
+                b=q-d*37*w+n*i*(4+11*phase(g,-2,4))*w
+                shard(m,b,norm(d-n*i*.21),72*w,16*w,'mist',f,i)
+            if hasattr(m,'rigid'):m.rigid('Crystal','Icicle',q,a,106*w,31*w,1,.51)
+            else:shard(m,q,d,106*w,31*w,'cobalt',1)
+            beam(m,q-d*96*w+n*5*w,q,4.3*w,'snow',.83)
+            m.flare(q,(18+47*bulge((g+2)/6))*w,a,'snow')
+        if 0<=g<5:
+            m.flare(p,(1-phase(g,0,5))*54*weight,a,'cobalt')
+
 
 # 39. The staff expels a short gust. A moving funnel forms from air swept
 # up from below the casting point. Far and near faces turn at different rates.
 def breath(m,t):
     u=sample(17)
     p=point('Zephyr',t)
-    q=phase(t,4,10)
-    f=1-phase(t,8,15)
-    for s in (-1,1):
-        a=p+V(-62,41*s)
-        k=curve(a,p-X*22+Y*42*s,p+V(34,s*7),p+X*90*q,u)
-        stroke(m,k,16,'wind','snow',f*phase(t,-1,4),'Squall',s)
-    m.flare(p,35*f*phase(t,-2,6),0,'snow')
+    f=phase(t,-1,5)*(1-phase(t,8,15))
+    times=np.linspace(max(0,t-5.7),min(t,9),len(u))
+    k=np.stack([point('Zephyr',s) for s in times])
+    wind=X*(np.maximum(0,t-times)**1.37*5)[:,None]
+    lip=k+wind
+    m.film('Plume',k*.44,lip,'wind',f*bulge(u),seed=2)
+    wake(m,lip,58,'snow',f,2,'Foam')
+    m.flare(p,35*f,0,'snow')
 
 def whirl(t,s,lane=0):
     spin=lane*tau/3+t*.75-11.87*s+.26*np.sin(t*.42+s*5.4)
@@ -251,32 +332,64 @@ def whirl(t,s,lane=0):
     spine=(-29+58*phase(t,4,20))*(1-s*.58)+15*sin(t*.31)*s+15*np.sin(4*s+t*.3)
     v=38-205*s*rise-89*roll
     return np.stack((spine+radius*np.cos(spin),v+10*radius/90*np.sin(spin)),axis=-1)
+def draft(t,h):
+    # whirl() is the centre of each section of the gameplay volume, with
+    # three equidistant offsets. Integrating the air around that axis keeps
+    # the core over the target. The lifted skirt can break above it.
+    return sum(whirl(t,h,lane) for lane in range(3))/3
+
 def funnel(m,t):
-    u=sample(37)
-    f=phase(t,0,5)*(1-phase(t,18,27))
+    f=phase(t,-1,5)*(1-phase(t,18,27))
     if f<.005:return
-    # The funnel walls pull apart at the top, with intermittent short
-    # wind blades turning in front. Break the corkscrew before it closes.
-    for lane in range(3):
-        s=u*(1-.18*phase(t,17,26))+.18*phase(t,17,26)
-        k=whirl(t,s,lane)
-        z=bulge(u,.53)
-        if lane!=1:m.flow('Mist',k,(27+23*u)*z,'mist',.78*f,lane)
-        m.flow('Squall',k,(17+14*u)*z,'wind',.76*f,lane)
-        m.flow('Edge',k,3.2*z,'snow',f*(.51+.42*np.sin(u*6+t*.55+lane*2)))
-    u=sample(14)
-    for j in range(7):
-        h=(t*.076+j*.153)%1
-        size=bulge(h,.61)
-        s=h+(.126+.16*h)*(u-.45)
-        k=whirl(t,s,2*j+.57-.89*u)
-        stroke(m,k,(14+17*h)*size,'wind' if j%3 else 'mist','snow',f*size,'Curl',j)
-    for j in range(9):
-        h=((t+j*2.61)%14)/14
-        p=whirl(t,h,j*.53)
-        v=p-whirl(t-.26,h-.02,j*.53)
-        shard(m,p,norm(v),(8+j%4*2)*f*bulge(h),5*f,'tooth' if j%4==0 else 'snow',f*bulge(h),j)
-    m.flare(whirl(t,.19),32*f,1.4,'wind')
+    u=sample(23)
+    # First a low gust sweeps in, then a second swell lifts the eye. The
+    # rising column is dense on the lee side and hollow above the throat.
+    rise=phase(t,1,10)
+    h=u+.24*phase(t,18,26)*(1-u)
+    k=draft(t,h)
+    radius=(16+56*h**1.52+11*np.sin(8*h-t*.52))*f
+    wake(m,k,113*f,'mist',f*.88,1,'Smoke')
+    for s in [-1,1]:
+        lip=k+X*(s*radius*.83)[:,None]
+        inside=lip-X*(s*radius*1.19)[:,None]+Y*(radius*.37)[:,None]
+        m.film('Plume',inside,lip,'mist' if s==1 else 'wind',f*bulge(u)*.77,seed=s)
+    # Separate drift and angular motion. Rotate in depth with a clear
+    # distinction between the shadow at the back and the lit near face.
+    for j in range(6):
+        age=((t+j*3.33)%19)/19
+        turn=t*(.49+.092*cos(7*j))+j*2.73
+        beta=turn+u*(2.7+1.81*cos(j)**2)
+        z=age**1.26+(.37+.13*age)*(u-.5)
+        centre=draft(t,z)
+        r=(24+85*unit(z)**1.5+7*np.sin(7*z-.81*t))*f
+        k=centre+X*(np.cos(beta)*r)[:,None]+Y*(np.sin(beta)*r*.28)[:,None]
+        a=f*bulge(age,.45)
+        w=(13+29*age)*bulge(u,.56)
+        m.flow('Foam',k,1.65*w,'mist',a*.66,j)
+        near=unit(.46+.67*np.sin(beta))
+        m.flow('Comb',k,w*(.34+.64*near),'wind',a*(.31+.58*near),j)
+        m.flow('Razor',k,5.6*bulge(u),'snow',a*near,j)
+    # Inflow at the foot and a broad, escaping upper gust. They break free
+    # on different beats to avoid drawing a second, concentric funnel.
+    for j in (-1,1):
+        age=t-2 if j==1 else t-11
+        if not 0<=age<14:continue
+        a=phase(age,0,4)*(1-phase(age,5,14))
+        z=draft(t,.11)
+        left=z-X*(j*(68+65*phase(age,0,9)))
+        k=curve(left+Y*16,z+X*j*79+Y*36,z+X*j*64-Y*48,z-Y*109*rise,u)
+        wake(m,k,57,'wind',a,j)
+        wake(m,k,101,'mist',.75*a,j,'Foam')
+    # Heavier chips start underneath the back wall. Their outer orbit
+    # lags the bright face and unravels as the stem pulls upward.
+    for j in range(11):
+        age=((t+j*1.73)%18)/18
+        spine=draft(t,age)
+        p=whirl(t,age,j*.53)
+        v=p-whirl(t-.27,age-.02,j*.53)
+        p+=X*(p[0]-spine[0])*(.29+.53*age)
+        shard(m,p,norm(v),(10+j%4*4)*f*bulge(age),7*f,'coal' if j%3 else 'snow',f*bulge(age),j)
+
 
 # 48. A single autonomous sword. The hilt checks its sideways momentum
 # and pivots over the tip to set up the second, vertical strike.
@@ -296,31 +409,64 @@ def phantom(m,t,idle):
     p,a=rapier(t,idle)
     d=rot(a)
     tip=p+61*d
+    u=sample(25)
+    hot=0
     if not idle:
         for start,end in [(6,13),(23,29)]:
-            f=phase(t,start-2,start+3)*(1-phase(t,end,end+6))
+            f=phase(t,start-3,start+2)*(1-phase(t,end,end+9))
             if f<=0:continue
-            u=sample(24)
-            times=np.linspace(max(start-1,t-4.3),min(t,end+1),len(u))
-            trail=np.stack([rapier(s)[0] for s in times])
-            stroke(m,trail,36,'shade','lilac',f,'Fire',end)
+            thrust=1-phase(t,end-1,end+3)
+            hot=f*thrust
+            # The sword exits first. The seam behind it pinches closed,
+            # then ruptures from the entry point towards the exit wound.
+            z=np.linspace(max(start-1,t-13),min(t,end),len(u))
+            cuts=[rapier(s) for s in z]
+            trail=np.stack([q+rot(b)*57 for q,b in cuts])
+            tangent=norm(trail[-1]-trail[0])
+            n=side(tangent)
+            age=t-z
+            slit=phase(age,0,3)*(1-phase(age,4,12))
+            depth=(36 if start==6 else 46)*slit*bulge(u)
+            line=trail-n*(depth*.13)[:,None]
             for j in [-1,1]:
-                k=trail+side(d)*(j*(18+5*np.sin(6*u+.96*t))*bulge(u))[:,None]
-                stroke(m,k,12,'shade','lilac',f,'Frost',j)
-            if hasattr(m,'rigid'):
-                for j in [2,1]:
-                    e,b=rapier(t-.69*j)
-                    m.rigid('Echo','Wraith',e,b,120,33,.5,.5,(162,90,245),.39*f/j)
-        if 14<=t<22:
-            z=np.linspace(max(14,t-2.5),t,18)
-            edge=np.stack([q+rot(b)*61 for q,b in (rapier(v) for v in z)])
-            stroke(m,edge,17,'shade','lilac',bulge((t-14)/8),'Steel')
+                ink='steel' if j==1 else 'shade'
+                edge=line+n*(j*depth*(.92+.23*np.sin(u*11-t*.6+j)))[:,None]
+                m.film('Plume',edge,line,ink,f*bulge(u),seed=j)
+                m.flow('Foam',edge,depth*1.29,'shade',f*.76,j)
+            # A cool incision is left underneath the leading silver glint.
+            m.flow('Split',line,depth*.71,'steel',f*slit*.89,1)
+            m.flow('Razor',line,(4+9*slit)*bulge(u),'lilac',f*(1-phase(age,2,6)),1)
+            if t>=start:
+                k=along(p-d*97,tip,u)
+                wake(m,k,44,'lilac',hot,4,'Foam')
+                # These flecks leave the splitting seam, not the moving
+                # centre of the target. Velocity is retained through recovery.
+                for j in range(10):
+                    release=start+(end-start)*((j*.618)%1)
+                    h=t-release-1
+                    if not 0<=h<9:continue
+                    q,b=rapier(release)
+                    v=rot(b)*(4+8*cos(j)**2)+side(rot(b))*(-1)**j*(7+9*sin(15*j)**2)
+                    x=q+rot(b)*57+v*h*(1-.039*h)
+                    shard(m,x,norm(v),34*(1-h/9),6,'lilac',f,j)
+        # The handle turns over the point. Sample the entire cutting edge,
+        # leaving a thin ghost along the retreating side of the blade.
+        if 13<t<25:
+            z=np.linspace(max(13,t-5.6),min(21,t),len(u))
+            poses=[rapier(v) for v in z]
+            edge=np.stack([q+rot(b)*61 for q,b in poses])
+            heel=np.stack([q-rot(b)*17 for q,b in poses])
+            a0=bulge((t-13)/12)
+            m.film('Plume',heel,edge,'shade',bulge(u)*a0*.82,seed=5)
+            wake(m,edge,47,'lilac',a0,5,'Foam')
+            m.flow('Razor',edge,4*bulge(u),'lilac',a0)
     if hasattr(m,'rigid'):m.rigid('Guard','Wraith',p,a,122,34)
     else:shard(m,tip,d,122,24,'steel',1)
     k=tip-d*85
-    beam(m,k,tip,3.3,'lilac',.74)
-    m.flare(k,20+5*sin(t*.39),a,'lilac')
-    m.flare(tip,13+13*sum(phase(t,start-3,start)*(1-phase(t,start+6,start+10)) for start in (6,23)),a,'shade')
+    beam(m,k,tip,2.8,'lilac',.72)
+    m.flare(k,14+4*sin(t*.39),a,'lilac')
+    m.flare(tip,14+41*hot,a,'lilac')
+
 
 # 32. The tail lags the jaw. The belly travels down the wave while the
 # forward section uncoils. The bite closes over the target just after contact.
@@ -349,22 +495,47 @@ def coils(t,idle,u):
     return k
 def bite(m,t,idle):
     p,a,gape=viper(t,idle)
-    k=coils(t,idle,sample(37))
+    u=sample(29)
+    k=coils(t,idle,u)
     d=rot(a)
     if not idle:
-        f=phase(t,6,11)*(1-phase(t,16,23))
-        stroke(m,k,24,'moss','acid',f,'Squall')
-        if 8<t<22:
-            z=np.linspace(max(8,t-5),t,23)
+        # A compression wave starts at the tail. When the jaw opens it
+        # escapes in two sheets. Closing the mouth pinches them off.
+        charge=phase(t,0,6)*(1-phase(t,10,16))
+        pulse=np.exp(-((u-.12-.065*t)/.23)**2)
+        pressure=phase(t,7,12)*(1-phase(t,15,24))
+        m.flow('Foam',k,(25+41*pulse)*bulge(u),'acid',charge*.83,8)
+        if pressure>0:
+            times=np.linspace(max(7,t-10),min(t,16.8),len(u))
+            jaw=[viper(s) for s in times]
             for j in (-1,1):
-                b=np.stack([q+rot(b)*44+side(rot(b))*j*(6+v*11) for q,b,v in (viper(s) for s in z)])
-                stroke(m,b,18,'moss','acid',f,'Fire',j)
+                fang=np.stack([q+rot(b)*51+side(rot(b))*j*(3+v*13) for q,b,v in jaw])
+                recoil=(t-times)*(5+np.sin(u*16-j*t)*2)
+                lip=fang+(np.stack([side(rot(b)) for q,b,v in jaw])*j-Y*.41)*recoil[:,None]
+                m.film('Plume',lip,fang,'moss',pressure*bulge(u),seed=j)
+                m.flow('Foam',lip,54*bulge(u),'acid',pressure*.87,j)
+                m.flow('Razor',fang,5.4*bulge(u),'acid',pressure,j)
+        # The tail sweeps out under the head as the snake recoils. Droplets
+        # leave the teeth while the body returns to guard.
+        if 13<=t<29:
+            f=bulge((t-13)/16)
+            times=np.linspace(12,min(26,t),len(u))
+            line=np.stack([q+rot(b)*26 for q,b,_ in (viper(s) for s in times)])
+            wake(m,line,67,'moss',f,8,'Foam')
+            for j in range(9):
+                age=t-(13+j*.64)
+                if not 0<=age<9:continue
+                q,b,_=viper(t-age)
+                v=rot(b+sin(j*9)*1.4)*(8+9*sin(16*j)**2)
+                loc=q+rot(b)*49+v*age*(1-.04*age)+Y*.64*age*age
+                beam(m,loc-v,loc,(6+5*cos(j)**2)*(1-age/9),'acid',f,'Razor')
     if hasattr(m,'viper'):m.viper(p,a,k,gape)
     else:
-        m.flow('Spine',k,sample(len(k))**.62*22,'moss',1)
+        m.flow('Spine',k,u**.62*22,'moss',1)
         for j in (-1,1):
             beam(m,p,p+d*55+side(d)*j*(6+10*gape),15,'acid',1,'Shard')
-    m.flare(p+d*36-side(d)*12,9+8*gape,a,'tooth')
+    m.flare(p+d*36-side(d)*12,9+9*gape,a,'tooth')
+
 
 projects={n:(27 if i==2 else 21,lambda m,t,i=i:sword(m,t,i)) for i,n in enumerate(great)}
 projects.update({n:((26,22,27)[i],lambda m,t,i=i:wave(m,t,i)) for i,n in enumerate(waves)})

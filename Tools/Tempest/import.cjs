@@ -46,7 +46,18 @@ async function install(){
         await sharp(image).resize(40,40,{fit:'contain',background}).png().toFile(path.join(out,key+'Pact.png'));
     }
 }
+// Reuse only the paint masks from the ImageGen sources. Rill, the
+// mesh vertex colours and the UV paths supply the time-varying structure.
 async function textures(dir){
+    for(const [batch,name] of [['Jet','Veins'],['Impact','Fibers']]){
+        const {data,info}=await sharp(path.join(__dirname,'..',batch,name+'.png'))
+            .greyscale().resize(768,768).raw().toBuffer({resolveWithObject:true});
+        const alpha=data.map(v=>Math.round(255*Math.pow(Math.max(0,v-6)/249,.75)));
+        const {width,height}=info;
+        await sharp({create:{width,height,channels:3,background:'white'}})
+            .joinChannel(alpha,{raw:{width,height,channels:1}})
+            .png({palette:true}).toFile(path.join(dir,name+'.png'));
+    }
     for(const [name,[x,y,w,h,width]] of Object.entries(parts)){
         await sharp(await cut('Familiars',x,y,w,h)).resize(width).png().toFile(path.join(dir,name+'.png'));
     }

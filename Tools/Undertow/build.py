@@ -56,7 +56,11 @@ def export(name,spec,*,args,canvas,art,out,sync_models,pad_tail):
         for key,page in m.pages.items():
             layers.setdefault(key,{})[t]=page
     nodes=[]
-    for (label,material,blend),pages in layers.items():
+    # Some effects have foreground elements that appear before their wake.
+    # Keep the original insertion order within a depth pass and by default.
+    order=getattr(art,'layer_order',{})
+    for label,material,blend in sorted(layers,key=lambda k:order.get(k[0],0)):
+        pages=layers[label,material,blend]
         k=name+'_'+label
         # A delayed Effekseer 1.80.8 model waits one more update before
         # advancing its animation. For poses keyed to gameplay ticks, use
