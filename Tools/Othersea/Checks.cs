@@ -281,6 +281,7 @@ public sealed partial class Studio
     void Footage(Player p,bool twin=false){
         if(g==null)Init();
         T.myPlayer=0;T.dedServ=false;
+        T.BackgroundEnabled=true;T.ColorOfTheSkies=Color.White;
         var clock=typeof(T).GetField("_gameUpdateCount",All);
         var progress=typeof(Voyage).GetProperty("Completed",All);
         var previous=Voyage.Completed;

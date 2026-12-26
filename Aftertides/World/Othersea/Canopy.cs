@@ -46,8 +46,6 @@ internal static partial class OtherseaArt
         for(int n=1;n<=Bands;n++)if(seen[n]>seen[region])region=n;
         return region;
     }
-    // The actual Terraria panorama, weather and day/night cycle have already
-    // rendered. Both sides keep those pixels. Only add near-field detail.
     static void Cutaway(SpriteBatch b,Matrix view){
         int region=RegionAt(Main.LocalPlayer.Center);
         bool masked=lights>0&&Prepare(b.GraphicsDevice,view);
@@ -77,6 +75,40 @@ internal static partial class OtherseaArt
         }
         b.End();
     }
+    // Three independently illustrated skylines. Keep the native surface on the
+    // living side, and use actual game daylight and weather on the ruined side.
+    static int RuinSky(SpriteBatch b,int art){
+        var atlas=Ink.Art("Othersea/Withered");
+        var src=art switch{0=>new Rectangle(2,2,1250,413),1=>new Rectangle(2,419,1250,411),_=>new Rectangle(2,835,1250,416)};
+        var cam=Main.screenPosition;
+        float scale=Max(W*1.075f/src.Width,H*.604f/src.Height);
+        int sw=(int)Ceiling(src.Width*scale),sh=(int)Ceiling(src.Height*scale);
+        float shift=.5f+.44f*Sin((cam.X+.5f*W)*.00111f);
+        int x=-(int)((sw-W)*shift);
+        int y=-(int)(sh*(.018f+.016f*Sin((cam.Y+H*.5f)*.004f)));
+        var tone=SkyTint();
+        b.Draw(atlas,new Rectangle(x,y,sw,sh),src,tone);
+        return y+sh;
+    }
+    // The top of this second, faster plane is transparent. The installed
+    // background (including resource packs) remains visible between trees.
+    static int LivingHills(SpriteBatch b,int art){
+        var atlas=Ink.Art("Othersea/Flourish");
+        Rectangle src=art switch{0=>new(3,78,1248,340),1=>new(3,465,1248,338),_=>new(3,876,1248,376)};
+        float scale=Max(W*1.10f/src.Width,H*.485f/src.Height);
+        int sw=(int)Ceiling(src.Width*scale),sh=(int)Ceiling(src.Height*scale);
+        float shift=.5f+.46f*Sin((Main.screenPosition.X+.5f*W)*.0022f);
+        int x=-(int)((sw-W)*shift);
+        int y=(int)(H*(art==1?.544f:.616f)-sh+10*Sin(Main.screenPosition.Y*.0047f));
+        var tone=SkyTint();
+        b.Draw(atlas,new Rectangle(x,y,sw,sh),src,tone);
+        return y+sh;
+    }
+    static Color SkyTint(){
+        var light=Main.ColorOfTheSkies;
+        if(light.A==0)light=Main.dayTime?Color.White:new Color(80,99,146);
+        return new Color(Math.Max(63,(int)light.R),Math.Max(65,(int)light.G),Math.Max(87,(int)light.B));
+    }
     static void Margins(SpriteBatch b,int m,bool live){
         var cam=Main.screenPosition;
         if(Main.LocalPlayer.Center.Y>(Main.worldSurface+12)*16)return;
@@ -86,18 +118,23 @@ internal static partial class OtherseaArt
         var pale=art==0?new Color(255,192,118):art==1?new Color(255,178,110):new Color(193,223,240);
         float day=Main.dayTime?1f:.53f;
         var paper=Ink.Art("FX/Pixel");
-        if(!live)b.Draw(paper,new Rectangle(0,0,(int)W,(int)H),pale*(day*(art==1?.29f:.21f)));
+        bool painted=Main.BackgroundEnabled&&(m is Jungle or Dunes or Ice||Main.LocalPlayer.ZoneJungle||Main.LocalPlayer.ZoneSnow||Main.LocalPlayer.ZoneDesert);
+        int end=painted?(live?LivingHills(b,art):RuinSky(b,art)):0;
+        if(!painted&&!live)b.Draw(paper,new Rectangle(0,0,(int)W,(int)H),pale*(day*.21f));
         var hills=Ink.Art("Othersea/Foothills");
-        for(int depth=0;depth<2;depth++){
+        for(int depth=painted?1:0;depth<2;depth++){
             int row=4*art+(live?2:0)+depth;
-            int y=(int)(H*.5f-148+82*depth-27f*Sin((cam.Y+H*.5f)*.003f));
-            int x=(int)(-cam.X*(depth==0?.39f:.57f))%1280;
-            Color dusk=Color.Lerp(new Color(80,106,159),Color.White,day);
-            Color tone=dusk*(depth==0?.67f:.84f);
-            for(;x<W;x+=1280){
+            // The highest possible valley floor is 113 logical pixels down.
+            // Put the opaque part of the foothills across the painted seam.
+            // Only the flat, solid base of that layer may extend under a cave.
+            int width=painted?768:1280,height=painted?230:384;
+            int y=painted?end-139:(int)(H*.5f-148+82*depth-27f*Sin((cam.Y+H*.5f)*.003f));
+            int x=(int)(-cam.X*(depth==0?.39f:.57f))%width;
+            Color tone=painted?SkyTint():Color.Lerp(new Color(80,106,159),Color.White,day)*(depth==0?.67f:.84f);
+            for(;x<W;x+=width){
                 int left=1280*(row%2),top=384*(row/2);
-                b.Draw(hills,new Rectangle(x,y,1280,384),new Rectangle(left,top,1280,384),tone);
-                if(y+384<H)b.Draw(hills,new Rectangle(x,y+384,1280,(int)H-y-384),new Rectangle(left,top+382,1280,2),tone);
+                b.Draw(hills,new Rectangle(x,y,width,height),new Rectangle(left,top,1280,384),tone);
+                if(y+height<H)b.Draw(hills,new Rectangle(x,y+height,width,(int)H-y-height),new Rectangle(left,top+382,2,2),tone);
             }
         }
         for(int i=0;i<44;i++){
@@ -131,6 +168,10 @@ internal static partial class OtherseaArt
             if(m==Forest&&Main.LocalPlayer.ZoneSnow)art=2;
             if(art<0)continue;
             int kind=(x/13)%6;
+            // Keep the seed landing and its interaction prompt readable.
+            bool landing=false;
+            foreach(var site in Sites)if(Abs(site.X-x)<=3&&Abs(site.Y-y)<10){landing=true;break;}
+            if(landing)continue;
             bool clear=true;
             for(int h=2;h<12;h++)if(Read(x,y-h)!=0){clear=false;break;}
             if(!clear)continue;
