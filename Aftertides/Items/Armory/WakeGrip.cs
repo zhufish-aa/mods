@@ -10,6 +10,10 @@ namespace Aftertides;
 
 public sealed partial class WakeTrace
 {
+    // Tip radii sampled at the leading edge of Flux/Model/CopperPlane.
+    // Leave the combat sweep and its timing in WakeFlux unchanged.
+    static readonly float[] copperRadii = { 337, 337, 328, 314, 303, 301, 302 };
+
     // Publish a pose from the attack that actually ran this tick. No cursor
     // reads, no hitbox changes and no second animation clock in the renderer.
     void PoseWeapon(Player owner)
@@ -27,8 +31,10 @@ public sealed partial class WakeTrace
                 bool reverse = beat == 2 && Frame >= 5;
                 int index = Math.Min(copperTips.Length - 1, Frame - (reverse ? 5 : 1));
                 float settle = Ease((Frame - (reverse ? 11 : 7)) / 7f);
-                axis = Ray(angle + (copperTips[index] + .71f * settle) * (reverse ? -turn : turn));
-                length = (beat == 2 && !reverse ? 139 : 119) - 37 * settle;
+                float innerEdge = .967f * copperTips[index] + .042f;
+                axis = Ray(angle + (innerEdge + .71f * settle) * (reverse ? -turn : turn));
+                float scale = reverse ? .47f : beat == 2 ? .52f : .45f;
+                length = copperRadii[index] * scale - 37 * settle;
                 break;
             }
             case 12: {
@@ -37,6 +43,13 @@ public sealed partial class WakeTrace
                     .46f * Ease((Frame - 8) / 10f)));
                 float hit = reprise ? Math.Clamp(reach + 64, 176, 265) : Math.Clamp(reach + 36, 136, 205);
                 length = Math.Min(143, hit - 16);
+                break;
+            }
+            case 14: case 30: {
+                // Aim into the first bend, easing back once the orb is clear.
+                float bend = Slot == 14 ? 50 : reprise ? 0 : Min(76, reach * .21f);
+                float rise = Atan2(PI * bend, reach) * turn;
+                axis = Ray(angle + rise * (1 - Ease((Frame - 4) / 10f)));
                 break;
             }
             case 20:
@@ -99,11 +112,32 @@ public sealed class WakeGrip : ModPlayer
         return pose.DrawWeapon(composite);
     }
 
-    DrawData DrawWeapon(bool composite)
+    Vector2 Hand(bool composite)
     {
         var p = Player;
         Vector2 hand = composite ? p.GetFrontHandPosition(Full, Elbow) : p.itemLocation;
         if (composite && p.gravDir < 0) hand.Y = 2 * p.MountedCenter.Y - hand.Y;
+        return hand;
+    }
+
+    float ToolScale => slot switch { 5 => .77f, 21 or 33 => .86f, _ => .82f };
+    Vector2 AimPoint => Player.MountedCenter + direction * (slot == 8 ? length : length > 0 ? length + 14 : 64);
+
+    // Offsets in Weapons.svg, measured from its common grip. Read the hand
+    // once on release, so a new cast never drags an older projectile.
+    internal Vector2 Release(int key, Vector2 fallback)
+    {
+        if (slot != key || !Active()) return fallback;
+        float tip = key switch { 5 => 6, 14 or 30 => 50, 21 => 38, 33 => 46, _ => 0 };
+        Vector2 hand = Hand(true);
+        return hand + (AimPoint - hand).SafeNormalize(direction) *
+            (tip * ToolScale * Player.GetAdjustedItemScale(Player.HeldItem));
+    }
+
+    DrawData DrawWeapon(bool composite)
+    {
+        var p = Player;
+        Vector2 hand = Hand(composite);
         bool reverse = p.direction * p.gravDir < 0;
         var flip = reverse ? SpriteEffects.FlipVertically : SpriteEffects.None;
         var texture = Ink.Art(Art(slot) + (Reforged(slot) ? "Held" : ""));
@@ -114,12 +148,11 @@ public sealed class WakeGrip : ModPlayer
             // Local +X is the blade or muzzle. All nine drawings share a socket.
             socket = new Vector2(24, 36);
             size = slot switch {
-                8 => length / 78, 12 => length / 67, 36 => length / 98, 52 => length / 95,
-                5 => .77f, 21 or 33 => .86f, _ => .82f
+                8 => Vector2.Distance(AimPoint, hand) / 78, 12 => length / 67, 36 => length / 98, 52 => length / 95,
+                _ => ToolScale
             };
             // Correct for the shoulder offset. Preserve the steel's length.
-            Vector2 target = p.MountedCenter + direction * (length > 0 ? length + 14 : 64);
-            rotation = (target - hand).SafeNormalize(direction).ToRotation();
+            rotation = (AimPoint - hand).SafeNormalize(direction).ToRotation();
         } else {
             // Books and the map open above the palm. Tools with a handle pivot
             // at its base. The remaining small foci face the cast direction.

@@ -53,10 +53,31 @@ public sealed partial class WakeTrace
         return null;
     }
 
+    Vector2 fluxRelease;
+    // Shift the visual launch from the player's centre to the emitter. Blend
+    // into the existing swept path by tick seven, including both split wisps.
+    // Thread, Pin, the hit callback and every subsequent bounce use world space.
+    Vector2 Flight(Vector2 point, float bend = 0)
+    {
+        int end = Math.Min(7, fluxSteps);
+        if (Frame >= end) return point;
+        Vector2 first = At(reach / fluxSteps, bend * Sin(PI / fluxSteps));
+        float blend = Ease((Frame - 1f) / (end - 1));
+        return point + (fluxRelease - first) * (1 - blend);
+    }
+
     // Unified score: authors BOTH the exact Terraria collision geometry (Thread / Arc / Ring / Pin)
     // AND the pixel-aligned native Effekseer 1.80.8 visuals from the same state & trajectories.
     void FluxScore(Player owner)
     {
+        PoseWeapon(owner);
+        if (Frame == 1 && Slot is 5 or 14 or 21 or 30 or 33)
+        {
+            fluxRelease = owner.GetModPlayer<WakeGrip>().Release(Slot, Origin);
+            // Do not launch beyond a point-blank target.
+            if (Slot != 33 && Vector2.Distance(Origin, fluxRelease) > reach)
+                fluxRelease = At(reach * .6f);
+        }
         switch (Slot)
         {
             case 5:  FluxBriarBow(); break;
@@ -82,7 +103,7 @@ public sealed partial class WakeTrace
             fluxStopped = false;
             fluxSteps = Math.Clamp((int)Round(reach / 24f), 5, 16);
             fluxPrev = Origin;
-            FluxPlay("Quill", Origin, FrontPlayers, 6, 1)?.SetRotation(angle).SetScale(0.46f);
+            FluxPlay("Quill", fluxRelease, FrontPlayers, 6, 1)?.SetRotation(angle).SetScale(0.46f);
             fluxMain = FluxPlay("Briar", Origin, FrontProjectiles, 10, 2)?.SetRotation(angle).SetScale(0.50f);
         }
 
@@ -217,7 +238,7 @@ public sealed partial class WakeTrace
             fluxBurstFrame = 0;
             fluxSteps = Math.Clamp((int)Round(reach / 20f), 7, 16);
             fluxPrev = Origin;
-            fluxMain = FluxPlay("Pearl", Origin, FrontProjectiles, 10, 1)?.SetRotation(angle).SetScale(0.46f);
+            fluxMain = FluxPlay("Pearl", fluxRelease, FrontProjectiles, 10, 1)?.SetRotation(angle).SetScale(0.46f);
         }
 
         if (fluxBouncePhase == 0 && !fluxStopped)
@@ -227,8 +248,9 @@ public sealed partial class WakeTrace
                 float u = Sat(Frame / (float)fluxSteps);
                 Vector2 pos = L(Origin, Focus, u) + N * (50f * turn * Sin(u * PI));
                 float flow = (pos - fluxPrev).LengthSquared() > 0.25f ? (pos - fluxPrev).ToRotation() : angle;
-                fluxMain?.SetPosition(pos).SetRotation(flow);
-                FluxPlay("Wake", Vector2.Lerp(fluxPrev, pos, 0.58f), BehindProjectiles, 4, 100 + Frame)
+                Vector2 visible = Flight(pos, 50f * turn);
+                fluxMain?.SetPosition(visible).SetRotation(flow);
+                FluxPlay("Wake", visible, BehindProjectiles, 4, 100 + Frame)
                     ?.SetRotation(flow).SetScale(0.42f);
 
                 Thread(fluxPrev, pos, 28f, 0);
@@ -450,7 +472,7 @@ public sealed partial class WakeTrace
                 fluxSnareNpc = -1;
                 fluxSteps = Math.Clamp((int)Round(reach / 24f), 5, 14);
                 fluxPrev = Origin;
-                fluxMain = FluxPlay("Thread", Origin, FrontProjectiles, 10, 1)?.SetRotation(angle).SetScale(0.48f);
+                fluxMain = FluxPlay("Thread", fluxRelease, FrontProjectiles, 10, 1)?.SetRotation(angle).SetScale(0.48f);
             }
 
             if (fluxSnared)
@@ -471,9 +493,10 @@ public sealed partial class WakeTrace
             if (!fluxStopped && Frame <= fluxSteps)
             {
                 Vector2 pos = L(Origin, Focus, Sat(Frame / (float)fluxSteps));
-                fluxMain?.SetPosition(pos).SetRotation(angle);
+                Vector2 visible = Flight(pos);
+                fluxMain?.SetPosition(visible).SetRotation(angle);
                 if ((Frame & 1) == 1)
-                    FluxPlay("SilkWake", pos, BehindProjectiles, 4, 100 + Frame)?.SetRotation(angle).SetScale(0.46f);
+                    FluxPlay("SilkWake", visible, BehindProjectiles, 4, 100 + Frame)?.SetRotation(angle).SetScale(0.46f);
 
                 Thread(fluxPrev, pos, 22f, 0);
                 Pin(pos, 0.72f, angle);
@@ -547,7 +570,7 @@ public sealed partial class WakeTrace
                 fluxBurstFrame = 0;
                 fluxSteps = Math.Clamp((int)Round(reach / 19f), 7, 20);
                 fluxPrev = Origin;
-                fluxMain = FluxPlay("Wisp", Origin, FrontProjectiles, 10, 1)?.SetRotation(angle).SetScale(0.46f);
+                fluxMain = FluxPlay("Wisp", fluxRelease, FrontProjectiles, 10, 1)?.SetRotation(angle).SetScale(0.46f);
             }
 
             if (!fluxStopped && Frame <= fluxSteps)
@@ -556,8 +579,9 @@ public sealed partial class WakeTrace
                 float arcH = Min(76f, reach * 0.21f) * turn;
                 Vector2 pos = L(Origin, Focus, u) + N * (arcH * Sin(u * PI));
                 float flow = (pos - fluxPrev).LengthSquared() > 0.25f ? (pos - fluxPrev).ToRotation() : angle;
-                fluxMain?.SetPosition(pos).SetRotation(flow);
-                FluxPlay("Stardust", pos, BehindProjectiles, 4, 100 + Frame)?.SetRotation(flow).SetScale(0.44f);
+                Vector2 visible = Flight(pos, arcH);
+                fluxMain?.SetPosition(visible).SetRotation(flow);
+                FluxPlay("Stardust", visible, BehindProjectiles, 4, 100 + Frame)?.SetRotation(flow).SetScale(0.44f);
 
                 Thread(fluxPrev, pos, 26f, 0);
                 Pin(pos, 0.80f, flow);
@@ -580,8 +604,8 @@ public sealed partial class WakeTrace
                 fluxSteps = Math.Clamp((int)Round(reach / 19f), 7, 18);
                 fluxPrev = Origin;
                 fluxPrev2 = Origin;
-                fluxMain = FluxPlay("Wisp", Origin, FrontProjectiles, 10, 11)?.SetRotation(angle).SetScale(0.42f);
-                fluxAux = FluxPlay("Wisp", Origin, FrontProjectiles, 10, 12)?.SetRotation(angle).SetScale(0.42f);
+                fluxMain = FluxPlay("Wisp", fluxRelease, FrontProjectiles, 10, 11)?.SetRotation(angle).SetScale(0.42f);
+                fluxAux = FluxPlay("Wisp", fluxRelease, FrontProjectiles, 10, 12)?.SetRotation(angle).SetScale(0.42f);
             }
 
             if (!fluxStopped && Frame <= fluxSteps)
@@ -593,10 +617,11 @@ public sealed partial class WakeTrace
                 float f1 = (p1 - fluxPrev).LengthSquared() > 0.25f ? (p1 - fluxPrev).ToRotation() : angle;
                 float f2 = (p2 - fluxPrev2).LengthSquared() > 0.25f ? (p2 - fluxPrev2).ToRotation() : angle;
 
-                fluxMain?.SetPosition(p1).SetRotation(f1);
-                fluxAux?.SetPosition(p2).SetRotation(f2);
-                FluxPlay("Stardust", p1, BehindProjectiles, 4, 200 + Frame)?.SetRotation(f1).SetScale(0.38f);
-                FluxPlay("Stardust", p2, BehindProjectiles, 4, 300 + Frame)?.SetRotation(f2).SetScale(0.38f);
+                Vector2 upper = Flight(p1, arcH), lower = Flight(p2, -arcH);
+                fluxMain?.SetPosition(upper).SetRotation(f1);
+                fluxAux?.SetPosition(lower).SetRotation(f2);
+                FluxPlay("Stardust", upper, BehindProjectiles, 4, 200 + Frame)?.SetRotation(f1).SetScale(0.38f);
+                FluxPlay("Stardust", lower, BehindProjectiles, 4, 300 + Frame)?.SetRotation(f2).SetScale(0.38f);
 
                 Thread(fluxPrev, p1, 24f, 0);
                 Thread(fluxPrev2, p2, 24f, 1);
@@ -642,8 +667,9 @@ public sealed partial class WakeTrace
 
         if (Frame == 1)
         {
-            fluxMain = FluxPlay("Blunder", Origin, FrontPlayers, 10, 1)
-                ?.SetRotation(angle).SetScale(sc);
+            Vector2 travel = At(rBlast) - fluxRelease;
+            fluxMain = FluxPlay("Blunder", fluxRelease, FrontPlayers, 10, 1)
+                ?.SetRotation(travel.ToRotation()).SetScale(new Vector3(travel.Length() / 800f, sc, 1));
         }
 
         if (Frame <= 7)

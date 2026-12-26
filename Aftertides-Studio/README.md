@@ -1,6 +1,6 @@
 # 回潮纪 · 武器和 Boss 动态图鉴
 
-[打开 GitHub Pages 图鉴](https://zhufish-aa.github.io/mods/) · [查看城阙行舟](https://zhufish-aa.github.io/mods/#w37) · [战斗画面](public/Overture.png) · [九件持武原画](previews/Weapons-9.png) · [11 个工程的分层与中断对比](previews/Overture-ABC.mp4)
+[打开 GitHub Pages 图鉴](https://zhufish-aa.github.io/mods/) · [查看城阙行舟](https://zhufish-aa.github.io/mods/#w37) · [战斗画面](public/Overture.png) · [九把武器原速与慢放](public/Grip.mp4) · [九件持武原画](previews/Weapons-9.png) · [11 个工程的分层与中断对比](previews/Overture-ABC.mp4)
 
 在模组 v0.4.0 上加入 [四把武器与沉管乐团的 Effekseer 工程](../Tools/Overture/Plan.md) 和持武同步。含 84 把武器、21 位 Boss 和 105 段独立无声录像。武器按近战、远程、魔法、召唤排序，前 80 把对应 20 位主线 Boss，最后 4 把对应支线绾潮。
 

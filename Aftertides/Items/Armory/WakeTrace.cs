@@ -52,7 +52,7 @@ public sealed partial class WakeTrace : WakeFigure
             case 1:LongPhrase();break;
             case 2:Spells(owner);break;
         }
-        PoseWeapon(owner);
+        if(!IsFluxSlot(Slot))PoseWeapon(owner);
         if(IsOverture(Slot))PlayOverture();
         Finish();
     }
