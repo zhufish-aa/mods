@@ -10,6 +10,7 @@ repo = src.parents[1]
 sys.path[:0] = [str(src.parent/'SecondLight'), str(src.parent/'Effekseer')]
 import Stage
 from Pack import pack
+from LayerBalance import finish as balance_layers
 
 
 def export(name, spec):
@@ -91,6 +92,8 @@ if __name__=='__main__':
             else:expected.add(out/'Texture'/(atlas+'.png'))
     if args.mode=='full':expected.add(out/'Texture/Mote.png')
     if files!=expected:raise RuntimeError('Use a clean output folder: '+str(files^expected))
+    if args.mode in ('body','full'):
+        balance_layers(out)
     pack(out,target)
     if args.install:
         if args.mode!='full':raise ValueError('Only install full builds')

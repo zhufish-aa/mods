@@ -16,7 +16,7 @@ internal static class FlareSlots
 public abstract partial class WakeFigure
 {
     static readonly WakeSpec lion = GiftScore(3,36), cannon = GiftScore(6,21), solar = GiftScore(17,25);
-    protected bool AnimatedPet => ShoalSlots.Pet(Slot) || TempestSlots.Companion(Slot) || FlareSlots.Pet(Slot);
+    protected bool AnimatedPet => SwellSlots.Pet(Slot) || ShoalSlots.Pet(Slot) || TempestSlots.Companion(Slot) || FlareSlots.Pet(Slot);
 
     // The impact lives in world coordinates after a real strike. Nothing in
     // the caster or the minion update queues a future hit on a fixed target.

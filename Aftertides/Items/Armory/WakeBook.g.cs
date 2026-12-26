@@ -105,7 +105,7 @@ internal static partial class WakeBook
         a[3]=new WakeSpec("SaltPorter", 16, 28, 6, 42, -1, "小蟹侧身冲过目标，带着钟声折返", "A little crab scuttles across its target and back");
         a[4]=new WakeSpec("ReedCurtain", 40, 25, 0, 22, -1, "挥刀带起疾风，第三刀向前甩出一道飞行风刃", "Slash twice, then launch a flying wind blade with the third cut");
         a[5]=new WakeSpec("WickPost", 32, 18, 0, 22, -1, "浅弧射出青芽箭矢，命中敌人后绽开嫩叶荆棘", "Loose a swift shallow-arc briar arrow that bursts into leaves on hit");
-        a[7]=new WakeSpec("MarshWisp", 19, 28, 7, 37, -1, "萤火停在目标头顶，点亮一条垂直灯路", "A firefly lights a path straight down from above");
+        a[7]=new WakeSpec("MarshWisp", 19, 28, 7, 37, -1, "召唤一只琥萤，从腹部抛出一簇弧落的火种", "Summons a tiny amber moth that drops an arcing ember");
         a[8]=new WakeSpec("LeewardKnot", 35, 18, 0, 16, -1, "正反手交替挥出赤铜弧斩，第三下追加反手双斩", "Alternate forehand and backhand copper slashes; add a counter-slash on every third strike");
         a[10]=new WakeSpec("StormVane", 33, 26, 5, 30, 14, "两股侧风错时穿过指向处", "Two crosswinds take turns crossing the cursor");
         a[11]=new WakeSpec("Foldling", 28, 30, 8, 48, -1, "纸燕高高飞起，再沿斜线俯冲", "A paper swallow climbs and dives diagonally");
@@ -120,7 +120,7 @@ internal static partial class WakeBook
         a[23]=new WakeSpec("WinterHare", 46, 28, 10, 39, -1, "雪兔在两岸起跳，每次着地都震出冰花", "A hare leaps from bank to bank and stamps ice on landing");
         a[24]=new WakeSpec("GiltEscapement", 135, 24, 0, 24, -1, "以枪尖刺出电弧，第三刺放出远距离分叉雷电", "Thrust with a charged spear. Every third thrust releases forked lightning");
         a[26]=new WakeSpec("BrassHelix", 113, 26, 8, 44, 17, "两枚偏心齿轮相遇两次，夹住中央的敌人", "Eccentric gears close on the centre twice");
-        a[27]=new WakeSpec("TinFin", 45, 26, 10, 38, -1, "黄铜飞鱼绕到身后，用测距线划过目标", "A brass fish flanks enemies and sweeps a survey line");
+        a[27]=new WakeSpec("TinFin", 45, 26, 10, 38, -1, "召唤一只发条拳手，喷气加速后打出伸缩重拳", "Summons a clockwork boxer that drives a piston fist through its target");
         a[28]=new WakeSpec("MangroveHeel", 104, 26, 0, 29, 13, "飞斧沿弧线旋出，折返时能再次命中", "Hurl a spinning axe that can strike again on its way back");
         a[29]=new WakeSpec("SeedKite", 122, 19, 0, 35, -1, "重矢贯穿后在空中裂为三支短箭", "Fire a piercing bolt that splits into three darts in flight");
         a[30]=new WakeSpec("RingReader", 185, 23, 7, 26, -1, "上下交替绕弧放出流光萤火，触敌或到达落点时晶裂成范围星尘", "Arc a glowing fluorite wisp on alternating high and low curves that shatters into a crystal blast");
@@ -129,7 +129,7 @@ internal static partial class WakeBook
         a[35]=new WakeSpec("WaxBeetle", 50, 26, 11, 44, 18, "甲虫绕日滚动，一圈内两次推过目标", "A beetle rolls a sun through its mark twice per orbit");
         a[36]=new WakeSpec("Portico", 238, 21, 0, 23, 12, "向上挑斩，随即向前劈落，可命中两次", "Slash upward, then sweep forward and down for a second hit");
         a[37]=new WakeSpec("CloudMail", 224, 16, 0, 31, -1, "射出高速穿甲弹，击穿沿途敌人", "Shoot a high-velocity piercing round");
-        a[39]=new WakeSpec("RoofWhale", 110, 28, 12, 42, -1, "幼鲸分列，沿小檐轮流洒下阵雨", "Calves fan out above the mark and take turns showering it from the eaves");
+        a[39]=new WakeSpec("RoofWhale", 110, 28, 12, 42, -1, "召唤一只小水母，收紧伞盖向下喷射水流", "Summons a small jellyfish that contracts its bell to jet water downward");
         a[40]=new WakeSpec("WellWinch", 361, 20, 0, 20, -1, "连续挥刀使出拔刀、反撩、重劈三式，最后一刀劈出绯红刀气", "Chain a quick draw, a rising cut and a heavy overhead slash that sends a crimson wave forward");
         a[42]=new WakeSpec("PupilMirror", 412, 24, 10, 35, 10, "从指向处向前连续劈下三道落雷", "Call down three advancing lightning strikes starting at the cursor");
         a[43]=new WakeSpec("LensManta", 75, 28, 12, 38, 15, "镜魟在两侧折光，折线经过它锁定的目标", "A glass ray bends its path of light through the mark");

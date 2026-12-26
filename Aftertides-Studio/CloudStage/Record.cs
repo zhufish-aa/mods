@@ -82,7 +82,7 @@ public sealed partial class Studio {
         var watch=Stopwatch.StartNew();
         var n=T.npc[NPC.NewNPC(player.GetSource_Misc("Stage"),(int)home.X,(int)home.Y,type,1,0,0,1,0,0)];
         n.target=0;
-        int distance=boss?290:id switch {7=>376,10=>392,58=>361,64=>300,80=>339,73=>407,26=>336,71=>284,16=>329,56=>347,33=>512,48=>235,32=>272,39=>235,23=>310,45=>285,57=>112,65=>154,55=>225,68=>244,14=>310,29=>198,41=>145,47=>330,78=>345,3=>204,38=>314,61=>149,63=>226,69=>117,25=>179,46=>286,66=>320,70=>315,1=>109,81=>155,83=>312,30=>331,42=>366,17 or 49=>108,19 or 31=>120,_=>id%4==1?94:258};
+        int distance=boss?290:id switch {49=>123,74=>392,8=>281,28=>274,40=>312,7=>376,10=>392,58=>361,64=>300,80=>339,73=>407,26=>336,71=>284,16=>329,56=>347,33=>512,48=>235,32=>272,39=>235,23=>310,45=>285,57=>112,65=>154,55=>225,68=>244,14=>310,29=>198,41=>145,47=>330,78=>345,3=>204,38=>314,61=>149,63=>226,69=>117,25=>179,46=>286,66=>320,70=>315,1=>109,81=>155,83=>312,30=>331,42=>366,17=>108,19 or 31=>120,_=>id%4==1?94:258};
         // A separate 60 Hz test lane for the greatsword checks two enemies
         // with the same swing. The normal catalog still films one target.
         bool testRange=!boss && id==33 && Environment.GetEnvironmentVariable("STUDIO_MODE")=="detail";
@@ -103,15 +103,18 @@ public sealed partial class Studio {
         int period=Math.Max(item.useTime,item.useAnimation);
         bool summon=!boss&&id%4==0,charge=!boss&&id is 17 or 49;
         bool alt=!boss&&item.ModItem.AltFunctionUse(player);
-        int second=id switch {73=>period*3+5,41 or 57=>period*3+9,47=>period*3+14,78=>period*3+28,38=>period*3+6,63=>period*3+23,25 or 66 or 70=>period*3+12,_=>summon?90:Math.Max(96,period*3+10)};
+        int second=id switch {49=>period*3+6,73=>period*3+5,41 or 57=>period*3+9,47=>period*3+14,78=>period*3+28,38=>period*3+6,63=>period*3+23,25 or 66 or 70=>period*3+12,_=>summon?90:Math.Max(96,period*3+10)};
         int start=boss?id>=15&&id<=20?155:88:0;
         int length=boss?310:alt?second+(charge?141:112):summon?208:Math.Max(150,period*4+53);
-        int vw=boss?id==21?1584:1152:id switch {7=>800,10=>857,58=>796,64=>636,80=>695,81=>976,1=>704,83=>904,30=>864,42=>896,73=>1056,26=>853,71=>857,16=>676,56=>676,33=>1056,48=>785,32=>731,39=>764,23=>869,45=>720,57=>816,65=>800,55=>784,68=>704,14=>944,29=>800,41=>656,47=>816,78=>912,3=>704,38=>872,61=>704,63=>856,69=>728,25=>736,46=>800,62=>768,66=>944,70=>864,43=>872,77=>968,5=>824,51 or 54 or 59=>752,35 or 50 or 75 or 79=>800,53 or 67=>976,37=>752,_=>640};
+        int vw=boss?id==21?1584:1152:id switch {49=>838,74=>874,8=>638,28=>654,40=>681,7=>800,10=>857,58=>796,64=>636,80=>695,81=>976,1=>704,83=>904,30=>864,42=>896,73=>1056,26=>853,71=>857,16=>676,56=>676,33=>1056,48=>785,32=>731,39=>764,23=>869,45=>720,57=>816,65=>800,55=>784,68=>704,14=>944,29=>800,41=>656,47=>816,78=>912,3=>704,38=>872,61=>704,63=>856,69=>728,25=>736,46=>800,62=>768,66=>944,70=>864,43=>872,77=>968,5=>824,51 or 54 or 59=>752,35 or 50 or 75 or 79=>800,53 or 67=>976,37=>752,_=>640};
         if(testRange)vw=1504;
         int vh=vw*9/16;T.screenWidth=vw;T.screenHeight=vh;
         Vector2 cam=home+new Vector2(distance*.5f,boss?-100:-36);
         // Frame the complete slash and both sweeps without changing range.
         if(!boss && id is 53 or 67)cam.Y=home.Y-10;
+        if(!boss && id==49)cam=home+new Vector2(168,-21);
+        if(!boss && id==74)cam=home+new Vector2(248,-43);
+        if(!boss && id is 8 or 28 or 40)cam=home+new Vector2(148,id==28?-33:-73);
         if(!boss && id==81)cam=home+new Vector2(239,-18);
         if(!boss && id==1)cam=home+new Vector2(143,-9);
         if(!boss && id==83)cam=home+new Vector2(183,-114);
@@ -157,7 +160,7 @@ public sealed partial class Studio {
         var scale=Matrix.CreateScale(W/(float)vw,H/(float)vh,1);
         var src=new EntitySource_ItemUse_WithAmmo(player,item,0);
         var path=root+"/build/"+key+".mp4";
-        bool trace=!test && (boss ? id==14 : id is 7 or 10 or 58 or 64 or 80 or 81 or 1 or 83 or 30 or 42 or 73 or 26 or 71 or 16 or 56 or 33 or 48 or 32 or 39 or 23 or 45 or 57 or 65 or 55 or 68 or 14 or 29 or 41 or 47 or 78 or 3 or 38 or 61 or 63 or 69 or 25 or 46 or 62 or 66 or 70 or 5 or 51 or 54 or 59 or 77 or 6 or 9 or 13 or 15 or 17 or 19 or 21 or 22 or 27 or 31 or 34 or 35 or 37 or 43 or 50 or 53 or 67 or 75 or 79);
+        bool trace=!test && (boss ? id==14 : id is 49 or 74 or 8 or 28 or 40 or 7 or 10 or 58 or 64 or 80 or 81 or 1 or 83 or 30 or 42 or 73 or 26 or 71 or 16 or 56 or 33 or 48 or 32 or 39 or 23 or 45 or 57 or 65 or 55 or 68 or 14 or 29 or 41 or 47 or 78 or 3 or 38 or 61 or 63 or 69 or 25 or 46 or 62 or 66 or 70 or 5 or 51 or 54 or 59 or 77 or 6 or 9 or 13 or 15 or 17 or 19 or 21 or 22 or 27 or 31 or 34 or 35 or 37 or 43 or 50 or 53 or 67 or 75 or 79);
         // Keep the final emission and recovery, then loop without a long idle tail.
         if(trace&&!boss)length=alt?second+(charge?98:54):period*3+54;
         if(trace&&!boss && id is 25 or 46 or 62 or 66 or 70)
@@ -169,15 +172,16 @@ public sealed partial class Studio {
         // Detail takes retain the hand pose on every logic tick for slow-motion review.
         if(trace&&!boss&&id is 45 or 57 or 65 or 55 or 68)
             length=id switch {57=>second+29,65=>period*3+19,55=>period*3+18,68=>105,_=>period*3+12};
-        bool checkClass=!boss && id is 7 or 10 or 58 or 64 or 80 or 81 or 1 or 83 or 30 or 42 or 73 or 26 or 71 or 16 or 56 or 33 or 48 or 32 or 39 or 23;
+        bool checkClass=!boss && id is 49 or 74 or 8 or 28 or 40 or 7 or 10 or 58 or 64 or 80 or 81 or 1 or 83 or 30 or 42 or 73 or 26 or 71 or 16 or 56 or 33 or 48 or 32 or 39 or 23;
         DamageClass expected=id switch {
+            49=>DamageClass.Melee,74=>DamageClass.Ranged,8 or 28 or 40=>DamageClass.Summon,
             7=>DamageClass.Magic,10 or 58=>DamageClass.Ranged,64 or 80=>DamageClass.Summon,
             81 or 1 or 73 or 33=>DamageClass.Melee,30 or 42 or 26=>DamageClass.Ranged,83=>DamageClass.Magic,16 or 56=>DamageClass.Summon,71=>DamageClass.Magic,32 or 48=>DamageClass.Summon,23 or 39=>DamageClass.Magic,_=>null
         };
         if(checkClass){
             if(item.DamageType!=expected)throw new Exception($"Class changed for {key}");
             Log($"Class {key} {expected.Name} mana={item.mana} base={item.damage} period={period}");
-            if(trace)length=id switch {7=>104,10=>103,58=>76,64=>118,80=>154,81=>116,1=>84,83=>93,30=>89,42=>73,73=>second+35,26=>period*3+19,71=>period*3+24,16=>108,56=>129,33=>86,48=>126,32=>108,_=>period*3+15};
+            if(trace)length=id switch {49=>second+94,74=>period*6+22,8=>117,28=>120,40=>134,7=>104,10=>103,58=>76,64=>118,80=>154,81=>116,1=>84,83=>93,30=>89,42=>73,73=>second+35,26=>period*3+19,71=>period*3+24,16=>108,56=>129,33=>86,48=>126,32=>108,_=>period*3+15};
         }
         int stride=test?12:trace&&Environment.GetEnvironmentVariable("STUDIO_MODE")=="detail"?1:2;
         if(trace)Call("ParticleTrace","Begin");
@@ -215,7 +219,7 @@ public sealed partial class Studio {
                     if(summon&&k<40)aim=home+new Vector2(90,-83);
                     T.mouseX=(int)(aim.X-T.screenPosition.X);T.mouseY=(int)(aim.Y-T.screenPosition.Y);
                     bool right=alt&&k>=second&&k<second+(charge?58:2);
-                    bool cast=summon?k==0:k%period==0&&k<(alt?3:4)*period;
+                    bool cast=summon?k==0:k%period==0&&k<(id==74?6:alt?3:4)*period;
                     T.mouseRight=player.controlUseTile=Terraria.GameInput.PlayerInput.Triggers.Current.MouseRight=right;
                     T.mouseLeft=player.controlUseItem=cast;player.channel=right;
                     if(id is 7 or 81 or 1 or 83 or 26 or 71 or 23 or 33 or 39 or 14 or 61 or 45 or 55 or 65 && k>=period*3)cast=false;

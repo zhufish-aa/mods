@@ -23,6 +23,7 @@ public sealed class EffekseerSystem : ModSystem
         EffectManager.RegisterPack(Mod,"Assets/Effekseer/Tempest.efkpack","Tempest",100,1350);
         EffectManager.RegisterPack(Mod,"Assets/Effekseer/Flare.efkpack","Flare",100,1350);
         EffectManager.RegisterPack(Mod,"Assets/Effekseer/Breakwater.efkpack","Breakwater",100,1350);
+        EffectManager.RegisterPack(Mod,"Assets/Effekseer/Swell.efkpack","Swell",100,1350);
         EffectManager.RegisterPack(Mod,"Assets/Effekseer/Shoal.efkpack","Shoal",100,1350);
         foreach(string optional in new[]{"Flurry","Stardust","SilkWake","Wake"})
             EffectManager.Configure("Flux/"+optional,1200,true);
@@ -72,6 +73,7 @@ public sealed class EffekseerSystem : ModSystem
                key.StartsWith("Tempest/",System.StringComparison.Ordinal) ||
                key.StartsWith("Flare/",System.StringComparison.Ordinal) ||
                key.StartsWith("Breakwater/",System.StringComparison.Ordinal) ||
+               key.StartsWith("Swell/",System.StringComparison.Ordinal) ||
                key.StartsWith("Shoal/",System.StringComparison.Ordinal) ||
                key.StartsWith("Impact/",System.StringComparison.Ordinal) ||
                key.StartsWith("Jet/",System.StringComparison.Ordinal) ||

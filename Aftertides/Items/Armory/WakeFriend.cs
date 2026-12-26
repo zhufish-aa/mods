@@ -72,7 +72,7 @@ public sealed partial class WakeFriend : WakeFigure
                 // Wait in the rest measure till each first full attack can actually wind up.
                 // The first partial cycle of an animated companion is spent
                 // hovering. Starting in a dive could deal damage on acquisition.
-                tick=Slot switch{15 or 31 or 47 or 55 or 63 or 79=>Spec.Duration-seat*5%19,39=>seat==0?0:42-((seat*8)%27),71=>seat==0?0:40-((seat*7)%19),_=>seat==0?0:Spec.Duration-(seat*7%Math.Min(23,Spec.Duration-1))};
+                tick=Slot switch{7 or 15 or 27 or 31 or 39 or 47 or 55 or 63 or 79=>Spec.Duration-seat*5%19,71=>seat==0?0:40-((seat*7)%19),_=>seat==0?0:Spec.Duration-(seat*7%Math.Min(23,Spec.Duration-1))};
             }
             target=next;
         }
@@ -109,7 +109,7 @@ public sealed partial class WakeFriend : WakeFigure
         if(Slot==67 || AnimatedPet){
             var fallback=Ink.Art(Slot==67?"Armory/LongitudeTernPact":WakeGrip.Art(Slot)+"Pact");
             batch.Draw(fallback,Projectile.Center-Main.screenPosition,null,Color.White*alpha,0,
-                fallback.Size()*.5f,FlareSlots.Pet(Slot)||ShoalSlots.Pet(Slot)?.78f:1.6f,flightSide<0?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
+                fallback.Size()*.5f,SwellSlots.Pet(Slot)||FlareSlots.Pet(Slot)||ShoalSlots.Pet(Slot)?.78f:1.6f,flightSide<0?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
             return;
         }
         var art=Ink.Art(Spec.SwimArt);

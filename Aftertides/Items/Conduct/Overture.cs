@@ -13,12 +13,9 @@ public sealed class LeadHint:GlobalItem
     public override void ModifyTooltips(Item item,List<TooltipLine> tooltips){
         var line=Lead.Staff(item) switch{
             3=>Atlas.L("右键标敌，背钟蟹低扫双响。第一响后新按跳跃，回铃改挑高空","Mark to sweep twice. Tap jump after the first chime to hook high instead."),
-            39=>Atlas.L("右键标敌，旧檐落雨。留守则原地追高；移开五格，鲸随你的高低向那侧送浪","Mark to drop the eaves. Stay to lift the rain, or move five tiles to carry your ascent or drop into the surf."),
-            7=>Atlas.L("右键标敌降灯。在旧地九格内接灯，萤火从你手中扑向标敌；远离则循芦上挑","Mark for a lantern. Be within nine tiles to relay its fire; stay away to reel upward."),
             11=>Atlas.L("右键标敌，立即将准星往想飞的方向折；不动则斜穿，只掠一次","Mark and flick your cursor along the desired flight. Leave it still for a diagonal pass."),
             19=>Atlas.L("右键标敌，炉口预判落下。立刻瞄回十七格内可另放炉口。半秒内直走两格铺火，迈出半格再跨回起点卷高焰；停下则原地喷发","Mark to anticipate or aim back within 17 tiles to place the kiln. In half a second, walk two tiles to spread the fire or step half a tile and cross back to lift it. Stay to vent in place."),
             23=>Atlas.L("空中右键标敌，抢先落地可滑冰，落地反向刹车掀起冰浪；没赶上则挑高","Mark in the air. Land first to skid, then reverse at touchdown to raise a crest. A late landing vaults."),
-            27=>Atlas.L("右键标敌，铁鱼按旧朝向突刺。逆着鱼头按方向键提前甩尾，否则蓄力远抽","Mark to lunge in the fish’s old heading. Steer against it for an early, short tail or wait for reach."),
             35=>Atlas.L("右键标敌，让日轮迎向来敌。顺轮推远，逆轮回弹追击，松开方向键则坠落","Mark to meet a rushing foe. Move with the roll to push on, against it to rebound, or let go to drop."),
             43=>Atlas.L("右键标敌后划动准星，改变侧镜出射方向；停在旧点则沿原路折回","Mark, then flick the cursor to tilt the mirror. Leave it to reflect straight back."),
             51=>Atlas.L("右键标敌，0.7 秒内离原位两格再折回一格内，狐能抢回一次长掠","Mark, step two tiles out and return to within one tile of your print for a long pounce."),

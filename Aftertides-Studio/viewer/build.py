@@ -17,6 +17,11 @@ WEBGL = 'https://github.com/effekseer/Effekseer/releases/download/1808/Effekseer
 LICENSE = 'https://raw.githubusercontent.com/effekseer/EffekseerForWebGL/accb827e32e60d3986fe9924237ebe81d98b55f0/LICENSE'
 # Display order, inventory icon and the effect names used by LavaFang.cs and WakeFlux.cs.
 WEAPONS = [
+    ('断刻长刀','Armory/Weapons/SandGlass','Hammerfall 重劈与剑气 Drawsteel 上挑 Passado 突刺 Riftwave 离刃 Resolve 蓄力 Poise 蓄满 Snapcut 拔刀 Chronocut 交错斩 Tinsel 刀锋命中'),
+    ('霆轨双铳','Armory/Weapons/TwinTide','Arcbolt 击发与贯穿 Railshot 雷矢 Ionspall 电弧击穿'),
+    ('琥萤杖','Armory/Weapons/MarshWisp','Honeyspark 抛洒琥珀 Firefly 振翅 Cinderpop 花粉燃起'),
+    ('蒸汽拳杖','Armory/Weapons/TinFin','Pilejack 活塞冲拳 Scuttle 悬停 Clangor 撞击排气'),
+    ('潮铃杖','Armory/Weapons/RoofWhale','Medusa 潮铃压水 Float 浮游 Splume 涌浪回卷'),
     ('星涌法杖','Armory/Weapons/LampBook','Twinfall 星弹与星涌 Starwake 星光洪流 AstralBurst 星火迸裂'),
     ('翠羽长弓','Armory/Weapons/KiteFan','Longspur 拉弓齐射 Pinion 三箭飞行 Barb 碎芒'),
     ('赤膛连铳','Armory/Weapons/Rose','Redline 后坐与抛壳 Slug 穿甲弹 HotChip 铁火飞溅'),
@@ -141,7 +146,7 @@ def build(assets, out):
         js = z.read('effekseer.min.js').decode()
         wasm = b64(zlib.compress(z.read('effekseer.wasm')))
     files, projects, weapons = {}, {}, []
-    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush'), ('Breakers','Breakers'), ('Tempest','Tempest'), ('Flare','Flare'), ('Breakwater','Breakwater'), ('Shoal','Shoal')]:
+    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush'), ('Breakers','Breakers'), ('Tempest','Tempest'), ('Flare','Flare'), ('Breakwater','Breakwater'), ('Shoal','Shoal'), ('Swell','Swell')]:
         with ZipFile(assets/'Effekseer'/f'{name}.efkpack') as z:
             for path in z.namelist():
                 data = z.read(path)

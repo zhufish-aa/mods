@@ -139,10 +139,10 @@ Mods: {
 			}
 
 			MarshWisp: {
-				DisplayName: Marsh Night Shift
+				DisplayName: Amberwing Wand
 				Tooltip:
 					'''
-					A firefly lights a path straight down from above
+					Summons a tiny amber moth that drops an arcing ember
 					Uses 1 minion slot. Right-click to mark a target
 					'''
 			}
@@ -264,10 +264,10 @@ Mods: {
 			}
 
 			TinFin: {
-				DisplayName: The Fish That Knows
+				DisplayName: Piston Rod
 				Tooltip:
 					'''
-					A brass fish flanks enemies and sweeps a survey line
+					Summons a clockwork boxer that drives a piston fist through its target
 					Uses 1 minion slot. Right-click to mark a target
 					'''
 			}
@@ -334,10 +334,10 @@ Mods: {
 			}
 
 			RoofWhale: {
-				DisplayName: Homeward Whale
+				DisplayName: Tidebell Wand
 				Tooltip:
 					'''
-					Calves fan out above the mark and take turns showering it from the eaves
+					Summons a small jellyfish that contracts its bell to jet water downward
 					Uses 1 minion slot. Right-click to mark a target
 					'''
 			}
@@ -5267,8 +5267,8 @@ Mods: {
 			}
 
 			SandGlass: {
-				DisplayName: Belated Second
-				Tooltip: Left: swing, then your past hand cuts again. Hold and release right: meet your future blade in a seam of time.
+				DisplayName: Hourcleaver
+				Tooltip: Chain a rising slash, a thrust and a cleaving wave. Hold right-click for a time cut or release early for a quick draw.
 			}
 
 			Slipstream: {
@@ -5417,8 +5417,8 @@ Mods: {
 			}
 
 			TwinTide: {
-				DisplayName: Countercurrent
-				Tooltip: Launch two interlacing fish of light. Needs no ammo
+				DisplayName: Stormrail
+				Tooltip: Electrify both rails and fire a piercing bolt. Needs no ammo
 			}
 
 			TwinCoin: {
@@ -5576,8 +5576,8 @@ Mods: {
 			}
 
 			MarshWispPact: {
-				DisplayName: Marsh Night Shift
-				Description: A firefly lights a path straight down from above
+				DisplayName: Amberwing Wand
+				Description: Summons a tiny amber moth that drops an arcing ember
 			}
 
 			FoldlingPact: {
@@ -5596,8 +5596,8 @@ Mods: {
 			}
 
 			TinFinPact: {
-				DisplayName: The Fish That Knows
-				Description: A brass fish flanks enemies and sweeps a survey line
+				DisplayName: Piston Rod
+				Description: Summons a clockwork boxer that drives a piston fist through its target
 			}
 
 			WaxBeetlePact: {
@@ -5606,8 +5606,8 @@ Mods: {
 			}
 
 			RoofWhalePact: {
-				DisplayName: Homeward Whale
-				Description: Calves fan out above the mark and take turns showering it from the eaves
+				DisplayName: Tidebell Wand
+				Description: Summons a small jellyfish that contracts its bell to jet water downward
 			}
 
 			LensMantaPact: {

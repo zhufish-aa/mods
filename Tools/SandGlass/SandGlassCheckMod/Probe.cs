@@ -47,7 +47,7 @@ public sealed class Probe:ModSystem
     Color[] pixels;
 
     readonly List<double> frameTimes=new();
-    readonly string[] names={"Left: hit + anchored past","Left: moving, missed and repeat","Tap: interrupted future","Full: two seconds held","Reverse aim and diagonal","Solid wall + close target","Cancel by switching item","Bright sky","Low-flash and quiet trails"};
+    readonly string[] names={"Left: rising cut","Left: moving strike","Tap: snap cut","Full: two seconds held","Reverse aim and diagonal","Solid wall + close target","Cancel by switching item","Bright sky","Low-flash and quiet trails"};
     StreamWriter audit;
 
     void Tell(string line) {audit?.WriteLine(line);audit?.Flush();Console.WriteLine("BELATED "+line);}
@@ -161,7 +161,7 @@ public sealed class Probe:ModSystem
         for(int i=0;i<Main.maxProjectiles;i++)
         {
             var p=Main.projectile[i];
-            if(!p.active||p.ModProjectile is not (BelatedStroke or BelatedContact))continue;
+            if(!p.active||p.ModProjectile is not BelatedStroke)continue;
             p.Update(i);nRun++;
             Check(float.IsFinite(p.Center.X+p.Center.Y),"nonfinite gameplay position");
         }
@@ -171,29 +171,29 @@ public sealed class Probe:ModSystem
     void Tests()
     {
         Check(gear.damage==186&&gear.useAnimation==21&&gear.shootSpeed==18&&gear.mana==0&&gear.ModItem is SandGlass,"SandGlass identity/stat contract");
-        Check(gear.noUseGraphic&&gear.noMelee,"vanilla sprite/hit duplicate disable");
+        Check(!gear.noUseGraphic&&gear.noMelee&&gear.shoot==ModContent.ProjectileType<BelatedStroke>(),"grip pose and projectile damage contract");
         Main.screenPosition=home-new Vector2(675,505);
         int target=AddDummy(home+new Vector2(60,2));
         int ix=Cast(false,Vector2.UnitX);
-        Vector2 saved=Vector2.Zero;
-        for(int k=1;k<=24;k++)
+        int distant=AddDummy(home+new Vector2(315,0));
+        for(int k=0;k<3;k++)
         {
-            BenchTick(move:k>=10?new(-77,0):null);
-            if(k==5)saved=Read<Vector2>((BelatedStroke)Main.projectile[ix].ModProjectile,"PastAnchor");
-            if(k==15)Check(Read<Vector2>((BelatedStroke)Main.projectile[ix].ModProjectile,"PastAnchor")==saved,
-                "past anchor drifted during movement");
+            if(k>0)Cast(false,Vector2.UnitX);
+            for(int j=0;j<(k==2?26:21);j++)BenchTick();
+            int start=21*k;
+            Check(Hits.Count(h=>h.slot==target&&h.tick>start&&h.phase==1)==1,
+                $"stroke {k}: blade and travelling wave should share immunity");
         }
-        Report("primary one target, player walks 77px away");
-        Check(Hits.Count(h=>h.slot==target&&h.phase==1)==1&&Hits.Count(h=>h.slot==target&&h.phase==2)==1,
-            "expected one primary and one echo hit on same target");
-        Check(Hits.All(h=>h.phase==1?h.tick>=5&&h.tick<=9:h.tick>=13&&h.tick<=17),
-            "primary/echo timestamps invalid");
-        int left=Hits.Sum(h=>h.amount);
+        Report("lift, thrust, overhead and travelling wave");
+        Check(Hits.Count(h=>h.slot==distant)==1&&Hits.Any(h=>h.slot==distant&&h.tick>=52),
+            "only the detached edge should reach the distant target once");
+        int left=Hits.Where(h=>h.slot==target).Sum(h=>h.amount);
         Reset();
+        AddDummy(home+new Vector2(65,0));
         ix=Cast(false,Vector2.UnitX,9);
-        for(int k=1;k<=11;k++){if(k==5)AddDummy(home+new Vector2(65,0));BenchTick();}
-        Report("fast left, target enters after primary");
-        Check(Hits.Any(h=>h.phase==2)&&!Hits.Any(h=>h.phase==1),"fast echo missed its swept damage window");
+        for(int k=1;k<=21;k++)BenchTick();
+        Report("fast left");
+        Check(Hits.Count==1&&Hits[0].phase==1,"fast swing dropped or duplicated its hit");
         Reset();
         Main.screenPosition=home-new Vector2(675,505);
         target=AddDummy(home+new Vector2(126,3));

@@ -348,6 +348,13 @@ const catalog = data.weapons.flatMap((weapon, id) =>
 const byName = name => catalog.find(item => item.name === name);
 // Poster frame and camera fit (zoom, x, y) for each standalone project.
 const fit = {
+    Drawsteel:[8,2.64,.43,.02], Passado:[8,3.15,1.4,0], Hammerfall:[13,1.66,1.89,.18],
+    Riftwave:[5,1.67,1.94,.17], Resolve:[37,4.25,-.35,-.51], Poise:[6,5,-.66,-.46],
+    Snapcut:[8,2.64,.43,0], Chronocut:[11,2.23,1.14,.22], Arcbolt:[7,1.26,5.2,0],
+    Railshot:[5,1.27,5.3,0], Honeyspark:[15,4.95,-.56,.52], Firefly:[7,14.3,0,.05],
+    Pilejack:[13,5.67,-.71,.13], Scuttle:[4,13,0,0], Medusa:[17,3.86,0,.46], Float:[5,12,0,-.11],
+    Tinsel:[2,4.28,0,0], Ionspall:[2,5.2,.12,0], Cinderpop:[3,7.3,0,.1],
+    Clangor:[2,6.5,0,0], Splume:[7,5.2,0,.12],
     Twinfall:[16,1.46,4.17,0], Starwake:[9,1.46,4.17,0], Longspur:[11,1.16,5.04,0], Pinion:[6,1.21,5.3,0],
     Redline:[5,1.07,5.67,0], Slug:[3,1.13,5.98,0], Needlewing:[10,6.2,-.59,.29],
     Hover:[5,15,0,0], Porpoise:[18,3.27,0,.19], Sounding:[10,14,0,0],
@@ -424,7 +431,8 @@ const fit = {
     Blunder:[3,1.4,-.1,0], Cinder:[1,3.2,.55,-.1]
 };
 // In the game, the fireball moves from the muzzle to the chosen point.
-const joins = {Twinfall:['Starwake',7], Longspur:['Pinion',5], Redline:['Slug',2],
+const joins = {Hammerfall:['Riftwave',9], Arcbolt:['Railshot',2],
+    Twinfall:['Starwake',7], Longspur:['Pinion',5], Redline:['Slug',2],
     Headsman:['Sunblade',18], Castoff:['Wheelride',6],
     Arbalest:['Flechette',4], Longdraw:['Prism',5],
     Drawtide:['Rift',7], Moonfall:['Verdict',7], Howitzer:['Warhead',3],
@@ -565,7 +573,7 @@ function render(next) {
             handle.setLocation(x*Math.cos(angle),x*Math.sin(angle),0);
             handle.setRotation(0,0,angle+(back?Math.PI:0));
         }
-        if((current.pack==='Breakers'||current.pack==='Tempest'||current.pack==='Flare'||current.pack==='Shoal'||current.pack==='Breakwater') && !tick) handle.setRotation(0,0,settings.aim||0);
+        if((current.pack==='Breakers'||current.pack==='Tempest'||current.pack==='Flare'||current.pack==='Swell'||current.pack==='Shoal'||current.pack==='Breakwater') && !tick) handle.setRotation(0,0,settings.aim||0);
         if(current.pack==='Rush'){
             const a=settings.aim||0, c=Math.cos(a), s=Math.sin(a);
             if(!tick && current.name!=='Fulmination')handle.setRotation(0,0,a);
@@ -619,10 +627,10 @@ function render(next) {
             else handle.setRotation(0,0,settings.aim);
         }
         // Match the zero-delta first tick in Bridge.cpp, even when seeking.
-        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush'||(current.pack==='Breakers'||current.pack==='Tempest'||current.pack==='Flare'||current.pack==='Shoal'||current.pack==='Breakwater')) && !tick)handle.setSpeed(0);
+        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush'||(current.pack==='Breakers'||current.pack==='Tempest'||current.pack==='Flare'||current.pack==='Swell'||current.pack==='Shoal'||current.pack==='Breakwater')) && !tick)handle.setSpeed(0);
         if(joined && tick===current.join.tick)joined.setSpeed(0);
         ctx.update(1);
-        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush'||(current.pack==='Breakers'||current.pack==='Tempest'||current.pack==='Flare'||current.pack==='Shoal'||current.pack==='Breakwater')) && !tick)handle.setSpeed(1);
+        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush'||(current.pack==='Breakers'||current.pack==='Tempest'||current.pack==='Flare'||current.pack==='Swell'||current.pack==='Shoal'||current.pack==='Breakwater')) && !tick)handle.setSpeed(1);
         if(joined && tick===current.join.tick)joined.setSpeed(1);
         if(nozzle && !tick)nozzle.setSpeed(1);
         frame++;

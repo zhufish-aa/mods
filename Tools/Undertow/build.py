@@ -14,6 +14,7 @@ repo = src.parents[1]
 sys.path[:0] = [str(src.parent/d) for d in ('SecondLight','Effekseer','Overture')]
 import Stage
 from Pack import pack
+from LayerBalance import finish as balance_layers
 import motion
 
 # Values used for the flat, texture-free movement check.
@@ -123,6 +124,8 @@ def compile_pack(args,label,actions,art,*,sync_models=False,pad_tail=False):
     with ThreadPoolExecutor(max_workers=2) as pool:
         list(pool.map(build_one,projects.items()))
     target=out.with_suffix('.efkpack')
+    if args.mode in ('body','full'):
+        balance_layers(out)
     pack(out,target)
     return target
 

@@ -139,10 +139,10 @@ Mods: {
 			}
 
 			MarshWisp: {
-				DisplayName: 芦苇夜班
+				DisplayName: 琥萤杖
 				Tooltip:
 					'''
-					萤火停在目标头顶，点亮一条垂直灯路
+					召唤一只琥萤，从腹部抛出一簇弧落的火种
 					占用 1 个仆从栏位 · 右键指定目标
 					'''
 			}
@@ -264,10 +264,10 @@ Mods: {
 			}
 
 			TinFin: {
-				DisplayName: 会认路的鱼
+				DisplayName: 蒸汽拳杖
 				Tooltip:
 					'''
-					黄铜飞鱼绕到身后，用测距线划过目标
+					召唤一只发条拳手，喷气加速后打出伸缩重拳
 					占用 1 个仆从栏位 · 右键指定目标
 					'''
 			}
@@ -334,10 +334,10 @@ Mods: {
 			}
 
 			RoofWhale: {
-				DisplayName: 背着家的鲸
+				DisplayName: 潮铃杖
 				Tooltip:
 					'''
-					幼鲸分列，沿小檐轮流洒下阵雨
+					召唤一只小水母，收紧伞盖向下喷射水流
 					占用 1 个仆从栏位 · 右键指定目标
 					'''
 			}
@@ -5152,8 +5152,8 @@ Mods: {
 			}
 
 			SandGlass: {
-				DisplayName: 迟到的秒针
-				Tooltip: 左键「迟拍」：向上挥剑，过去的你在原地补斩。长按右键「借来一秒」：松手与未来的你交叉切时。
+				DisplayName: 断刻长刀
+				Tooltip: 连续挥刀使出上挑、突刺和劈出剑气的重斩。按住右键蓄力，松手交错斩击，提前松手快速拔刀。
 			}
 
 			Slipstream: {
@@ -5302,8 +5302,8 @@ Mods: {
 			}
 
 			TwinTide: {
-				DisplayName: 昼夜双生
-				Tooltip: 每次射出两条交织的光鱼，不消耗弹药
+				DisplayName: 霆轨双铳
+				Tooltip: 双轨通电，射出贯穿敌人的高速雷矢，不消耗弹药
 			}
 
 			TwinCoin: {
@@ -5461,8 +5461,8 @@ Mods: {
 			}
 
 			MarshWispPact: {
-				DisplayName: 芦苇夜班
-				Description: 萤火停在目标头顶，点亮一条垂直灯路
+				DisplayName: 琥萤杖
+				Description: 召唤一只琥萤，从腹部抛出一簇弧落的火种
 			}
 
 			FoldlingPact: {
@@ -5481,8 +5481,8 @@ Mods: {
 			}
 
 			TinFinPact: {
-				DisplayName: 会认路的鱼
-				Description: 黄铜飞鱼绕到身后，用测距线划过目标
+				DisplayName: 蒸汽拳杖
+				Description: 召唤一只发条拳手，喷气加速后打出伸缩重拳
 			}
 
 			WaxBeetlePact: {
@@ -5491,8 +5491,8 @@ Mods: {
 			}
 
 			RoofWhalePact: {
-				DisplayName: 背着家的鲸
-				Description: 幼鲸分列，沿小檐轮流洒下阵雨
+				DisplayName: 潮铃杖
+				Description: 召唤一只小水母，收紧伞盖向下喷射水流
 			}
 
 			LensMantaPact: {

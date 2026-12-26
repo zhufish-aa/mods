@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / 'public'
 BUILD = ROOT / 'build'
-EFFECTS = {7:'Twinfall',10:'Longspur',58:'Redline',64:'Needlewing',80:'Porpoise',
+EFFECTS = {49:'Hammerfall',74:'Arcbolt',8:'Honeyspark',28:'Pilejack',40:'Medusa',
+           7:'Twinfall',10:'Longspur',58:'Redline',64:'Needlewing',80:'Porpoise',
            81:'Headsman',1:'Castoff',83:'Geyser',30:'Arbalest',42:'Longdraw',
            17:'LavaFang', 6:'Briar', 9:'Copper', 13:'Mallet', 15:'Pearl',
            19:'Bramble', 21:'Rime', 22:'Thread', 31:'Wisp', 34:'Blunder',
@@ -25,6 +26,9 @@ EFFECTS = {7:'Twinfall',10:'Longspur',58:'Redline',64:'Needlewing',80:'Porpoise'
 
 # Old saves keep the same item IDs. Keep their former display names searchable.
 ALIASES = {
+    49:['迟到的秒针','Belated Second'], 74:['昼夜双生','Countercurrent'],
+    8:['芦苇夜班','Marsh Night Shift'], 28:['会认路的鱼','The Fish That Knows'],
+    40:['背着家的鲸','Homeward Whale'],
     7:['苇书','Reed Psalm','双彗法杖','Twinfall'],
     10:['风筝线','Kite String'],
     58:['猩红回廊','The Red Arcade'],
@@ -125,7 +129,7 @@ def weapon_players(fx, rows):
     players.mkdir(exist_ok=True)
     for weapon in data['weapons']:
         pack = weapon['effects'][0]['pack']
-        if pack not in ('Jet','Impact','Rush','Breakers','Tempest','Flare','Breakwater','Shoal'):
+        if pack not in ('Jet','Impact','Rush','Breakers','Tempest','Flare','Breakwater','Shoal','Swell'):
             continue
         names = {e['name'] for e in weapon['effects']}
         row, = [r for r in rows if r.get('effect') in names]
@@ -135,6 +139,11 @@ def weapon_players(fx, rows):
         for key, value in files.items():
             if not key.startswith(pack+'/'):
                 continue
+            if pack == 'Swell':
+                owner = {'Lamp.png':'Honeyspark','Vanes.png':'Honeyspark','Knuckle.png':'Pilejack',
+                         'Engine.png':'Pilejack','Silk.png':'Medusa','Hood.png':'Medusa'}
+                if owner.get(Path(key).name,row['effect']) not in names:
+                    continue
             if pack == 'Shoal':
                 owner = {'Case.png':'Redline','Flight.png':'Longspur','Yew.png':'Longspur',
                          'Swift.png':'Needlewing','Wing.png':'Needlewing','Bud.png':'Needlewing','Calf.png':'Porpoise'}
@@ -176,7 +185,7 @@ def weapon_players(fx, rows):
         dest = players/(row['clip']+'.html')
         dest.write_bytes(header+encoded+footer)
         row['player'] = dest.relative_to(PUBLIC).as_posix()
-        if pack in ('Impact','Rush','Breakers','Tempest','Flare','Breakwater','Shoal'):row['sound']=True
+        if pack in ('Impact','Rush','Breakers','Tempest','Flare','Breakwater','Shoal','Swell'):row['sound']=True
 
     groups = {}
     for key,value in files.items():

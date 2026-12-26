@@ -33,7 +33,7 @@ public abstract class Gift:CargoItem
         Item.UseSound=Soundboard.Call(Index);
         Item.shootSpeed=s.Speed;
         Item.shoot=pact?ModContent.ProjectileType<Chorus>():ModContent.ProjectileType<Spark>();
-        if(ShoalSlots.Attack(Index)>=0 || Index is 0 or 5 or 6 or 8 or 9 or 10 or 13 or 16 or 17){
+        if(Index==18 || ShoalSlots.Attack(Index)>=0 || Index is 0 or 5 or 6 or 8 or 9 or 10 or 13 or 16 or 17){
             Item.noMelee=true;Item.UseSound=null;
             Item.shoot=ModContent.ProjectileType<WakeTrace>();
         }
@@ -48,8 +48,8 @@ public abstract class Gift:CargoItem
     public override bool Shoot(Player owner,EntitySource_ItemUse_WithAmmo src,Vector2 at,Vector2 velocity,int type,int damage,float knockback)
     {
         if(owner.whoAmI!=Main.myPlayer)return false;
-        if(ShoalSlots.Attack(Index)>=0 || Index is 0 or 5 or 6 or 8 or 9 or 10 or 13 or 16 or 17){
-            int slot=Index switch {0=>0,10=>41,5=>22,6=>25,8=>32,9=>38,13=>54,16=>64,17=>70,_=>ShoalSlots.Attack(Index)};
+        if(Index==18 || ShoalSlots.Attack(Index)>=0 || Index is 0 or 5 or 6 or 8 or 9 or 10 or 13 or 16 or 17){
+            int slot=Index switch {0=>0,10=>41,5=>22,6=>25,8=>32,9=>38,13=>54,16=>64,17=>70,18=>73,_=>ShoalSlots.Attack(Index)};
             int phase=owner.GetModPlayer<WakeMusician>().Strike(slot)%3;
             float distance=Vector2.Distance(Main.MouseWorld,owner.MountedCenter);
             int code=(int)Math.Clamp(float.IsFinite(distance)?distance:200,24,740)+1024*phase;

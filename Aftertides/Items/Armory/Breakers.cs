@@ -17,8 +17,8 @@ public abstract partial class WakeFigure
         return new(item.Key,item.Power,item.Interval,item.Mana,duration,-1,"","");
     }
     static readonly WakeSpec tome = GiftScore(13,26), dawn = GiftScore(16,23);
-    protected bool ValidFigure => ShoalSlots.Has(Slot) || BreakwaterSlots.Has(Slot) || Slot is 54 or 64 || FlareSlots.Gift(Slot) || TempestSlots.Has(Slot) || WakeBook.Valid(Slot);
-    internal WakeSpec Spec => Slot switch { 0 => glaive, 41 => longbow, 80 => BreakwaterSlots.Blade, 82 => BreakwaterSlots.Staff, 15 => lion, 25 => cannon, 70 => solar, 54 => tome, 64 => dawn, _ => ShoalSlots.Score(Slot) ?? TempestSlots.Score(Slot) ?? WakeBook.Arts[Slot] };
+    protected bool ValidFigure => SwellSlots.Has(Slot) || ShoalSlots.Has(Slot) || BreakwaterSlots.Has(Slot) || Slot is 54 or 64 || FlareSlots.Gift(Slot) || TempestSlots.Has(Slot) || WakeBook.Valid(Slot);
+    internal WakeSpec Spec => Slot switch { 48 => hour, 73 => rail, 0 => glaive, 41 => longbow, 80 => BreakwaterSlots.Blade, 82 => BreakwaterSlots.Staff, 15 => lion, 25 => cannon, 70 => solar, 54 => tome, 64 => dawn, _ => ShoalSlots.Score(Slot) ?? TempestSlots.Score(Slot) ?? WakeBook.Arts[Slot] };
 
     protected void ImpactAudio(string file, Vector2 point, float gain)
     {
