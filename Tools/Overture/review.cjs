@@ -43,9 +43,9 @@ const server=http.createServer((req,res)=>{
                 if(variant==='variant'){
                     settings.seed=2039;
                     settings.background='#a49880';
-                    if(it.pack==='Undertow'||it.pack==='Surge'||it.pack==='Jet'||it.pack==='Impact'||it.pack==='Rush'||it.pack==='Breakers'||it.pack==='Tempest'||it.pack==='Flare'){
+                    if(it.pack==='Undertow'||it.pack==='Surge'||it.pack==='Jet'||it.pack==='Impact'||it.pack==='Rush'||it.pack==='Breakers'||it.pack==='Tempest'||it.pack==='Flare'||it.pack==='Breakwater'){
                         settings.aim=.51;
-                        settings.zoom=it.pack==='Flare'?viewer.fit[it.name][1]*(['Drawtide','Disrupt','Howitzer'].includes(it.name) ? .54 : .82):1.42;
+                        settings.zoom=it.pack==='Breakwater'?viewer.fit[it.name][1]*.67:it.pack==='Flare'?viewer.fit[it.name][1]*(['Drawtide','Disrupt','Howitzer'].includes(it.name) ? .54 : .82):1.42;
                         settings.reach=284;
                     }
                 }

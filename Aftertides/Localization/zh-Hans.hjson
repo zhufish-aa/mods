@@ -278,12 +278,8 @@ Mods: {
 			}
 
 			SeedKite: {
-				DisplayName: 乘风种荚
-				Tooltip:
-					'''
-					种荚飞到指向处，三枚嫩芽顺风滑向更远处
-					无需弹药
-					'''
+				DisplayName: 穿林重弩
+				Tooltip: 重矢贯穿后在空中裂为三支短箭。无需弹药
 			}
 
 			RingReader: {
@@ -4856,8 +4852,8 @@ Mods: {
 			}
 
 			BellHorn: {
-				DisplayName: 磬壳
-				Tooltip: 掷出会循声偏转的钟壳，归途可再次命中
+				DisplayName: 碧潮双刃
+				Tooltip: 近身旋斩后抛出双刃，去回各击一次。接住后连斩两次
 			}
 
 			ShoreShoe: {
@@ -5106,8 +5102,8 @@ Mods: {
 			}
 
 			WellBow: {
-				DisplayName: 深井重光
-				Tooltip: 交替射出折射光束与分叉光束，不消耗弹药
+				DisplayName: 碎星长弓
+				Tooltip: 引弦射出贯穿光箭，击中时迸出晶屑。不消耗弹药
 			}
 
 			IrisPin: {

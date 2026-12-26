@@ -122,7 +122,7 @@ internal static partial class WakeBook
         a[26]=new WakeSpec("BrassHelix", 113, 26, 8, 44, 17, "两枚偏心齿轮相遇两次，夹住中央的敌人", "Eccentric gears close on the centre twice");
         a[27]=new WakeSpec("TinFin", 45, 26, 10, 38, -1, "黄铜飞鱼绕到身后，用测距线划过目标", "A brass fish flanks enemies and sweeps a survey line");
         a[28]=new WakeSpec("MangroveHeel", 104, 26, 0, 29, 13, "飞斧沿弧线旋出，折返时能再次命中", "Hurl a spinning axe that can strike again on its way back");
-        a[29]=new WakeSpec("SeedKite", 122, 19, 0, 35, -1, "种荚飞到指向处，三枚嫩芽顺风滑向更远处", "Seedlings sail on beyond the drifting pod");
+        a[29]=new WakeSpec("SeedKite", 122, 19, 0, 35, -1, "重矢贯穿后在空中裂为三支短箭", "Fire a piercing bolt that splits into three darts in flight");
         a[30]=new WakeSpec("RingReader", 185, 23, 7, 26, -1, "上下交替绕弧放出流光萤火，触敌或到达落点时晶裂成范围星尘", "Arc a glowing fluorite wisp on alternating high and low curves that shatters into a crystal blast");
         a[33]=new WakeSpec("NoonShutter", 134, 22, 0, 16, -1, "轰出五路燧火霰弹扇面，第三枪射程更远且伤害更高", "Blast a five-pellet flintlock spread; every third shot fires farther with boosted power");
         a[34]=new WakeSpec("UmbraFolio", 201, 26, 8, 32, 12, "发射一枚贯穿火球，在指向处爆燃", "Launch a piercing fireball that erupts at the cursor");

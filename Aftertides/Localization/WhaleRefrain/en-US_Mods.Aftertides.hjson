@@ -1,12 +1,7 @@
 Items: {
 	WhalebinderBlade: {
-		DisplayName: Cut the Line
-		Tooltip:
-			'''
-			Land a cut to leave a gold knot at the point of impact for 1.25 seconds
-			Right-click to sever the knot and draw the edge back through pursuers
-			Strike up close, then move before pulling the line home
-			'''
+		DisplayName: Sundering Sun
+		Tooltip: Hold attack to thrust, lift, reverse the cut and finish with a crushing blow that releases a piercing wave
 	}
 
 	WhalebinderBow: {
@@ -20,13 +15,8 @@ Items: {
 	}
 
 	WhalebinderBook: {
-		DisplayName: A Book of Two Tides
-		Tooltip:
-			'''
-			Raise a tidal page and leave a bookmark for two seconds. Keeps the newest two
-			Right-click where both waves should close. Each hits on the way and upon arrival
-			Set the marks on opposite banks. The second wave leaves 0.2 seconds later
-			'''
+		DisplayName: Abyssal Geyser
+		Tooltip: Converge two currents at the cursor. A geyser erupts on contact between the currents and strikes again
 	}
 
 	WhalebinderHarp: {

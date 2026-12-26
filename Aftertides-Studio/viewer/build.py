@@ -17,6 +17,11 @@ WEBGL = 'https://github.com/effekseer/Effekseer/releases/download/1808/Effekseer
 LICENSE = 'https://raw.githubusercontent.com/effekseer/EffekseerForWebGL/accb827e32e60d3986fe9924237ebe81d98b55f0/LICENSE'
 # Display order, inventory icon and the effect names used by LavaFang.cs and WakeFlux.cs.
 WEAPONS = [
+    ('熔日巨剑','Armory/Weapons/WhalebinderBlade','Headsman 重劈与剑气 Lunge 突刺 Ripcut 挑斩与反斩 Sunblade 离刃剑气 Cleave 重击'),
+    ('碧潮双刃','Armory/Weapons/BellHorn','Castoff 抛刃折返 Skate 近身旋斩 Wheelride 回旋飞刃 Scissor 接刃双斩 Grind 刃击'),
+    ('沧渊权杖','Armory/Weapons/WhalebinderBook','Geyser 合流与上涌 Estuary 施法 Foamshock 水压冲击'),
+    ('穿林重弩','Armory/Weapons/SeedKite','Arbalest 发射与分裂 Flechette 贯穿弩矢 Splitwood 破甲'),
+    ('碎星长弓','Armory/Weapons/WellBow','Longdraw 引弦与放箭 Prism 贯穿光箭 Starcrack 晶裂'),
     ('溯月长刀','Armory/Weapons/EbbThread','Drawtide 上挑破浪 Rift 刃风与二次翻卷 Moonfall 右键下劈 Verdict 落斩 Nick 切痕'),
     ('铸炉重炮','Armory/Weapons/CogRail','Howitzer 开火与贯穿 Warhead 炮弹 Wildfire 熔火命中'),
     ('日冕权杖','Armory/Weapons/Beacon','Helios 三重天光 Prayer 举杖 Sunburst 日光命中'),
@@ -131,7 +136,7 @@ def build(assets, out):
         js = z.read('effekseer.min.js').decode()
         wasm = b64(zlib.compress(z.read('effekseer.wasm')))
     files, projects, weapons = {}, {}, []
-    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush'), ('Breakers','Breakers'), ('Tempest','Tempest'), ('Flare','Flare')]:
+    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush'), ('Breakers','Breakers'), ('Tempest','Tempest'), ('Flare','Flare'), ('Breakwater','Breakwater')]:
         with ZipFile(assets/'Effekseer'/f'{name}.efkpack') as z:
             for path in z.namelist():
                 data = z.read(path)

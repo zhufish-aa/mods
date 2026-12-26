@@ -27,13 +27,12 @@ public abstract class Gift:CargoItem
         Item.width=46;Item.height=46;Item.maxStack=1;
         Item.value=Item.sellPrice(gold:2+Index);Item.rare=Rarity;
         Item.useTime=Item.useAnimation=s.Interval;Item.useStyle=swing||pact?ItemUseStyleID.Swing:ItemUseStyleID.Shoot;
-        Item.useTurn=swing;Item.autoReuse=!pact;Item.noMelee=!swing||Index==0;
-        Item.noUseGraphic=Index==0;
+        Item.useTurn=swing;Item.autoReuse=!pact;Item.noMelee=!swing;
         Item.damage=s.Power;Item.mana=s.Mana;Item.DamageType=s.Class;Item.knockBack=swing?5:2;
         Item.UseSound=Soundboard.Call(Index);
         Item.shootSpeed=s.Speed;
         Item.shoot=pact?ModContent.ProjectileType<Chorus>():ModContent.ProjectileType<Spark>();
-        if(Index is 5 or 6 or 8 or 9 or 13 or 16 or 17){
+        if(Index is 0 or 5 or 6 or 8 or 9 or 10 or 13 or 16 or 17){
             Item.noMelee=true;Item.UseSound=null;
             Item.shoot=ModContent.ProjectileType<WakeTrace>();
         }
@@ -48,8 +47,8 @@ public abstract class Gift:CargoItem
     public override bool Shoot(Player owner,EntitySource_ItemUse_WithAmmo src,Vector2 at,Vector2 velocity,int type,int damage,float knockback)
     {
         if(owner.whoAmI!=Main.myPlayer)return false;
-        if(Index is 5 or 6 or 8 or 9 or 13 or 16 or 17){
-            int slot=Index switch {5=>22,6=>25,8=>32,9=>38,13=>54,16=>64,_=>70};
+        if(Index is 0 or 5 or 6 or 8 or 9 or 10 or 13 or 16 or 17){
+            int slot=Index switch {0=>0,10=>41,5=>22,6=>25,8=>32,9=>38,13=>54,16=>64,_=>70};
             int phase=owner.GetModPlayer<WakeMusician>().Strike(slot)%3;
             float distance=Vector2.Distance(Main.MouseWorld,owner.MountedCenter);
             int code=(int)Math.Clamp(float.IsFinite(distance)?distance:200,24,740)+1024*phase;
@@ -69,14 +68,10 @@ public abstract class Gift:CargoItem
         void Cast(Vector2 origin,Vector2 v,float power=1f,int mode=0,float param=0)
           =>Projectile.NewProjectile(src,origin,v,type,Math.Max(1,(int)(damage*power)),knockback,owner.whoAmI,Index,mode,param);
         Vector2 normal=velocity.SafeNormalize(Vector2.UnitX).RotatedBy(PI/2);
-        var player=owner.GetModPlayer<Navigator>();
         switch(Index) {
             case 1: for(int j=-1;j<=1;j+=2)Cast(at+normal*j*7,velocity.RotatedBy(j*.49f),.76f,0,j);break;
             case 2: for(int j=-1;j<=1;j++)Cast(at+normal*j*23,velocity.RotatedBy(-j*.093f),j==0?.92f:.66f,0,j);break;
             case 18:for(int j=-1;j<=1;j+=2)Cast(at+normal*(j*6),velocity,.8f,0,j);break;
-            case 10:
-                if((++player.Chords&1)==0)Cast(at,velocity*1.1f,1.32f,0,-1);
-                else for(int j=-1;j<=1;j++)Cast(at,velocity.RotatedBy(.101f*j),.66f,0,j+2);break;
             default:Cast(at,velocity);break;
         }
         return false;

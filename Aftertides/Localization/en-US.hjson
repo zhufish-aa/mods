@@ -278,12 +278,8 @@ Mods: {
 			}
 
 			SeedKite: {
-				DisplayName: Mangrove Drifter
-				Tooltip:
-					'''
-					Seedlings sail on beyond the drifting pod
-					Uses no ammo
-					'''
+				DisplayName: Greenheart Arbalest
+				Tooltip: Fire a piercing bolt that splits into three darts in flight. Uses no ammo
 			}
 
 			RingReader: {
@@ -4971,8 +4967,8 @@ Mods: {
 			}
 
 			BellHorn: {
-				DisplayName: Shell Chime
-				Tooltip: A chime follows its target and can strike again on its return
+				DisplayName: Reef Blades
+				Tooltip: Slash, then throw the blades to cut on both passes. Catch them and strike twice
 			}
 
 			ShoreShoe: {
@@ -5221,8 +5217,8 @@ Mods: {
 			}
 
 			WellBow: {
-				DisplayName: Wellglint
-				Tooltip: Alternate refracting and forked light. Needs no ammo
+				DisplayName: Starshatter
+				Tooltip: Draw and loose a piercing bolt of light. Crystal splinters on impact. Uses no ammo
 			}
 
 			IrisPin: {

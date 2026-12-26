@@ -1,12 +1,7 @@
 Items: {
 	WhalebinderBlade: {
-		DisplayName: 断缆
-		Tooltip:
-			'''
-			挥剑命中，在击中处留下一个金结，持续 1.25 秒
-			右击解开金结，刀锋沿水路折回手中，途中可再次斩中敌人
-			先近身斩出绳头，再撤到追兵的另一侧
-			'''
+		DisplayName: 熔日巨剑
+		Tooltip: 按住攻击连招。突刺、上挑接反斩，最后重劈放出贯穿剑气
 	}
 
 	WhalebinderBow: {
@@ -20,13 +15,8 @@ Items: {
 	}
 
 	WhalebinderBook: {
-		DisplayName: 双汐书
-		Tooltip:
-			'''
-			在指向处翻起潮页，留下两秒的书签，最多保留两处
-			右击选定合书处，书签依次卷起脊浪，经过与合拢时各拍击一次
-			两签夹住来路，第二道浪晚 0.2 秒抵达同样远的岸
-			'''
+		DisplayName: 沧渊权杖
+		Tooltip: 两股急流在指向处合拢，随后冲起水柱，再次击中敌人
 	}
 
 	WhalebinderHarp: {

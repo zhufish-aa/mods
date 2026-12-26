@@ -198,7 +198,7 @@ public abstract partial class WakeFigure : ModProjectile
         if(Frame==1||tail>0&&Vector2.DistanceSquared(drift[0],p)>120*120)tail=0;
         if(tail>0)Array.Copy(drift,0,drift,1,Math.Min(tail,drift.Length-1));
         drift[0]=p;tail=Math.Min(drift.Length,tail+1);
-        if(!Main.dedServ&&!Glass.Quiet)Lighting.AddLight(p,Atlas.Data[Node].Pearl.ToVector3()*(.20f*Glass.Flash*Opacity));
+        if(!Main.dedServ&&!Glass.Quiet)Lighting.AddLight(p,(Slot==80?new Vector3(1,.47f,.12f):Slot==82?new Vector3(.1f,.61f,.84f):Atlas.Data[Node].Pearl.ToVector3())*(.20f*Glass.Flash*Opacity));
     }
     public override bool? Colliding(Rectangle projHitbox,Rectangle targetHitbox)
     {
@@ -222,7 +222,7 @@ public abstract partial class WakeFigure : ModProjectile
         // the opposite end of a broad fan and is not necessarily where this NPC was touched.
         float best=float.MaxValue;
         float tilt=D.ToRotation();
-        bool followEdge=(Slot&1)==0 || FlareSlots.Has(Slot) || Slot is 31 or 47 or 49 or 53 or 67 || WakeTrace.IsJet(Slot) || WakeTrace.IsImpact(Slot) || WakeTrace.IsRush(Slot); // follow the actual striking segment
+        bool followEdge=BreakwaterSlots.Has(Slot) || (Slot&1)==0 || FlareSlots.Has(Slot) || Slot is 31 or 47 or 49 or 53 or 67 || WakeTrace.IsJet(Slot) || WakeTrace.IsImpact(Slot) || WakeTrace.IsRush(Slot); // follow the actual striking segment
         var box=target.Hitbox;
         Vector2 corner=new(box.X,box.Y),size=new(box.Width,box.Height);
         for(int j=0;j<count;j++){
@@ -249,6 +249,7 @@ public abstract partial class WakeFigure : ModProjectile
             impact=AnimatedPet?at:Vector2.Clamp(at,target.position,target.position+target.Size);
         }
         if(WakeTrace.IsFluxSlot(Slot)){OnFluxContact(target,impact);return;}
+        if(BreakwaterSlots.Has(Slot)){BreakwaterContact(impact,tilt);return;}
         if(FlareSlots.Has(Slot)){FlareContact(impact,tilt);return;}
         if(TempestSlots.Has(Slot)){
             if(Slot==22)target.AddBuff(BuffID.Frostburn,184);

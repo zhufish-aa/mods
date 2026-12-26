@@ -69,28 +69,47 @@ public abstract class WhaleRefrainItem : ModItem
     protected static Vector2 Ray(Player p,Vector2 v)=>WhaleCable.Towards(v,new Vector2(p.direction==0?1:p.direction,0));
 }
 
-public sealed class WhalebinderBlade : WhaleRefrainItem
+public abstract class BreakwaterItem : WhaleRefrainItem
 {
-    public override string Texture=>WhaleStudio.Art+"Blade";
+    protected abstract int Slot { get; }
+    public override string Texture=>"Aftertides/Assets/"+WakeGrip.Art(Slot);
+    public override bool AltFunctionUse(Player p)=>false;
     public override void SetDefaults()
     {
-        Spec<WhaleEdge>(DamageClass.Melee,1004,34,0,5.3f,ItemUseStyleID.Swing,null);
-        Item.noUseGraphic=true;Item.useTurn=false;
+        bool blade=Slot==80;
+        var spec=blade?BreakwaterSlots.Blade:BreakwaterSlots.Staff;
+        Spec<WakeTrace>(WakeBook.Class(Slot%4),spec.Power,spec.Interval,spec.Mana,blade?5.3f:2.1f,
+            blade?ItemUseStyleID.Swing:ItemUseStyleID.Shoot,null);
+        Item.useTurn=false;
     }
-    public override bool CanUseItem(Player p)=>!Reply(p) || WhaleClasp.Last(p)!=null;
+    public override bool CanUseItem(Player p)
+    {
+        if(Slot==80 || p.whoAmI!=Main.myPlayer)return true;
+        var axis=Ray(p,Main.MouseWorld-p.MountedCenter);
+        return WhaleStudio.Clear(p.MountedCenter,WhaleStudio.Limit(p,axis,625));
+    }
     public override bool Shoot(Player p,EntitySource_ItemUse_WithAmmo src,Vector2 pos,Vector2 v,int type,int damage,float kb)
     {
         if(p.whoAmI!=Main.myPlayer)return false;
         var at=p.MountedCenter;
-        if(!Reply(p))
-            WhaleStudio.Cast<WhaleEdge>(p,src,at,at+Ray(p,v)*170,damage,kb);
-        else if(WhaleClasp.Last(p) is Projectile knot)
-        {
-            int shot=WhaleStudio.Cast<WhaleEdge>(p,src,knot.Center,at,damage,kb,1);
-            if((uint)shot<Main.maxProjectiles)knot.Kill();
-        }
+        var axis=Ray(p,v);
+        var point=WhaleStudio.Limit(p,axis,625);
+        if(Slot==82&&!WhaleStudio.Clear(at,point))return false;
+        int beat=p.GetModPlayer<WakeMusician>().Strike(Slot)%3;
+        int code=(int)MathF.Round(Vector2.Distance(point,at))+1024*beat;
+        Projectile.NewProjectile(src,at,axis,type,damage,kb,p.whoAmI,Slot,code);
         return false;
     }
+}
+
+public sealed class WhalebinderBlade : BreakwaterItem
+{
+    protected override int Slot => 80;
+}
+
+public sealed class WhalebinderBook : BreakwaterItem
+{
+    protected override int Slot => 82;
 }
 
 public sealed class WhalebinderBow : WhaleRefrainItem
@@ -115,45 +134,6 @@ public sealed class WhalebinderBow : WhaleRefrainItem
         else
             for(int k=-1;k<=1;k++)
                 WhaleStudio.Cast<WhaleArrow>(p,src,at,at+axis*dist,damage,kb,k);
-        return false;
-    }
-}
-
-public sealed class WhalebinderBook : WhaleRefrainItem
-{
-    public override string Texture=>WhaleStudio.Art+"Book";
-    public override void SetDefaults()=>Spec<WhaleLeaf>(DamageClass.Magic,483,23,11,2.1f,
-        ItemUseStyleID.HoldUp,WhaleStudio.Leaf);
-    public override bool CanUseItem(Player p)
-    {
-        if(Reply(p)&&WhaleLeaf.Pair(p,out _,out _)==0)return false;
-        if(p.whoAmI!=Main.myPlayer)return true;
-        var axis=Ray(p,Main.MouseWorld-p.MountedCenter);
-        return WhaleStudio.Clear(p.MountedCenter,WhaleStudio.Limit(p,axis,625));
-    }
-    public override bool Shoot(Player p,EntitySource_ItemUse_WithAmmo src,Vector2 pos,Vector2 v,int type,int damage,float kb)
-    {
-        if(p.whoAmI!=Main.myPlayer)return false;
-        var axis=Ray(p,v);
-        var point=WhaleStudio.Limit(p,axis,625);
-        if(!WhaleStudio.Clear(p.MountedCenter,point))return false;
-        int n=WhaleLeaf.Pair(p,out var older,out var newer);
-        if(!Reply(p))
-        {
-            if(n==2)older.Kill();
-            WhaleStudio.Cast<WhaleLeaf>(p,src,point,point+axis*110,damage,kb,n==0?0:1-(int)newer.ai[1]);
-            return false;
-        }
-        // A page never copies the other one's stored damage and does not use a
-        // remote player's marks. Clicked sheets are retired only on success.
-        void Turn(Projectile leaf,int hand)
-        {
-            if(leaf==null || !WhaleStudio.Clear(leaf.Center,point))return;
-            int shot=WhaleStudio.Cast<WhaleTide>(p,src,leaf.Center,point,damage,kb,hand);
-            if((uint)shot<Main.maxProjectiles)leaf.Kill();
-        }
-        if(n==2)Turn(older,0);
-        if(n>0)Turn(newer,n-1);
         return false;
     }
 }

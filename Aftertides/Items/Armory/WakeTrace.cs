@@ -48,7 +48,8 @@ public sealed partial class WakeTrace : WakeFigure
         Opacity=.08f+.92f*VFXEasing.EaseInOutQuint((Spec.Duration+1-frame)/6f);
         // Older sustained casts fade behind a fresh release; do not cut their remaining contacts.
         if(Spec.Duration>Spec.Interval+6)Opacity*=1-.20f*Ease((Frame-Spec.Interval+2)/9f);
-        if(FlareSlots.Has(Slot))FlareAttack(owner);
+        if(BreakwaterSlots.Has(Slot))BreakwaterAttack(owner);
+        else if(FlareSlots.Has(Slot))FlareAttack(owner);
         else if(TempestSlots.Has(Slot))TempestAttack(owner);
         else if(IsBreaker(Slot))BreakerAttack(owner);
         else if(IsRush(Slot))RushAttack(owner);
@@ -63,14 +64,15 @@ public sealed partial class WakeTrace : WakeFigure
             case 1:LongPhrase();break;
             case 2:Spells(owner);break;
         }
-        if(!IsFluxSlot(Slot)&&!IsBreaker(Slot)&&!TempestSlots.Has(Slot)&&!FlareSlots.Has(Slot))PoseWeapon(owner);
+        if(!IsFluxSlot(Slot)&&!IsBreaker(Slot)&&!TempestSlots.Has(Slot)&&!FlareSlots.Has(Slot)&&!BreakwaterSlots.Has(Slot))PoseWeapon(owner);
         if(IsOverture(Slot))PlayOverture();
         Finish();
     }
     public override void ModifyHitNPC(NPC target,ref NPC.HitModifiers modifiers)
     {
         // The third beat is telegraphed by a different figure, never an invisible random multiplier.
-        if(Slot==70)modifiers.SourceDamage*=Frame>=14?.86f:.49f;
+        if(BreakwaterSlots.Has(Slot))modifiers.SourceDamage*=BreakwaterDamage;
+        else if(Slot==70)modifiers.SourceDamage*=Frame>=14?.86f:.49f;
         else if(Slot==32)modifiers.SourceDamage*=beat==2?2.54f:1.85f;
         else if(Slot==22)modifiers.SourceDamage*=Frame>=18?.95f:.78f;
         else if(Slot==38)modifiers.SourceDamage*=.85f;

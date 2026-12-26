@@ -34,7 +34,7 @@ public sealed partial class Studio {
             string kit="Wardrobe/Atelier"+suit+outfit;
             void Layer(string part,int col=0,int row=0)=>batch.Draw(maps[kit+part],at-new Vector2(20,30),new Rectangle(col*40,row*56,40,56),Color.White);
             Layer("Boots_Legs");
-            Vector3 stance = !boss && id is 73 or 26 or 71 or 16 or 56 or 33 or 48 or 32 or 39 or 23 or 41 or 45 or 55 or 57 or 65 or 68 && player.itemAnimation > 0
+            Vector3 stance = !boss && id is 81 or 1 or 83 or 30 or 42 or 73 or 26 or 71 or 16 or 56 or 33 or 48 or 32 or 39 or 23 or 41 or 45 or 55 or 57 or 65 or 68 && player.itemAnimation > 0
                 ? (Vector3)Call("ParticleTrace","CutStance",player) : Vector3.Zero;
             var shift = new Vector2(stance.X,stance.Y);
             if (stance != Vector3.Zero) {

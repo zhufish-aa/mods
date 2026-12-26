@@ -114,9 +114,12 @@ public abstract partial class WakeFigure
         using var aperture=new TideFX.Courtesy(false);
         var batch=Main.spriteBatch;
         var camera=Main.screenPosition;
-        var work=score[Slot];
-        var tone=TideCut.Tone(Slot);
-        var foil=TideCut.Foil(Slot);
+        // The whale rewards have no legacy motif. Use compatible fallback
+        // palettes only when the native effects runtime is unavailable.
+        int style=Slot switch {80=>32,82=>78,_=>Slot};
+        var work=score[style];
+        var tone=TideCut.Tone(style);
+        var foil=TideCut.Foil(style);
         bool quiet=Glass.Quiet,companion=Projectile.minion;
         int school=Slot&3;
         int note=Frame-Verse*Math.Max(0,Spec.Repeat);

@@ -53,7 +53,7 @@ public sealed partial class Navigator:ModPlayer
 {
     internal bool Wick,Embers,Sink;
     internal float Flight;
-    internal int Cinders,Chords;
+    internal int Cinders;
     public override void ResetEffects(){
         Wick=Embers=Sink=Gleaming=false;Flight=0;
         if(Cinders>0)--Cinders;
