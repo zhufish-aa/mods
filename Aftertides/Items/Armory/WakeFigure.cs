@@ -39,7 +39,6 @@ public abstract partial class WakeFigure : ModProjectile
     Vector2 low,high,eye,impact;
     protected int Slot=>(int)Projectile.ai[0];
     protected int Node=>Slot/4;
-    internal WakeSpec Spec=>WakeBook.Arts[Slot];
     protected Vector2 Origin,Focus,D,N;
     protected float U,Opacity;
     protected int Frame,Verse;
@@ -217,13 +216,13 @@ public abstract partial class WakeFigure : ModProjectile
     }
     public override void OnHitNPC(NPC target,NPC.HitInfo hit,int damageDone)
     {
-        if(!WakeBook.Valid(Slot))return;
+        if(!ValidFigure)return;
         impact=target.Center;
         // Pick the contact on the closest active strand. The first decorative knot can be on
         // the opposite end of a broad fan and is not necessarily where this NPC was touched.
         float best=float.MaxValue;
         float tilt=D.ToRotation();
-        bool followEdge=(Slot&1)==0 || Slot is 49 or 53 || WakeTrace.IsJet(Slot) || WakeTrace.IsImpact(Slot) || WakeTrace.IsRush(Slot); // follow the actual striking segment
+        bool followEdge=(Slot&1)==0 || Slot is 49 or 53 or 67 || WakeTrace.IsJet(Slot) || WakeTrace.IsImpact(Slot) || WakeTrace.IsRush(Slot); // follow the actual striking segment
         var box=target.Hitbox;
         Vector2 corner=new(box.X,box.Y),size=new(box.Width,box.Height);
         for(int j=0;j<count;j++){
@@ -247,7 +246,10 @@ public abstract partial class WakeFigure : ModProjectile
             best=dist;impact=Vector2.Clamp(at,target.position,target.position+target.Size);
         }
         if(WakeTrace.IsFluxSlot(Slot)){OnFluxContact(target,impact);return;}
-        if(Slot==44){TideFX.SpawnVesperLoomHit(impact,Ray(tilt),Projectile.identity*79+target.whoAmI*17+Frame);return;}
+        if(Slot==67||WakeTrace.IsBreaker(Slot)){
+            if(Slot==64)target.AddBuff(BuffID.Ichor,110);
+            BreakContact(impact,tilt);return;
+        }
         if(this is WakeTrace trace && trace.PlayContact(impact,tilt))return;
         WakeImpacts.Add(impact,Ray(tilt),Slot,hit.Crit,0,target.whoAmI);
     }

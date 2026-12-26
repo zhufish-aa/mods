@@ -133,7 +133,7 @@ internal static partial class WakeBook
         a[40]=new WakeSpec("WellWinch", 361, 20, 0, 20, -1, "连续挥刀使出拔刀、反撩、重劈三式，最后一刀劈出绯红刀气", "Chain a quick draw, a rising cut and a heavy overhead slash that sends a crimson wave forward");
         a[42]=new WakeSpec("PupilMirror", 412, 24, 10, 35, 10, "从指向处向前连续劈下三道落雷", "Call down three advancing lightning strikes starting at the cursor");
         a[43]=new WakeSpec("LensManta", 75, 28, 12, 38, 15, "镜魟在两侧折光，折线经过它锁定的目标", "A glass ray bends its path of light through the mark");
-        a[44]=new WakeSpec("VesperLoom", 360, 24, 0, 27, 13, "交叉两道祷带，离手后在原处再织一次", "Cross two ribbons. They weave again where you stood");
+        a[44]=new WakeSpec("VesperLoom", 360, 24, 0, 25, 13, "甩出燃烧的链锤，猛拉锁链让锤头回击一次", "Hurl a burning flail and yank it back for a second hit");
         a[45]=new WakeSpec("PilgrimLine", 276, 14, 0, 32, -1, "两刃交错穿过目标，第三次抛出五柄飞刀从上方落下", "Throw two crossing knives. Every third throw sends five knives diving from above");
         a[46]=new WakeSpec("ColdVotive", 721, 22, 9, 36, -1, "从杖尖释放一道贯穿敌人的分叉闪电", "Fire a branching bolt of lightning through enemies");
         a[49]=new WakeSpec("SandFerry", 243, 19, 0, 23, 9, "先向前扇射五枚灼砂，再补射三枚集束砂弹", "Fire five burning pellets followed by a tight burst of three");
@@ -142,7 +142,7 @@ internal static partial class WakeBook
         a[52]=new WakeSpec("Choirmaster", 865, 24, 0, 24, -1, "拍棒依次落下，第三拍同时指挥整个半圆", "Tap down in order. Conduct a semicircle on the third beat");
         a[53]=new WakeSpec("FugueReel", 322, 18, 0, 38, 17, "射出一发重弹，在指向处二次加速，贯穿前方敌人", "Fire a heavy round that accelerates again at the cursor and pierces ahead");
         a[55]=new WakeSpec("BellowsEel", 126, 26, 13, 43, 17, "风箱鳗伸缩身体，放出两道竖直的和声", "An eel expands and contracts to play two rising chords");
-        a[56]=new WakeSpec("CourtyardWaltz", 699, 19, 0, 20, -1, "前刺、回挑，第三拍裙刃绕身一周", "Lunge, lift, then turn all the way around on beat three");
+        a[56]=new WakeSpec("CourtyardWaltz", 699, 19, 0, 19, -1, "挑斩、回劈，第三击旋身扫出三道上扬的刃风", "Hook upward, slash back, then spin to unleash three rising cuts");
         a[58]=new WakeSpec("GlassCorsage", 602, 21, 9, 46, 18, "在指向处聚起烈火，随后引落陨火，向两侧卷起热浪", "Gather fire at the cursor and call down a meteor that sends heat surging to both sides");
         a[59]=new WakeSpec("CourtPeacock", 142, 28, 13, 43, 17, "孔雀在目标身后开屏，再将翎羽合回中央", "A peacock fans out and folds its train back through the mark");
         a[60]=new WakeSpec("NectarMoth", 814, 20, 0, 22, -1, "先直拳，再上勾，第三拳蓄力轰出冲击波", "Jab, hook, then drive a heavy shockwave through the target");
@@ -150,7 +150,7 @@ internal static partial class WakeBook
         a[62]=new WakeSpec("MidnightRain", 634, 23, 9, 49, 15, "从三个方向依次降下魔剑，贯穿瞄准处", "Call down three spectral swords from different angles");
         a[65]=new WakeSpec("Draftsman", 667, 16, 0, 30, -1, "射出贯穿风矢，第三箭分出两道侧翼风刃", "Fire a piercing wind bolt. Every third bolt sheds two flanking blades");
         a[66]=new WakeSpec("WindAtlas", 910, 23, 10, 44, 18, "两条航线在指向处相交，各自扫过一遍", "Two courses intersect. Each sweeps across the cursor");
-        a[67]=new WakeSpec("LongitudeTern", 157, 26, 14, 35, 14, "燕鸥环行测绘，两条相垂的经线轮流亮起", "A charting tern lights perpendicular bearings in turn");
+        a[67]=new WakeSpec("LongitudeTern", 157, 26, 14, 35, 14, "召唤猎隼俯冲撕咬，翻身折返再扑一次", "Call a falcon that dives through its prey and banks for a second pass");
         a[68]=new WakeSpec("IvoryKey", 880, 23, 0, 28, 13, "重锤砸下，余震沿前方掀起碎岩", "Smash down and send a second upheaval of shattered rock forward");
         a[69]=new WakeSpec("EmberLift", 745, 15, 0, 34, -1, "从炮口喷出贯穿目标的熔流", "Burn through targets with a sustained jet of molten plasma");
         a[71]=new WakeSpec("Watchling", 181, 27, 15, 40, 16, "守塔鸮分守两侧，短灯轮流探路", "Owls guard either flank and take turns probing ahead with short lamps");
@@ -179,7 +179,7 @@ internal static partial class WakeBook
         46 => Atlas.L("右键 · 雷暴  电流在瞄准处汇聚，随后向四周劈开","Right-click to gather lightning at the cursor and discharge it in all directions"),
         50 => Atlas.L("右键 · 瞬冻：立即刺出一丛巨大的冰棱，只命中一次","Right-click / Snap Freeze: Raise one large cluster immediately for a single hit"),
         53 => Atlas.L("右键 · 召回：在指向处爆发，再将弹芯拉回枪口","Right-click / Recall: Burst at the cursor and draw the round back to the muzzle"),
-        56 => Atlas.L("右键 · 邀舞：分出背后的舞伴，向相反方向挑斩","Right-click / Invitation: A partner behind you dances the opposite turn"),
+        56 => Atlas.L("右键掷出旋转的战镰，回身接住","Right-click to throw the spinning scythe and catch it on return"),
         62 => Atlas.L("右键 · 终裁  降下一柄巨剑，连续两次追加重击","Right-click to summon a greatsword that strikes twice more after landing"),
         65 => Atlas.L("右键 · 风卷  在瞄准处卷起旋风","Right-click / Updraft: Raise a whirlwind at the cursor"),
         69 => Atlas.L("右键 · 日落  引导烈焰从上方轰击瞄准处","Right-click / Sundown: Call down a solar blast at the cursor"),

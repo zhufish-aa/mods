@@ -83,6 +83,7 @@ public sealed partial class WakeFriend : WakeFigure
                 -50-31*(Projectile.minionPos/4)+23*Sin(sine*.72f));
             Follow(idle,18,.21f);
             Prepare(frame,Projectile.Center,Vector2.UnitX);
+            if(Slot==67)Falcon(p,null,tick);
             flip=p.direction<0;
             Finish();
             return;
@@ -90,6 +91,7 @@ public sealed partial class WakeFriend : WakeFigure
         Prepare(frame,Projectile.Center,(target.Center-Projectile.Center));
         Focus=target.Center;
 
+        if(Slot==67){Falcon(p,target,tick);Finish();return;}
         if(Slot==39)CarryRain(target,frame);
         else if(Slot==71)WatchPier(target,frame);
         else RunSchool(target,tick,frame);
@@ -100,6 +102,12 @@ public sealed partial class WakeFriend : WakeFigure
     }
     protected override void DrawBody(SpriteBatch batch,float alpha)
     {
+        if(Slot==67){
+            var fallback=Ink.Art("Armory/LongitudeTernPact");
+            batch.Draw(fallback,Projectile.Center-Main.screenPosition,null,Color.White*alpha,0,
+                fallback.Size()*.5f,1.6f,flightSide<0?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
+            return;
+        }
         var art=Ink.Art(Spec.SwimArt);
         int frame=((int)(Projectile.ai[2]/5)+Math.Max(0,Projectile.minionPos))%6;
         if(Slot==27&&schoolLive)frame=WingCel(frame);

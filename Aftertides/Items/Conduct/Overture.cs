@@ -29,7 +29,6 @@ public sealed class LeadHint:GlobalItem
             55=>Atlas.L("右键标敌，在三次吸气时分别按左、松开或按右，给下一柱泉选位置","Mark, then steer left, neutral or right on each intake to place the next fountain."),
             59=>Atlas.L("右键标敌，开屏时将准星移至落点十二格外可收羽为远刺，不移则近拢","Mark, then pull the cursor twelve tiles clear of the fan for a long needle. Otherwise it folds close."),
             63=>Atlas.L("右键标敌扎莲。准星移到旧标下三格可让莲暂眠，抬回时三瓣依次上挑","Mark a bed. Point three tiles below the mark to hold the flower closed. Lift the cursor to bloom."),
-            67=>Atlas.L("右键放索，燕鸥回穿旧标；横移五格且升降六格则向反侧甩弧，只有喙尖生效","Mark and retrace, or move five tiles across and six up or down to sling the opposite arc. Only the bill hits."),
             71=>Atlas.L("右键标敌，左右移准星引灯。灯光遇墙停，在第一处触壁点回扫","Mark and steer the beam sideways. It stops at terrain and sweeps back from its first contact."),
             75=>Atlas.L("右键标敌，白鱼离岸后再标另一敌人可分流，随即推开准星三格可拐一次；守原岸则合旋","Mark another foe as dawn departs to split the tide. Immediately aim three tiles beyond to bend once. Keep one mark for an eddy."),
             _=>null

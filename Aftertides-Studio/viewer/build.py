@@ -17,6 +17,11 @@ WEBGL = 'https://github.com/effekseer/Effekseer/releases/download/1808/Effekseer
 LICENSE = 'https://raw.githubusercontent.com/effekseer/EffekseerForWebGL/accb827e32e60d3986fe9924237ebe81d98b55f0/LICENSE'
 # Display order, inventory icon and the effect names used by LavaFang.cs and WakeFlux.cs.
 WEAPONS = [
+    ('熔狱链锤','Armory/Weapons/VesperLoom','Brimstone 抛锤与回拉 Clang 锤击'),
+    ('烈羽猎隼','Armory/Weapons/LongitudeTern','Stooping 双俯冲 Soaring 振翅 Talon 扑击'),
+    ('绯月战镰','Armory/Weapons/CourtyardWaltz','Hooklift 上挑 Rend 回劈 Reaping 旋斩与刃风 Bloodwheel 右键回旋镰 Drain 撕裂'),
+    ('破晓圣剑','Armory/Weapons/NorthStar','Sunfall 下劈 Sunsurge 反挑 Daystar 终结重斩 Rayburst 破甲'),
+    ('星陨魔典','Armory/Weapons/Organ','Bolide 陨星 Starfall 群星坠落 Folio 书页引星 Stardrop 星屑爆发'),
     ('绯烬太刀','Armory/Weapons/WellWinch','Unsheathe 一式·拔刀 Backcut 二式·反撩 Sundering 三式·重劈 PyreCut 右键燎原 Bloodsteel 斩击命中'),
     ('岚牙飞斧','Armory/Weapons/MangroveHeel','Tomahawk 旋出与折返 Splinter 斧刃命中'),
     ('紫霆权杖','Armory/Weapons/ColdVotive','Discharge 贯穿闪电 Fulmination 右键雷暴 Capacitor 杖尖 ArcBurn 电击命中'),
@@ -116,7 +121,7 @@ def build(assets, out):
         js = z.read('effekseer.min.js').decode()
         wasm = b64(zlib.compress(z.read('effekseer.wasm')))
     files, projects, weapons = {}, {}, []
-    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush')]:
+    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush'), ('Breakers','Breakers')]:
         with ZipFile(assets/'Effekseer'/f'{name}.efkpack') as z:
             for path in z.namelist():
                 data = z.read(path)

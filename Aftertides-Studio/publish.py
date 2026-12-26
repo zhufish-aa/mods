@@ -16,7 +16,15 @@ EFFECTS = {17:'LavaFang', 6:'Briar', 9:'Copper', 13:'Mallet', 15:'Pearl',
            5:'Flourish', 77:'Moonbreak', 51:'Glacier', 54:'Longshot', 59:'Meteor',
            66:'Shear', 70:'Sunjet', 62:'Gravity', 46:'Downpour', 25:'Overload',
            69:'Forgefall',61:'Knockout',38:'Sabot',3:'Spring',63:'Judgment',
-           41:'Unsheathe',29:'Tomahawk',47:'Discharge',78:'Battery',14:'Whiteout'}
+           41:'Unsheathe',29:'Tomahawk',47:'Discharge',78:'Battery',14:'Whiteout',
+           45:'Brimstone',68:'Stooping',57:'Reaping',65:'Daystar',55:'Starfall'}
+
+# Old saves keep the same item IDs. Keep their former display names searchable.
+ALIASES = {
+    45: ['晚祷织机', 'Vesper Loom'], 68: ['经线燕鸥', 'Meridian Tern'],
+    57: ['珊瑚华尔兹', 'Coral Waltz'], 65: ['寻北针', 'Northseeker'],
+    55: ['鲸骨管风琴', 'Cetacean Organ'],
+}
 
 def b64(file):
     return base64.b64encode(file.read_bytes()).decode('ascii')
@@ -42,6 +50,8 @@ def catalog(repo):
         item['school'] = (i-1)%4
         item['clip'] = 'w'+str(i)
         item['icon'] = b64(repo/(item.pop('texture')+'.png'))
+        if i in ALIASES:
+            item['aliases'] = ALIASES[i]
         if i in EFFECTS:
             item['effect'] = EFFECTS[i]
     bosses = []
@@ -88,16 +98,21 @@ def weapon_players(fx, rows):
     players.mkdir(exist_ok=True)
     for weapon in data['weapons']:
         pack = weapon['effects'][0]['pack']
-        if pack not in ('Jet','Impact','Rush'):
+        if pack not in ('Jet','Impact','Rush','Breakers'):
             continue
         names = {e['name'] for e in weapon['effects']}
         row, = [r for r in rows if r.get('effect') in names]
-        # All three packs’ models use Model/<project>_<layer>.efkmodel. Material and
+        # These packs’ models use Model/<project>_<layer>.efkmodel. Material and
         # brush maps are shared, the steel knife texture only goes with w46.
         selected = {}
         for key, value in files.items():
             if not key.startswith(pack+'/'):
                 continue
+            if pack == 'Breakers':
+                part = {'Ball.png':'Brimstone','Hook.png':'Bloodwheel','Bird.png':'Stooping','Wing.png':'Stooping'}
+                dependency = part.get(Path(key).name)
+                if dependency and dependency not in names:
+                    continue
             if key.endswith('/Axe.png') and 'Tomahawk' not in names:
                 continue
             if key.endswith('/Sword.png') and 'Judgment' not in names:
@@ -116,7 +131,7 @@ def weapon_players(fx, rows):
         dest = players/(row['clip']+'.html')
         dest.write_bytes(header+encoded+footer)
         row['player'] = dest.relative_to(PUBLIC).as_posix()
-        if pack in ('Impact','Rush'):row['sound']=True
+        if pack in ('Impact','Rush','Breakers'):row['sound']=True
 
 def generate(args):
     PUBLIC.mkdir(exist_ok=True)

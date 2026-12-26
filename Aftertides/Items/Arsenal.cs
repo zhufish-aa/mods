@@ -33,6 +33,10 @@ public abstract class Gift:CargoItem
         Item.UseSound=Soundboard.Call(Index);
         Item.shootSpeed=s.Speed;
         Item.shoot=pact?ModContent.ProjectileType<Chorus>():ModContent.ProjectileType<Spark>();
+        if(Index is 13 or 16){
+            Item.noMelee=true;Item.UseSound=null;
+            Item.shoot=ModContent.ProjectileType<WakeTrace>();
+        }
         if(pact)Item.buffType=Bond.For(Index);
     }
     public override void OnHitNPC(Player p,NPC n,NPC.HitInfo hit,int damageDone)
@@ -40,6 +44,15 @@ public abstract class Gift:CargoItem
     public override bool Shoot(Player owner,EntitySource_ItemUse_WithAmmo src,Vector2 at,Vector2 velocity,int type,int damage,float knockback)
     {
         if(owner.whoAmI!=Main.myPlayer)return false;
+        if(Index is 13 or 16){
+            int slot=Index==13?54:64;
+            int phase=owner.GetModPlayer<WakeMusician>().Strike(slot)%3;
+            float distance=Vector2.Distance(Main.MouseWorld,owner.MountedCenter);
+            int code=(int)Math.Clamp(float.IsFinite(distance)?distance:200,24,740)+1024*phase;
+            Projectile.NewProjectile(src,owner.MountedCenter,velocity.SafeNormalize(new Vector2(owner.direction,0)),
+                type,damage,knockback,owner.whoAmI,slot,code);
+            return false;
+        }
         if(Item.buffType>0) {
             owner.AddBuff(Item.buffType,4);
             Vector2 delta=Main.MouseWorld-owner.Center;
@@ -60,12 +73,6 @@ public abstract class Gift:CargoItem
             case 10:
                 if((++player.Chords&1)==0)Cast(at,velocity*1.1f,1.32f,0,-1);
                 else for(int j=-1;j<=1;j++)Cast(at,velocity.RotatedBy(.101f*j),.66f,0,j+2);break;
-            case 16:for(int j=-1;j<=1;j++)Cast(at,velocity.RotatedBy(.24f*j),.69f,0,j);break;
-            case 13:
-                int tone=(++player.Chords)%3;
-                if(tone==0)for(int j=-2;j<=2;j++)Cast(at+normal*j*9,velocity.RotatedBy(j*.102f),.68f,0,j);
-                else Cast(at,velocity,1.47f,0,tone==1?1:-1);
-                SoundEngine.PlaySound(SoundID.Item26 with{Pitch=(tone-1)*.23f,Volume=.47f},owner.Center);break;
             default:Cast(at,velocity);break;
         }
         return false;

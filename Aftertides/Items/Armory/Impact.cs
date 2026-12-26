@@ -1,7 +1,6 @@
 using Aftertides.Effects;
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Audio;
 using Terraria.Graphics.CameraModifiers;
 using static System.MathF;
 
@@ -25,15 +24,6 @@ public sealed partial class WakeTrace
         float recoil = Ease(age / 2.5f) * (1 - Ease((age-3) / 10f));
         axis = Ray(angle - Facing * kick * recoil);
         radius = Slot == 37 ? RifleTip : Slot == 62 ? 81 : 68;
-    }
-
-    void ImpactAudio(string file, Vector2 point, float gain)
-    {
-        if (Main.dedServ) return;
-        SoundEngine.PlaySound(new SoundStyle("Aftertides/Sounds/Impact/" + file) {
-            Volume = gain, PitchVariance = .035f, MaxInstances = 3,
-            SoundLimitBehavior = SoundLimitBehavior.ReplaceOldest
-        },point);
     }
 
     void ImpactLayer(ref EffectInstance fx, string name, JetBar[][] bars,

@@ -32,7 +32,7 @@ public sealed class GaleSmith:GlobalItem
             Sigil.Hoarfrost,Sigil.Shard,new(new(25,57,83),new(92,204,253),new(243,249,255)))
     };
     internal static int Index(Item item)=>item?.ModItem switch{
-        LavaFang=>0, SunArc=>1, NorthStar=>3, _=>-1
+        LavaFang=>0, SunArc=>1, _=>-1
     };
     public override bool AppliesToEntity(Item entity,bool lateInstantiation)=>Index(entity)>=0;
     public override void UseItemFrame(Item item,Player player){

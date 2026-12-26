@@ -6,6 +6,13 @@ const catalog = data.weapons.flatMap((weapon, id) =>
 const byName = name => catalog.find(item => item.name === name);
 // Poster frame and camera fit (zoom, x, y) for each standalone project.
 const fit = {
+    Brimstone:[9,2.45,1.3,.55], Hooklift:[7,2.85,.45,0], Rend:[7,2.85,.45,0],
+    Reaping:[11,2.65,.7,.02], Bloodwheel:[9,2.38,1.84,0],
+    Sunfall:[11,2.95,1.1,.28], Sunsurge:[9,2.88,.85,.3], Daystar:[14,2.72,1.56,.37],
+    Bolide:[9,2.42,-.49,.87], Starfall:[11,2.33,-.68,.92], Folio:[5,5.2,0,.48],
+    Stooping:[11,2.96,0,.46], Soaring:[3,7.1,0,.09],
+    Clang:[2,4.5,0,0], Drain:[2,4.5,0,0], Rayburst:[2,4.5,0,0],
+    Stardrop:[2,4.5,0,0], Talon:[2,4.5,0,0],
     Unsheathe:[8,2.84,1.65,.09], Backcut:[9,2.94,1.53,.18],
     Sundering:[11,2.71,1.54,.19], PyreCut:[10,2.84,1.69,.37], Tomahawk:[9,3.09,1.78,-.11],
     Discharge:[5,3.12,1.69,0], Fulmination:[10,2.55,0,0], Capacitor:[3,6,0,0],
@@ -168,6 +175,7 @@ function render(next) {
             handle.setLocation(x*Math.cos(angle),x*Math.sin(angle),0);
             handle.setRotation(0,0,angle+(back?Math.PI:0));
         }
+        if(current.pack==='Breakers' && !tick) handle.setRotation(0,0,settings.aim||0);
         if(current.pack==='Rush'){
             const a=settings.aim||0, c=Math.cos(a), s=Math.sin(a);
             if(!tick && current.name!=='Fulmination')handle.setRotation(0,0,a);
@@ -221,10 +229,10 @@ function render(next) {
             else handle.setRotation(0,0,settings.aim);
         }
         // Match the zero-delta first tick in Bridge.cpp, even when seeking.
-        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush') && !tick)handle.setSpeed(0);
+        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush'||current.pack==='Breakers') && !tick)handle.setSpeed(0);
         if(joined && tick===current.join.tick)joined.setSpeed(0);
         ctx.update(1);
-        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush') && !tick)handle.setSpeed(1);
+        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush'||current.pack==='Breakers') && !tick)handle.setSpeed(1);
         if(joined && tick===current.join.tick)joined.setSpeed(1);
         if(nozzle && !tick)nozzle.setSpeed(1);
         frame++;

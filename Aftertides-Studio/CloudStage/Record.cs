@@ -82,7 +82,7 @@ public sealed partial class Studio {
         var watch=Stopwatch.StartNew();
         var n=T.npc[NPC.NewNPC(player.GetSource_Misc("Stage"),(int)home.X,(int)home.Y,type,1,0,0,1,0,0)];
         n.target=0;
-        int distance=boss?290:id switch {14=>310,29=>198,41=>145,47=>330,78=>345,3=>204,38=>314,61=>149,63=>226,69=>117,25=>179,46=>286,66=>320,70=>315,1=>225,17 or 49 or 81=>108,19 or 31=>120,_=>id%4==1?94:258};
+        int distance=boss?290:id switch {45=>285,57=>112,65=>154,55=>225,68=>244,14=>310,29=>198,41=>145,47=>330,78=>345,3=>204,38=>314,61=>149,63=>226,69=>117,25=>179,46=>286,66=>320,70=>315,1=>225,17 or 49 or 81=>108,19 or 31=>120,_=>id%4==1?94:258};
         n.Center=home+new Vector2(distance,boss?-135:-17);
         if(n.oldPos!=null)Array.Fill(n.oldPos,n.position);
         if(!boss){n.life=n.lifeMax=1500000;n.dontTakeDamage=false;n.defense=0;n.noGravity=true;n.knockBackResist=0;}
@@ -91,14 +91,19 @@ public sealed partial class Studio {
         int period=Math.Max(item.useTime,item.useAnimation);
         bool summon=!boss&&id%4==0,charge=!boss&&id is 17 or 49;
         bool alt=!boss&&item.ModItem.AltFunctionUse(player);
-        int second=id switch {41=>period*3+9,47=>period*3+14,78=>period*3+28,38=>period*3+6,63=>period*3+23,25 or 66 or 70=>period*3+12,81=>50,83=>72,_=>summon?90:Math.Max(96,period*3+10)};
+        int second=id switch {41 or 57=>period*3+9,47=>period*3+14,78=>period*3+28,38=>period*3+6,63=>period*3+23,25 or 66 or 70=>period*3+12,81=>50,83=>72,_=>summon?90:Math.Max(96,period*3+10)};
         int start=boss?id>=15&&id<=20?155:88:0;
         int length=boss?310:alt?second+(charge?141:112):summon?208:Math.Max(150,period*4+53);
-        int vw=boss?id==21?1584:1152:id switch {14=>944,29=>800,41=>656,47=>816,78=>912,3=>704,38=>872,61=>704,63=>856,69=>728,25=>736,46=>800,62=>768,66=>944,70=>864,43=>872,77=>968,5=>824,51 or 54 or 59=>752,35 or 50 or 75 or 79=>800,53 or 67=>976,37=>752,_=>640};
+        int vw=boss?id==21?1584:1152:id switch {45=>720,57=>816,65=>800,55=>784,68=>704,14=>944,29=>800,41=>656,47=>816,78=>912,3=>704,38=>872,61=>704,63=>856,69=>728,25=>736,46=>800,62=>768,66=>944,70=>864,43=>872,77=>968,5=>824,51 or 54 or 59=>752,35 or 50 or 75 or 79=>800,53 or 67=>976,37=>752,_=>640};
         int vh=vw*9/16;T.screenWidth=vw;T.screenHeight=vh;
         Vector2 cam=home+new Vector2(distance*.5f,boss?-100:-36);
         // Frame the complete slash and both sweeps without changing range.
         if(!boss && id is 53 or 67)cam.Y=home.Y-10;
+        if(!boss && id==45)cam=home+new Vector2(104,-47);
+        if(!boss && id==57)cam=home+new Vector2(119,-39);
+        if(!boss && id==65)cam=home+new Vector2(137,-40);
+        if(!boss && id==55)cam=home+new Vector2(128,-92);
+        if(!boss && id==68)cam=home+new Vector2(164,-53);
         if(!boss && id==14)cam=home+new Vector2(280,-19);
         if(!boss && id==29)cam=home+new Vector2(155,-22);
         if(!boss && id==41)cam=home+new Vector2(119,-33);
@@ -123,7 +128,7 @@ public sealed partial class Studio {
         var scale=Matrix.CreateScale(W/(float)vw,H/(float)vh,1);
         var src=new EntitySource_ItemUse_WithAmmo(player,item,0);
         var path=root+"/build/"+key+".mp4";
-        bool trace=!test && (boss ? id==14 : id is 14 or 29 or 41 or 47 or 78 or 3 or 38 or 61 or 63 or 69 or 25 or 46 or 62 or 66 or 70 or 5 or 51 or 54 or 59 or 77 or 6 or 9 or 13 or 15 or 17 or 19 or 21 or 22 or 27 or 31 or 34 or 35 or 37 or 43 or 50 or 53 or 67 or 75 or 79);
+        bool trace=!test && (boss ? id==14 : id is 45 or 57 or 65 or 55 or 68 or 14 or 29 or 41 or 47 or 78 or 3 or 38 or 61 or 63 or 69 or 25 or 46 or 62 or 66 or 70 or 5 or 51 or 54 or 59 or 77 or 6 or 9 or 13 or 15 or 17 or 19 or 21 or 22 or 27 or 31 or 34 or 35 or 37 or 43 or 50 or 53 or 67 or 75 or 79);
         // Keep the final emission and recovery, then loop without a long idle tail.
         if(trace&&!boss)length=alt?second+(charge?98:54):period*3+54;
         if(trace&&!boss && id is 25 or 46 or 62 or 66 or 70)
@@ -133,6 +138,8 @@ public sealed partial class Studio {
         if(trace&&!boss&&id is 14 or 29 or 41 or 47 or 78)
             length=id switch {41=>second+34,47=>second+42,78=>second+48,14=>period*3+16,_=>period*4+15};
         // Detail takes retain the hand pose on every logic tick for slow-motion review.
+        if(trace&&!boss&&id is 45 or 57 or 65 or 55 or 68)
+            length=id switch {57=>second+29,65=>period*3+19,55=>period*3+18,68=>105,_=>period*3+12};
         int stride=test?12:trace&&Environment.GetEnvironmentVariable("STUDIO_MODE")=="detail"?1:2;
         if(trace)Call("ParticleTrace","Begin");
         var seen=new HashSet<string>();
@@ -167,7 +174,7 @@ public sealed partial class Studio {
                     bool cast=summon||id==81?k==0:id==83?k==0||k==37:k%period==0&&k<(alt?3:4)*period;
                     T.mouseRight=player.controlUseTile=Terraria.GameInput.PlayerInput.Triggers.Current.MouseRight=right;
                     T.mouseLeft=player.controlUseItem=cast;player.channel=right;
-                    if(id is 14 or 61 && k>=period*3)cast=false;
+                    if(id is 14 or 61 or 45 or 55 or 65 && k>=period*3)cast=false;
                     if(cast||alt&&k==second){
                         player.altFunctionUse=right?2:0;player.statMana=400;
                         if(item.ModItem.CanUseItem(player)){

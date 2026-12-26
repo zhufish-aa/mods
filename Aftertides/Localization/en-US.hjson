@@ -370,8 +370,8 @@ Mods: {
 			}
 
 			VesperLoom: {
-				DisplayName: Vesper Loom
-				Tooltip: Cross two ribbons. They weave again where you stood
+				DisplayName: Hellforge Flail
+				Tooltip: Hurl a burning flail and yank it back for a second hit
 			}
 
 			PilgrimLine: {
@@ -448,11 +448,11 @@ Mods: {
 			}
 
 			CourtyardWaltz: {
-				DisplayName: Coral Waltz
+				DisplayName: Bloodmoon Scythe
 				Tooltip:
 					'''
-					Lunge, lift, then turn all the way around on beat three
-					Right-click / Invitation: A partner behind you dances the opposite turn
+					Hook upward, slash back, then spin to unleash three rising cuts
+					Right-click to throw the spinning scythe and catch it on return
 					+24% damage on every third primary cast
 					'''
 			}
@@ -514,10 +514,10 @@ Mods: {
 			}
 
 			LongitudeTern: {
-				DisplayName: Meridian Tern
+				DisplayName: Emberwing Falcon
 				Tooltip:
 					'''
-					A charting tern lights perpendicular bearings in turn
+					Call a falcon that dives through its prey and banks for a second pass
 					Uses 1 minion slot. Right-click to mark a target
 					'''
 			}
@@ -5296,8 +5296,8 @@ Mods: {
 			}
 
 			Organ: {
-				DisplayName: Cetacean Organ
-				Tooltip: Cycle three pitches; the third beat is a chord
+				DisplayName: Starfall Codex
+				Tooltip: Call down a meteor at the cursor and three on every third cast
 			}
 
 			Resonator: {
@@ -5371,8 +5371,8 @@ Mods: {
 			}
 
 			NorthStar: {
-				DisplayName: Northseeker
-				Tooltip: Three compass needles redirect to nearby targets
+				DisplayName: Dawnbreaker
+				Tooltip: Cleave and lift, then split the ground with blades of light. Hits reduce defense
 			}
 
 			Compass: {
@@ -5635,8 +5635,8 @@ Mods: {
 			}
 
 			LongitudeTernPact: {
-				DisplayName: Meridian Tern
-				Description: A charting tern lights perpendicular bearings in turn
+				DisplayName: Emberwing Falcon
+				Description: Call a falcon that dives through its prey and banks for a second pass
 			}
 
 			WatchlingPact: {

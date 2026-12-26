@@ -110,7 +110,7 @@ public abstract partial class WakeFigure
     };
     public override bool PreDraw(ref Color lightColor)
     {
-        if(!WakeBook.Valid(Slot)||ribbons==null)return false;
+        if(!ValidFigure||ribbons==null)return false;
         using var aperture=new TideFX.Courtesy(false);
         var batch=Main.spriteBatch;
         var camera=Main.screenPosition;

@@ -20,8 +20,14 @@ const assert=require('node:assert/strict');
  async function shot(key){await page.screenshot({path:'build/'+key+'.png'});}
  await ready('w1');
  assert.deepEqual(await page.locator('#reworks button:visible').evaluateAll(bs=>bs.map(b=>b.dataset.key)),
-    ['w41','w29','w47','w78','w14']);
+    ['w45','w68','w57','w65','w55']);
  assert.equal(await $('#list button').count(),84);
+ for (const [id,name] of [[45,'晚祷织机'],[68,'经线燕鸥'],[57,'珊瑚华尔兹'],[65,'寻北针'],[55,'鲸骨管风琴']]) {
+   await $('#query').fill(name);
+   assert.equal(await $('#list button').count(),1);
+   assert.equal(await $('#list button').getAttribute('data-clip'),'w'+id);
+ }
+ await $('#query').fill('');
  await shot('desktop');
  await $('#play').click();
  const t=await $('video').evaluate(v=>v.currentTime);

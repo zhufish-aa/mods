@@ -1,14 +1,15 @@
-// Tap through the six sets of five entries, play their complete standalone
+// Tap through the seven sets of five entries, play their complete standalone
 // effects at normal and quarter speed, then restore each original video.
 const {chromium}=require('playwright-core');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const url=process.env.GALLERY_URL||'http://127.0.0.1:'+(process.env.PORT||3000)+'/';
+const breakers={w45:'Brimstone',w68:'Stooping',w57:'Reaping',w65:'Daystar',w55:'Starfall'};
 const rush={w41:'Unsheathe',w29:'Tomahawk',w47:'Discharge',w78:'Battery',w14:'Whiteout'};
 const impact={w69:'Forgefall',w61:'Knockout',w38:'Sabot',w3:'Spring',w63:'Judgment'};
 const jet={w66:'Shear',w70:'Sunjet',w62:'Gravity',w46:'Downpour',w25:'Overload'};
 const surge={w5:'Flourish',w77:'Moonbreak',w51:'Glacier',w54:'Longshot',w59:'Meteor'};
-const entries={...rush,...impact,...jet,...surge,w79:'Tidewall',w50:'Sandshot',w43:'Thunder',w75:'Frostfire',w35:'Fireball',w37:'CloudGate',w27:'Escapement',w53:'Cadenza',w67:'MeridianWake',b14:'ReedJet'};
+const entries={...breakers,...rush,...impact,...jet,...surge,w79:'Tidewall',w50:'Sandshot',w43:'Thunder',w75:'Frostfire',w35:'Fireball',w37:'CloudGate',w27:'Escapement',w53:'Cadenza',w67:'MeridianWake',b14:'ReedJet'};
 (async()=>{
     fs.mkdirSync('build',{recursive:true});
     const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',
@@ -19,13 +20,13 @@ const entries={...rush,...impact,...jet,...surge,w79:'Tidewall',w50:'Sandshot',w
         page.setDefaultTimeout(45000);
         page.on('pageerror',error=>problems.push(error.message));
         for(const [clip,name] of Object.entries(entries)){
-            if(['w41','w69','w66','w5','w79','w37'].includes(clip))await page.goto(url+'#'+clip,{waitUntil:'domcontentloaded'});
+            if(['w45','w41','w69','w66','w5','w79','w37'].includes(clip))await page.goto(url+'#'+clip,{waitUntil:'domcontentloaded'});
             else await page.locator('#reworks [data-key='+clip+']').tap();
             await page.waitForFunction(id=>video.currentSrc.includes('/'+id+'.mp4')&&video.readyState>=2&&video.currentTime>.08,clip);
             assert.equal(await page.locator('#reworks [aria-pressed=true]').getAttribute('data-key'),clip);
-            assert.equal(await page.locator('#sound').isVisible(),clip in rush || clip in impact);
-            if(clip==='w41' || clip==='w69'){
-                if(clip==='w41')assert.ok(await page.locator('video').evaluate(v=>v.muted));
+            assert.equal(await page.locator('#sound').isVisible(),clip in breakers || clip in rush || clip in impact);
+            if(clip==='w45' || clip==='w41' || clip==='w69'){
+                if(clip==='w45')assert.ok(await page.locator('video').evaluate(v=>v.muted));
                 for(const width of [320,360,390]){
                     await page.setViewportSize({width,height:800});
                     const rect=await page.locator('#controls').boundingBox();
@@ -34,7 +35,7 @@ const entries={...rush,...impact,...jet,...surge,w79:'Tidewall',w50:'Sandshot',w
                     assert.ok(rect.y>=film.y+film.height-.5&&full.x+full.width<=width);
                 }
                 if(await page.locator('video').evaluate(v=>v.muted))await page.locator('#sound').tap();
-                await page.screenshot({path:clip==='w41'?'build/rush-mobile.png':'build/impact-mobile.png'});
+                await page.screenshot({path:clip==='w45'?'build/breakers-mobile.png':clip==='w41'?'build/rush-mobile.png':'build/impact-mobile.png'});
             }
             if(clip==='w66')await page.screenshot({path:'build/jet-mobile.png'});
             if(clip==='w5')await page.screenshot({path:'build/surge-mobile.png'});
@@ -44,9 +45,9 @@ const entries={...rush,...impact,...jet,...surge,w79:'Tidewall',w50:'Sandshot',w
             await inspector.locator('#weapon').waitFor();
             await inspector.locator('#notice').waitFor({state:'hidden'});
             assert.equal(await page.locator('video').count(),0);
-            if((clip in jet || clip in rush || clip in impact) && !url.startsWith('file:') && !url.includes('Aftertides-Studio.html'))
+            if((clip in jet || clip in breakers || clip in rush || clip in impact) && !url.startsWith('file:') && !url.includes('Aftertides-Studio.html'))
                 assert.ok((await page.locator('#frame iframe').getAttribute('src')).startsWith('players/'+clip+'.html?'));
-            assert.equal(await inspector.locator('#project').innerText(),(clip in rush?'Rush':clip in impact?'Impact':clip in jet?'Jet':clip in surge?'Surge':clip==='b14'||['w37','w27','w53','w67'].includes(clip)?'Overture':'Undertow')+' / '+name);
+            assert.equal(await inspector.locator('#project').innerText(),(clip in breakers?'Breakers':clip in rush?'Rush':clip in impact?'Impact':clip in jet?'Jet':clip in surge?'Surge':clip==='b14'||['w37','w27','w53','w67'].includes(clip)?'Overture':'Undertow')+' / '+name);
             await inspector.locator('#loop').tap();
             for(const speed of ['1','0.25']){
                 await inspector.locator('#speed').selectOption(speed);
@@ -55,9 +56,9 @@ const entries={...rush,...impact,...jet,...surge,w79:'Tidewall',w50:'Sandshot',w
                 const range=await inspector.locator('#seek').evaluate(x=>[x.value,x.max]);
                 assert.equal(range[0],range[1]);
             }
-            if(clip==='w41' || clip==='w69'){
-                await inspector.locator('#seek').evaluate((x,v)=>{x.value=v;x.dispatchEvent(new Event('input'));},clip==='w41'?9:16);
-                await page.screenshot({path:clip==='w41'?'build/rush-inspector.png':'build/impact-inspector.png'});
+            if(clip==='w45' || clip==='w41' || clip==='w69'){
+                await inspector.locator('#seek').evaluate((x,v)=>{x.value=v;x.dispatchEvent(new Event('input'));},clip==='w45'||clip==='w41'?9:16);
+                await page.screenshot({path:clip==='w45'?'build/breakers-inspector.png':clip==='w41'?'build/rush-inspector.png':'build/impact-inspector.png'});
             }
             if(clip==='w62'){
                 await inspector.locator('#seek').evaluate(x=>{x.value=18;x.dispatchEvent(new Event('input'));});
@@ -67,7 +68,9 @@ const entries={...rush,...impact,...jet,...surge,w79:'Tidewall',w50:'Sandshot',w
                 await inspector.locator('#seek').evaluate(x=>{x.value=13;x.dispatchEvent(new Event('input'));});
                 await page.screenshot({path:'build/surge-inspector.png'});
             }
-            const extra={w41:['Backcut','Sundering','PyreCut','Bloodsteel'],w29:['Splinter'],w47:['Fulmination','Capacitor','ArcBurn'],
+            const extra={w45:['Clang'],w68:['Soaring','Talon'],w57:['Hooklift','Rend','Bloodwheel','Drain'],
+                w65:['Sunfall','Sunsurge','Rayburst'],w55:['Bolide','Folio','Stardrop'],
+                w41:['Backcut','Sundering','PyreCut','Bloodsteel'],w29:['Splinter'],w47:['Fulmination','Capacitor','ArcBurn'],
                 w78:['Booster','Exhaust','Detonation','Spall'],w14:['Hailshot','Bowstring','Rimebreak'],
                 w69:['Fault','Crush'],w61:['Drive','Hook','Smash','Ruin'],
                 w38:['Breach','Blast','ExitWound'],w3:['Wellcast','SplashHit'],w63:['Decree','Invoke','Sever'],
@@ -79,7 +82,7 @@ const entries={...rush,...impact,...jet,...surge,w79:'Tidewall',w50:'Sandshot',w
             for(const part of extra[clip]||[]){
                 await inspector.locator('[data-name='+part+']').tap();
                 await inspector.locator('#notice').waitFor({state:'hidden'});
-                assert.equal(await inspector.locator('#project').innerText(),(clip in rush?'Rush':clip in impact?'Impact':clip in jet?'Jet':'Surge')+' / '+part);
+                assert.equal(await inspector.locator('#project').innerText(),(clip in breakers?'Breakers':clip in rush?'Rush':clip in impact?'Impact':clip in jet?'Jet':'Surge')+' / '+part);
                 await inspector.locator('#restart').tap();
                 await inspector.locator('#play[aria-label="播放"]').waitFor();
             }
@@ -89,7 +92,7 @@ const entries={...rush,...impact,...jet,...surge,w79:'Tidewall',w50:'Sandshot',w
             }
             await page.locator('#laboratory .dismiss').tap();
             await page.waitForFunction(()=>video.isConnected&&!video.paused&&video.currentTime>.1);
-            assert.equal(await page.locator('video').evaluate(v=>v.muted),!(clip in rush || clip in impact));
+            assert.equal(await page.locator('video').evaluate(v=>v.muted),!(clip in breakers || clip in rush || clip in impact));
             console.log('PASS',clip,name,'1x, 0.25x');
         }
         assert.deepEqual(problems,[]);

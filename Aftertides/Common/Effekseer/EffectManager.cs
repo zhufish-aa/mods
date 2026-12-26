@@ -72,6 +72,7 @@ public static class EffectManager
             RegisterPack(owner,"Assets/Effekseer/Jet.efkpack","Jet",100,1350);
             RegisterPack(owner,"Assets/Effekseer/Impact.efkpack","Impact",100,1350);
             RegisterPack(owner,"Assets/Effekseer/Rush.efkpack","Rush",100,1350);
+            RegisterPack(owner,"Assets/Effekseer/Breakers.efkpack","Breakers",100,1350);
             foreach(string optional in new[]{"Flurry","Stardust","SilkWake","Wake"})
                 Configure("Flux/"+optional,1200,true);
         }

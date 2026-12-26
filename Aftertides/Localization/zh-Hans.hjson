@@ -370,8 +370,8 @@ Mods: {
 			}
 
 			VesperLoom: {
-				DisplayName: 晚祷织机
-				Tooltip: 交叉两道祷带，离手后在原处再织一次
+				DisplayName: 熔狱链锤
+				Tooltip: 甩出燃烧的链锤，猛拉锁链让锤头回击一次
 			}
 
 			PilgrimLine: {
@@ -448,11 +448,11 @@ Mods: {
 			}
 
 			CourtyardWaltz: {
-				DisplayName: 珊瑚华尔兹
+				DisplayName: 绯月战镰
 				Tooltip:
 					'''
-					前刺、回挑，第三拍裙刃绕身一周
-					右键 · 邀舞：分出背后的舞伴，向相反方向挑斩
+					挑斩、回劈，第三击旋身扫出三道上扬的刃风
+					右键掷出旋转的战镰，回身接住
 					左键第三拍伤害 +24%
 					'''
 			}
@@ -514,10 +514,10 @@ Mods: {
 			}
 
 			LongitudeTern: {
-				DisplayName: 经线燕鸥
+				DisplayName: 烈羽猎隼
 				Tooltip:
 					'''
-					燕鸥环行测绘，两条相垂的经线轮流亮起
+					召唤猎隼俯冲撕咬，翻身折返再扑一次
 					占用 1 个仆从栏位 · 右键指定目标
 					'''
 			}
@@ -5181,8 +5181,8 @@ Mods: {
 			}
 
 			Organ: {
-				DisplayName: 鲸骨管风琴
-				Tooltip: 轮奏三个音位；第三拍同时奏响和弦
+				DisplayName: 星陨魔典
+				Tooltip: 翻动书页引落星火，第三次施法召来三颗陨星
 			}
 
 			Resonator: {
@@ -5256,8 +5256,8 @@ Mods: {
 			}
 
 			NorthStar: {
-				DisplayName: 寻北针
-				Tooltip: 挥斩送出三道追踪最近目标的罗盘针
+				DisplayName: 破晓圣剑
+				Tooltip: 重劈后反手上挑，第三击震起一排圣光锋刃并削弱护甲
 			}
 
 			Compass: {
@@ -5520,8 +5520,8 @@ Mods: {
 			}
 
 			LongitudeTernPact: {
-				DisplayName: 经线燕鸥
-				Description: 燕鸥环行测绘，两条相垂的经线轮流亮起
+				DisplayName: 烈羽猎隼
+				Description: 召唤猎隼俯冲撕咬，翻身折返再扑一次
 			}
 
 			WatchlingPact: {

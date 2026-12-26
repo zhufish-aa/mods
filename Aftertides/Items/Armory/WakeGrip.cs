@@ -46,9 +46,6 @@ public sealed partial class WakeTrace
             length = Muzzle(Slot) - 14;
         }
         switch (Slot) {
-            case 56:
-                axis = (FirstTip - Origin).SafeNormalize(D);
-                break;
             case 8: {
                 bool reverse = beat == 2 && Frame >= 5;
                 int index = Math.Min(copperTips.Length - 1, Frame - (reverse ? 5 : 1));
@@ -105,10 +102,15 @@ public sealed class WakeGrip : ModPlayer
     float length;
     const Player.CompositeArmStretchAmount Full = Player.CompositeArmStretchAmount.Full;
 
-    internal static bool Reforged(int slot) => WakeTrace.IsRush(slot) || WakeTrace.IsImpact(slot) || WakeTrace.IsJet(slot) || WakeTrace.IsSurge(slot) || WakeTrace.Recast(slot) || slot is 5 or 8 or 12 or 14 or 21 or 30 or 33 or 36 or 52;
-    internal static string Art(int slot) => "Armory/" + (Reforged(slot) ? "Weapons/" : "") + WakeBook.Arts[slot].Key;
+    internal static bool Reforged(int slot) => slot == 67 || WakeTrace.IsBreaker(slot) || WakeTrace.IsRush(slot) || WakeTrace.IsImpact(slot) || WakeTrace.IsJet(slot) || WakeTrace.IsSurge(slot) || WakeTrace.Recast(slot) || slot is 5 or 8 or 12 or 14 or 21 or 30 or 33 or 36 or 52;
+    internal static string Art(int slot) => "Armory/" + (Reforged(slot) ? "Weapons/" : "") + (slot == 54 ? "Organ" : slot == 64 ? "NorthStar" : WakeBook.Arts[slot].Key);
+    internal static bool Matches(Item item, int key) => item.ModItem switch {
+        WakeArt a => a.Slot == key, Organ => key == 54, NorthStar => key == 64, _ => false
+    };
+    bool thrown;
+    bool Performing => slot is 40 or 67 || WakeTrace.IsBreaker(slot);
 
-    internal void Sample(int key, int frame, Vector2 axis, float size, Vector3 posture)
+    internal void Sample(int key, int frame, Vector2 axis, float size, Vector3 posture, bool airborne = false)
     {
         if (sampled == Main.GameUpdateCount && slot == key && frame > age) return;
         sampled = Main.GameUpdateCount;
@@ -116,28 +118,29 @@ public sealed class WakeGrip : ModPlayer
         age = frame;
         direction = axis;
         cut = posture;
+        thrown = airborne;
         length = size;
         animation = Player.itemAnimation;
         if (!Main.dedServ && Active()) SetArm();
     }
 
-    bool Active() => Player.HeldItem.ModItem is WakeArt item && item.Slot == slot &&
+    bool Active() => Matches(Player.HeldItem,slot) &&
         !Player.HeldItem.noUseGraphic && !Player.dead && !Player.ghost && !Player.frozen &&
         !Player.stoned && !Player.noItems && Player.itemAnimation > 0 && Player.itemAnimation <= animation &&
         unchecked(Main.GameUpdateCount - sampled) <= (ulong)(animation - Player.itemAnimation + 1);
 
     // Grounded feet, moving torso. The blade direction and wrist travel
     // separately. The support hand follows the butt of the hilt.
-    bool Leaning => slot == 40 && !Player.mount.Active && Player.fullRotation == 0;
+    bool Leaning => Performing && !Player.mount.Active && Player.fullRotation == 0;
     internal Vector3 Stance => Leaning && Active()
         ? new Vector3(cut.Y * 10, cut.Z * Player.gravDir, cut.Y * .71f * Player.gravDir)
         : Vector3.Zero;
-    float Elbow => (slot == 40 ? cut.X * Player.gravDir : Atan2(direction.Y * Player.gravDir, direction.X))
+    float Elbow => (Performing ? cut.X * Player.gravDir : Atan2(direction.Y * Player.gravDir, direction.X))
                     - MathHelper.PiOver2;
     void SetArm()
     {
         Player.SetCompositeArmFront(true, Full, Elbow);
-        if (slot == 40)
+        if (slot is 40 or 56 or 64)
             Player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.ThreeQuarters,
                 Elbow + .24f * Player.direction * Player.gravDir);
     }
@@ -208,7 +211,7 @@ public sealed class WakeGrip : ModPlayer
     {
         var p = Player;
         Vector2 hand = bent ? wrist : Hand(composite);
-        if (slot == 40) {
+        if (Performing) {
             var s = Stance;
             hand = p.MountedCenter + (hand - p.MountedCenter).RotatedBy(s.Z) + new Vector2(s.X,s.Y);
         }
@@ -218,7 +221,21 @@ public sealed class WakeGrip : ModPlayer
         Vector2 socket;
         float rotation, size;
         var itemScale = p.GetAdjustedItemScale(p.HeldItem);
-        if (slot == 13) {
+        if (slot == 54) {
+            socket = new Vector2(48,28);
+            hand = AimPoint;
+            rotation = .10f * p.direction * Sin(age*.36f);
+            size = .44f;
+            flip = p.direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            itemScale = 1;
+        } else if (slot is 44 or 56 or 64 or 67) {
+            // import.cjs pins grip and working point 94 pixels apart.
+            socket = new Vector2(64, reverse ? texture.Height - 30 : 30);
+            Vector2 aim = AimPoint - hand;
+            rotation = aim.ToRotation();
+            size = thrown ? 0 : aim.Length() / 94;
+            itemScale = 1;
+        } else if (slot == 13) {
             socket = new Vector2(30, 56);
             hand = p.MountedCenter + direction * 17;
             rotation = direction.ToRotation();
@@ -257,11 +274,10 @@ public sealed class WakeGrip : ModPlayer
         } else {
             // Books and the map open above the palm. Tools with a handle pivot
             // at its base. The remaining small foci face the cast direction.
-            bool open = slot is 18 or 26 or 44 or 66;
-            bool pole = slot == 56;
+            bool open = slot is 18 or 26 or 66;
             socket = texture.Size() * (open ? new Vector2(.5f,.72f) :
-                pole ? new Vector2(.22f,.78f) : new Vector2(.48f,.55f));
-            rotation = direction.ToRotation() + (pole ? MathHelper.PiOver4 : 0);
+                new Vector2(.48f,.55f));
+            rotation = direction.ToRotation();
             if (open) {
                 flip = p.direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
                 if (p.gravDir < 0) flip |= SpriteEffects.FlipVertically;
@@ -269,7 +285,7 @@ public sealed class WakeGrip : ModPlayer
                 hand += direction * 4;
             }
             if ((flip & SpriteEffects.FlipVertically) != 0) socket.Y = texture.Height - socket.Y;
-            size = (open ? 31f : pole ? 46f : 34f) / Max(texture.Width, texture.Height);
+            size = (open ? 31f : 34f) / Max(texture.Width, texture.Height);
             // Rime is in flight, so the returning weapon must not have a second copy in hand.
             if (slot == 20 && age is > 2 and < 22) size = 0;
         }
@@ -286,7 +302,7 @@ public sealed class WakeGrip : ModPlayer
 public sealed class WakeHeldItem : GlobalItem
 {
     public override bool AppliesToEntity(Item entity, bool lateInstantiation) =>
-        entity.ModItem is WakeArt art && art.Slot % 4 != 3;
+        entity.ModItem is Organ or NorthStar || entity.ModItem is WakeArt art && (art.Slot % 4 != 3 || art.Slot == 67);
 
     public override void PreModifyItemDraw(Item item, ref PlayerDrawSet drawInfo, ref DrawData drawData,
         ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)
