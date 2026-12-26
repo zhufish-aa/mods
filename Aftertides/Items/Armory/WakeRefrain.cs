@@ -110,16 +110,6 @@ public sealed partial class WakeTrace
                 }
                 break;
             }
-            case 37: {
-                for(int j=-2;j<=2;j++){
-                    float e=Ease(Window(U,.068f*Abs(j),.76f+.08f*Abs(j)));
-                    var spot=Focus+x*(j*e*95)+y*(-154+e*298);
-                    Thread(spot,spot-y*48-x*j*16,17,j%2==0?1:3);
-                    if(j==0||e>.08f)Seal(43,spot-y*14,53,49,j*.21f,.88f,true);
-                    Pin(spot,.54f,PI/2-j*.19f);
-                }
-                break;
-            }
             case 40: {
                 float a=angle+turn*Tau*(U-.5f);
                 var moon=Origin+Ray(a)*(119+44*Sin(U*PI));
@@ -145,18 +135,6 @@ public sealed partial class WakeTrace
                 break;
             }
             case 56: Waltz();break;
-            case 62: {
-                float r=22+132*Sin(PI*t);
-                float start=angle+Verse*PI/3+U*2;
-                for(int j=0;j<5;j++) {
-                    float a=start+j*Tau/5;
-                    var p=Origin+Ray(a)*r;
-                    Arc(Origin,r,r,a,-.61f,1.22f,20,j%2,6);
-                    Seal(17,p,75,53,a+PI/2,.83f,true);
-                    Pin(p,.61f,a+PI/2);
-                }
-                break;
-            }
             case 72: Eclipse();break;
             case 77: {
                 for(int j=-1;j<=1;j+=2) {

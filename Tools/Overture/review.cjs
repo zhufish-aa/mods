@@ -43,7 +43,7 @@ const server=http.createServer((req,res)=>{
                 if(variant==='variant'){
                     settings.seed=2039;
                     settings.background='#a49880';
-                    if(it.pack==='Undertow'||it.pack==='Surge'||it.pack==='Jet'){
+                    if(it.pack==='Undertow'||it.pack==='Surge'||it.pack==='Jet'||it.pack==='Impact'){
                         settings.aim=.51;
                         settings.zoom=1.42;
                         settings.reach=284;

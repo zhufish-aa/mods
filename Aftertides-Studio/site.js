@@ -10,6 +10,8 @@ const paths = {
   left:'M15 5l-7 7 7 7', right:'M9 5l7 7-7 7', close:'M6 6l12 12M18 6 6 18',
   play:'M6 4l14 8-14 8z',pause:'M6 4h3.5v16H6zM14.5 4H18v16h-3.5z',
   back:'M5 5v14m14-14L9 12l10 7z',forward:'M19 5v14M5 5l10 7-10 7z',
+  loud:'M11 4 5 9H2v6h3l6 5Z M15 8a5 5 0 0 1 0 8 M18 5a9 9 0 0 1 0 14',
+  silent:'M11 4 5 9H2v6h3l6 5Z M16 9l6 6 M22 9l-6 6',
   loop:'M3 12V9a3 3 0 0 1 3-3h14l-3-3m3 3-3 3M21 12v3a3 3 0 0 1-3 3H4l3 3m-3-3 3-3',
   rewind:'M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7',
   save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
@@ -39,8 +41,9 @@ $('favicon').href=$('brand').src='data:image/png;base64,'+catalog.logo;
 const sets={w:catalog.weapons,b:catalog.bosses};
 const entries=new Map([...sets.w,...sets.b].map(row=>[row.clip,row]));
 const editions=[
-  ['本次重制',['w66','w70','w62','w46','w25']],
-  ['上期重制',['w5','w77','w51','w54','w59']],
+  ['本次重制',['w69','w61','w38','w3','w63']],
+  ['上期重制',['w66','w70','w62','w46','w25']],
+  ['往期重制',['w5','w77','w51','w54','w59']],
   ['往期重制',['w79','w50','w43','w75','w35']],
   ['往期重制',['w67','w27','w37','w53','b14']]
 ];
@@ -181,8 +184,20 @@ function show(row){
   if(!suspended)loadVideo(!reduced);
   if(location.hash!=='#'+row.clip) history.replaceState(null,'','#'+row.clip);
 }
+let audioOn=false;
+function syncAudio(){
+  const button=$('sound');
+  const audible=!!current.sound&&audioOn;
+  video.muted=!audible;
+  button.hidden=!current.sound;
+  button.innerHTML=icon(audible?'loud':'silent');
+  button.setAttribute('aria-pressed',String(audible));
+  button.title=audible?'关闭音效':'开启音效';
+  button.setAttribute('aria-label',button.title);
+}
+$('sound').onclick=()=>{audioOn=!audioOn;syncAudio();};
 function loadVideo(resume,time=0){
-  video.muted=true;
+  syncAudio();
   video.src=url;
   video.playbackRate=Number($('speed').value);
   if(time>0)video.currentTime=time;
@@ -209,7 +224,13 @@ function resumeFilm(){
   else loadVideo(!reduced);
 }
 function play(){
-  video.play().catch(()=>sync());
+  video.play().catch(error=>{
+    if(error.name==='NotAllowedError'&&!video.muted&&!suspended){
+      audioOn=false;
+      syncAudio();
+      video.play().catch(sync);
+    }else sync();
+  });
 }
 function toggle(){if(video.paused) play();else video.pause();}
 function sync(){

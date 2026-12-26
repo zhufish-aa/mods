@@ -38,7 +38,7 @@ public sealed partial class WakeTrace : WakeFigure
         turn=((beat==1)^(((int)Projectile.ai[1]&8192)!=0))?-1:1;
         // A moving shooter releases the second round from their new position.
         // Freeze that point for the remainder of the flight and sync it once.
-        if ((Slot is 49 or 74 && frame == Spec.Repeat + 1) ||
+        if ((Slot == 68 && frame == 9) || (Slot is 49 or 74 && frame == Spec.Repeat + 1) ||
             (Slot == 45 && frame == 4) || (Slot == 69 && !reprise && frame == 12)) {
             Projectile.Center = owner.MountedCenter;
             if (Projectile.owner == Main.myPlayer) Projectile.netUpdate = true;
@@ -46,14 +46,15 @@ public sealed partial class WakeTrace : WakeFigure
         anchor=Projectile.Center;
         bool fixedEcho=(Slot is 28 or 44)&&frame>Spec.Repeat;
         bool inHand=(Slot==45 && frame<=4)||(Slot==69 && !reprise && frame<=12);
-        Vector2 from=inHand||(Slot%4==0&&!fixedEcho)||(reprise&&Slot is 34 or 62)?owner.MountedCenter:anchor;
+        Vector2 from=inHand||(Slot%4==0&&!fixedEcho)||(reprise&&Slot==34)?owner.MountedCenter:anchor;
         Prepare(frame,from,Projectile.velocity);
         angle=D.ToRotation();
         Focus=At(reach);
         Opacity=.08f+.92f*VFXEasing.EaseInOutQuint((Spec.Duration+1-frame)/6f);
         // Older sustained casts fade behind a fresh release; do not cut their remaining contacts.
         if(Spec.Duration>Spec.Interval+6)Opacity*=1-.20f*Ease((Frame-Spec.Interval+2)/9f);
-        if(IsJet(Slot))JetAttack();
+        if(IsImpact(Slot))ImpactAttack(owner);
+        else if(IsJet(Slot))JetAttack();
         else if(IsSurge(Slot))SurgeAttack();
         else if(Recast(Slot))UndertowAttack();
         else if(IsFluxSlot(Slot))FluxScore(owner);
@@ -288,52 +289,6 @@ public sealed partial class WakeTrace : WakeFigure
                 break;
             }
             case 56: Waltz();break;
-            case 60: { // A moth samples the tips of one flower. The third pass reveals its whole path.
-                float a=angle+(t-.5f)*turn*3.4f;
-                float stem=71+37*Ease(Window(reach,112,272));
-                var heart=At(stem);
-                float r=116+52*Cos(5*(a-angle));
-                var moth=heart+Ray(a)*r;
-                Bend(At(5),heart+N*(turn*47*Sin(Tau*t)),moth,20);
-                for(int s=-1;s<=1;s+=2)Arc(moth+Ray(a+s*1.2f)*19,26,15,a+s*U,0,Tau,12,s<0?0:1,8);
-                if(beat==2){
-                    // The art has five lobes aligned to the casting direction; keep the
-                    // silhouette in place instead of spinning the flower under its visitor.
-                    // Preserve the five true contact lobes as five paths. A single
-                    // closed strip was being inferred to be a circular shock wave.
-                    for(int j=0;j<5;j++){
-                        float axis=angle+j*Tau/5;
-                        var radial=Ray(axis);var margin=Side(radial)*(168*2.36f/5);
-                        var edge=heart+radial*168;
-                        var before=heart+Ray(axis-PI/5)*(168*.38f);
-                        var after=heart+Ray(axis+PI/5)*(168*.38f);
-                        Bend(before,edge-margin,edge,9,5+j,7);
-                        Bend(edge,edge+margin,after,9,5+j,7);
-                        float uncurl=.5f-.5f*Cos(Frame*.47f-1.23f*j);
-                        Seal(17,heart+radial*(135+7*uncurl),32+13*uncurl,19+7*uncurl,
-                            axis+.16f*Sin(Frame*.34f+j*1.6f),.29f,false);
-                    }
-                }
-                float wingBeat=.5f-.5f*Cos(Frame*.91f+.7f*beat);
-                Seal(36,moth,81+9*wingBeat,65+11*wingBeat,a+PI/2+.155f*Sin(Frame*.64f),.84f,true);
-                Pin(moth-Ray(a)*43,.77f,a);break;
-            }
-            case 68: { // Teeth of a key become a beam when the light turns back.
-                float f=Verse==0?Frame/13f:(Frame-13)/15f;
-                float a=angle+(Verse==0?1:-1)*(2.6f*Ease(f)-1.3f);
-                float r=Verse==0?202:323;
-                Vector2 end=Origin+Ray(a)*r,normal=Side(Ray(a));
-                Thread(Origin,end,21);
-                for(int i=0;i<3;i++){
-                    var q=end-Ray(a)*i*17;
-                    Thread(q,q+normal*(17+12*(i%2)),11,4);
-                }
-                Band(10,Origin+Ray(a)*9,end,Verse==0?47:58,.94f);
-                Seal(38,Origin+Ray(a)*35,43,43,a,.79f,true);
-                Arc(Origin,r,r,a,-.40f,.8f,16,1);
-                if(Verse!=0)Arc(Origin,r-19,r-19,a,-.33f,.66f,-2,4);
-                Pin(end,.79f,a);break;
-            }
             case 72: Eclipse();break;
         }
     }

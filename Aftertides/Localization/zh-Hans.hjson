@@ -106,8 +106,8 @@ Mods: {
 			}
 
 			UndertoneJar: {
-				DisplayName: 空罐听潮
-				Tooltip: 在指向处敲响一圈向内收紧的水纹
+				DisplayName: 沧泉杖
+				Tooltip: 在瞄准处引爆水压，激起一股翻涌的喷泉
 			}
 
 			SaltPorter: {
@@ -328,11 +328,11 @@ Mods: {
 			}
 
 			CloudMail: {
-				DisplayName: 空邮局
+				DisplayName: 翠隼狙击枪
 				Tooltip:
 					'''
-					飞信越过窗格，信尾在落点垂下一道雨帘
-					右键 · 投递：从云端直接投递，越靠近落点，雨幕越宽
+					射出高速穿甲弹，击穿沿途敌人
+					右键 · 破片弹  弹芯抵达瞄准处后分裂成五枚破片
 					无需弹药
 					'''
 			}
@@ -472,10 +472,10 @@ Mods: {
 			}
 
 			NectarMoth: {
-				DisplayName: 夜班授粉员
+				DisplayName: 爆裂拳铠
 				Tooltip:
 					'''
-					引飞蛾沿身前的花瓣游走，第三拍绽开整朵花
+					先直拳，再上勾，第三拳蓄力轰出冲击波
 					左键第三拍伤害 +24%
 					'''
 			}
@@ -490,11 +490,11 @@ Mods: {
 			}
 
 			MidnightRain: {
-				DisplayName: 花雨向天
+				DisplayName: 夜裁魔剑
 				Tooltip:
 					'''
-					三阵花雨穿过指向处，越落越高
-					右键 · 归巢：把三阵花雨改成追随自己的护身花环
+					从三个方向依次降下魔剑，贯穿瞄准处
+					右键 · 终裁  降下一柄巨剑，连续两次追加重击
 					'''
 			}
 
@@ -523,8 +523,8 @@ Mods: {
 			}
 
 			IvoryKey: {
-				DisplayName: 塔中匙
-				Tooltip: 拧动塔匙，灯芒先近后远扫出两道弧
+				DisplayName: 圣铸巨锤
+				Tooltip: 重锤砸下，余震沿前方掀起碎岩
 			}
 
 			EmberLift: {

@@ -3,7 +3,7 @@
 const {chromium}=require('playwright-core');
 const fs=require('node:fs');
 const http=require('node:http');
-const {spawn}=require('node:child_process');
+const {spawn,execFileSync}=require('node:child_process');
 const {once}=require('node:events');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..'), dir=path.join(root,'build/fx');
@@ -139,8 +139,12 @@ async function main(){
             page.on('pageerror',e=>console.warn(e.message));
             page.on('console',m=>{if(m.type()==='error')console.warn(m.text().slice(0,100));});
             await page.goto('http://127.0.0.1:'+server.address().port+'/?render');
+            const sound=trace.frames.some(group=>group.some(c=>c[1]==='sound'));
+            const wav=path.join(dir,key+'.wav');
+            if(sound)execFileSync('python3',[path.join(__dirname,'mix.py'),path.join(dir,file),wav]);
+            const audio=sound?['-i',wav,'-c:a','aac','-b:a','128k']:['-an'];
             encoder=spawn('ffmpeg',['-y','-v','error','-f','rawvideo','-pix_fmt','rgba','-s',width+'x'+height,
-                '-r','30','-i','pipe:0','-an','-vf','vflip','-c:v','libx264','-threads','2','-preset','veryfast',
+                '-r','30','-i','pipe:0',...audio,'-vf','vflip','-c:v','libx264','-threads','2','-preset','veryfast',
                 '-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',temp],{stdio:['pipe','ignore','inherit']});
             const closed=once(encoder,'close');
             const stats=await page.evaluate(render,{trace,width,height});

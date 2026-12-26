@@ -20,7 +20,7 @@ const assert=require('node:assert/strict');
  async function shot(key){await page.screenshot({path:'build/'+key+'.png'});}
  await ready('w1');
  assert.deepEqual(await page.locator('#reworks button:visible').evaluateAll(bs=>bs.map(b=>b.dataset.key)),
-    ['w66','w70','w62','w46','w25']);
+    ['w69','w61','w38','w3','w63']);
  assert.equal(await $('#list button').count(),84);
  await shot('desktop');
  await $('#play').click();

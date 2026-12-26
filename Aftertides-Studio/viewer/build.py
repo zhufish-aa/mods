@@ -17,6 +17,11 @@ WEBGL = 'https://github.com/effekseer/Effekseer/releases/download/1808/Effekseer
 LICENSE = 'https://raw.githubusercontent.com/effekseer/EffekseerForWebGL/accb827e32e60d3986fe9924237ebe81d98b55f0/LICENSE'
 # Display order, inventory icon and the effect names used by LavaFang.cs and WakeFlux.cs.
 WEAPONS = [
+    ('圣铸巨锤','Armory/Weapons/IvoryKey','Forgefall 落锤与余震 Fault 地裂 Crush 命中'),
+    ('爆裂拳铠','Armory/Weapons/NectarMoth','Drive 直拳 Hook 上勾拳 Knockout 第三拳 Smash 拳击命中 Ruin 重拳命中'),
+    ('翠隼狙击枪','Armory/Weapons/CloudMail','Sabot 穿甲弹 Breach 右键破片弹 Blast 枪口 ExitWound 贯穿命中'),
+    ('沧泉杖','Armory/Weapons/UndertoneJar','Spring 涌泉 Wellcast 杖尖 SplashHit 水击命中'),
+    ('夜裁魔剑','Armory/Weapons/MidnightRain','Judgment 三连坠剑 Decree 右键终裁 Invoke 起手 Sever 刺穿命中'),
     ('逐岚弩','Armory/Weapons/Draftsman','Squall 贯穿风矢 Shear 第三箭分流 Twister 右键风卷 Nock 离弦 JetDust 命中'),
     ('熔日重炮','Armory/Weapons/EmberLift','Sunjet 熔流 Daybreak 右键日落 Primer 炮口点火 Slag 命中'),
     ('蚀夜榴弹炮','Armory/Weapons/PlumeSpool','Gravity 暗核与坍缩 Collapse 裂隙 UmbraDust 命中'),
@@ -106,7 +111,7 @@ def build(assets, out):
         js = z.read('effekseer.min.js').decode()
         wasm = b64(zlib.compress(z.read('effekseer.wasm')))
     files, projects, weapons = {}, {}, []
-    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet')]:
+    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact')]:
         with ZipFile(assets/'Effekseer'/f'{name}.efkpack') as z:
             for path in z.namelist():
                 data = z.read(path)

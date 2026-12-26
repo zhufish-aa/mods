@@ -82,7 +82,7 @@ public sealed partial class Studio {
         var watch=Stopwatch.StartNew();
         var n=T.npc[NPC.NewNPC(player.GetSource_Misc("Stage"),(int)home.X,(int)home.Y,type,1,0,0,1,0,0)];
         n.target=0;
-        int distance=boss?290:id switch {25=>179,46=>286,66=>320,70=>315,1=>225,17 or 49 or 81=>108,19 or 31 or 63=>120,_=>id%4==1?94:258};
+        int distance=boss?290:id switch {3=>204,38=>314,61=>149,63=>226,69=>117,25=>179,46=>286,66=>320,70=>315,1=>225,17 or 49 or 81=>108,19 or 31=>120,_=>id%4==1?94:258};
         n.Center=home+new Vector2(distance,boss?-135:-17);
         if(n.oldPos!=null)Array.Fill(n.oldPos,n.position);
         if(!boss){n.life=n.lifeMax=1500000;n.dontTakeDamage=false;n.defense=0;n.noGravity=true;n.knockBackResist=0;}
@@ -91,14 +91,19 @@ public sealed partial class Studio {
         int period=Math.Max(item.useTime,item.useAnimation);
         bool summon=!boss&&id%4==0,charge=!boss&&id is 17 or 49;
         bool alt=!boss&&item.ModItem.AltFunctionUse(player);
-        int second=id switch {25 or 66 or 70=>period*3+12,81=>50,83=>72,_=>summon?90:Math.Max(96,period*3+10)};
+        int second=id switch {38=>period*3+6,63=>period*3+23,25 or 66 or 70=>period*3+12,81=>50,83=>72,_=>summon?90:Math.Max(96,period*3+10)};
         int start=boss?id>=15&&id<=20?155:88:0;
         int length=boss?310:alt?second+(charge?141:112):summon?208:Math.Max(150,period*4+53);
-        int vw=boss?id==21?1584:1152:id switch {25=>736,46=>800,62=>768,66=>944,70=>864,43=>872,77=>968,5=>824,51 or 54 or 59=>752,35 or 50 or 75 or 79=>800,53 or 67=>976,37=>752,_=>640};
+        int vw=boss?id==21?1584:1152:id switch {3=>704,38=>872,61=>704,63=>856,69=>728,25=>736,46=>800,62=>768,66=>944,70=>864,43=>872,77=>968,5=>824,51 or 54 or 59=>752,35 or 50 or 75 or 79=>800,53 or 67=>976,37=>752,_=>640};
         int vh=vw*9/16;T.screenWidth=vw;T.screenHeight=vh;
         Vector2 cam=home+new Vector2(distance*.5f,boss?-100:-36);
         // Frame the complete slash and both sweeps without changing range.
         if(!boss && id is 53 or 67)cam.Y=home.Y-10;
+        if(!boss && id==69)cam=home+new Vector2(129,-50);
+        if(!boss && id==61)cam=home+new Vector2(154,-17);
+        if(!boss && id==38)cam=home+new Vector2(245,-25);
+        if(!boss && id==3)cam=home+new Vector2(102,-57);
+        if(!boss && id==63)cam=home+new Vector2(128,-132);
         if(!boss && id==25)cam=home+new Vector2(149,-36);
         if(!boss && id==46)cam.Y=home.Y-26;
         if(!boss && id==66)cam.X=home.X+291;
@@ -113,11 +118,13 @@ public sealed partial class Studio {
         var scale=Matrix.CreateScale(W/(float)vw,H/(float)vh,1);
         var src=new EntitySource_ItemUse_WithAmmo(player,item,0);
         var path=root+"/build/"+key+".mp4";
-        bool trace=!test && (boss ? id==14 : id is 25 or 46 or 62 or 66 or 70 or 5 or 51 or 54 or 59 or 77 or 6 or 9 or 13 or 15 or 17 or 19 or 21 or 22 or 27 or 31 or 34 or 35 or 37 or 43 or 50 or 53 or 67 or 75 or 79);
+        bool trace=!test && (boss ? id==14 : id is 3 or 38 or 61 or 63 or 69 or 25 or 46 or 62 or 66 or 70 or 5 or 51 or 54 or 59 or 77 or 6 or 9 or 13 or 15 or 17 or 19 or 21 or 22 or 27 or 31 or 34 or 35 or 37 or 43 or 50 or 53 or 67 or 75 or 79);
         // Keep the final emission and recovery, then loop without a long idle tail.
         if(trace&&!boss)length=alt?second+(charge?98:54):period*3+54;
         if(trace&&!boss && id is 25 or 46 or 62 or 66 or 70)
             length=alt?second+42:period*3+(id==62?48:36);
+        if(trace&&!boss&&id is 3 or 38 or 61 or 63 or 69)
+            length=id switch {38=>second+34,63=>second+55,61=>period*3+15,_=>period*3+period+15};
         if(trace)Call("ParticleTrace","Begin");
         var seen=new HashSet<string>();
         Log($"Begin {key} {(boss?n.ModNPC.Name:item.ModItem.Name)} alt={alt} {length}");
@@ -151,6 +158,7 @@ public sealed partial class Studio {
                     bool cast=summon||id==81?k==0:id==83?k==0||k==37:k%period==0&&k<(alt?3:4)*period;
                     T.mouseRight=player.controlUseTile=Terraria.GameInput.PlayerInput.Triggers.Current.MouseRight=right;
                     T.mouseLeft=player.controlUseItem=cast;player.channel=right;
+                    if(id==61 && k>=period*3)cast=false;
                     if(cast||alt&&k==second){
                         player.altFunctionUse=right?2:0;player.statMana=400;
                         if(item.ModItem.CanUseItem(player)){

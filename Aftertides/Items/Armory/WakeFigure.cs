@@ -223,7 +223,7 @@ public abstract partial class WakeFigure : ModProjectile
         // the opposite end of a broad fan and is not necessarily where this NPC was touched.
         float best=float.MaxValue;
         float tilt=D.ToRotation();
-        bool followEdge=(Slot&1)==0 || Slot is 49 or 53 || WakeTrace.IsJet(Slot); // follow the actual striking segment
+        bool followEdge=(Slot&1)==0 || Slot is 49 or 53 || WakeTrace.IsJet(Slot) || WakeTrace.IsImpact(Slot); // follow the actual striking segment
         var box=target.Hitbox;
         Vector2 corner=new(box.X,box.Y),size=new(box.Width,box.Height);
         for(int j=0;j<count;j++){

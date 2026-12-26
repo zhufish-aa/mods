@@ -11,7 +11,7 @@ with tempfile.TemporaryDirectory(dir=root/'build') as stage:
     shutil.copytree(root.parent/'Aftertides', source,
                     ignore=shutil.ignore_patterns('bin','obj','.vs','compile_temp','__pycache__'))
     shutil.copyfile(root/'recorder/ParticleTrace.cs',source/'ParticleTrace.cs')
-    for name in ('LavaFang.cs','WakeFlux.cs','Overture.cs','Undertow.cs','Surge.cs','Jet.cs','OrganPipe.cs'):
+    for name in ('LavaFang.cs','WakeFlux.cs','Overture.cs','Undertow.cs','Surge.cs','Jet.cs','Impact.cs','OrganPipe.cs'):
         path = source/('VFX' if name=='OrganPipe.cs' else 'Items/Armory')/name
         code = path.read_text(encoding='utf-8-sig')
         if 'EffectInstance ' not in code or 'EffectManager.Play(' not in code:
@@ -22,6 +22,8 @@ with tempfile.TemporaryDirectory(dir=root/'build') as stage:
                 raise RuntimeError('Check the LavaFang visual trigger')
             code = code.replace(gate,'if(ParticleTrace.CanRun)UpdateFangEffects(player);')
         # Redirect the graphics API in the effect controllers only.
+        if name=='Impact.cs':
+            code=code.replace("if (Main.dedServ) return;", "ParticleTrace.Sound(file,gain); if (Main.dedServ) return;")
         path.write_text('using EffectInstance = Aftertides.ParticleTrace;\n'
                         'using EffectManager = Aftertides.ParticleTrace;\n'+code)
     subprocess.run([*sys.argv[1:],'-build',str(source)],check=True)

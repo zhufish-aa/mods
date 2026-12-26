@@ -14,10 +14,10 @@ public sealed partial class WakeTrace
         Vector2 h=L(Origin,Focus,u),tail=L(Origin,Focus,(Frame-1.8f)/frames);
         Thread(tail,h,width,dye);
         Thread(L(Origin,Focus,(Frame-4)/frames),tail,-2,dye);
-        int mark=Slot switch {5 or 37=>43,17=>26,29=>8,33=>31,_=>-1};
+        int mark=Slot switch {5=>43,17=>26,29=>8,33=>31,_=>-1};
         if(mark>=0){
-            float tilt=Slot is 5 or 37?D.Y*.27f:angle;
-            Seal(mark,h,Slot is 5 or 37?64:54,47,tilt,.88f,true);
+            float tilt=Slot==5?D.Y*.27f:angle;
+            Seal(mark,h,Slot==5?64:54,47,tilt,.88f,true);
         }
         Pin(h,mark>=0?.61f:.93f,angle,dye);
     }
@@ -127,24 +127,6 @@ public sealed partial class WakeTrace
                     var back=L(Focus,Origin,Window(f,.35f,.82f));
                     Thread(Focus,back,19,4);
                     Seal(31,back,83,45,angle+PI,.82f,true);
-                }
-                break;
-            }
-            case 37: {
-                if(Frame<=flight) {
-                    Flight(flight,1);
-                    for(int j=1;j<=3;j++){
-                        float k=j*.25f;
-                        if(Frame/flight<k)continue;
-                        Vector2 w=L(Origin,Focus,k);
-                        Thread(w-N*18,w+N*18,-2,4);
-                    }
-                } else for(int j=-2;j<=2;j++){
-                    float w=Sat(f*1.5f-.19f*Abs(j));
-                    Vector2 raindrop=Focus+right*(j*30)+up*(68-224*w);
-                    Thread(raindrop,raindrop+up*54,13,j%2==0?1:3);
-                    Sheath(41,raindrop+up*54,raindrop,28,.85f);
-                    if(j%2==0)Pin(raindrop,.55f,PI/2);
                 }
                 break;
             }

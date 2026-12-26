@@ -36,6 +36,7 @@ internal sealed class ParticleTrace {
     Entity parent;
     bool alive = true;
 
+    internal static void Sound(string file,float gain) => commands?.Add(new object[]{0,"sound",file,gain});
     internal static bool CanRun => commands != null;
     internal static void Begin() {
         frames.Clear();

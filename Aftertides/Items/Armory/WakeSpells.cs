@@ -15,25 +15,6 @@ public sealed partial class WakeTrace
         float t=Ease(phase),sign=Verse==0?1:-1;
         var x=Vector2.UnitX;var y=Vector2.UnitY;
         switch(Slot) {
-            case 2: { // Draw a hollow lip first. Three pearls run along the same tightening rim.
-                float r=10+90*(1-Ease(U*1.43f));
-                Ring(Focus,r,17,0,18);
-                float tumble=U+Ease(Window(U,.4f,.79f));
-                Arc(Focus,r+8,r+8,tumble,.07f,PI,-2,1);
-                for(int j=0;j<3;j++) {
-                    float a=angle+j*Tau/3+tumble;
-                    var pearl=Focus+Ray(a)*r;
-                    float size=26+.19f*r;
-                    if(r>28||j==0)Seal(47,pearl,size,size,a,.85f,true);
-                    if(r>28)Pin(pearl,.63f,a);
-                }
-                if(r<=28){
-                    float echo=Ease(Window(U,.49f,1));
-                    Arc(Focus,12+51*echo,8+26*echo,angle,0,Tau,-1.6f,1,12);
-                    Pin(Focus,.81f,angle,1,22);
-                }
-                break;
-            }
             case 10: { // Each gust goes through the named point, rather than just missing it
                 // by the offset of a quadratic control. The first edges drive the curved wake.
                 float run=Ease(Window(phase,0,Verse==0?.95f:.78f));
@@ -179,27 +160,6 @@ public sealed partial class WakeTrace
                 Cameo(10,Focus,61,71,dir.X*.39f,.91f);
                 Pin(Focus,.59f,a,0,28);
                 Pin(tip,.84f,a);break;
-            }
-            case 62: { // A vertical opening, an oblique crossing, then a spreading canopy. The
-                // outer leaves lag the centre and the final crowns split into trailing buds.
-                for(int j=-2;j<=2;j++) {
-                    float q=Sat(phrase*1.25f-.12f*Abs(j));
-                    float loft=Ease(q);
-                    float drift=Verse==1?turn*81*(loft-.5f):0;
-                    float gap=Verse==2?46+24*loft:45;
-                    var a=Focus+x*(j*gap+drift)+y*(103-Verse*12);
-                    var tip=a-y*loft*(197+53*Verse)+x*(19*Sin(q*Tau+j));
-                    var stem=tip+y*(53+Verse*14)-x*(12+j*Verse*4);
-                    Bend(stem,tip+y*22+x*21,tip,17,j%2==0?1:0,5);
-                    if(Verse==2&&j!=0&&q>.22f){
-                        var leaf=stem+x*j*12+y*24;
-                        Thread(stem,leaf,12,1);
-                        Seal(17,leaf,34,23,-PI/2+j*.27f,.74f,true);
-                    }
-                    Seal(j%2==0?17:35,tip+y*22,50+8*Cos(U*Tau+j),33,-PI/2+.34f*Sin(q*Tau+j),.79f,true);
-                    Pin(tip,.57f,q*PI+j);
-                }
-                break;
             }
             case 66: { // Calipers sweep perpendicular courses. Centre the live bar halfway between
                 // samples so it cannot step over a narrow enemy at the crossing.

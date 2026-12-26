@@ -106,8 +106,8 @@ Mods: {
 			}
 
 			UndertoneJar: {
-				DisplayName: Ear to the Jar
-				Tooltip: A ring of sound closes on the cursor
+				DisplayName: Wellspring
+				Tooltip: Unleash a pressurized geyser at the cursor
 			}
 
 			SaltPorter: {
@@ -328,11 +328,11 @@ Mods: {
 			}
 
 			CloudMail: {
-				DisplayName: Sky Post
+				DisplayName: Jade Falcon
 				Tooltip:
 					'''
-					A flying letter hangs a curtain of rain on arrival
-					Right-click / Special Delivery: Rain straight down in a fan that widens on descent
+					Shoot a high-velocity piercing round
+					Right-click to split a round into five fragments at the cursor
 					Uses no ammo
 					'''
 			}
@@ -472,10 +472,10 @@ Mods: {
 			}
 
 			NectarMoth: {
-				DisplayName: Midnight Pollinator
+				DisplayName: Blast Knuckles
 				Tooltip:
 					'''
-					Walk a moth along petals. Open the entire flower on the third beat
+					Jab, hook, then drive a heavy shockwave through the target
 					+24% damage on every third primary cast
 					'''
 			}
@@ -490,11 +490,11 @@ Mods: {
 			}
 
 			MidnightRain: {
-				DisplayName: Rain Goes Home
+				DisplayName: Nightfall
 				Tooltip:
 					'''
-					Three showers of petals fall upwards through the cursor
-					Right-click / Nest: Carry three successive flower rings with you
+					Call down three spectral swords from different angles
+					Right-click to summon a greatsword that strikes twice more after landing
 					'''
 			}
 
@@ -523,8 +523,8 @@ Mods: {
 			}
 
 			IvoryKey: {
-				DisplayName: Key to the Beacon
-				Tooltip: Turn the key and sweep two arcs of light, near then far
+				DisplayName: Dawnbreaker
+				Tooltip: Smash down and send a second upheaval of shattered rock forward
 			}
 
 			EmberLift: {
