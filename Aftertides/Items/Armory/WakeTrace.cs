@@ -52,6 +52,8 @@ public sealed partial class WakeTrace : WakeFigure
             case 1:LongPhrase();break;
             case 2:Spells(owner);break;
         }
+        PoseWeapon(owner);
+        if(IsOverture(Slot))PlayOverture();
         Finish();
     }
     public override void ModifyHitNPC(NPC target,ref NPC.HitModifiers modifiers)
@@ -70,6 +72,7 @@ public sealed partial class WakeTrace : WakeFigure
     }
     protected override bool DrawCustomVFX(Vector2 camera,float ink,bool quiet)
     {
+        if(overture?.IsAlive()==true)return true;
         if(IsFluxSlot(Slot)&&fluxReady)return true;
         if(Slot==44){
             int seed=211+Projectile.identity*89+((int)Projectile.ai[1]&4095)*17;
@@ -89,6 +92,7 @@ public sealed partial class WakeTrace : WakeFigure
     }
     public override void OnKill(int timeLeft)
     {
+        overture?.Stop();
         if(IsFluxSlot(Slot)){StopFluxEffects();return;}
         if(Slot==44&&!votiveAftermathSent&&Frame>=20){
             votiveAftermathSent=true;
@@ -245,24 +249,17 @@ public sealed partial class WakeTrace : WakeFigure
                 }
                 break;
             }
-            case 36: { // The portico overturns. Bells hang plumb even as the roof goes over.
+            case 36: { // Preserve the rising and forward contact sweeps, including the second hit on tick 13.
                 float lean=Ease((U-.38f)*1.95f);
                 Vector2 o=At(89+54*t),upright=Ray(angle-PI/2+lean*1.72f),across=Side(upright);
                 float h=31+98*Ease(U*2.5f);
                 for(int j=-1;j<=1;j++){
-                    var floor=o+across*46*j;
-                    var roof=floor+upright*h;
-                    Thread(floor,roof,j==0?18:13);
-                    Thread(roof,o+upright*(h+25),12,1);
-                    if(j!=0){
-                        var lamp=roof+Vector2.UnitY*19+across*(11*j-15*Sin(PI*lean));
-                        Thread(roof,lamp,-1.7f,4);
-                        Seal(19,lamp,22,28,-.23f*Sin(PI*lean),.85f,true);
-                    }
-                    Pin(roof,.65f,angle+lean);
+                    var start=o+across*46*j;
+                    var end=start+upright*h;
+                    Thread(start,end,j==0?18:13);
+                    Thread(end,o+upright*(h+25),12,1);
+                    Pin(end,.65f,angle+lean);
                 }
-                Cameo(4,o+upright*(h*.52f+8),147,h*1.16f+29,angle+lean*1.72f,.9f);
-                Seal(23,o+upright*(h+23),25,25,angle+lean,.91f,true);
                 Thread(o-across*65,o+across*65,19,1);break;
             }
             case 40: { // A crescent caught by two separate winch lines; the spool runs backwards on return.

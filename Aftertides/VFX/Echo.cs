@@ -146,6 +146,7 @@ public sealed partial class Echo:ModProjectile
                 break;
         }
         if(integrate)Projectile.Center+=v;
+        if(index==13&&Kind==EchoMode.Beam)SyncPipe();
         Projectile.rotation=v.ToRotation();
         if(!Main.dedServ&&Age%3==0) Lighting.AddLight(Projectile.Center,Atlas.Data[index].Pearl.ToVector3()*((Quiet?.13f:.22f)*(.65f+.35f*Glass.Flash)));
     }
@@ -159,13 +160,13 @@ public sealed partial class Echo:ModProjectile
     // is submitted by PreDraw at the same bearing and is never occluded.
     internal void Backdrop(Vector2 camera)
     {
-        if(!started||(uint)index>=Atlas.Count||!Laser)return;
+        if(!started||(uint)index>=Atlas.Count||!Laser||pipe?.IsAlive()==true)return;
         Surge.LaneBack(Projectile.Center-camera,Bearing().ToRotationVector2(),index,Age,Clock,
             Quiet,MathHelper.Clamp(Projectile.timeLeft/11f,.12f,1),Projectile.identity);
     }
     public override bool PreDraw(ref Color lightColor)
     {
-        if(!started||(uint)index>=Atlas.Count)return false;
+        if(!started||(uint)index>=Atlas.Count||pipe?.IsAlive()==true)return false;
         var b=Main.spriteBatch;
         var pos=Projectile.Center-Main.screenPosition;
         float fade=MathHelper.Clamp(Projectile.timeLeft/11f,.12f,1);

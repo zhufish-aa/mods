@@ -48,7 +48,7 @@ public abstract partial class WakeFigure
         new(Sigil.SharpSpark,Sigil.SharpSpark), // 33 向内熔合火线 · 三度反烧
         new(Sigil.TimeEye,Sigil.SharpSpark), // 34 明火绕乌轮 · 目眩后日冕
         new(Sigil.Ghostlight,Sigil.Shard), // 35 琥珀滚珠 · 两次浪起
-        new(Sigil.Crest,Sigil.Shard), // 36 屋脊摩天 · 倾倒卷瓦
+        new(Sigil.SlashArc,Sigil.SharpSpark), // 36 行舟 · 上挑回斩
         new(Sigil.Feather,Sigil.Foam), // 37 雨信拉帘 · 银线织水
         new(Sigil.TideFish,Sigil.Foam), // 38 鲸喉弧浪 · 纵深回声
         new(Sigil.Foam,Sigil.Foam), // 39 鲸背飞檐 · 摇翅抖出雨幕

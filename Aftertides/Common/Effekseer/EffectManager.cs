@@ -66,6 +66,7 @@ public static class EffectManager
         if(!EffectResources.Catalog.ContainsKey("Flux/Pearl")){
             RegisterPack(owner,"Assets/Effekseer/Flux.efkpack","Flux",100,1600);
             RegisterPack(owner,"Assets/Effekseer/LavaFang.efkpack","Fang",100,480);
+            RegisterPack(owner,"Assets/Effekseer/Overture.efkpack","Overture",100,1350);
             foreach(string optional in new[]{"Flurry","Stardust","SilkWake","Wake"})
                 Configure("Flux/"+optional,1200,true);
         }

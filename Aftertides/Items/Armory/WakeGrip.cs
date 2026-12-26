@@ -1,0 +1,172 @@
+using System;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ModLoader;
+using static System.MathF;
+
+namespace Aftertides;
+
+public sealed partial class WakeTrace
+{
+    // Publish a pose from the attack that actually ran this tick. No cursor
+    // reads, no hitbox changes and no second animation clock in the renderer.
+    void PoseWeapon(Player owner)
+    {
+        if (owner.HeldItem.ModItem is not WakeArt item || item.Slot != Slot ||
+            owner.itemAnimation <= 0 || !Projectile.active) return;
+
+        Vector2 axis = D;
+        float length = 0;
+        switch (Slot) {
+            case 4: case 24: case 28: case 40: case 56: case 60: case 68:
+                axis = (FirstTip - Origin).SafeNormalize(D);
+                break;
+            case 8: {
+                bool reverse = beat == 2 && Frame >= 5;
+                int index = Math.Min(copperTips.Length - 1, Frame - (reverse ? 5 : 1));
+                float settle = Ease((Frame - (reverse ? 11 : 7)) / 7f);
+                axis = Ray(angle + (copperTips[index] + .71f * settle) * (reverse ? -turn : turn));
+                length = (beat == 2 && !reverse ? 139 : 119) - 37 * settle;
+                break;
+            }
+            case 12: {
+                float side = D.X < 0 ? -1 : 1;
+                axis = Ray(angle - side * (1.54f * (1 - Ease((Frame - 1) / 4.2f)) +
+                    .46f * Ease((Frame - 8) / 10f)));
+                float hit = reprise ? Math.Clamp(reach + 64, 176, 265) : Math.Clamp(reach + 36, 136, 205);
+                length = Math.Min(143, hit - 16);
+                break;
+            }
+            case 20:
+                axis = Ray(angle - turn * .47f * Cos(U * PI));
+                break;
+            case 36:
+                Vector2 edge = PorticoBlade[Math.Min(Frame - 1, PorticoBlade.Length - 1)];
+                axis = edge.SafeNormalize(Vector2.UnitX).RotatedBy(angle);
+                length = Math.Min(99, edge.Length() - 13);
+                break;
+            case 52:
+                axis = Ray(angle + turn * (-1.25f + 2.5f * Ease(U) + (beat == 2 ? .94f : 0)));
+                length = 83;
+                break;
+            case 72:
+                if (reprise) axis = (FirstTip - Origin).SafeNormalize(D);
+                break;
+        }
+        owner.GetModPlayer<WakeGrip>().Sample(Slot, Frame, axis, length);
+    }
+}
+
+// The projectile can outlive a cast and overlap a new one (e.g. the map).
+// Always use the youngest active attack, even if the engine recycles a lower ID.
+public sealed class WakeGrip : ModPlayer
+{
+    int slot = -1, age, animation;
+    ulong sampled;
+    Vector2 direction;
+    float length;
+    const Player.CompositeArmStretchAmount Full = Player.CompositeArmStretchAmount.Full;
+
+    internal static bool Reforged(int slot) => slot is 5 or 8 or 12 or 14 or 21 or 30 or 33 or 36 or 52;
+    internal static string Art(int slot) => "Armory/" + (Reforged(slot) ? "Weapons/" : "") + WakeBook.Arts[slot].Key;
+
+    internal void Sample(int key, int frame, Vector2 axis, float size)
+    {
+        if (sampled == Main.GameUpdateCount && slot == key && frame > age) return;
+        sampled = Main.GameUpdateCount;
+        slot = key;
+        age = frame;
+        direction = axis;
+        length = size;
+        animation = Player.itemAnimation;
+        if (!Main.dedServ && Active()) SetArm();
+    }
+
+    bool Active() => Player.HeldItem.ModItem is WakeArt item && item.Slot == slot &&
+        !Player.HeldItem.noUseGraphic && !Player.dead && !Player.ghost && !Player.frozen &&
+        !Player.stoned && !Player.noItems && Player.itemAnimation > 0 && Player.itemAnimation <= animation &&
+        unchecked(Main.GameUpdateCount - sampled) <= (ulong)(animation - Player.itemAnimation + 1);
+
+    float Elbow => Atan2(direction.Y * Player.gravDir, direction.X) - MathHelper.PiOver2;
+    void SetArm() => Player.SetCompositeArmFront(true, Full, Elbow);
+
+    internal static DrawData? HeldPose(Player p, bool composite)
+    {
+        var pose = p.GetModPlayer<WakeGrip>();
+        if (!pose.Active()) return null;
+        return pose.DrawWeapon(composite);
+    }
+
+    DrawData DrawWeapon(bool composite)
+    {
+        var p = Player;
+        Vector2 hand = composite ? p.GetFrontHandPosition(Full, Elbow) : p.itemLocation;
+        if (composite && p.gravDir < 0) hand.Y = 2 * p.MountedCenter.Y - hand.Y;
+        bool reverse = p.direction * p.gravDir < 0;
+        var flip = reverse ? SpriteEffects.FlipVertically : SpriteEffects.None;
+        var texture = Ink.Art(Art(slot) + (Reforged(slot) ? "Held" : ""));
+        Vector2 socket;
+        float rotation, size;
+        var itemScale = p.GetAdjustedItemScale(p.HeldItem);
+        if (Reforged(slot)) {
+            // Local +X is the blade or muzzle. All nine drawings share a socket.
+            socket = new Vector2(24, 36);
+            size = slot switch {
+                8 => length / 78, 12 => length / 67, 36 => length / 98, 52 => length / 95,
+                5 => .77f, 21 or 33 => .86f, _ => .82f
+            };
+            // Correct for the shoulder offset. Preserve the steel's length.
+            Vector2 target = p.MountedCenter + direction * (length > 0 ? length + 14 : 64);
+            rotation = (target - hand).SafeNormalize(direction).ToRotation();
+        } else {
+            // Books and the map open above the palm. Tools with a handle pivot
+            // at its base. The remaining small foci face the cast direction.
+            bool open = slot is 18 or 26 or 34 or 44 or 46 or 50 or 53 or 66 or 74 or 78;
+            bool pole = slot is 4 or 42 or 56 or 65 or 68;
+            socket = texture.Size() * (open ? new Vector2(.5f,.72f) :
+                pole ? new Vector2(.22f,.78f) : new Vector2(.48f,.55f));
+            rotation = direction.ToRotation() + (pole ? MathHelper.PiOver4 : 0);
+            if (open) {
+                flip = p.direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+                if (p.gravDir < 0) flip |= SpriteEffects.FlipVertically;
+                rotation = Atan2(direction.Y * p.direction, Abs(direction.X)) * .26f;
+                hand += direction * 4;
+            }
+            if ((flip & SpriteEffects.FlipVertically) != 0) socket.Y = texture.Height - socket.Y;
+            size = (open ? 31f : pole ? 46f : 34f) / Max(texture.Width, texture.Height);
+            // Rime is in flight, so the returning weapon must not have a second copy in hand.
+            if (slot == 20 && age is > 2 and < 22) size = 0;
+        }
+        return new DrawData(texture, hand - Main.screenPosition, null, Color.White, rotation,
+                            socket, itemScale * size, flip, 0);
+    }
+
+    public override void PostUpdate()
+    {
+        if (!Main.dedServ && Active()) SetArm();
+    }
+}
+
+public sealed class WakeHeldItem : GlobalItem
+{
+    public override bool AppliesToEntity(Item entity, bool lateInstantiation) =>
+        entity.ModItem is WakeArt art && art.Slot % 4 != 3;
+
+    public override void PreModifyItemDraw(Item item, ref PlayerDrawSet drawInfo, ref DrawData drawData,
+        ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)
+    {
+        Player p = drawInfo.drawPlayer;
+        if (WakeGrip.HeldPose(p, drawInfo.usesCompositeTorso) is not DrawData pose) return;
+        pose.position += drawInfo.Position - p.position;
+        void Place(ref DrawData part) {
+            var color = part.color;
+            part = pose;
+            part.color = color;
+        }
+        Place(ref drawData);
+        if (coloredDrawData is DrawData tint) { Place(ref tint); coloredDrawData = tint; }
+        if (glowMaskDrawData is DrawData glow) { Place(ref glow); glowMaskDrawData = glow; }
+    }
+}

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="340" viewBox="0 0 160 340">
+<defs>
+<!-- Local +X points along the edge or bore. The wrist is at (0,0). -->
+<g id="hilt">
+ <path fill="#261935" d="M-13 -3h5v1h15v5H-8v1h-5l-2 -3Z"/>
+ <path fill="#b76836" d="M-12 -2h4v5h-4l-2 -2ZM-8 -1H8v2H-8Z"/>
+ <path fill="#ffe598" d="M-13 -1h4v2h-4ZM-5 -1h1v3h-1ZM0 -1h1v3H0ZM5 -1h1v3H5Z"/>
+</g>
+<g id="guard">
+ <path fill="#231a39" d="M3 -13L15 -6L16 3L7 12L1 13L6 4V-5Z"/>
+ <path fill="#af5034" d="M4 -11L14 -6V3L3 12L7 4V-4Z"/>
+ <path fill="#ffb94e" d="M4 -11L13 -5L9 -3L6 -7ZM11 3L4 11L7 5Z"/>
+ <path fill="#ffffbc" d="M4 -11L11 -6L7 -7ZM8 5L12 3L6 8Z"/>
+ <path fill="#372650" d="M5 0L11 -6L19 0L11 6Z"/>
+ <path fill="#ffd074" d="M6 0L11 -5L17 0L11 5Z"/>
+ <path fill="#064575" d="M8 0L11 -3L15 0L11 3Z"/>
+ <path fill="#7bffff" d="M9 -1L11 -2L14 0H10Z"/>
+</g>
+<g id="Portico">
+ <use xlink:href="#hilt"/>
+ <path fill="#121534" d="M8 -7L23 -5L26 -7L30 -5L72 -3L99 -6L91 2L79 7L64 10L37 11L15 9L8 5Z"/>
+ <path fill="#2264af" d="M11 -5L26 -4L27 -5L32 -3L73 -2L95 -5L86 2L66 8L47 9L23 8L12 6Z"/>
+ <path fill="#14345f" d="M15 -4L45 -1L67 -1L37 2L27 5L20 3L15 6Z"/>
+ <path fill="#70e5fb" d="M15 6L32 7L69 4L84 0L95 -5L85 3L66 9L38 10L17 8Z"/>
+ <path fill="#efffff" d="M17 7L58 7L72 5L86 1L94 -4L85 3L68 8L53 9L26 9Z"/>
+ <path fill="#30bce4" d="M30 5L35 2L56 0L46 3L78 -1L57 4Z"/>
+ <path fill="#ffe189" d="M9 -7L22 -4L28 0L43 0L26 2L19 -2L13 -2ZM12 5L18 5L23 2L18 8L12 7Z"/>
+ <path fill="#fff6bc" d="M24 -5L28 -4L35 -1L30 -1ZM16 -4L22 -3L24 0Z"/>
+ <use xlink:href="#guard"/>
+</g>
+<g id="LeewardKnot">
+ <use xlink:href="#hilt"/>
+ <path fill="#2c1429" d="M9 -5L31 -9L28 -5L62 -5L79 -1L56 8L20 9L8 5Z"/>
+ <path fill="#b43c22" d="M12 -4L29 -8L25 -3L61 -4L76 -1L56 6L20 8L12 4Z"/>
+ <path fill="#ff8b32" d="M14 2L34 -1L29 -3H64L75 -1L57 4L29 6Z"/>
+ <path fill="#fff7bc" d="M16 5L49 4L74 -1L57 6L26 7Z"/>
+ <path fill="#ffcc6a" d="M16 0L28 -7L21 0L33 2L24 3Z"/>
+ <use xlink:href="#guard"/>
+</g>
+<g id="KintsugiFan">
+ <use xlink:href="#hilt"/>
+ <path fill="#1b1026" d="M3 -4H71V5H3ZM52 -21H78L84 -16V16L79 22H54L50 18V-18Z"/>
+ <path fill="#a14d31" d="M3 -2H67V3H3Z"/>
+ <path fill="#ffcd75" d="M4 -2H62V0H4ZM19 -4H23V4H19ZM48 -5H53V5H48Z"/>
+ <path fill="#46486a" d="M55 -19H78L82 -15V16L78 20H54L52 17V-16Z"/>
+ <path fill="#26213d" d="M54 -14L62 -10H77L82 -13V13L76 9H61L53 14Z"/>
+ <path fill="#d67b2c" d="M53 -16H81V-11H53ZM53 11H81V16H53ZM64 -12H68V12H64Z"/>
+ <path fill="#ffe793" d="M54 -16H79V-14H54ZM54 11H80V13H54ZM53 -1L66 -10L79 0L66 10Z"/>
+ <path fill="#984028" d="M56 0L66 -8L76 0L66 8Z"/>
+ <path fill="#ffc038" d="M59 0L66 -6L73 0L66 6Z"/>
+ <path fill="#fff9cc" d="M61 0L66 -4L70 0L66 3ZM55 -19H77V-17H55Z"/>
+ <path fill="#a5bbd6" d="M55 17L74 18L79 16L76 20H55Z"/>
+</g>
+<g id="Choirmaster">
+ <use xlink:href="#hilt"/>
+ <path fill="#2a153c" d="M4 -4H32L97 0L87 2L11 5Z"/>
+ <path fill="#e68762" d="M5 -3H28L91 0L11 4Z"/>
+ <path fill="#ffe6ab" d="M6 -2H25L92 0L25 2H10Z"/>
+ <path fill="#fff2fd" d="M28 -1L93 0L29 1Z"/>
+ <path fill="#472457" d="M3 -9L19 -5L22 0L17 6L5 9L10 3V-4Z"/>
+ <path fill="#ffba71" d="M4 -8L17 -5L22 0L17 5L5 8L13 2V-2Z"/>
+ <path fill="#7a1e65" d="M8 0L14 -5L22 0L14 5Z"/>
+ <path fill="#ffaaca" d="M10 0L14 -3L20 0L14 3ZM79 0L84 -4L89 0L84 4Z"/>
+ <path fill="#fff" d="M12 -1H16V1H12ZM82 -1H86V1H82Z"/>
+</g>
+<g id="limb">
+ <path fill="#152232" d="M-2 0L-5 -11L-13 -20L-12 -28L-19 -35L-9 -33L-4 -27L-4 -23L6 -13L5 0Z"/>
+ <path fill="#347c64" d="M0 0L-4 -13L-11 -20L-11 -29L-15 -33L-7 -30L-6 -23L4 -13L4 0Z"/>
+ <path fill="#9ce671" d="M-9 -30L-4 -19L5 -13L2 -9L-8 -20Z"/>
+ <path fill="#fff8a1" d="M-14 -32L-6 -27L-8 -21L-10 -28ZM-4 -17L4 -11L3 -8Z"/>
+</g>
+<g id="WickPost">
+ <path fill="none" stroke="#c5e7b4" d="M-15 -32L-23 0L-15 32"/>
+ <use xlink:href="#limb"/><use xlink:href="#limb" transform="scale(1 -1)"/>
+ <path fill="#462231" d="M-3 -7H5L10 0L5 7H-3Z"/>
+ <path fill="#ffcc68" d="M-2 -5H4L9 0L4 5H-2Z"/>
+ <path fill="#44a075" d="M0 0L3 -4L8 0L3 4Z"/>
+ <path fill="#ccffab" d="M2 -1H5V1H2Z"/>
+</g>
+<g id="GlacierComb">
+ <path fill="none" stroke="#9bcbea" d="M31 -23L-8 0L31 23"/>
+ <path fill="#221933" d="M-21 -4L21 -7L29 -22L34 -24L29 -6L39 -5V6L28 6L34 25L28 22L20 7H5L1 14H-6L-5 6L-21 10Z"/>
+ <path fill="#693f6f" d="M-20 -2H35V5H3L0 12H-4L-2 4L-20 8Z"/>
+ <path fill="#bf99ee" d="M16 0L29 -20L32 -21L26 -3H36V4H26L31 22L28 20Z"/>
+ <path fill="#eefbff" d="M17 0L31 -21L23 -5L36 -4L23 -2L30 20ZM-19 -1H19V1H-19Z"/>
+ <path fill="#e1a259" d="M-11 -4H-7V6H-11ZM8 -4H12V5H8ZM13 0L22 -6L29 0L22 6Z"/>
+ <path fill="#6939b0" d="M16 0L22 -4L27 0L22 4Z"/>
+</g>
+<g id="NoonShutter">
+ <path fill="#24142d" d="M-19 0L-9 -6H26L42 -12H47V9H40L26 5H10L3 14H-6L-3 5L-17 11Z"/>
+ <path fill="#b45634" d="M-17 1L-9 -4H27V3H9L3 12H-3L0 3L-16 9Z"/>
+ <path fill="#452641" d="M9 -5H30L45 -10V7L28 3H9Z"/>
+ <path fill="#ffc664" d="M10 -5H32L43 -9V-6L33 -2H10ZM14 -6H17V4H14ZM27 -6H30V4H27ZM42 -10H46V8H42Z"/>
+ <path fill="#fff0b0" d="M42 -10H46V-6H42ZM13 -5H31V-3H13ZM-15 1L-7 -4H4L-3 0Z"/>
+ <path fill="#38233f" d="M-3 -5L3 -11H9L7 -5L12 0L6 6L-1 4Z"/>
+ <path fill="#ffad38" d="M0 0L5 -5L10 0L5 4Z"/>
+ <path fill="#fffed7" d="M2 -1H6V1H2Z"/>
+</g>
+<g id="wand">
+ <use xlink:href="#hilt"/>
+ <path fill="#251d42" d="M3 -4H36L42 -13L54 -12L62 0L53 12H41L35 4H3Z"/>
+ <path fill="#795375" d="M3 -2H44V2H3Z"/>
+ <path fill="#ffe39c" d="M3 -2H41V0H3ZM21 -3H25V3H21ZM32 -3L41 -12L54 -11L59 -4L45 -6L39 0L47 6L59 4L52 11L40 10Z"/>
+ <path fill="#1e3b5b" d="M38 0L45 -9L54 -7L60 0L54 8L45 9Z"/>
+ <path fill="currentColor" d="M41 0L46 -7H53L58 0L53 7H46Z"/>
+ <path fill="#fff" d="M44 -2L48 -6H52L49 -2L47 0ZM53 3H55V5H53Z"/>
+</g>
+<g id="GlazeSeal" color="#53ebfa"><use xlink:href="#wand"/></g>
+<g id="RingReader" color="#c0fd42"><use xlink:href="#wand"/>
+ <path fill="#acaa55" d="M28 0L42 -18L55 -12L42 -14ZM28 0L42 18L55 12L42 14Z"/>
+ <path fill="#e4ff81" d="M49 -14L52 -18L55 -14L52 -11ZM49 14L52 18L55 14L52 11Z"/>
+</g>
+</defs>
+<g id="sheet">
+ <use xlink:href="#Portico" x="30" y="16"/>
+ <use xlink:href="#LeewardKnot" x="30" y="48"/>
+ <use xlink:href="#KintsugiFan" x="30" y="88"/>
+ <use xlink:href="#Choirmaster" x="30" y="131"/>
+ <use xlink:href="#WickPost" x="30" y="184"/>
+ <use xlink:href="#GlacierComb" x="83" y="181"/>
+ <use xlink:href="#NoonShutter" x="30" y="243"/>
+ <use xlink:href="#GlazeSeal" x="30" y="282"/>
+ <use xlink:href="#RingReader" x="30" y="318"/>
+</g></svg>

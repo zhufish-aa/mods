@@ -50,7 +50,7 @@ public abstract class WakeArt : ModItem
 {
     public abstract int Slot {get;}
     WakeSpec Spec=>WakeBook.Arts[Slot];
-    public override string Texture=>"Aftertides/Assets/Armory/"+Spec.Key;
+    public override string Texture=>"Aftertides/Assets/"+WakeGrip.Art(Slot);
     public override void SetStaticDefaults()
     {
         Item.ResearchUnlockCount=1;

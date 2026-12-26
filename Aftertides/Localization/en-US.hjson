@@ -324,7 +324,7 @@ Mods: {
 
 			Portico: {
 				DisplayName: Portico Afloat
-				Tooltip: A city gate rises in front of you and falls forward
+				Tooltip: Slash upward, then sweep forward and down for a second hit
 			}
 
 			CloudMail: {

@@ -114,8 +114,9 @@ public sealed partial class WakeTrace
         float sc1 = beat == 2 ? 0.52f : 0.45f;
         if (Frame == 1)
         {
+            // Copper was authored with the opposite Y winding to the collision sweep.
             fluxMain = FluxPlay("Copper", Origin, FrontPlayers, 10, 1)
-                ?.SetRotation(angle).SetScale(new Vector3(sc1, sc1 * turn, 1f));
+                ?.SetRotation(angle).SetScale(new Vector3(sc1, -sc1 * turn, 1f));
         }
         fluxMain?.SetPosition(Origin);
 
@@ -128,7 +129,7 @@ public sealed partial class WakeTrace
             {
                 Array.Clear(Projectile.localNPCImmunity);
                 fluxAux = FluxPlay("Copper", Origin, FrontPlayers, 11, 2)
-                    ?.SetRotation(angle).SetScale(new Vector3(0.47f, -0.47f * turn, 1f));
+                    ?.SetRotation(angle).SetScale(new Vector3(0.47f, 0.47f * turn, 1f));
             }
             fluxAux?.SetPosition(Origin);
             if (Frame is >= 5 and <= 11)
@@ -412,7 +413,9 @@ public sealed partial class WakeTrace
 
         float u = Sat(Frame / (float)Spec.Duration);
         float rMax = Math.Clamp(reach, 150f, 1000f);
-        float r = 14f + rMax * Pow(Sin(PI * u), 0.91f);
+        // sin(float.Pi) is just below zero on the catch frame. Keep the
+        // returning blade and the last gust at the hand, with a finite radius.
+        float r = 14f + rMax * Pow(Max(0f, Sin(PI * u)), 0.91f);
         float lat = Math.Clamp(36f + rMax * 0.08f, 42f, 96f);
         Vector2 pos = Origin + D * r + N * (lat * turn * Sin(Tau * u));
         float gust = (pos - fluxPrev).LengthSquared() > 0.25f ? (pos - fluxPrev).ToRotation() : angle;

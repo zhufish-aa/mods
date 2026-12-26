@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 400 400">
+<defs>
+ <radialGradient id="gauss"><stop stop-color="#fff"/><stop offset=".15" stop-color="white" stop-opacity=".78"/><stop offset=".38" stop-color="white" stop-opacity=".31"/><stop offset=".7" stop-color="white" stop-opacity=".057"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+ <linearGradient id="tail"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".74"/><stop offset="1" stop-color="#fff"/></linearGradient>
+</defs>
+<rect width="100" height="100" fill="white"/>
+<circle cx="150" cy="50" r="49" fill="url(#gauss)"/>
+<path fill="white" d="M250 1 Q251 38 256 44 Q264 49 299 50 Q262 51 256 56 Q251 62 250 99 Q249 61 244 56 Q238 51 201 50 Q238 49 244 44 Q249 39 250 1Z"/>
+<path fill="url(#tail)" d="M302 48 Q341 51 371 18 L397 50 374 76 Q340 53 302 48Z"/>
+<path fill="white" d="M6 157L55 116 88 155 63 183Z M72 127L86 101 91 108Z"/>
+<path d="M101 148 Q147 127 197 152Q142 174 101 148" fill="white"/>
+<circle cx="250" cy="150" r="40" fill="none" stroke="white" stroke-width="5" opacity=".57"/>
+<path fill="white" d="M214 147 Q220 111 266 116 Q239 112 214 147 M245 183 Q284 189 286 149 Q276 179 245 183"/>
+<path fill="white" d="M304 186Q348 172 355 116Q388 112 392 105Q375 146 368 144Q350 184 304 186"/>
+</svg>

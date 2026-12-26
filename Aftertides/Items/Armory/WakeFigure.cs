@@ -43,6 +43,7 @@ public abstract partial class WakeFigure : ModProjectile
     protected Vector2 Origin,Focus,D,N;
     protected float U,Opacity;
     protected int Frame,Verse;
+    protected Vector2 FirstTip => gems > 0 ? knots[0].At : Focus;
     protected bool HasInk=>lit>0;
     public override string Texture=>"Aftertides/Assets/Armory/Ciphers";
     public override bool ShouldUpdatePosition()=>false;
@@ -247,6 +248,7 @@ public abstract partial class WakeFigure : ModProjectile
         }
         if(Slot==46||WakeTrace.IsFluxSlot(Slot)){OnColdVotiveHit(target,impact);return;}
         if(Slot==44){TideFX.SpawnVesperLoomHit(impact,Ray(tilt),Projectile.identity*79+target.whoAmI*17+Frame);return;}
+        if(this is WakeTrace trace&&WakeTrace.IsOverture(Slot)&&trace.OvertureContact(impact,tilt))return;
         WakeImpacts.Add(impact,Ray(tilt),Slot,hit.Crit,0,target.whoAmI);
     }
     protected virtual void OnColdVotiveHit(NPC target,Vector2 at){}

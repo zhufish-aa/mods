@@ -324,7 +324,7 @@ Mods: {
 
 			Portico: {
 				DisplayName: 城阙行舟
-				Tooltip: 云城门楼从身前升起，再往前倾倒
+				Tooltip: 向上挑斩，随即向前劈落，可命中两次
 			}
 
 			CloudMail: {

@@ -43,7 +43,7 @@
 |33|NoonShutter 光圈在指向处闭合，第三次照亮整条来路|351031 ff9026 fff3b4|SmokePuff|向内熔合火线|击中 0–2|三度反烧|焰|
 |34|UmbraFolio 一弯暗月移过日面，食甚和复明各响一次|351031 ff9026 fff3b4|SmokePuff|明火绕乌轮|击中 0–2|目眩后日冕|焰|
 |35|WaxBeetle 甲虫绕日滚动，一圈内两次推过目标|351031 ff9026 fff3b4|SmokePuff|琥珀滚珠|出手 0–2|两次浪起|屑|
-|36|Portico 云城门楼从身前升起，再往前倾倒|0f2456 55beda f7ffff|Fissure|屋脊摩天|击中 0–3|倾倒卷瓦|瓷|
+|36|Portico 向上挑斩，随即向前劈落，可命中两次|0f2456 55beda f7ffff|Fissure|上挑回斩|击中 0–3|收刃|冷光|
 |37|CloudMail 飞信越过窗格，信尾在落点垂下一道雨帘|0f2456 55beda f7ffff|Fissure|雨信拉帘|击中 0–2|银线织水|泡|
 |38|云海号角 命中时震出一圈浮空声波|0f2456 55beda f7ffff|Fissure|鲸喉弧浪|击中 0–2|纵深回声|沫|
 |39|RoofWhale 幼鲸巡游，经过目标上空时落下一座屋檐|0f2456 55beda f7ffff|Fissure|鲸背飞檐|出手 0–2|摇翅抖出雨幕|泡|

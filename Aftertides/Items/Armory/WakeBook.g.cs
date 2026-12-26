@@ -127,7 +127,7 @@ internal static partial class WakeBook
         a[33]=new WakeSpec("NoonShutter", 134, 22, 0, 16, -1, "轰出五路燧火霰弹扇面，第三枪射程更远且伤害更高", "Blast a five-pellet flintlock spread; every third shot fires farther with boosted power");
         a[34]=new WakeSpec("UmbraFolio", 201, 26, 8, 44, 19, "一弯暗月移过日面，食甚和复明各响一次", "An eclipse tolls at totality and again at daybreak");
         a[35]=new WakeSpec("WaxBeetle", 50, 26, 11, 44, 18, "甲虫绕日滚动，一圈内两次推过目标", "A beetle rolls a sun through its mark twice per orbit");
-        a[36]=new WakeSpec("Portico", 238, 21, 0, 23, 12, "云城门楼从身前升起，再往前倾倒", "A city gate rises in front of you and falls forward");
+        a[36]=new WakeSpec("Portico", 238, 21, 0, 23, 12, "向上挑斩，随即向前劈落，可命中两次", "Slash upward, then sweep forward and down for a second hit");
         a[37]=new WakeSpec("CloudMail", 224, 16, 0, 31, -1, "飞信越过窗格，信尾在落点垂下一道雨帘", "A flying letter hangs a curtain of rain on arrival");
         a[39]=new WakeSpec("RoofWhale", 110, 28, 12, 42, -1, "幼鲸分列，沿小檐轮流洒下阵雨", "Calves fan out above the mark and take turns showering it from the eaves");
         a[40]=new WakeSpec("WellWinch", 361, 20, 0, 20, -1, "井绳兜住前方的月影，收绳时扫回身前", "Scoop up a moon and reel it back towards you");

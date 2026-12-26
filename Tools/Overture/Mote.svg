@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <defs><radialGradient id="fall"><stop stop-color="#fff"/><stop offset=".25" stop-color="#fff" stop-opacity=".8"/><stop offset=".96" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+ <circle cx="32" cy="32" r="31" fill="url(#fall)"/>
+ <path d="M32 2Q35 30 58 32Q34 34 32 62Q30 34 6 32Q30 30 32 2" fill="#fff"/>
+</svg>
