@@ -54,9 +54,97 @@ const shale=pal('3e3446 594651 705861 8b6e67 a8877a c4a485 e3c391')
 const rock=pal('302c47 504656 615a66 777280 928a96 bab1bc c8c3cb')
 const fire=pal('402434 783335 ad4823 e0691d f9a024 fadd62 fffecd')
 const jade=pal('0e3547 0e5c68 0c8980 0fc89a 61f8bf c1faaf f8ffe2')
+const pigment={
+  1:['392a33 553137 744337 905738 ab693d c58a49 e4b162','202931 352f2b 594130 725035 865734 9c7741 b8945b'],
+  5:['543646 754853 975c49 ad6d51 c68a5a e3b076 f1d595','855341 b68052 ce9964 e1b57a e9cb94 ffe1a7 fff3ca'],
+  6:['352f43 50404a 68555a 826960 967b6f b4957a d6b497','15273b 26394b 354c57 536669 657c72 85aa85 c1edb3'],
+  7:['302237 463251 574567 71546f 896b80 a89198 d1a997','112043 152962 243e8b 2851a4 397dcc 36c2f4 97ffe5'],
+  8:['281e2f 392735 4c343e 5a4045 724c4f 905951 c5805d','201829 311b2b 4d2232 6a2e36 8a3032 df491f ffaa32'],
+  9:['664c66 78576c 986c7c b2838d c79b9e dab5a8 fddebb','413e7d 605c9e 898cc8 a6afe0 bbd8e2 e3c9f9 fff8fc'],
+  10:['291e35 42334c 56415a 6b4b64 845379 a7687d dc8f83','221944 382465 513682 694895 985ac0 b884f3 edbeff'],
+  11:['462234 5f353a 864942 995343 b56755 d08c63 f8b67e','391433 651e36 97253a b82f44 cd434d f06764 ffb890'],
+  12:['31263d 4d3c53 604e65 756274 8a7480 a38d91 cab3a2','192448 243563 344c80 47659d 5f88b5 7da9c7 b4d3e3'],
+  13:['41435e 555872 726e86 89879a a29dab bcb1b1 d4c9bd','647ac5 819bda 9dbce7 b1d8f6 d3eaff ecf7ff fffaff'],
+  14:['38262c 563839 664436 805444 9a6b4a b48159 d7a771','4a2732 6e3b2c 93522c b97534 cb8b43 edb854 ffd477'],
+  15:['36263a 5a3435 793d34 934d37 ac6242 c9834a e7a951','4f2736 7b3729 a95428 c76e2e e69339 f3b745 ffe77c']
+}
+// The strata are continuous across tile boundaries. Each material has a
+// distinct construction underneath its exposed edge, including player builds.
+function etch(b,l,p,put,dot){
+  if(!pigment[b])return
+  const prev=seed
+  seed=10717+b*179+l*47
+  if([12,14,15].includes(b))for(let y=0;y<64;y++)for(let x=0;x<128;x++){
+    let dy=y%8,dx=(x+8*(y>>3))%16,k=3,t=rnd()
+    if(b===14){
+      dx=(x+16*(y>>3))%32
+      let grain=sin(.19635*x+1.5*sin(y*.7854))*1.8
+      k=floor(3.2+cos((dy+grain)*2.5)+t)
+      if(!l&&t<.15)k=1
+    }else{
+      if(t<.12)k--
+      if((dx===1||dy===1)&&t<.84)k=4
+      if(b===15&&l&&dy===4&&dx>4&&dx<12&&y%16===4)k=5
+      if(b===12&&l&&dx+dy===12&&t<.75)k=4
+    }
+    if(!dx||!dy)k=0
+    else if(dx===(b===14?31:15)||dy===7)k=1
+    if(!l&&t<.09)k=max(0,k-2)
+    dot(x,y,p[k])
+  }
+  if(b===13&&l)for(let y=0;y<64;y++)for(let x=0;x<128;x++){
+    let a=x*PI/64,z=y*PI/32,t=sin(4*z+1.6*sin(3*a)+.6*cos(8*a+z))+sin(3*z+a+cos(4*a))
+    dot(x,y,p[clamp(round(4+t*.91+.26*rnd()),1,6)])
+  }
+  if(b===5&&l)for(let i=0;i<46;i++){
+    let x=roll(0,127),y=roll(0,63),c=pick([0xffede9,0xfaa486,0x98bbac])
+    for(let k=-2;k<3;k++){
+      put(x+k,y-round(cos(k*.6)),c)
+      put(x+k,y+1,p[2])
+    }
+    put(x,y,p[6])
+  }
+  if(b===15&&l||b===12&&l){
+    for(let y=0;y<64;y+=16)for(let x=(y%32)+8;x<128;x+=32)
+      for(let a=-2;a<=2;a++)for(let j=-2;j<=2;j++){
+        let d=abs(a)+abs(j)
+        if(d<=2)put(x+a,y+4+j,d===2?b===15?0xffca64:0xe1ae6b:d===1?b===15?0x108e87:0x1b426b:p[5])
+      }
+  }
+  if([1,6,7,8,9,10,11].includes(b)||!l&&b>=12){
+    for(let n=0;n<(b===7?35:13);n++){
+      let a=roll(0,127),z=roll(0,63),s=pick([-1,1]),size=roll(6,17)
+      let c=b===8&&l?0xff601f:b===7&&l?0x46bfff:b===6&&l?0x508354:b===9&&l?0xe6c6ff:p[1]
+      for(let k=0;k<size;k++){
+        let x=a+round(1.4*sin(k*.46))+floor(k*.48*s),y=z+k
+        if(b===11){x=a+s*k;y=z+round(1.6*cos(k*.31))}
+        if(k<size*.82)put(x-1,y,p[4])
+        put(x,y,c)
+        if(k===4||k===11){
+          for(let f=0;f<5;f++)put(x-s*f,y+round(f*.7),c)
+          if(b===8&&l)put(x,y,0xffc545)
+          if(b===10||b===7||b===11)for(let j=1;j<4;j++)put(x+j*s,y-j,p[5])
+        }
+      }
+    }
+  }
+  if(b===9||b===7||b===6&&l||b===10&&l){
+    for(let i=0;i<30;i++){
+      let x=roll(0,127),y=roll(0,63),r=b===9?roll(2,4):roll(1,2)
+      for(let u=-r;u<=r;u++)for(let v=-r;v<=r;v++)
+        if(abs(v)+abs(u)*1.3<=r)put(x+u,y+v,u<0?p[3]:u+v<0?p[6]:p[5])
+    }
+  }
+  if(b===1||b===13&&!l)for(let n=0;n<46;n++){
+    let x=roll(0,127),y=roll(0,63)
+    put(x-1,y,p[2]);put(x,y-1,p[5]);put(x,y,p[4]);put(x+1,y,p[1])
+  }
+  seed=prev
+}
 const extra=['5c4668 6599c6','823f37 d25837','91547d d98aca','603455 8961b7','9b4950 d14650','646483 898bad','85a7bc e1eaf2','87584b cb8c4d','924740 df7644']
 function tint(c,t){return [16,8,0].reduce((s,n)=>s+(clamp(round(((c>>>n)&255)*t),0,255)<<n),0)}
 function palette(b,l){
+  if(pigment[b])return pal(pigment[b][l])
   if(b<=2)return l?moss:clay
   if(b===3||b===5)return l?sand:red
   if(b===4)return l?snow:ice
@@ -134,6 +222,7 @@ function field(b,l){
       put(cx,cy-h+1,p[6])
     }
   }
+  etch(b,l,p,put,dot)
   for(let x=0;x<128;x++){
     let count=roll(2,4)
     for(let j=0;j<8;j++){
@@ -141,6 +230,12 @@ function field(b,l){
       let rim=l&&tree?pal('315d19 488520 7cc529 bef353 f4ffc3'):null
       if(!ore&&j<=count)c=rim?rim[j===0?roll(3,4):j===count?0:roll(1,2)]:p[j===0?6:j<count?roll(4,5):1]
       if(!l&&j===0&&x%8>5&&rnd()<.5)c=p[1]
+      if(b===1&&l&&j<=count)c=[0xc9f286,0x8bb83a,0x539033,0x346236,0x284337][j]
+      if(l&&b===7&&j===1)c=0x38ece3
+      if(l&&b===8&&j<=2&&x%11<3)c=j===0?0xffc763:p[5]
+      if(l&&b===9&&j<=2)c=pal('f6f0ff ffafe3 71c9f5')[j]
+      if(l&&b===15&&j===2)c=0x157b80
+      if(l&&b===6&&j===1)c=0x5b974f
       dot(x,64+j,c)
       dot(x,72+j,j>5?p[j===7?0:1]:value(x,8+j))
       dot(x,80+j,x%8===0?p[5]:x%8===1?p[4]:value(x,24+j))
@@ -148,7 +243,7 @@ function field(b,l){
     }
   }
   for(let y=0;y<96;y++)for(let x=0;x<128;x++)atlas.dot(x+l*128,y+(b-1)*96,value(x,y))
-  const index=[2,3,4,6,16].indexOf(b)
+  const index=[2,3,4,6,16,1,5,7,8,9,10,11,12,13,14,15].indexOf(b)
   if(index<0)return
   let icon=raster(14,14)
   for(let y=0;y<14;y++)for(let x=0;x<14;x++){
@@ -391,3 +486,110 @@ function margin(art,live,near){
 }
 for(let a=0;a<3;a++)for(let l=0;l<2;l++)for(let n=0;n<2;n++)margin(a,l,n)
 ridge.save('Foothills')
+
+// Grounded silhouettes. All stems grow from the same two bottom pixels.
+const bank=raster(6*32,30*40)
+function tuft(b,l,n){
+  const {stroke,dot,oval,value}=raster(32,40),ink=palette(b,l),stem=ink[1],sun=ink[5]
+  const green=pal('163c37 236c44 469b37 99c546 e3eb88')
+  const blade=(a,y,x,z,c)=>{
+    stroke(a,y,x,z,ink[0],1);stroke(a,y,x,z,c);stroke(a+1,y,x+1,z,sun)
+  }
+  if(b===7){
+    for(let i=0;i<3;i++){
+      let x=5+i*10,y=i===1?roll(9,21):roll(23,32),r=i===1?roll(5,9):roll(3,5)
+      blade(x+roll(-4,4),37,x,y+1,ink[3]);oval(x,y+1,r,2,ink[0])
+      for(let u=-r;u<=r;u++){
+        let h=floor(Math.sqrt(r*r-u*u)*.72)
+        if(!l&&u>=1)h-=floor(u/2)
+        stroke(x+u,y,x+u,y-h,ink[u<0?3:2])
+        dot(x+u,y-h,ink[4]);dot(x+u,y+1,ink[5])
+        if(h>1&&rnd()<.38)dot(x+u,y-h+1,ink[6])
+      }
+    }
+  }else if([6,8,9,12,13,15].includes(b)){
+    for(let i=-2;i<=2;i++){
+      let x=16+i*4,r=roll(2,4),h=roll(12,25)-abs(i)*4,z=37-h
+      if(!l)h=floor(.56*h)
+      let crystal=b===6||b===9||b===13
+      for(let k=0;k<h;k++){
+        let lean=round(i*k*.16),w=crystal?min(r,h-k):r
+        stroke(x+lean-w,37-k,x+lean+w,37-k,ink[0])
+        for(let u=-w+1;u<w;u++)
+          dot(x+lean+u,37-k,ink[k===h-1?5:u<0?4:u===0?3:2])
+        if(b===8&&l&&k>h*.45)dot(x+lean,37-k,ink[5])
+        if(l&&(b===12||b===15)&&k===h-3)stroke(x+lean-w,37-k,x+lean+w,37-k,0xefa549)
+      }
+    }
+    if(l&&b===8)for(let k=0;k<7;k++)dot(roll(6,25),roll(11,28),ink[6])
+  }else{
+    let leaf=b===1||b===5||b===14?green:ink
+    for(let i=-2;i<=2;i++){
+      let x=16+i*roll(4,6),y=roll(10,23)+abs(i)*4
+      if(!l)y+=4
+      blade(16+i,37,x,y,stem)
+      for(let j=0;j<3;j++){
+        let side=(j+i)%2===0?1:-1
+        let u=round(x+(15-x)*j/4),v=round(y+(37-y)*j/4)
+        stroke(u,v,u+side*4,v-3,stem)
+        if(l){
+          oval(u+side*4,v-3,3,2,leaf[2],.36)
+          stroke(u+side*3,v-4,u+side*5,v-5,leaf[4])
+        }else if(rnd()<.6)dot(u+side*4,v-4,ink[4])
+      }
+      if(l&&n%3!==0){
+        let petals=b===11?0xff7750:b===10?0xbf7cfd:b===5?0xededf8:n%2?0xffcd52:0xffb2ba
+        oval(x,y,2,2,petals,.2);dot(x,y,0xfff3a8)
+      }
+    }
+  }
+  for(let j=0;j<40;j++)for(let i=0;i<32;i++)
+    bank.dot(n*32+i,((b-1)*2+l)*40+j,value(i,j))
+}
+for(let b=1;b<=15;b++)if(pigment[b])
+  for(let l=0;l<=1;l++)for(let n=0;n<6;n++)tuft(b,l,n)
+bank.save('Understory')
+
+// Root side at the top of each cell. The mirrored lower-edge growths are
+// shorter. A hanging point can only be drawn where the real tile exists.
+const fringe=raster(6*24,30*32)
+function pendant(b,l,n){
+  let ink=palette(b,l)
+  if(b===2&&l)ink=pal('0f302f 1c482f 235631 3e8539 6aa744 9aca52 c6dd79')
+  if(b===10&&l)ink=pal('261b31 382644 53346b 805c81 8e933e bfca3f e3dc69')
+  if(b===1&&l)ink=pal('20292a 3e4023 605036 886144 8d9f37 a9be3d ddd866')
+  const {stroke,dot,oval,value}=raster(24,32)
+  if([1,2,10,11,14].includes(b)){
+    for(let k=-1;k<=1;k++){
+      let x=12+k*6,len=roll(16,31)-abs(k)*roll(6,12)
+      for(let y=0;y<len;y++){
+        x=clamp(x+pick([-1,0,0,0,1]),3,20)
+        stroke(x-1,y,x+1,y,ink[0]);dot(x,y,ink[y<6?3:2])
+        if(y%4!==3)continue
+        let sign=(y%8===3?1:-1)
+        stroke(x,y,x+3*sign,y+3,ink[2])
+        if(l&&b!==14){
+          if(b===11)oval(x+sign*2,y+2,1,2,ink[4])
+          else for(let j=1;j<=3;j++)stroke(x+sign*j,y+j,x+sign*j,y+j+2,ink[j+2])
+          if(rnd()<.22)dot(x+sign*2,y+3,ink[6])
+        }else dot(x+sign,y,ink[4])
+      }
+      if(l&&b===11){oval(x,len,2,2,ink[2]);dot(x-1,len,ink[5])}
+    }
+  }else{
+    for(let k=-2;k<=2;k++){
+      let len=roll(14,30)-abs(k)*5,centre=12+4*k
+      if(!l)len=round(len*.65)
+      for(let y=0;y<len;y++){
+        let w=floor(2.6*(1-y/len)),x=centre+round(k*y/24)
+        stroke(x-w,y,x+w,y,ink[2])
+        if(w){dot(x-w,y,ink[4]);dot(x,y,ink[3])}
+        if(l&&rnd()<.18)dot(x-w,y,ink[5])
+      }
+      if(l&&(b===4||b===9))dot(centre+round(k*len/24),len,ink[6])
+    }
+  }
+  for(let j=0;j<32;j++)for(let i=0;i<24;i++)fringe.dot(n*24+i,((b-1)*2+l)*32+j,value(i,j))
+}
+for(let b=1;b<=15;b++)for(let l=0;l<2;l++)for(let n=0;n<6;n++)pendant(b,l,n)
+fringe.save('Dripstone')

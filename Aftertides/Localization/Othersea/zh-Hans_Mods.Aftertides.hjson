@@ -15,9 +15,9 @@ Items: {
         DisplayName: 里世提灯
         Tooltip:
             '''
-            月亮倒下后，左键穿越至故乡的另一面，在任一海岸右键远航至群岛（需 Subworld Library）
-            放在背包即可照出旧世地形。持镐或持灯站定，光会渐渐铺开
-            根据当前显现的土石和矿脉掉落，挖空的位置在两侧共用
+            月亮倒下后，左键穿越至现实世界，在任一海岸右键远航至群岛（需 Subworld Library）
+            放在背包即可照出里世界的草木和矿脉。持镐或持灯站定，光会渐渐铺开
+            大陆的道路和落脚点不变。挖走眼前的材料，亮灯收灯都留下空格
             按住上再交互可以收灯或举灯，队友和灯柱的光仍然有效
             左键调查，右键放置或收回灯柱，按住下再左键返航
             也可用「彼岸交互」和「彼岸航海簿」快捷键
@@ -48,9 +48,9 @@ Tiles.LivingLoam.MapEntry: 旧世芳土
 Tiles.FallenMasonry.MapEntry: 坍塌城垣
 Tiles.LostStair.MapEntry: 青苔石阶
 Tiles.MirrorStone.MapEntry: 旧土
-Subworlds.DrownedSmall.DisplayName: 故乡的另一面
-Subworlds.DrownedMedium.DisplayName: 故乡的另一面
-Subworlds.DrownedLarge.DisplayName: 故乡的另一面
+Subworlds.DrownedSmall.DisplayName: 现实世界
+Subworlds.DrownedMedium.DisplayName: 现实世界
+Subworlds.DrownedLarge.DisplayName: 现实世界
 Items.RootClay.DisplayName: 枯根土
 Items.SpringLoam.DisplayName: 春芽土
 Items.Windstone.DisplayName: 风蚀砂岩
@@ -61,3 +61,25 @@ Items.FaultRock.DisplayName: 断层岩
 Items.VeilRock.DisplayName: 苔纹岩
 Items.CinderAmber.DisplayName: 烬珀矿
 Items.DewJade.DisplayName: 露玉矿
+Items.LitterSoil.DisplayName: 碎叶土
+Items.FernLoam.DisplayName: 蕨绒土
+Items.SaltShale.DisplayName: 盐壳岩
+Items.ShellSand.DisplayName: 珍珠贝砂
+Items.DryHyphae.DisplayName: 灰菌层
+Items.GlowMycelium.DisplayName: 荧蓝菌床
+Items.SpentBasalt.DisplayName: 熄火玄武岩
+Items.EmberBasalt.DisplayName: 熔心玄武岩
+Items.DimOpal.DisplayName: 失色晶岩
+Items.IrisOpal.DisplayName: 虹彩晶岩
+Items.ThornFossil.DisplayName: 朽棘岩
+Items.NightBloomStone.DisplayName: 幽花岩
+Items.RibStone.DisplayName: 枯脊岩
+Items.PulseStone.DisplayName: 赤髓岩
+Items.BrokenVaultBrick.DisplayName: 裂纹牢砖
+Items.RoyalVaultBrick.DisplayName: 蓝釉牢砖
+Items.StormPumice.DisplayName: 风化浮石
+Items.DawnCloud.DisplayName: 朝霞云绒
+Items.SpentTimber.DisplayName: 朽梁木
+Items.HeartTimber.DisplayName: 蜜芯木
+Items.DullSunBrick.DisplayName: 蚀纹陶砖
+Items.SunJadeBrick.DisplayName: 嵌玉日砖

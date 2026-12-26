@@ -146,9 +146,12 @@ public sealed class Lightkeeper : ModPlayer
                 var origin=Reflection.ReturnPoint;Reflection.ReturnPoint=default;
                 // Illuminate the arrival area first. Never teleport into rock.
                 Vector2 safe=Player.Center;Player.Center=origin;TwoShores.Refresh();
-                for(int d=0;d<=60;d++){
+                // In an excavated void the old coordinates may be hundreds
+                // of tiles above the rebuilt ground. Use the new safe spawn.
+                for(int d=0;d<=60&&(Reflection.Recovered&Reflection.Rebuilt)==0;d++){
                     var pos=origin-Player.Size*.5f-new Vector2(0,16*d);
                     if(pos.Y<720||Collision.SolidCollision(pos,Player.width,Player.height))continue;
+                    if(!Collision.SolidCollision(pos+new Vector2(0,Player.height),Player.width,16*8))continue;
                     safe=pos+Player.Size*.5f;break;
                 }
                 Player.Center=safe;Player.velocity=Vector2.Zero;Player.fallStart=(int)(safe.Y/16);
@@ -162,7 +165,7 @@ public sealed class Lightkeeper : ModPlayer
         if(!Othersea.Active){
             if(!NPC.downedMoonlord||seen||Atlas.Busy()||++intro<90)return;
             seen=true;OtherseaArt.Revelation=420;
-            Main.NewText(L("世界上的井同时睁开了眼睛。你的家还在封印里面。","The wells have opened their eyes. Your home is still inside the seal."),Othersea.Gold);
+            Main.NewText(L("封印破碎了。你一直生活在里世界，外面才是破败的现实。","The seal broke. Your home lies inside the refuge. Beyond it lies a ruined reality."),Othersea.Gold);
             Main.NewText(L("工作台可补做里世提灯。左键就地穿越封印，在海岸右键远航。","Recraft the lantern at a work bench. Use anywhere to cross or right-click at the coast to sail."),Othersea.Hue(0));
             if(!Othersea.Available)Main.NewText(L("跨界需要启用 Subworld Library。","Enable Subworld Library to travel."),Othersea.Gold);
             return;

@@ -181,39 +181,139 @@ public sealed partial class Studio
         Put("current",null);Put("cache",sub);Invoke("LoadWorld");
         Require(!(bool)Property("Active")&&T.ActiveWorldFileData.Path==main.Path&&T.worldName=="Driftglass07"&&
             Voyage.Cleared(14)&&!Lit(0),"home terrain and flags isolated; voyage brought home");
-        var twin=((IList)Read("subworlds")).Cast<ModType>().Single(t=>t.FullName=="Aftertides/DrownedSmall");
+        string scenario=Environment.GetEnvironmentVariable("OTHERSEA_MINE");
+        bool empty=scenario is "void" or "medium" or "large",quarry=scenario=="quarry";
+        (int width,int height,string size)=scenario switch{
+            "large"=>(8400,2400,"Large"),"medium"=>(6400,1800,"Medium"),_=>(4200,1200,"Small")};
+        var twin=((IList)Read("subworlds")).Cast<ModType>().Single(t=>t.FullName=="Aftertides/Drowned"+size);
+        if(size!="Small"){
+            T.maxTilesX=width;T.maxTilesY=height;WorldGen.setWorldSize();WorldGen.clearWorld();
+            T.spawnTileX=width/2;T.spawnTileY=height/4;
+            T.worldSurface=height*.26;T.rockLayer=height*.37;
+            Call("Voyage","MergeCharts",0x7fffu);
+        }
+        // Alter only the in-memory fixture just before its first survey.
+        // Keep an independent copy of its pristine support map to test return.
+        var pristine=new int[T.maxTilesX,T.maxTilesY];
         var reference=new bool[T.maxTilesX,T.maxTilesY];
         for(int a=42;a<T.maxTilesX-42;a++)for(int b=42;b<T.maxTilesY-42;b++){
             Tile tile=T.tile[a,b];int id=tile.TileType;
+            pristine[a,b]=tile.HasTile?id+1:0;
+            if(empty||quarry&&(id is TileID.SnowBlock or TileID.IceBlock or TileID.BreakableIce||a>=2020&&a<2026))
+                tile.ClearTile();
             reference[a,b]=tile.HasUnactuatedTile&&T.tileSolid[id]&&!T.tileSolidTop[id]&&!T.tileContainer[id];
         }
         int bg=WorldGen.jungleBG,snow=WorldGen.snowBG,desert=WorldGen.desertBG;
         NPC.downedMoonlord=true;
         Put("main",main);Put("copiedData",new TagCompound());Put("cache",null);
         Invoke("CopyMainWorldData");
-        Put("current",twin);Invoke("LoadWorld");
+        Put("current",twin);
+        string legacy=Environment.GetEnvironmentVariable("OTHERSEA_LEGACY");
+        if(!string.IsNullOrEmpty(legacy)){
+            string outer=(string)lib.GetProperty("CurrentPath",All).GetValue(null);
+            Require(Path.GetFullPath(outer).StartsWith(root+"/build/save/Worlds/"),"isolated upgrade");
+            File.Copy(legacy,outer);
+            File.Copy(Path.ChangeExtension(legacy,".twld"),Path.ChangeExtension(outer,".twld"));
+        }
+        Invoke("LoadWorld");
         Require((bool)Property("Active")&&(bool)TypeOf("Reflection").GetField("Here",All).GetValue(null)
-            &&T.maxTilesX==4200&&T.maxTilesY==1200,"full-size mirror");
+            &&T.maxTilesX==width&&T.maxTilesY==height,"full-size mirror "+size);
         Require(WorldGen.jungleBG==bg&&WorldGen.snowBG==snow&&WorldGen.desertBG==desert,"native biome background styles");
         int changed=0,restored=0,different=0;
         for(int a=42;a<T.maxTilesX-42;a++)for(int b=42;b<T.maxTilesY-42;b++){
             var tile=T.tile[a,b];
             bool old=tile.HasTile&&(tile.TileFrameX&15)!=0;
             if(old!=reference[a,b])different++;
-            if(old!=tile.HasUnactuatedTile)changed++;
+            if(old!=tile.HasUnactuatedTile||old!=(tile.HasTile&&(tile.TileFrameY&15)!=0))changed++;
+            if(quarry&&a>=2020&&a<2026&&tile.HasUnactuatedTile)throw new Exception("Shaft was plugged");
+            if(string.IsNullOrEmpty(legacy)&&!empty&&!reference[a,b]&&tile.HasUnactuatedTile)throw new Exception("Filled a tunnel at "+a+","+b);
             if(old)restored++;
         }
-        Require(different<510&&changed>5000,"source solids "+restored+", refuge edits "+different+", changed collisions "+changed);
+        if(!string.IsNullOrEmpty(legacy)){
+            Require(changed==0&&different>50000&&restored>2400000,"old save normalized to one solid map");
+            var before=new bool[T.maxTilesX,T.maxTilesY];
+            for(int a=42;a<T.maxTilesX-42;a++)for(int b=42;b<T.maxTilesY-42;b++)before[a,b]=T.tile[a,b].HasTile;
+            T.worldName="Drowned"+size;
+            WorldFile.SaveWorld(false);
+            Put("cache",twin);
+            twin.GetType().GetMethod("CopySubworldData",All).Invoke(twin,null);
+            Invoke("LoadWorld");
+            int errors=0;
+            for(int a=42;a<T.maxTilesX-42;a++)for(int b=42;b<T.maxTilesY-42;b++){
+                var tile=T.tile[a,b];
+                if(before[a,b]!=tile.HasUnactuatedTile||tile.HasTile&&(tile.TileFrameX&15)!=(tile.TileFrameY&15))errors++;
+            }
+            Require(errors==0,"old save upgrade idempotent across a second load");
+            return;
+        }
+        int recovery=(int)TypeOf("Reflection").GetField("Recovered",All).GetValue(null);
+        Require((empty?restored>1000000&&(recovery&1)!=0:different==0&&(recovery&1)==0)&&changed==0,
+            "source solids "+restored+", edits "+different+", mismatched collisions "+changed+", recovery "+recovery);
+        if(quarry)Require((recovery&16)!=0,"ice restored without filling the test shaft");
         var sites=(Point[])TypeOf("Reflection").GetField("Sites",All).GetValue(null);
+        if(Environment.GetEnvironmentVariable("OTHERSEA_MOVIE")=="1"){
+            var survey=new byte[width*height];
+            for(int b=42;b<height-42;b++)for(int a=42;a<width-42;a++){
+                var t=T.tile[a,b];
+                if(t.HasUnactuatedTile)survey[b*width+a]=(byte)(t.TileFrameX&15);
+            }
+            File.WriteAllBytes(root+"/build/habitats.u8",survey);
+            File.WriteAllLines(root+"/build/sites.txt",sites.Select(p=>p.X+" "+p.Y));
+        }
         T.player[0]=p;p.active=true;T.netMode=NetmodeID.SinglePlayer;
-        for(int i=2;i<=4;i++){
-            Require(sites[i]!=default,"original biome "+i+" "+sites[i]);
+        Log($"Ground {T.worldSurface}, rock {T.rockLayer}");
+        for(int i=1;i<=15;i++){
+            int scene=(int)Call("OtherseaArt","SceneAt",i,new Point(1128,(int)T.worldSurface+42));
+            Require((bool)Call("OtherseaArt","Interior",scene),"no sky below ground "+i);
+            Require(sites[i]!=default,"habitat "+i+" "+sites[i]);
             p.Center=sites[i].ToVector2()*16+new Vector2(8,-21);
             Terrain();
-            Require(!Collision.SolidCollision(p.position,p.width,p.height),"biome "+i+" safe");
+            var site=sites[i];
+            bool Footing()=>!Collision.SolidCollision(p.position,p.width,p.height)
+                &&Collision.TileCollision(p.position,new Vector2(0,12),p.width,p.height).Y==0;
+            Require(Footing()&&(T.tile[site.X,site.Y].TileFrameX&15)==i,"habitat "+i+" safe");
+            Inspect(p,3);Terrain();
+            Require(Footing()&&!(bool)Call("TwoShores","Living",site.X,site.Y),"dark support "+i);
+            Inspect(p,3);Terrain();
+            Require(Footing()&&(bool)Call("TwoShores","Living",site.X,site.Y),"lit support "+i);
         }
-        if(Environment.GetEnvironmentVariable("OTHERSEA_MOVIE")=="1")Footage(p,true);
+        bool film=Environment.GetEnvironmentVariable("OTHERSEA_MOVIE")=="1";
+        bool depth=film&&Environment.GetEnvironmentVariable("OTHERSEA_DEPTH")=="1";
+        if(film&&!depth)Footage(p,true);
         T.dedServ=true;T.gameMenu=true;T.myPlayer=255;
+        var mined=new List<Point>();
+        var drops=new HashSet<int>();
+        for(int i=1;i<=15;i++){
+            var site=sites[i];
+            p.Center=site.ToVector2()*16+new Vector2(8,-21);
+            for(int side=0;side<2;side++){
+                bool living=side==1;
+                if((bool)Call("Othersea","Shining",p)!=living)Inspect(p,3);
+                Terrain();
+                bool done=false;
+                for(int b=site.Y-3;b<=site.Y+9&&!done;b++)for(int a=site.X-9;a<=site.X+9;a++){
+                    var tile=T.tile[a,b];
+                    if(!tile.HasUnactuatedTile||(tile.TileFrameX&15)!=i||b==site.Y&&Math.Abs(a-site.X)<=2)continue;
+                    if((bool)Call("TwoShores","Living",a,b)!=living||((living?tile.TileFrameX:tile.TileFrameY)&16384)!=0)continue;
+                    var block=TileLoader.GetTile(tile.TileType);
+                    int index=block.GetMapOption(a,b);
+                    var item=block.GetItemDrops(a,b).Single();
+                    Require(item.ModItem is ShoreSample sample&&sample.Index==index&&index%2==side&&
+                        (int)Call("Strata","Band",index)==i&&drops.Add(item.type)&&
+                        TileLoader.GetTile(item.createTile) is ShoreSampleTile built&&built.Index==index,
+                        $"distinct harvest, map and placed block {i}/{side}: {item.ModItem.Name}");
+                    int Count()=>T.item.Where(z=>z!=null&&z.active&&z.type==item.type).Sum(z=>z.stack);
+                    int before=Count();
+                    WorldGen.KillTile(a,b);
+                    Inspect(p,3);Terrain();
+                    Require(!tile.HasTile&&Count()==before+1,"exactly one sample across both states "+i+"/"+side);
+                    mined.Add(new(a,b));
+                    done=true;break;
+                }
+                if(!done)throw new Exception("No reachable sample "+i+"/"+side);
+            }
+        }
+        Require(drops.Count==30,"30 distinct usable block drops");
         p.Center=sites[2].ToVector2()*16+new Vector2(8,-21);
         // The full camera sequence ends in darkness. Test both sides of the
         // actual interaction independently of the capture duration.
@@ -229,7 +329,6 @@ public sealed partial class Studio
         for(int k=0;k<80;k++)keeper.PreUpdate();
         Require((bool)Call("Othersea","Shining",p)&&(int)Call("Othersea","Range",p)>420&&p.HeldItem.pick>0,
             "lamp in bag, pick equipped, light reaches full size");
-        var mined=new List<Point>();
         int mirror=ModContent.TileType<MirrorStone>();
         void Dig(bool live,bool ore){
             if((bool)Call("Othersea","Shining",p)!=live)Inspect(p,3);
@@ -261,24 +360,61 @@ public sealed partial class Studio
         p.selectedItem=0;
         var recorded=(Point[])sites.Clone();
         p.active=false;T.netMode=NetmodeID.Server;
-        T.worldName="DrownedSmall";
+        T.worldName="Drowned"+size;
         WorldFile.SaveWorld(false);
         Put("cache",twin);
         twin.GetType().GetMethod("CopySubworldData",All).Invoke(twin,null);
         Invoke("LoadWorld");
         Require(mined.All(q=>!T.tile[q.X,q.Y].HasTile)&&sites.SequenceEqual(recorded)&&(bool)Call("Reflection","Lit",2),
             "both faces remain mined, signs and lit sites preserved after save/reload");
+        Require(recovery==(int)TypeOf("Reflection").GetField("Recovered",All).GetValue(null),"preserved recovery across reload");
         Require(WorldGen.jungleBG==bg&&WorldGen.snowBG==snow&&WorldGen.desertBG==desert,"saved native styles");
+        // Only after the last save. The camera fixture never reaches disk.
+        if(depth){
+            Require(!quarry&&!empty&&size=="Small","depth study uses the original small fixture");
+            T.player[0]=p;p.active=true;T.netMode=NetmodeID.SinglePlayer;
+            Footage(p,true,true);
+            T.dedServ=true;T.gameMenu=true;T.myPlayer=255;
+        }
         p.active=false;T.netMode=NetmodeID.Server;
         twin.GetType().GetMethod("CopySubworldData",All).Invoke(twin,null);
         Put("current",null);Put("cache",twin);Invoke("LoadWorld");
         Require(!(bool)Property("Active")&&(bool)Call("Reflection","Lit",2)&&T.ActiveWorldFileData.Path==main.Path,
             "habitat record carried home");
-        Require(mined.All(q=>T.tile[q.X,q.Y].HasUnactuatedTile==reference[q.X,q.Y]),"mining never changes the home save");
+        if(size!="Small")return; // Original fixture on disk is a small world.
+        foreach(Point q in mined){
+            Tile original=T.tile[q.X,q.Y];
+            int actual=original.HasTile?original.TileType+1:0;
+            if(actual!=pristine[q.X,q.Y])throw new Exception($"Changed home tile at {q} expected {pristine[q.X,q.Y]} got {actual}");
+        }
+        Require(true,"home tile identities include non-solid decorations, remain unchanged");
     }
     // Actual FNA shader and scenery, sampled over the generated terrain.
     // The harness substitutes a camera rail and a suit for the desktop client.
-    void Footage(Player p,bool twin=false){
+    // Keep the actual cave's contours. Change its material so all eight
+    // environments can be compared at identical coordinates, even the
+    // mutually exclusive infections. The last shot uses a test shaft.
+    static Vector2 StudySite(int i){
+        const int x=1128,y=414;
+        if(i!=0){
+            for(int a=x-48;a<=x+48;a++)for(int b=y-42;b<=y+42;b++){
+                var t=T.tile[a,b];
+                if(!t.HasTile||t.TileType!=ModContent.TileType<MirrorStone>())continue;
+                t.TileFrameX=(short)((t.TileFrameX&16384)|i);
+                t.TileFrameY=(short)((t.TileFrameY&16384)|i);
+            }
+            return new Vector2(x*16+8,y*16-21);
+        }
+        int roof=(int)T.worldSurface-28;
+        for(int a=x-48;a<=x+48;a++)for(int b=roof-60;b<=roof+86;b++){
+            var t=T.tile[a,b];t.ClearTile();
+            if(Math.Abs(x-a)<6||b<roof+(int)(Math.Sin(a*.17)*2))continue;
+            t.ResetToType((ushort)ModContent.TileType<MirrorStone>());
+            t.TileFrameX=t.TileFrameY=1;
+        }
+        return new Vector2(x*16+8,(roof-6)*16);
+    }
+    void Footage(Player p,bool twin=false,bool depth=false){
         if(g==null)Init();
         T.myPlayer=0;T.dedServ=false;
         T.BackgroundEnabled=true;T.ColorOfTheSkies=Color.White;
@@ -293,17 +429,23 @@ public sealed partial class Studio
         Array.Clear((Vector2[])Get("Posts"));
         var keeper=p.GetModPlayer<Lightkeeper>();
         void Set(string name,object value)=>typeof(Lightkeeper).GetField(name,All).SetValue(keeper,value);
-        foreach(int i in twin?new[]{2,3,4}:new[]{0,8,14,7}){
+        int[] bands={2,3,4,1,5,6,7,8,9,10,11,12,13,14,15};
+        if(depth)bands=new[]{2,3,4,1,9,10,11,14,0};
+        int shot=0;
+        var lighting=new Terraria.DataStructures.TileDrawInfo();
+        foreach(int i in twin?bands:new[]{0,8,14,7}){
+            shot++;
             int sign=i==0||i==14||i==17?1:-1;
             typeof(Othersea).GetField("Flames",All).SetValue(null,flags&~(1<<i));
-            Vector2 home=twin?(Vector2)Call("Reflection","Centre",i):i==7?Vault(i)+new Vector2(193,0):Port(i);
+            Vector2 home=depth?StudySite(i):twin?(Vector2)Call("Reflection","Centre",i):i==7?Vault(i)+new Vector2(193,0):Port(i);
             p.direction=sign;
+            if(depth)TypeOf("OtherseaArt").GetField("previousEye",All).SetValue(null,Vector2.Zero);
             for(int tick=0;tick<150;tick+=quick?30:1){
                 bool lowered=tick<23||tick>=139;
                 int x=i==7?0:(int)(MathHelper.SmoothStep(0,302,Math.Clamp((tick-79)/50f,0,1))*sign);
                 if(twin)x=0;
-                if(i==7)x=(int)MathHelper.SmoothStep(0,-188,Math.Clamp((tick-75)/48f,0,1));
-                if(i==7&&tick>=139)lowered=false;
+                if(!twin&&i==7)x=(int)MathHelper.SmoothStep(0,-188,Math.Clamp((tick-75)/48f,0,1));
+                if(!twin&&i==7&&tick>=139)lowered=false;
                 if(twin)progress.SetValue(null,tick<41?0u:previous);
                 int focus=twin?Math.Min(Math.Clamp((tick-41)*2,0,78),Math.Max(0,78-Math.Max(0,tick-91)*6)):Math.Clamp((tick-23)*2-Math.Max(0,tick-81)*7,0,78);
                 Set("Lowered",lowered);Set("Focus",lowered?0:focus);
@@ -311,14 +453,21 @@ public sealed partial class Studio
                     int radius=(int)Call("Othersea","Range",p);
                     Require(radius==(tick==30?128:tick==90?562:216),$"Lantern radius {radius} px at {tick}");
                 }
-                clock.SetValue(null,(uint)(240+tick*2+180*i));
+                clock.SetValue(null,(uint)(240+tick*2+320*shot));
                 p.Center=home+new Vector2(x,i==7||twin?0:3);
+                if(depth&&i==0)p.Center+=new Vector2(0,(int)(816*MathHelper.SmoothStep(0,1,Math.Clamp((tick-10)/115f,0,1))));
                 ModContent.GetInstance<Othersea>().PreUpdatePlayers();
-                T.screenPosition=home-new Vector2(W/2,H/2);
+                T.screenPosition=(depth?p.Center:home)-new Vector2(W/2,H/2);
                 T.screenPosition.X+=(int)(x*.36f);
                 g.SetRenderTarget(target);g.Clear(Color.Black);
-                if(twin)NativeSky(i,tick);
+                if(twin&&!depth&&i is 2 or 3 or 4)NativeSky(i,tick);
+                if(twin&&tick==0)Require((int)Call("OtherseaArt","RegionAt",p.Center)==(i==0?1:i),"correct scenery at "+i);
                 Call("OtherseaArt","Paint",batch,Matrix.Identity);
+                if(twin&&(tick==0||tick==120)){
+                    int picked=(int)TypeOf("OtherseaArt").GetField("currentScene",All).GetValue(null);
+                    Log($"Region {i}, scene {picked}, frame {tick}");
+                    if(depth)Require(picked==(i==0?(tick==0?1:17):16+i),"depth scene "+picked);
+                }
                 batch.Begin(SpriteSortMode.Deferred,BlendState.AlphaBlend,SamplerState.PointClamp,null,null,null,Matrix.Identity);
                 int left=(int)T.screenPosition.X/16,top=(int)T.screenPosition.Y/16;
                 for(int a=left;a<=left+W/16+1;a++)for(int b=top;b<=top+H/16+1;b++){
@@ -328,8 +477,12 @@ public sealed partial class Studio
                     if(block is not Thalassite&&block is not ShoreLayer&&block is not MirrorStone)continue;
                     int width=16,height=16,off=0;short fx=0,fy=0;
                     block.SetDrawPositions(a,b,ref width,ref off,ref height,ref fx,ref fy);
+                    if(twin){
+                        lighting.tileLight=b>T.worldSurface?new Color(100,98,98):new Color(229,221,205);
+                        block.DrawEffects(a,b,batch,ref lighting);
+                    }
                     batch.Draw(maps[twin?"Othersea/Earth":"Othersea/Cliff"],new Vector2(a*16,b*16)-T.screenPosition,
-                        new Rectangle(fx,fy,16,16),twin?new Color(250,249,246):fy>=1152?new Color(247,243,233):new Color(185,195,212));
+                        new Rectangle(fx,fy,16,16),twin?lighting.tileLight:fy>=1152?new Color(247,243,233):new Color(185,195,212));
                 }
                 if(!twin)Call("OtherseaArt","Overhangs",batch);
                 Vector2 avatar=p.Center-T.screenPosition-new Vector2(20,30);

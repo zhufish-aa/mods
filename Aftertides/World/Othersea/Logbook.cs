@@ -156,8 +156,8 @@ internal static class OtherseaUI
             }
             if(p.HeldItem.ModItem is InnerLantern && NPC.downedMoonlord&&!Busy())
                 Text(b,!Available?L("需启用 Subworld Library","Enable Subworld Library"):AtSea(p)?
-                    L("左键就地跨界　·　右键远航群岛","Use to cross   ·   Right-click to sail"):
-                    L("左键穿越封印　·　在海岸右键远航","Use to cross   ·   Right-click at the coast to sail"),w*.5f,h-70,.95f,Gold,w-100);
+                    L("左键前往现实　·　右键远航群岛","Use to cross   ·   Right-click to sail"):
+                    L("左键前往现实　·　在海岸右键远航","Use to cross   ·   Right-click at the coast to sail"),w*.5f,h-70,.95f,Gold,w-100);
             return true;
         }
         if(Reflection.Here){Journey(b,w,h,p);return true;}
@@ -240,13 +240,17 @@ internal static class OtherseaUI
             return over&&Main.mouseLeft&&Main.mouseLeftRelease;
         }
         Panel(b,Box(0,0,776,480),InkBlue);
-        Say(L("故乡的另一面　/　生境地志","The Other Shore   /   Habitats"),240,33,1.12f,Gold,449);
+        Say(L("现实世界　/　生境地志","Real World   /   Habitats"),240,33,1.12f,Gold,449);
         if(Button(653,14,96,L("合上","Close"),Foam)){Toggle();return;}
-        Say(L("选择地点追踪。靠近光种并交互，让这片土地长久复苏。","Choose a site to track. Interact with a seed in lamplight to restore the land."),388,80,.86f,Foam,719);
+        string hint=(Reflection.Recovered&Reflection.Rebuilt)!=0?
+            L("里世界已几近空无。现实仍有山川，选一处光种前往。","Your refuge was hollowed out. The mainland endures. Track a seed."):
+            Reflection.Recovered!=0?L("◇ 标出里世界已缺失的生境。选择目的地，在灯光下唤醒光种。","◇ marks a habitat missing at home. Track it and awaken its seed."):
+            L("选择地点追踪。靠近光种并交互，让这片土地长久复苏。","Choose a site to track. Interact with a seed in lamplight to restore the land.");
+        Say(hint,388,80,.86f,Foam,719);
         for(int i=1;i<=Reflection.Bands;i++){
             int x=22+(i-1)%3*247,y=112+(i-1)/3*48;
             if(Reflection.Sites[i]==default){Say("—",x+115,y+19,.84f,Sea,200);continue;}
-            string state=i==Route?"◆ ":Reflection.Lit(i)?"✦ ":"";
+            string state=i==Route?"◆ ":Reflection.Lit(i)?"✦ ":Reflection.WasMissing(i)?"◇ ":"";
             if(Button(x,y,235,state+Aim(i),Reflection.Lit(i)?Gold:Foam)){
                 Route=Route==i?-1:i;Toggle();return;
             }

@@ -9,14 +9,12 @@ using static Aftertides.Othersea;
 
 namespace Aftertides;
 
-// Both collision grids are baked into the subworld. A square may belong to
-// neither (air), both (ordinary stone), the wreck, or the living town. Never
-// erase or replace a player tile when the lantern moves. Only these authored
-// tiles use the engine's actuator bit, so hooks, shots and NPCs see it too.
+// Only the authored harbour puzzles actuate. In the mainland the same
+// light pools select a material for drawing and mining on a shared grid.
 internal static class TwoShores
 {
     static HashSet<int> last=new(), now=new();
-    static int wreck,loam,walk,mirror;
+    static int wreck,loam,walk;
     static bool reset=true;
     static int Key(int x,int y)=>(x<<16)|y;
     internal static bool Living(int x,int y)=>last.Contains(Key(x,y));
@@ -24,7 +22,7 @@ internal static class TwoShores
         last.Clear();now.Clear();reset=true;
     }
     static void Types(){
-        mirror=ModContent.TileType<MirrorStone>();wreck=ModContent.TileType<FallenMasonry>();loam=ModContent.TileType<LivingLoam>();
+        wreck=ModContent.TileType<FallenMasonry>();loam=ModContent.TileType<LivingLoam>();
         walk=ModContent.TileType<LostStair>();
     }
     static void Place(int x,int y,int type,bool replace=false){
@@ -116,8 +114,8 @@ internal static class TwoShores
         var t=Main.tile[x,y];
         if(!t.HasTile)return;
         int type=t.TileType;
-        if(type!=loam&&type!=wreck&&type!=walk&&type!=mirror)return;
-        bool hide=type==mirror?((lit?t.TileFrameX:t.TileFrameY)&15)==0:type==wreck?lit:!lit;
+        if(type!=loam&&type!=wreck&&type!=walk)return;
+        bool hide=type==wreck?lit:!lit;
         // Don't entomb a player if another player collects a post or leaves.
         if(!hide&&type!=walk&&t.IsActuated&&Occupied(x,y)){
             if(!lit)now.Add(Key(x,y));
@@ -130,12 +128,12 @@ internal static class TwoShores
         int y0=Math.Max(3,(int)(c.Y-radius)/16),y1=Math.Min(Main.maxTilesY-4,(int)(c.Y+radius)/16);
         for(int x=x0;x<=x1;x++)for(int y=y0;y<=y1;y++){
             if(Vector2.DistanceSquared(c,new Vector2(x*16+8,y*16+8))>=radius*radius)continue;
-            if(now.Add(Key(x,y)))Apply(x,y,true);
+            if(now.Add(Key(x,y))&&!Reflection.Here)Apply(x,y,true);
         }
     }
     internal static void Refresh(){
         if(!Active)return;
-        if(reset){
+        if(reset&&!Reflection.Here){
             Types();reset=false;
             // A save may have happened with the lantern on. Normalize only
             // our own authored cells once on entry, then visit the light pools.
@@ -148,7 +146,7 @@ internal static class TwoShores
             if(Reflection.Lit(k)&&Reflection.Sites[k]!=default)Circle(Reflection.Centre(k),281);
         foreach(var post in Posts)if(post!=default)Circle(post,174);
         for(int i=0;i<Ports.Length;i++)if(IsLit(i))Circle(Ports[i].At,155);
-        foreach(int key in last)if(!now.Contains(key))Apply(key>>16,key&65535,false);
+        if(!Reflection.Here)foreach(int key in last)if(!now.Contains(key))Apply(key>>16,key&65535,false);
         (last,now)=(now,last);
     }
 }

@@ -28,10 +28,14 @@ sed -e 's/modReferences = Aftertides/modReferences = Aftertides, SubworldLibrary
 cd "$TMLRoot"
 dotnet "${args[@]}" -build "$d"
 export OTHERSEA_TEST=$harbour OTHERSEA_ART="$repo/Aftertides/Assets"
-timeout 360 dotnet "${args[@]}" -world "$save/Worlds/Driftglass07.wld" -noupnp -noprompt -ip 127.0.0.1 -port 17797 -maxplayers 2 >"$harbour/server.log" 2>&1 || {
+timeout 360 dotnet "${args[@]}" -world "$save/Worlds/Driftglass07.wld" -noupnp -noprompt -ip 127.0.0.1 -port "${OTHERSEA_PORT:-17797}" -maxplayers 2 >"$harbour/server.log" 2>&1 || {
     tail -25 "$harbour/server.log"
     exit 1
 }
+for suffix in wld twld; do
+    cmp "$base/fixture/Driftglass07.$suffix" "$save/Worlds/Driftglass07.$suffix"
+done
+echo 'Original .wld and .twld are byte-identical'
 grep -Fx 'Finished' "$harbour/build/record.log"
 if [[ ${OTHERSEA_MOVIE:-0} == 1 ]]; then
     for clip in sea biomes; do

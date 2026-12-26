@@ -15,9 +15,9 @@ Items: {
         DisplayName: Lantern of the Inner Sea
         Tooltip:
             '''
-            After Moon Lord, use anywhere to cross or right-click at a coast to sail (requires Subworld Library)
+            After Moon Lord, use to enter the ruined real world or right-click at a coast to sail (requires Subworld Library)
             Keep it in your pack. Stand still with a pickaxe or the lantern to spread the light
-            Mining yields the visible material and empties that space on both shores
+            Solid ground stays put. Mining the visible material leaves a hole in both states.
             Up + interact to lower or raise it. Other lamps keep shining
             Use to inspect, right-click to plant or retrieve a post, down + use to go home
             Also works with the Othersea interaction and logbook keys
@@ -48,9 +48,9 @@ Tiles.LivingLoam.MapEntry: Orchard Loam
 Tiles.FallenMasonry.MapEntry: Fallen Masonry
 Tiles.LostStair.MapEntry: Mossy Causeway
 Tiles.MirrorStone.MapEntry: Old Earth
-Subworlds.DrownedSmall.DisplayName: The Other Shore
-Subworlds.DrownedMedium.DisplayName: The Other Shore
-Subworlds.DrownedLarge.DisplayName: The Other Shore
+Subworlds.DrownedSmall.DisplayName: The Real World
+Subworlds.DrownedMedium.DisplayName: The Real World
+Subworlds.DrownedLarge.DisplayName: The Real World
 Items.RootClay.DisplayName: Rootbound Clay
 Items.SpringLoam.DisplayName: Spring Loam
 Items.Windstone.DisplayName: Windworn Sandstone
@@ -61,3 +61,25 @@ Items.FaultRock.DisplayName: Fault Rock
 Items.VeilRock.DisplayName: Mossvein Rock
 Items.CinderAmber.DisplayName: Cinder Amber Ore
 Items.DewJade.DisplayName: Dew Jade Ore
+Items.LitterSoil.DisplayName: Fallen Leaf Soil
+Items.FernLoam.DisplayName: Fern Loam
+Items.SaltShale.DisplayName: Salt Shale
+Items.ShellSand.DisplayName: Shell Sand
+Items.DryHyphae.DisplayName: Withered Hyphae
+Items.GlowMycelium.DisplayName: Azure Mycelium
+Items.SpentBasalt.DisplayName: Spent Basalt
+Items.EmberBasalt.DisplayName: Ember Basalt
+Items.DimOpal.DisplayName: Faded Opal
+Items.IrisOpal.DisplayName: Iridescent Opal
+Items.ThornFossil.DisplayName: Thorn Fossil
+Items.NightBloomStone.DisplayName: Nightbloom Stone
+Items.RibStone.DisplayName: Ribbed Stone
+Items.PulseStone.DisplayName: Crimson Marrow
+Items.BrokenVaultBrick.DisplayName: Cracked Vault Brick
+Items.RoyalVaultBrick.DisplayName: Glazed Vault Brick
+Items.StormPumice.DisplayName: Storm Pumice
+Items.DawnCloud.DisplayName: Dawn Cloud
+Items.SpentTimber.DisplayName: Weathered Timber
+Items.HeartTimber.DisplayName: Honey Heartwood
+Items.DullSunBrick.DisplayName: Eroded Sun Brick
+Items.SunJadeBrick.DisplayName: Sun Jade Brick

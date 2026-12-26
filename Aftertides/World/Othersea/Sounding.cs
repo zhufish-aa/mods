@@ -41,10 +41,11 @@ public sealed partial class Othersea
     // Keep personal rewards in physical drops. Only one authority unlocks each cache.
     public override void SaveWorldData(TagCompound t){
         if(Reflection.Saved!=0)t["restored.v1"]=Reflection.Saved;
-        if(Reflection.Here||Reflection.IsWorld){
+        if(Reflection.Here){
             var sites=new int[Reflection.Sites.Length];
             for(int i=1;i<sites.Length;i++){var p=Reflection.Sites[i];sites[i]=(p.X<<16)|p.Y;}
             t["habitats.v1"]=sites;
+            t["shared.v2"]=true;t["recovered.v2"]=Reflection.Recovered;
         }
         if(!Active&&Flames==0&&Shells==0)return;
         t["vaults.v1"]=Opened;t["beacons.v1"]=Flames;t["glass.v1"]=(long)Shells;
@@ -55,6 +56,8 @@ public sealed partial class Othersea
     public override void LoadWorldData(TagCompound t){
         Reflection.Saved|=t.GetInt("restored.v1")&65534;
         var sites=t.GetIntArray("habitats.v1");
+        Reflection.Recovered=t.GetInt("recovered.v2");
+        if(sites.Length>0&&Reflection.IsWorld&&!t.GetBool("shared.v2"))Reflection.UpgradeGround();
         for(int i=1;i<Math.Min(sites.Length,Reflection.Sites.Length);i++){
             int x=sites[i]>>16,y=sites[i]&65535;
             if(WorldGen.InWorld(x,y,42))Reflection.Sites[i]=new Point(x,y);
@@ -70,7 +73,7 @@ public sealed partial class Othersea
         Array.Clear(Pending);
     }
     public override void NetSend(BinaryWriter w){
-        w.Write(Reflection.Saved);
+        w.Write(Reflection.Saved);w.Write(Reflection.Recovered);
         foreach(var s in Reflection.Sites){w.Write((short)s.X);w.Write((short)s.Y);}
         w.Write(Opened);w.Write(Flames);w.Write(Shells);w.Write(Beats);
         foreach(var v in Posts){w.Write(v.X);w.Write(v.Y);}
@@ -83,7 +86,7 @@ public sealed partial class Othersea
         }
     }
     public override void NetReceive(BinaryReader r){
-        Reflection.Saved=r.ReadInt32()&65534;
+        Reflection.Saved=r.ReadInt32()&65534;Reflection.Recovered=r.ReadInt32()&65535;
         for(int n=0;n<Reflection.Sites.Length;n++)Reflection.Sites[n]=new Point(r.ReadInt16(),r.ReadInt16());
         Opened=r.ReadInt32()&((1<<Ports.Length)-1);
         Flames=r.ReadInt32()&((1<<Ports.Length)-1);Shells=r.ReadUInt64();
@@ -152,7 +155,7 @@ public sealed partial class Othersea
             if(code==OrderCode&&left==2&&(uint)sender<Main.maxPlayers)
                 Act(Main.player[sender],(ReachOrder)r.ReadByte(),r.ReadByte());
         } else if(Main.netMode==NetmodeID.MultiplayerClient){
-            if(code==StateCode&&left==52+Reflection.Sites.Length*4+Beats.Length+Posts.Length*8)ModContent.GetInstance<Othersea>().NetReceive(r);
+            if(code==StateCode&&left==56+Reflection.Sites.Length*4+Beats.Length+Posts.Length*8)ModContent.GetInstance<Othersea>().NetReceive(r);
             if(code==MessageCode&&left==2){
                 var message=(Letter)r.ReadByte();int i=r.ReadByte();
                 if(i<Ports.Length&&message<=Letter.Seek)OtherseaUI.Message(message,i);
