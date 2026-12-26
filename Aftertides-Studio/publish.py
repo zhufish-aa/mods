@@ -11,7 +11,8 @@ PUBLIC = ROOT / 'public'
 BUILD = ROOT / 'build'
 EFFECTS = {17:'LavaFang', 6:'Briar', 9:'Copper', 13:'Mallet', 15:'Pearl',
            19:'Bramble', 21:'Rime', 22:'Thread', 31:'Wisp', 34:'Blunder',
-           27:'Escapement', 37:'CloudGate', 53:'Cadenza', 67:'MeridianWake'}
+           27:'Escapement', 37:'CloudGate', 53:'Cadenza', 67:'MeridianWake',
+           79:'Tidewall', 50:'Sandshot', 43:'Thunder', 75:'Frostfire', 35:'Fireball'}
 
 def b64(file):
     return base64.b64encode(file.read_bytes()).decode('ascii')

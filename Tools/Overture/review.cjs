@@ -2,7 +2,8 @@
 // every 60 Hz frame. Run from the repo root after build.py --mode MODE.
 const {chromium}=require('playwright-core');
 const fs=require('fs'),http=require('http'),{execFileSync}=require('child_process'),{deflateSync}=require('zlib');
-const mode=process.argv[2]||'full',dir='Output/Overture-'+mode, result='Output/review-'+(process.argv[3]||mode);
+const pack=process.env.EFK_PACK||'Overture';
+const mode=process.argv[2]||'full',dir='Output/'+pack+'-'+mode, result='Output/review-'+(process.argv[3]||mode);
 const zip='Aftertides-Studio/viewer/runtime/webgl.zip';
 const files={},items=[];
 const include=process.env.PROJECTS?.split(',');
@@ -10,14 +11,14 @@ for(const file of fs.readdirSync(dir,{recursive:true})){
     if(!/\.(efkefc|png|efkmodel|efkmat)$/.test(file))continue;
     if(include && !file.startsWith('Texture/') && !file.startsWith('Material/') &&
         !include.includes(file.split('/').pop().split(/[_.]/)[0]))continue;
-    files['Overture/'+file]=deflateSync(fs.readFileSync(dir+'/'+file)).toString('base64');
+    files[pack+'/'+file]=deflateSync(fs.readFileSync(dir+'/'+file)).toString('base64');
     if(file.endsWith('.efkefc')){
         const name=file.slice(0,-7);
         const xml=fs.readFileSync(dir+'/'+name+'.efkproj','utf8');
-        items.push({pack:'Overture',name,key:'Overture/'+file,frames:1+Number(xml.match(/<EndFrame>(\d+)/)[1])});
+        items.push({pack,name,key:pack+'/'+file,frames:1+Number(xml.match(/<EndFrame>(\d+)/)[1])});
     }
 }
-const data={weapons:[{name:'Overture',effects:items}],files,wasm:deflateSync(execFileSync('unzip',['-p',zip,'effekseer.wasm'],{maxBuffer:10000000})).toString('base64')};
+const data={weapons:[{name:pack,effects:items}],files,wasm:deflateSync(execFileSync('unzip',['-p',zip,'effekseer.wasm'],{maxBuffer:10000000})).toString('base64')};
 const html='<canvas id="stage" width="640" height="360"></canvas><script>'+execFileSync('unzip',['-p',zip,'effekseer.min.js'])+'</script><script>const data='+JSON.stringify(data)+';'+fs.readFileSync('Aftertides-Studio/viewer/player.js','utf8')+'</script>';
 const server=http.createServer((req,res)=>{
     if(req.url!=='/?render'){res.writeHead(204);res.end();return;}
@@ -34,13 +35,23 @@ const server=http.createServer((req,res)=>{
         page.on('pageerror',e=>{console.error(e);process.exitCode=1;});
         await page.goto('http://127.0.0.1:'+server.address().port+'/?render');
         for(const it of items){
+            if(process.env.TAKES && !process.env.TAKES.split(',').includes(it.name))continue;
             const pics=await page.evaluate(async({it,variant})=>{
                 await viewer.ready;
                 await viewer.load(it.name);
                 const pics=[];
-                if(variant==='variant'){settings.seed=2039;settings.background='#a49880';}
+                if(variant==='variant'){
+                    settings.seed=2039;
+                    settings.background='#a49880';
+                    if(it.pack==='Undertow'){
+                        settings.aim=.51;
+                        settings.zoom=1.42;
+                        settings.reach=284;
+                    }
+                }
+                it.frames=byName(it.name).frames;
                 for(let i=0;i<it.frames;i++){
-                    if(variant==='interrupt' && i===Math.ceil(it.frames*.7)) handle.stop();
+                    if(variant==='interrupt' && i===Math.ceil(it.frames*.7)) {handle.stop(); if(current.join)joined?.stop();}
                     viewer.render(i);
                     pics.push(viewer.canvas.toDataURL().split(',')[1]);
                 }

@@ -305,11 +305,11 @@ Mods: {
 			}
 
 			UmbraFolio: {
-				DisplayName: 七日长昼
+				DisplayName: 燎原杖
 				Tooltip:
 					'''
-					一弯暗月移过日面，食甚和复明各响一次
-					右键 · 长影：将日面拉成长影，两次横扫同一高度
+					发射一枚贯穿火球，在指向处爆燃
+					右键 · 喷火：朝前喷出一股持续灼烧的火焰
 					'''
 			}
 
@@ -356,8 +356,8 @@ Mods: {
 			}
 
 			PupilMirror: {
-				DisplayName: 井里有天
-				Tooltip: 在指向处开井，瞳孔张合时各映出一道天光
+				DisplayName: 引雷枝
+				Tooltip: 从指向处向前连续劈下三道落雷
 			}
 
 			LensManta: {
@@ -393,10 +393,10 @@ Mods: {
 			}
 
 			SandFerry: {
-				DisplayName: 流沙渡
+				DisplayName: 燧砂霰弹枪
 				Tooltip:
 					'''
-					沙舟掠过后，在指向处留下倒流的砂瀑
+					先向前扇射五枚灼砂，再补射三枚集束砂弹
 					无需弹药
 					'''
 			}
@@ -556,8 +556,8 @@ Mods: {
 			}
 
 			LunarEstuary: {
-				DisplayName: 两河口
-				Tooltip: 日月从相反方向汇合，潮水随后漫过河口
+				DisplayName: 霜焰双杖
+				Tooltip: 射出贯穿冰矛，紧接着沿原路追射一发烈焰
 			}
 
 			TwoHomes: {
@@ -585,8 +585,8 @@ Mods: {
 			}
 
 			OceanCadenza: {
-				DisplayName: 汪洋终止式
-				Tooltip: 三拍终止式：引潮、合流、绽开海上繁星
+				DisplayName: 怒潮权杖
+				Tooltip: 卷起巨浪向前推进，回流能再次命中
 			}
 
 			WakeClasp: {

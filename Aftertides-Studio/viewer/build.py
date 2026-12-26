@@ -17,6 +17,11 @@ WEBGL = 'https://github.com/effekseer/Effekseer/releases/download/1808/Effekseer
 LICENSE = 'https://raw.githubusercontent.com/effekseer/EffekseerForWebGL/accb827e32e60d3986fe9924237ebe81d98b55f0/LICENSE'
 # Display order, inventory icon and the effect names used by LavaFang.cs and WakeFlux.cs.
 WEAPONS = [
+    ('怒潮权杖','Armory/Weapons/OceanCadenza','Tidewall 浪涌与回流 SaltSpray 命中'),
+    ('燧砂霰弹枪','Armory/Weapons/SandFerry','Sandshot 双响砂弹 Volley 第二发 Silica 命中'),
+    ('引雷枝','Armory/Weapons/PupilMirror','Thunder 逐次落雷 Rain 命中'),
+    ('霜焰双杖','Armory/Weapons/LunarEstuary','Frostfire 冰矛追焰 EmberLance 追焰 Spindrift 命中'),
+    ('燎原杖','Armory/Weapons/UmbraFolio','Fireball 火球爆裂 Inferno 爆燃 FlameJet 右键喷火 Cinders 命中'),
     ('赤熔牙','Gear/LavaFang','LavaFang 熔浪斩击 Backdraft 蓄力火流 Kindle 剑身聚焰'),
     ('青芽弓','Armory/Weapons/WickPost','Briar 青芽箭矢 Quill 离弦 Thickets 嫩叶荆棘'),
     ('赤铜短刃','Armory/Weapons/LeewardKnot','Copper 赤铜弧斩 Clink 击中火星'),
@@ -91,7 +96,7 @@ def build(assets, out):
         js = z.read('effekseer.min.js').decode()
         wasm = b64(zlib.compress(z.read('effekseer.wasm')))
     files, projects, weapons = {}, {}, []
-    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture')]:
+    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow')]:
         with ZipFile(assets/'Effekseer'/f'{name}.efkpack') as z:
             for path in z.namelist():
                 data = z.read(path)

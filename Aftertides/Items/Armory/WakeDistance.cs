@@ -166,27 +166,6 @@ public sealed partial class WakeTrace
                 }
                 break;
             }
-            case 49: {
-                if(Verse==0) {
-                    float w=Frame/18f;
-                    var boat=L(Origin,Focus,w);
-                    Thread(L(Origin,Focus,w-.13f),boat,18,1);
-                    Arc(boat,43,20,angle,0,PI,13,4);
-                    Seal(22,boat,104,82,angle,.96f,true);Pin(boat,.75f,angle);
-                } else {
-                    float w=(Frame-18)/27f;
-                    for(int j=-1;j<=1;j++){
-                        var lower=Focus+right*j*37-up*68;
-                        var higher=Focus+right*j*24+up*(231*Ease(w)-68);
-                        Bend(lower,Focus+right*Sin(w*Tau+j)*43,higher,15,j==0?4:3);
-                        Band(5,lower,higher,j==0?58:39,j==0?.9f:.8f);
-                        if(w>.32f)Seal(14,L(lower,higher,Sat(1.34f*w-.22f)),53,31,-PI/2,.69f,true);
-                        Seal(32,higher,39,34,-PI/2+w,.83f,true);
-                        Pin(higher,.54f,-PI/2);
-                    }
-                }
-                break;
-            }
             case 53: {
                 if(Verse==0){
                     Flight(17,1,21);

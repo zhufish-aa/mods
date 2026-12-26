@@ -36,16 +36,23 @@ public sealed partial class WakeTrace : WakeFigure
         beat=Math.Clamp(((int)Projectile.ai[1]>>10)&3,0,2);
         reach=Math.Clamp((int)Projectile.ai[1]&1023,24,Slot==20?1000:840);
         turn=((beat==1)^(((int)Projectile.ai[1]&8192)!=0))?-1:1;
+        // A moving shooter releases the second round from their new position.
+        // Freeze that point for the remainder of the flight and sync it once.
+        if (Slot is 49 or 74 && frame == Spec.Repeat + 1) {
+            Projectile.Center = owner.MountedCenter;
+            if (Projectile.owner == Main.myPlayer) Projectile.netUpdate = true;
+        }
         anchor=Projectile.Center;
         bool fixedEcho=(Slot is 28 or 44)&&frame>Spec.Repeat;
-        Vector2 from=(Slot%4==0&&!fixedEcho)||(reprise&&Slot==62)?owner.MountedCenter:anchor;
+        Vector2 from=(Slot%4==0&&!fixedEcho)||(reprise&&Slot is 34 or 62)?owner.MountedCenter:anchor;
         Prepare(frame,from,Projectile.velocity);
         angle=D.ToRotation();
         Focus=At(reach);
         Opacity=.08f+.92f*VFXEasing.EaseInOutQuint((Spec.Duration+1-frame)/6f);
         // Older sustained casts fade behind a fresh release; do not cut their remaining contacts.
         if(Spec.Duration>Spec.Interval+6)Opacity*=1-.20f*Ease((Frame-Spec.Interval+2)/9f);
-        if(IsFluxSlot(Slot))FluxScore(owner);
+        if(Recast(Slot))UndertowAttack();
+        else if(IsFluxSlot(Slot))FluxScore(owner);
         else if(reprise)Refrain();
         else switch(Slot%4) {
             case 0:ClosePhrase();break;
@@ -72,7 +79,7 @@ public sealed partial class WakeTrace : WakeFigure
     }
     protected override bool DrawCustomVFX(Vector2 camera,float ink,bool quiet)
     {
-        if(overture?.IsAlive()==true)return true;
+        if(overture?.IsAlive()==true||undertow?.IsAlive()==true)return true;
         if(IsFluxSlot(Slot)&&fluxReady)return true;
         if(Slot==44){
             int seed=211+Projectile.identity*89+((int)Projectile.ai[1]&4095)*17;
@@ -93,6 +100,8 @@ public sealed partial class WakeTrace : WakeFigure
     public override void OnKill(int timeLeft)
     {
         overture?.Stop();
+        undertow?.Stop();
+        spent?.Stop();
         if(IsFluxSlot(Slot)){StopFluxEffects();return;}
         if(Slot==44&&!votiveAftermathSent&&Frame>=20){
             votiveAftermathSent=true;

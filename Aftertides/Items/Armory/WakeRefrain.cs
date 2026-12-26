@@ -134,16 +134,6 @@ public sealed partial class WakeTrace
                 }
                 break;
             }
-            case 34: {
-                float z=154-308*t;
-                var sun=Focus+x*(z*sign);
-                Thread(sun-x*73,sun+x*73,26,4);
-                Arc(sun,71,19,0,0,Tau,14,0,12);
-                Thread(Focus-x*231,Focus+x*231,-2,1);
-                Cameo(3,sun,119,119,angle+t*2,.83f);
-                Pin(sun,.69f,angle+t*2,1,32);
-                break;
-            }
             case 37: {
                 for(int j=-2;j<=2;j++){
                     float e=Ease(Window(U,.068f*Abs(j),.76f+.08f*Abs(j)));

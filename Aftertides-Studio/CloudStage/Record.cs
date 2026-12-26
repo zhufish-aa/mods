@@ -94,16 +94,18 @@ public sealed partial class Studio {
         int second=id switch {81=>50,83=>72,_=>summon?90:Math.Max(96,period*3+10)};
         int start=boss?id>=15&&id<=20?155:88:0;
         int length=boss?310:alt?second+(charge?141:112):summon?208:Math.Max(150,period*4+53);
-        int vw=boss?id==21?1584:1152:id switch {53 or 67=>976,37=>752,_=>640};
+        int vw=boss?id==21?1584:1152:id switch {43=>872,35 or 50 or 75 or 79=>800,53 or 67=>976,37=>752,_=>640};
         int vh=vw*9/16;T.screenWidth=vw;T.screenHeight=vh;
         Vector2 cam=home+new Vector2(distance*.5f,boss?-100:-36);
         // Frame the complete slash and both sweeps without changing range.
         if(!boss && id is 53 or 67)cam.Y=home.Y-10;
+        if(!boss && id==43)cam.Y=home.Y-99;
+        if(!boss && id is 50 or 75 or 79)cam.X=home.X+208;
         if(!boss && id==37)cam.X=home.X+110;
         var scale=Matrix.CreateScale(W/(float)vw,H/(float)vh,1);
         var src=new EntitySource_ItemUse_WithAmmo(player,item,0);
         var path=root+"/build/"+key+".mp4";
-        bool trace=!test && (boss ? id==14 : id is 6 or 9 or 13 or 15 or 17 or 19 or 21 or 22 or 27 or 31 or 34 or 37 or 53 or 67);
+        bool trace=!test && (boss ? id==14 : id is 6 or 9 or 13 or 15 or 17 or 19 or 21 or 22 or 27 or 31 or 34 or 35 or 37 or 43 or 50 or 53 or 67 or 75 or 79);
         // Keep the final emission and recovery, then loop without a long idle tail.
         if(trace&&!boss)length=alt?second+(charge?98:54):period*3+54;
         if(trace)Call("ParticleTrace","Begin");

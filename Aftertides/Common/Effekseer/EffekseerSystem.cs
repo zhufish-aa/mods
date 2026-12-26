@@ -14,6 +14,7 @@ public sealed class EffekseerSystem : ModSystem
         EffectManager.RegisterPack(Mod,"Assets/Effekseer/Flux.efkpack","Flux",100,1600);
         EffectManager.RegisterPack(Mod,"Assets/Effekseer/LavaFang.efkpack","Fang",100,480);
         EffectManager.RegisterPack(Mod,"Assets/Effekseer/Overture.efkpack","Overture",100,1350);
+        EffectManager.RegisterPack(Mod,"Assets/Effekseer/Undertow.efkpack","Undertow",100,1350);
         foreach(string optional in new[]{"Flurry","Stardust","SilkWake","Wake"})
             EffectManager.Configure("Flux/"+optional,1200,true);
         On_Main.DoDraw_DrawNPCsOverTiles+=NPCs;
@@ -55,7 +56,8 @@ public sealed class EffekseerSystem : ModSystem
         if(!warm)return;
         warm=false;
         foreach(string key in EffectManager.Registered)
-            if(key.StartsWith("Overture/",System.StringComparison.Ordinal))EffectManager.Preload(key);
+            if(key.StartsWith("Overture/",System.StringComparison.Ordinal) ||
+               key.StartsWith("Undertow/",System.StringComparison.Ordinal))EffectManager.Preload(key);
         EffectManager.Preload("Fang/LavaFang");
         EffectManager.Preload("Fang/Backdraft");
         EffectManager.Preload("Fang/Kindle");

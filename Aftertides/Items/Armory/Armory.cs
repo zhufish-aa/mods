@@ -76,7 +76,7 @@ public abstract class WakeArt : ModItem
         Item.DamageType=WakeBook.Class(school);
         Item.knockBack=school==0?4.5f:school==3?1.25f:2.35f;
         Item.useTime=Item.useAnimation=s.Interval;
-        Item.useStyle=school switch {0 or 3=>ItemUseStyleID.Swing,1=>ItemUseStyleID.Shoot,_=>ItemUseStyleID.HoldUp};
+        Item.useStyle=WakeTrace.Recast(Slot)?ItemUseStyleID.Shoot:school switch {0 or 3=>ItemUseStyleID.Swing,1=>ItemUseStyleID.Shoot,_=>ItemUseStyleID.HoldUp};
         Item.noMelee=true;Item.useTurn=school==0;Item.autoReuse=school!=3;
         Item.UseSound=new SoundStyle("Aftertides/Sounds/Armory/"+s.Key) {
             Volume=school==3?.43f:.31f,PitchVariance=.047f,MaxInstances=2,SoundLimitBehavior=SoundLimitBehavior.ReplaceOldest

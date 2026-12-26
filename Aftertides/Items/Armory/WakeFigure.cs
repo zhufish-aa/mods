@@ -68,7 +68,7 @@ public abstract partial class WakeFigure : ModProjectile
         Opacity=1;
         // One contact per note, regardless of how many luminous strokes overlap a target.
         // Each attack has one, two or (for the three actual triplets) three notes.
-        int repeats=Slot is 50 or 62 or 78?2:1;
+        int repeats=Slot is 42 or 50 or 62?2:1;
         int v=Spec.Repeat<=0?0:Math.Min(repeats,(frame-1)/Spec.Repeat);
         if(frame==1||Verse!=v){
             Array.Clear(Projectile.localNPCImmunity);
@@ -223,7 +223,7 @@ public abstract partial class WakeFigure : ModProjectile
         // the opposite end of a broad fan and is not necessarily where this NPC was touched.
         float best=float.MaxValue;
         float tilt=D.ToRotation();
-        bool followEdge=(Slot&1)==0; // melee and magic only
+        bool followEdge=(Slot&1)==0 || Slot==49; // include the individual pellet directions
         var box=target.Hitbox;
         Vector2 corner=new(box.X,box.Y),size=new(box.Width,box.Height);
         for(int j=0;j<count;j++){
@@ -248,7 +248,7 @@ public abstract partial class WakeFigure : ModProjectile
         }
         if(Slot==46||WakeTrace.IsFluxSlot(Slot)){OnColdVotiveHit(target,impact);return;}
         if(Slot==44){TideFX.SpawnVesperLoomHit(impact,Ray(tilt),Projectile.identity*79+target.whoAmI*17+Frame);return;}
-        if(this is WakeTrace trace&&WakeTrace.IsOverture(Slot)&&trace.OvertureContact(impact,tilt))return;
+        if(this is WakeTrace trace && trace.PlayContact(impact,tilt))return;
         WakeImpacts.Add(impact,Ray(tilt),Slot,hit.Crit,0,target.whoAmI);
     }
     protected virtual void OnColdVotiveHit(NPC target,Vector2 at){}

@@ -1,10 +1,10 @@
-// Tap through the five connected entries, play their complete standalone
+// Tap through the two sets of five entries, play their complete standalone
 // effects at normal and quarter speed, then restore each original video.
 const {chromium}=require('playwright-core');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const url=process.env.GALLERY_URL||'http://127.0.0.1:'+(process.env.PORT||3000)+'/';
-const entries={w37:'CloudGate',w27:'Escapement',w53:'Cadenza',w67:'MeridianWake',b14:'ReedJet'};
+const entries={w79:'Tidewall',w50:'Sandshot',w43:'Thunder',w75:'Frostfire',w35:'Fireball',w37:'CloudGate',w27:'Escapement',w53:'Cadenza',w67:'MeridianWake',b14:'ReedJet'};
 (async()=>{
     fs.mkdirSync('build',{recursive:true});
     const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',
@@ -14,9 +14,9 @@ const entries={w37:'CloudGate',w27:'Escapement',w53:'Cadenza',w67:'MeridianWake'
         const problems=[];
         page.setDefaultTimeout(45000);
         page.on('pageerror',error=>problems.push(error.message));
-        await page.goto(url+'#w37',{waitUntil:'domcontentloaded'});
         for(const [clip,name] of Object.entries(entries)){
-            if(clip!=='w37')await page.locator('#reworks [data-key='+clip+']').tap();
+            if(clip==='w79'||clip==='w37')await page.goto(url+'#'+clip,{waitUntil:'domcontentloaded'});
+            else await page.locator('#reworks [data-key='+clip+']').tap();
             await page.waitForFunction(id=>video.currentSrc.includes('/'+id+'.mp4')&&video.readyState>=2&&video.currentTime>.08,clip);
             assert.equal(await page.locator('#reworks [aria-pressed=true]').getAttribute('data-key'),clip);
             if(clip==='w37')await page.screenshot({path:'build/portico-mobile.png'});
@@ -25,7 +25,7 @@ const entries={w37:'CloudGate',w27:'Escapement',w53:'Cadenza',w67:'MeridianWake'
             await inspector.locator('#weapon').waitFor();
             await inspector.locator('#notice').waitFor({state:'hidden'});
             assert.equal(await page.locator('video').count(),0);
-            assert.equal(await inspector.locator('#project').innerText(),'Overture / '+name);
+            assert.equal(await inspector.locator('#project').innerText(),(clip==='b14'||['w37','w27','w53','w67'].includes(clip)?'Overture':'Undertow')+' / '+name);
             await inspector.locator('#loop').tap();
             for(const speed of ['1','0.25']){
                 await inspector.locator('#speed').selectOption(speed);

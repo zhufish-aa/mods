@@ -305,11 +305,11 @@ Mods: {
 			}
 
 			UmbraFolio: {
-				DisplayName: Seven Days of Noon
+				DisplayName: Wildfire Rod
 				Tooltip:
 					'''
-					An eclipse tolls at totality and again at daybreak
-					Right-click / Long Shadow: Flatten the sun into two long horizontal sweeps
+					Launch a piercing fireball that erupts at the cursor
+					Right-click / Flame Jet: Unleash a stream of fire in front of you
 					'''
 			}
 
@@ -356,8 +356,8 @@ Mods: {
 			}
 
 			PupilMirror: {
-				DisplayName: Sky in a Well
-				Tooltip: Open a well. Its iris casts light on opening and closing
+				DisplayName: Storm Bough
+				Tooltip: Call down three advancing lightning strikes starting at the cursor
 			}
 
 			LensManta: {
@@ -393,10 +393,10 @@ Mods: {
 			}
 
 			SandFerry: {
-				DisplayName: Sand Ferry
+				DisplayName: Flintlock Scattergun
 				Tooltip:
 					'''
-					A skiff leaves a fall of sand running upwards
+					Fire five burning pellets followed by a tight burst of three
 					Uses no ammo
 					'''
 			}
@@ -556,8 +556,8 @@ Mods: {
 			}
 
 			LunarEstuary: {
-				DisplayName: Confluence
-				Tooltip: Sun and moon converge. The tide follows through
+				DisplayName: Frostfire Sceptre
+				Tooltip: Pierce enemies with an ice lance followed by a searing bolt
 			}
 
 			TwoHomes: {
@@ -585,8 +585,8 @@ Mods: {
 			}
 
 			OceanCadenza: {
-				DisplayName: Ocean Cadenza
-				Tooltip: A three-part cadence: rise, converge, then open a sea of stars
+				DisplayName: Breaker Staff
+				Tooltip: Send a breaking wave forward that strikes again on its return
 			}
 
 			WakeClasp: {

@@ -38,8 +38,9 @@ function picture(row){
 $('favicon').href=$('brand').src='data:image/png;base64,'+catalog.logo;
 const sets={w:catalog.weapons,b:catalog.bosses};
 const entries=new Map([...sets.w,...sets.b].map(row=>[row.clip,row]));
-const reworks=['w67','w27','w37','w53','b14'];
-for(const clip of reworks){
+const reworks=['w79','w50','w43','w75','w35'];
+const previous=['w67','w27','w37','w53','b14'];
+for(const clip of [...reworks,...previous]){
   const row=entries.get(clip);
   const b=el('button');b.dataset.key=clip;b.title=row.name;
   b.setAttribute('aria-label',row.name);
@@ -142,9 +143,14 @@ function fillInfo(row){
     b.onclick=()=>{show(one);window.scrollTo({top:0});};
     return b;
   }));
-  $('reworks').hidden=!reworks.includes(row.clip);
-  for(const b of $('reworks').querySelectorAll('button'))
+  const earlier=previous.includes(row.clip);
+  const group=earlier?previous:reworks;
+  $('reworks').hidden=!group.includes(row.clip);
+  $('reworks').querySelector('span').textContent=earlier?'上期重制':'本次重制';
+  for(const b of $('reworks').querySelectorAll('button')){
+    b.hidden=!group.includes(b.dataset.key);
     b.setAttribute('aria-pressed',String(b.dataset.key===row.clip));
+  }
   $('effects').hidden=!row.effect;
   document.title=row.name+' · 回潮纪图鉴';
 }

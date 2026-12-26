@@ -5,6 +5,11 @@ const catalog = data.weapons.flatMap((weapon, id) =>
 const byName = name => catalog.find(item => item.name === name);
 // Poster frame and camera fit (zoom, x, y) for each standalone project.
 const fit = {
+    Tidewall:[12,2.05,1.78,0], Sandshot:[5,2.52,1.88,0], Thunder:[14,2.58,.82,.85],
+    Frostfire:[7,2.5,2.1,0], Fireball:[18,2.23,-1,0], Inferno:[6,2.55,0,0], FlameJet:[15,2.66,1.36,0],
+    Volley:[5,2.52,1.88,0], EmberLance:[6,2.5,2.1,0],
+    SaltSpray:[4,4.7,0,0], Silica:[3,4.4,0,0], Rain:[3,4.5,0,0],
+    Spindrift:[4,4.5,0,0], Cinders:[3,4.5,0,0],
     MeridianWake:[9,1.70,0,0], Northfall:[3,4.1,0,0], Escapement:[18,2.08,0,0], Swarf:[3,4.1,0,0],
     CloudGate:[9,2.98,1.31,.37], Tilebreak:[3,4.1,0,0], Downbeat:[11,1.78,1.03,0],
     Cadenza:[11,1.73,.55,0], Aftertone:[3,4.1,0,0], ReedJet:[8,1.15,6.35,0], ReedBreath:[35,1.15,6.35,0],
@@ -18,6 +23,16 @@ const fit = {
     Wisp:[14,4,-.4,0], Stardust:[0,5,0,0], Geode:[1,1.85,0,.15],
     Blunder:[3,1.4,-.1,0], Cinder:[1,3.2,.55,-.1]
 };
+// In the game, the fireball moves from the muzzle to the chosen point.
+const joins = {Fireball:['Inferno',12], Sandshot:['Volley',9], Frostfire:['EmberLance',12]};
+for (const [name,[part,tick]] of Object.entries(joins)){
+    const main = byName(name), second = byName(part);
+    if (main && second) {
+        main.join = {item:second, tick};
+        main.frames = Math.max(main.frames, tick+second.frames);
+    }
+}
+let companion, joined;
 const settings = {background:'#0e1924', zoom:0, seed:13217};
 let gl, ctx, current, effect, handle, frame = -1;
 const inflate = async str => {
@@ -54,7 +69,7 @@ async function init() {
 function stop() {
     ctx.stopAll();
     ctx.update(1);
-    handle = null;
+    joined = handle = null;
     frame = -1;
 }
 async function load(name) {
@@ -63,12 +78,18 @@ async function load(name) {
     if (current === item && effect) return;
     stop();
     if (effect) { ctx.releaseEffect(effect); effect = null; }
+    if (companion) {ctx.releaseEffect(companion); companion=null;}
     current = item;
+    if(item.join) companion = await openProject(item.join.item);
+    effect = await openProject(item);
+}
+async function openProject(item) {
+    const name=item.name;
     const bytes = await resource(item.key);
-    await new Promise((resolve,reject) => {
+    return new Promise((resolve,reject) => {
         const timer = setTimeout(() => reject(Error(name + ' 资源加载超时')), 30000);
-        effect = ctx.loadEffect(bytes, 1,
-            () => { clearTimeout(timer); resolve(); },
+        const loaded = ctx.loadEffect(bytes, 1,
+            () => { clearTimeout(timer); resolve(loaded); },
             (reason,path) => { clearTimeout(timer); reject(Error(reason+' '+path)); },
             path => item.pack + '/' + path);
     });
@@ -83,7 +104,30 @@ function render(next) {
         if (!handle) throw Error('播放失败 ' + current.name);
         handle.setRandomSeed(settings.seed);
     }
-    while (frame < next) { ctx.update(1); frame++; }
+    while (frame < next) {
+        const tick=frame+1;
+        if (current.join && tick===current.join.tick) {
+            joined=ctx.play(companion,0,0,0);
+            if(!joined)throw Error('播放失败 '+current.join.item.name);
+            joined.setRandomSeed(settings.seed);
+            if(settings.aim && current.name!=='Fireball')joined.setRotation(0,0,settings.aim);
+        }
+        if(current.name==='Fireball' && tick<12) {
+            const d=(settings.reach || 240)/100*((tick+1)/12-1);
+            handle.setLocation(d*Math.cos(settings.aim||0),Math.sin(settings.aim||0)*d,0);
+        }
+        if (settings.aim && !tick && current.pack==='Undertow') {
+            if(current.name==='Thunder')handle.setScale(-1,1,1);
+            else handle.setRotation(0,0,settings.aim);
+        }
+        // Match the zero-delta first tick in Bridge.cpp, even when seeking.
+        if(current.pack==='Undertow' && !tick)handle.setSpeed(0);
+        if(joined && tick===current.join.tick)joined.setSpeed(0);
+        ctx.update(1);
+        if(current.pack==='Undertow' && !tick)handle.setSpeed(1);
+        if(joined && tick===current.join.tick)joined.setSpeed(1);
+        frame++;
+    }
     const rgb = settings.background.slice(1).match(/../g).map(s => parseInt(s,16)/255);
     gl.viewport(0,0,canvas.width,canvas.height);
     gl.clearColor(...rgb,1);
@@ -93,7 +137,12 @@ function render(next) {
     const x = settings.zoom === 1 ? 0 : cx, y = settings.zoom === 1 ? 0 : cy;
     ctx.setProjectionOrthographic(16/zoom,9/zoom,.1,190);
     ctx.setCameraLookAt(x,y,50,x,y,0,0,1,0);
-    ctx.draw();
+    if (current.join) {
+        ctx.beginDraw();
+        if(handle.exists)ctx.drawHandle(handle);
+        if(joined?.exists)ctx.drawHandle(joined);
+        ctx.endDraw();
+    } else ctx.draw();
     const err = gl.getError();
     if (err || gl.isContextLost()) throw Error('WebGL 异常 ' + err);
 }

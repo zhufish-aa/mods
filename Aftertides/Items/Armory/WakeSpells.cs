@@ -162,39 +162,6 @@ public sealed partial class WakeTrace
                 }
                 break;
             }
-            case 34: { // A dark crescent precedes a narrow corona. The second peal travels
-                // outwards from the recovering sun, rather than popping on at full length.
-                var sun=Focus;
-                var shadow=There(Verse==0?-149*(1-t):149*Ease(phrase));
-                Ring(sun,58,-2,4);
-                Arc(shadow,50,50,angle,PI*.4f,PI*1.22f,16,2);
-                Cameo(3,sun,163,163,U*.25f,.86f,false);
-                Cameo(2,shadow,113,113,-U*.86f,.69f);
-                Pin(shadow,.72f,angle+U);
-                float bell=Verse==0?Window(phase,.47f,.82f):Window(phase,.22f,.74f);
-                if(bell>0) {
-                    int bars=Verse==1?9:6;
-                    float r=32+(Verse==1?129:62)*Ease(bell);
-                    for(int j=0;j<bars;j++){
-                        var dir=Ray(Tau*j/bars+U*.6f);
-                        Thread(sun+dir*5,sun+dir*r,14,Verse==1?4:1);
-                        if(j%3==0)Seal(23,sun+dir*r,26,26,U*.6f,.83f,true);
-                    }
-                    Pin(sun,1.18f,angle,1,28);
-                }
-                break;
-            }
-            case 42: { // The iris moves along the inside of the lid, not outside a closed eye.
-                float w=Verse==0?t:1-Ease(phrase);
-                float h=9+68*w;
-                for(int s=-1;s<=1;s+=2)
-                    Bend(Focus-x*97,Focus+y*s*h*2,Focus+x*97,13,s<0?1:0,11);
-                var pupil=Focus+x*(Sin(phrase*Tau)*38*w);
-                Thread(pupil-y*(h*2+36),pupil+y*(h*2+36),23,1);
-                Cameo(6,Focus,210,2.46f*h,0,.9f);
-                Cameo(7,pupil,61,15+h,0,.85f);
-                Pin(pupil,.47f,angle-t*sign);break;
-            }
             case 46: { // This lamp alone may turn to an enemy. Keep its bend glass close to the wick.
                 var n=Spark.Nearest(Focus,294,owner);
                 var target=n==null?D:(n.Center-Focus).SafeNormalize(D);
@@ -301,65 +268,6 @@ public sealed partial class WakeTrace
                 for(int j=-4;j<=4;j++){
                     Vector2 mark=centre+dir*j*49;
                     Thread(mark-across*6,mark+across*(j%2==0?19:9),10,1);
-                }
-                break;
-            }
-            case 74: { // The paired fish meet nose to nose and a ripple unwinds from their shared bank.
-                if(Verse==0){
-                    for(int j=-1;j<=1;j+=2){
-                        float a=angle+PI*.65f*t;
-                        var lamp=Focus+Ray(a)*j*(159*(1-t));
-                        Arc(Focus,159*(1-t),159*(1-t),a,j==1?0:PI,-.92f,16,j<0?3:4,8);
-                        Cameo(j<0?12:11,lamp,110,88,a+(j==1?PI:0)-.6f,.88f);
-                        Pin(lamp,.66f,a+j*t,j<0?3:4,29);
-                    }
-                } else {
-                    for(int j=-1;j<=1;j+=2){
-                        float w=191*Ease(phrase);
-                        Bend(Focus-x*w+y*j*45,Focus-y*j*87,Focus+x*w+y*j*45,21,j<0?3:4);
-                        var bank=Focus+x*j*w+y*j*45;
-                        Cameo(j<0?11:12,bank,105,84,j<0?PI:0,.86f);
-                        Pin(bank,.63f,j*phrase);
-                    }
-                    Ring(Focus,29+92*Ease(phrase),12,1);
-                }
-                break;
-            }
-            case 78: {
-                Opacity*=.81f;
-                switch(Verse){
-                    case 0:
-                        for(int j=-1;j<=1;j++){
-                            var top=Focus+x*j*74+y*(117-244*t);
-                            Arc(top,44,23,0,PI,PI,21,j==0?1:3);
-                            Band(13,top-x*50,top+x*50,54,.87f);
-                            if(j==0)Pin(top,.73f,-PI/2);
-                        }
-                        break;
-                    case 1:
-                        for(int j=0;j<5;j++) {
-                            float a=angle+j*Tau/5+t*.88f;
-                            Vector2 start=Focus+Ray(a)*171,end=Focus+Ray(a)*(171*(1-t));
-                            Bend(start,Focus+Ray(a-.62f)*83,end,17,j%2);
-                            if(t<.8f)Seal(21,end,74,41,a+PI,.72f,true);
-                            if(j==0)Pin(end,.64f,a+PI);
-                        }
-                        break;
-                    default:
-                        int stars=8;
-                        for(int j=0;j<stars;j++) {
-                            float a=angle+Tau*j/stars+.45f*Ease(phrase);
-                            var star=Focus+Ray(a)*((j%2==0?201:120)*t);
-                            Thread(Focus,star,12,j%2==0?1:4);
-                            if(t>.13f){
-                                Seal(j%2==0?45:23,star,48,48,a+.72f,.91f,true);
-                                var twin=Focus+Ray(a+Tau/stars)*((j%2==0?120:201)*t);
-                                Thread(star,twin,-1.6f,3);
-                            }
-                        }
-                        Ring(Focus,64+18*t,11,1);
-                        Cameo(14,Focus,125,125,angle+.45f*Ease(phrase),.88f);
-                        Pin(Focus,.75f,angle-t*2);break;
                 }
                 break;
             }
