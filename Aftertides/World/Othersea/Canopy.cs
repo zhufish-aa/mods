@@ -32,7 +32,7 @@ public sealed partial class Othersea
 }
 internal static partial class OtherseaArt
 {
-    static int RegionAt(Vector2 pos){
+    internal static int RegionAt(Vector2 pos){
         Point q=pos.ToTileCoordinates();
         // The fragile core of an old ruin or a narrow fungal ledge should
         // still have its own panorama when another habitat surrounds it.
@@ -77,7 +77,7 @@ internal static partial class OtherseaArt
         }
         return false;
     }
-    static int SceneAt(int m,Point q){
+    internal static int SceneAt(int m,Point q){
         if(m is Ember or Fort or Temple or Shroom)return m;
         if(!Sheltered(q))return m==Rock?Forest:m;
         return m switch{
@@ -86,7 +86,7 @@ internal static partial class OtherseaArt
             _=>Below+m
         };
     }
-    static bool Interior(int m)=>m>=Below||m is Rock or Shroom or Fort or Temple or Ember;
+    internal static bool Interior(int m)=>m>=Below||m is Rock or Shroom or Fort or Temple or Ember;
     static int currentScene,lastScene;
     static Vector2 previousEye;
     static ulong changedAt;

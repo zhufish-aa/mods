@@ -49,7 +49,7 @@ public sealed partial class Othersea
     }
 }
 
-internal static class OtherseaUI
+internal static partial class OtherseaUI
 {
     internal static int Route=-1;
     static int chosen,remaining,callout;
@@ -58,10 +58,10 @@ internal static class OtherseaUI
     static readonly Color InkBlue=new(10,20,37,245),Foam=new(184,236,233),Sea=new(86,173,182);
     internal static void Reset(){
         OtherseaArt.Revelation=0;
-        Open=false;Route=-1;chosen=remaining=callout=0;toast=heading="";
+        Open=field=false;Route=-1;chosen=remaining=callout=animal=0;toast=heading="";
     }
     internal static void Toggle(){
-        Open=!Open;
+        Open=!Open;field=false;
         if(Open){
             int n=Nearest(Main.LocalPlayer.Center,1200);
             chosen=Route>=0?Route:n>=0?n:0;
@@ -72,7 +72,9 @@ internal static class OtherseaUI
         if(OtherseaArt.Revelation>0)OtherseaArt.Revelation--;
         if(remaining>0)remaining--;
         if(callout>0)callout--;
-        if(Route>=0&&IsLit(Route)&&Nearest(Main.LocalPlayer.Center,175)==Route)Route=-1;
+        if(Reflection.Here){
+            if(Route>0&&Reflection.Lit(Route)&&Vector2.DistanceSquared(Main.LocalPlayer.Center,Reflection.Centre(Route))<175*175)Route=-1;
+        }else if(Route>=0&&IsLit(Route)&&Nearest(Main.LocalPlayer.Center,175)==Route)Route=-1;
     }
     static string Instruction(int i){
         var a=Ports[i];
@@ -160,6 +162,7 @@ internal static class OtherseaUI
                     L("左键前往现实　·　在海岸右键远航","Use to cross   ·   Right-click at the coast to sail"),w*.5f,h-70,.95f,Gold,w-100);
             return true;
         }
+        if(Open&&field){Guide(b,w,h,p);return true;}
         if(Reflection.Here){Journey(b,w,h,p);return true;}
         if(Open){Chart(b,w,h);return true;}
         if(Busy())return true;
@@ -241,6 +244,7 @@ internal static class OtherseaUI
         }
         Panel(b,Box(0,0,776,480),InkBlue);
         Say(L("现实世界　/　生境地志","Real World   /   Habitats"),240,33,1.12f,Gold,449);
+        if(Button(476,14,162,GuideTitle,Gold)){field=true;return;}
         if(Button(653,14,96,L("合上","Close"),Foam)){Toggle();return;}
         string hint=(Reflection.Recovered&Reflection.Rebuilt)!=0?
             L("里世界已几近空无。现实仍有山川，选一处光种前往。","Your refuge was hollowed out. The mainland endures. Track a seed."):
@@ -282,7 +286,8 @@ internal static class OtherseaUI
         Panel(b,R(0,0,880,540),InkBlue);
         Say(L("彼岸航海簿","Othersea Logbook"),24,29,Gold,1.14f,248);
         Say(L($"灯火  {Count()} / {Ports.Length}       瓶中信  {Echoes} / {Islets.Length}    密库  {Caches}/18",
-            $"Lights  {Count()} / {Ports.Length}     Bottles  {Echoes} / {Islets.Length}    Vaults  {Caches}/18"),258,30,Foam,.9f,457);
+            $"Lights  {Count()} / {Ports.Length}     Bottles  {Echoes} / {Islets.Length}    Vaults  {Caches}/18"),235,30,Foam,.9f,333);
+        if(Button(582,12,160,GuideTitle,true)){field=true;return;}
         if(Button(756,12,98,L("合上","Close"))){Toggle();return;}
         Vector2 Map(Vector2 v)=>V(26+828*v.X/(Width*16),65+254*v.Y/(Height*16));
         int hovered=-1;

@@ -77,6 +77,7 @@ public sealed partial class Studio
         Require(sockets==72,"72 landings and search points");
         T.player[0]=new Player();var p=T.player[0];p.name="Orla";p.active=true;p.whoAmI=0;p.direction=1;
         p.Center=Port(0);
+        if(CheckWildlife)Islands(p);
         Inspect(p);Require(!Lit(0),"cannot interact without lantern");
         var system=ModContent.GetInstance<Othersea>();
         void Terrain()=>system.PreUpdatePlayers();
@@ -261,6 +262,7 @@ public sealed partial class Studio
             File.WriteAllLines(root+"/build/sites.txt",sites.Select(p=>p.X+" "+p.Y));
         }
         T.player[0]=p;p.active=true;T.netMode=NetmodeID.SinglePlayer;
+        if(CheckWildlife)HabitatPools(p,sites);
         Log($"Ground {T.worldSurface}, rock {T.rockLayer}");
         for(int i=1;i<=15;i++){
             int scene=(int)Call("OtherseaArt","SceneAt",i,new Point(1128,(int)T.worldSurface+42));
@@ -370,6 +372,11 @@ public sealed partial class Studio
         Require(recovery==(int)TypeOf("Reflection").GetField("Recovered",All).GetValue(null),"preserved recovery across reload");
         Require(WorldGen.jungleBG==bg&&WorldGen.snowBG==snow&&WorldGen.desertBG==desert,"saved native styles");
         // Only after the last save. The camera fixture never reaches disk.
+        if(CheckWildlife){
+            T.player[0]=p;p.active=true;T.netMode=NetmodeID.SinglePlayer;
+            Encounters(p,sites);
+            T.dedServ=true;T.gameMenu=true;T.myPlayer=255;
+        }
         if(depth){
             Require(!quarry&&!empty&&size=="Small","depth study uses the original small fixture");
             T.player[0]=p;p.active=true;T.netMode=NetmodeID.SinglePlayer;
@@ -381,6 +388,7 @@ public sealed partial class Studio
         Put("current",null);Put("cache",twin);Invoke("LoadWorld");
         Require(!(bool)Property("Active")&&(bool)Call("Reflection","Lit",2)&&T.ActiveWorldFileData.Path==main.Path,
             "habitat record carried home");
+        if(CheckWildlife)Require(Pool(p,sites[1]).ContainsKey(0),"normal spawns restored at home");
         if(size!="Small")return; // Original fixture on disk is a small world.
         foreach(Point q in mined){
             Tile original=T.tile[q.X,q.Y];
@@ -413,6 +421,31 @@ public sealed partial class Studio
             t.TileFrameX=t.TileFrameY=1;
         }
         return new Vector2(x*16+8,(roof-6)*16);
+    }
+    void Ground(bool twin,Player p,int sign,int x,int tick,Terraria.DataStructures.TileDrawInfo lighting){
+        int left=(int)T.screenPosition.X/16,top=(int)T.screenPosition.Y/16;
+        for(int a=left;a<=left+W/16+1;a++)for(int b=top;b<=top+H/16+1;b++){
+            var tile=T.tile[a,b];
+            if(!tile.HasUnactuatedTile)continue;
+            var block=TileLoader.GetTile(tile.TileType);
+            if(block is not Thalassite&&block is not ShoreLayer&&block is not MirrorStone)continue;
+            int width=16,height=16,off=0;short fx=0,fy=0;
+            block.SetDrawPositions(a,b,ref width,ref off,ref height,ref fx,ref fy);
+            if(twin){
+                lighting.tileLight=b>T.worldSurface?new Color(100,98,98):new Color(229,221,205);
+                block.DrawEffects(a,b,batch,ref lighting);
+            }
+            batch.Draw(maps[twin?"Othersea/Earth":"Othersea/Cliff"],new Vector2(a*16,b*16)-T.screenPosition,
+                new Rectangle(fx,fy,16,16),twin?lighting.tileLight:fy>=1152?new Color(247,243,233):new Color(185,195,212));
+        }
+        if(!twin)Call("OtherseaArt","Overhangs",batch);
+        Vector2 avatar=p.Center-T.screenPosition-new Vector2(20,30);
+        void Layer(string key,int frame=0){
+            var tex=maps["Wardrobe/AtelierSkywhaleGuard"+key];
+            batch.Draw(tex,avatar,new Rectangle(0,frame*56,40,56),Color.White,0,Vector2.Zero,1,
+                sign<0?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
+        }
+        Layer("Boots_Legs",x==0||tick>=129?0:7+Math.Abs(x/5)%13);Layer("Coat_Body");Layer("Helm_Head");
     }
     void Footage(Player p,bool twin=false,bool depth=false){
         if(g==null)Init();
@@ -469,29 +502,7 @@ public sealed partial class Studio
                     if(depth)Require(picked==(i==0?(tick==0?1:17):16+i),"depth scene "+picked);
                 }
                 batch.Begin(SpriteSortMode.Deferred,BlendState.AlphaBlend,SamplerState.PointClamp,null,null,null,Matrix.Identity);
-                int left=(int)T.screenPosition.X/16,top=(int)T.screenPosition.Y/16;
-                for(int a=left;a<=left+W/16+1;a++)for(int b=top;b<=top+H/16+1;b++){
-                    var tile=T.tile[a,b];
-                    if(!tile.HasUnactuatedTile)continue;
-                    var block=TileLoader.GetTile(tile.TileType);
-                    if(block is not Thalassite&&block is not ShoreLayer&&block is not MirrorStone)continue;
-                    int width=16,height=16,off=0;short fx=0,fy=0;
-                    block.SetDrawPositions(a,b,ref width,ref off,ref height,ref fx,ref fy);
-                    if(twin){
-                        lighting.tileLight=b>T.worldSurface?new Color(100,98,98):new Color(229,221,205);
-                        block.DrawEffects(a,b,batch,ref lighting);
-                    }
-                    batch.Draw(maps[twin?"Othersea/Earth":"Othersea/Cliff"],new Vector2(a*16,b*16)-T.screenPosition,
-                        new Rectangle(fx,fy,16,16),twin?lighting.tileLight:fy>=1152?new Color(247,243,233):new Color(185,195,212));
-                }
-                if(!twin)Call("OtherseaArt","Overhangs",batch);
-                Vector2 avatar=p.Center-T.screenPosition-new Vector2(20,30);
-                void Layer(string key,int frame=0){
-                    var tex=maps["Wardrobe/AtelierSkywhaleGuard"+key];
-                    batch.Draw(tex,avatar,new Rectangle(0,frame*56,40,56),Color.White,0,Vector2.Zero,1,
-                        sign<0?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
-                }
-                Layer("Boots_Legs",x==0||tick>=129?0:7+Math.Abs(x/5)%13);Layer("Coat_Body");Layer("Helm_Head");
+                Ground(twin,p,sign,x,tick,lighting);
                 batch.End();g.SetRenderTarget(null);
                 target.GetData(pixels);output.Write(pixels);
             }

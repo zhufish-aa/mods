@@ -83,3 +83,24 @@ Items.SpentTimber.DisplayName: 朽梁木
 Items.HeartTimber.DisplayName: 蜜芯木
 Items.DullSunBrick.DisplayName: 蚀纹陶砖
 Items.SunJadeBrick.DisplayName: 嵌玉日砖
+
+NPCs.MossCrown.DisplayName: 苔冠蛙
+NPCs.AmberSting.DisplayName: 砂铃蝎
+NPCs.HoarfrostOwl.DisplayName: 霜翎鸮
+NPCs.MirrorMoth.DisplayName: 镜粉蛾
+NPCs.Bellcap.DisplayName: 伞灯菌
+NPCs.BriarHound.DisplayName: 赤棘猎犬
+NPCs.KilnWarden.DisplayName: 窑火面守
+NPCs.TideFang.DisplayName: 引潮鳗
+Projectiles.SporePod.DisplayName: 灯孢
+Projectiles.KilnShard.DisplayName: 窑火碎片
+FieldNotes: {
+    MossCrown: 它把从前的雨季藏进了喉囊。起跳前照亮它，沉甸甸的水会让它跳得更近。
+    AmberSting: 尾节摩擦时像一串小铃。举灯照住卷起的尾刺，它会缩钳后退。
+    HoarfrostOwl: 在雪地上投下的影子比它的叫声更早抵达。它收翅时向两侧让开，灯能让它提前收势。
+    MirrorMoth: 祖辈的翅纹里留着一座花园。它会绕灯盘旋，沾到灯光就不再伤人。
+    Bellcap: 伞下的亮点是熟透的孢子。它会将孢子高高弹起，低矮的洞顶是天然的掩护。
+    BriarHound: 两串脚印只属于一头猎犬。躲过第一扑后照亮它，别让它折返。
+    KilnWarden: 它还记得烧制神庙砖的火候。照亮面具的独眼，两旁的窑火就会熄灭。
+    TideFang: 额灯一红，长尾会将它推过整条水道。用提灯截短它的冲程，再侧身反击。
+}

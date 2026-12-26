@@ -83,3 +83,24 @@ Items.SpentTimber.DisplayName: Weathered Timber
 Items.HeartTimber.DisplayName: Honey Heartwood
 Items.DullSunBrick.DisplayName: Eroded Sun Brick
 Items.SunJadeBrick.DisplayName: Sun Jade Brick
+
+NPCs.MossCrown.DisplayName: Mosscrown Frog
+NPCs.AmberSting.DisplayName: Sandbell Scorpion
+NPCs.HoarfrostOwl.DisplayName: Hoarfrost Owl
+NPCs.MirrorMoth.DisplayName: Mirror Moth
+NPCs.Bellcap.DisplayName: Lantern Cap
+NPCs.BriarHound.DisplayName: Briar Hound
+NPCs.KilnWarden.DisplayName: Kiln Warden
+NPCs.TideFang.DisplayName: Tidelure Eel
+Projectiles.SporePod.DisplayName: Lantern Spore
+Projectiles.KilnShard.DisplayName: Kiln Shard
+FieldNotes: {
+    MossCrown: It keeps the last rainy season in its throat. Light it before takeoff and the water weighs it down.
+    AmberSting: Its tail rings like little bells. Light the curled sting to make it retreat.
+    HoarfrostOwl: Its shadow comes before its call. Sidestep when the wings fold. Light shortens the dive.
+    MirrorMoth: Its wings remember an orchard. It circles lamps and cannot hurt you in the light.
+    Bellcap: The lights beneath its cap are ripe spores. Take cover under a low ceiling when it flings them high.
+    BriarHound: Both sets of tracks belong to one hound. Shine a light on it after the first leap to prevent the second.
+    KilnWarden: It still knows how to fire temple bricks. Light its eye to silence both side shots.
+    TideFang: Its red lure signals a sweeping rush. Cut it short with light and strike from the flank.
+}

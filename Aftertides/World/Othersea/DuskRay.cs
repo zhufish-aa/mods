@@ -25,7 +25,9 @@ public sealed class DuskRay : ModNPC
     public override float SpawnChance(NPCSpawnInfo spawnInfo)=>0;
     public override void ModifyNPCLoot(NPCLoot loot)=>loot.Add(ItemDropRule.Common(ModContent.ItemType<WindowGlass>(),2));
     int Beat=>(int)NPC.ai[1]%138;
-    public override bool CanHitPlayer(Player target,ref int cooldownSlot)=>Beat>=88&&Beat<114;
+    public override bool CanHitPlayer(Player target,ref int cooldownSlot)=>Beat>=88&&Beat<114&&
+        (NPC.ai[0]>0||!Atlas.Busy()&&!Wildlife.Refuge(target.Center)&&!Wildlife.Refuge(NPC.Center)&&
+            Collision.CanHitLine(NPC.Center,1,1,target.Center,1,1));
     public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers){
         if(!Othersea.Bright(NPC.Center))modifiers.FinalDamage*=.25f;
     }

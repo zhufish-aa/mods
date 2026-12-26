@@ -72,16 +72,8 @@ public sealed class LampReward : GlobalNPC
     public override void ModifyNPCLoot(NPC npc,NPCLoot loot){
         if(npc.type==NPCID.MoonLordCore)loot.Add(ItemDropRule.Common(ModContent.ItemType<InnerLantern>()));
     }
-    public override void EditSpawnPool(System.Collections.Generic.IDictionary<int,float> pool,NPCSpawnInfo info){
-        if(!Othersea.Active)return;
-        pool.Clear();
-        if(Othersea.Nearest(info.Player.Center,590)>=0||Atlas.Busy())return;
-        if(Reflection.Here){
-            int k=Reflection.Nearest(info.Player.Center);
-            if(k>0&&Reflection.Lit(k)&&Vector2.DistanceSquared(info.Player.Center,Reflection.Centre(k))<420*420)return;
-        }
-        pool[ModContent.NPCType<DuskRay>()]=1f;
-    }
+    public override void EditSpawnPool(System.Collections.Generic.IDictionary<int,float> pool,NPCSpawnInfo info)
+        =>Wildlife.Populate(pool,info);
     public override void EditSpawnRate(Player player,ref int spawnRate,ref int maxSpawns){
         if(Othersea.Active){spawnRate=420;maxSpawns=3;}
     }
