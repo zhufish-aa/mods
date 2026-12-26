@@ -46,7 +46,7 @@ class Block:
     def flare(self,*args):pass
     def burst(self,*args):pass
 
-def export(name,spec,*,args,canvas,art,out,sync_models):
+def export(name,spec,*,args,canvas,art,out,sync_models,pad_tail):
     frames,draw=spec
     layers={}
     for t in range(frames):
@@ -64,8 +64,11 @@ def export(name,spec,*,args,canvas,art,out,sync_models):
         first=0 if sync_models else min(pages)
         end=max(pages)+1
         with (out/'Model'/(k+'.efkmodel')).open('wb') as f:
-            f.write(Stage.pack('<ifii',5,1.,1,end-first))
-            for t in range(first,end):
+            # Some runtimes draw the Life boundary once. Avoid wrapping the
+            # animated model back to the first pose on that last sample.
+            stop=end+int(pad_tail)
+            f.write(Stage.pack('<ifii',5,1.,1,stop-first))
+            for t in range(first,stop):
                 pages.get(t,Stage.Page()).write(f)
         nodes.append((k,material,blend,first,end-first))
     Stage.project(name,frames-1,nodes)
@@ -100,7 +103,7 @@ def arguments():
     if args.install and args.mode!='full':cli.error('Only install the complete score')
     return args
 
-def compile_pack(args,label,actions,art,*,sync_models=False):
+def compile_pack(args,label,actions,art,*,sync_models=False,pad_tail=False):
     out=repo/'Output'/(label+'-'+args.mode)
     if out.exists():shutil.rmtree(out)
     (out/'Model').mkdir(parents=True)
@@ -112,7 +115,7 @@ def compile_pack(args,label,actions,art,*,sync_models=False):
         canvas=art.Paint
         projects.update(art.contacts)
     def build_one(item):
-        export(*item,args=args,canvas=canvas,art=art,out=out,sync_models=sync_models)
+        export(*item,args=args,canvas=canvas,art=art,out=out,sync_models=sync_models,pad_tail=pad_tail)
     with ThreadPoolExecutor(max_workers=2) as pool:
         list(pool.map(build_one,projects.items()))
     target=out.with_suffix('.efkpack')

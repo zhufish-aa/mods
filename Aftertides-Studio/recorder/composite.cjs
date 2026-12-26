@@ -9,7 +9,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..'), dir=path.join(root,'build/fx');
 const width=800,height=450,size=width*height*4;
 
-async function render({trace,width,height}){
+async function render({trace,width,height,stride}){
     await viewer.ready;
     canvas.width=width;canvas.height=height;
     gl.viewport(0,0,width,height);
@@ -65,8 +65,8 @@ async function render({trace,width,height}){
         for(const {handle} of fresh)handle.setSpeed(1);
         for(const [id,a] of actors)if(!a.handle.exists)actors.delete(id);
         const elapsed=tick-(trace.leadIn||0);
-        if(elapsed<0||elapsed%2)continue;
-        const frame=elapsed/2;
+        if(elapsed<0||elapsed%stride)continue;
+        const frame=elapsed/stride;
         const bytes=new Uint8Array(await (await fetch('/background/'+frame)).arrayBuffer());
         if(bytes.length!==out.length)throw Error('Missing FNA frame '+frame);
         gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -131,7 +131,8 @@ async function main(){
         for(const file of files){
             if(!/^[wb]\d+\.json$/.test(file))throw Error('Bad trace filename');
             const key=path.basename(file,'.json'),trace=JSON.parse(fs.readFileSync(path.join(dir,file)));
-            const expected=Math.ceil((trace.frames.length-(trace.leadIn||0))/2);
+            const stride=process.env.STUDIO_MODE==='detail'?1:2;
+            const expected=Math.ceil((trace.frames.length-(trace.leadIn||0))/stride);
             base=path.join(dir,key+'.rgba');received=0;
             if(fs.statSync(base).size!==expected*size)throw Error('Frame count mismatch '+key);
             const temp=path.join(dir,key+'.mp4');
@@ -144,16 +145,17 @@ async function main(){
             if(sound)execFileSync('python3',[path.join(__dirname,'mix.py'),path.join(dir,file),wav]);
             const audio=sound?['-i',wav,'-c:a','aac','-b:a','128k']:['-an'];
             encoder=spawn('ffmpeg',['-y','-v','error','-f','rawvideo','-pix_fmt','rgba','-s',width+'x'+height,
-                '-r','30','-i','pipe:0',...audio,'-vf','vflip','-c:v','libx264','-threads','2','-preset','veryfast',
+                '-r',String(60/stride),'-i','pipe:0',...audio,'-vf','vflip','-c:v','libx264','-threads','2','-preset','veryfast',
                 '-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',temp],{stdio:['pipe','ignore','inherit']});
             const closed=once(encoder,'close');
-            const stats=await page.evaluate(render,{trace,width,height});
+            const stats=await page.evaluate(render,{trace,width,height,stride});
             encoder.stdin.end();
             const [code]=await closed;
             console.log(key,received,JSON.stringify(stats));
             if(code!==0||received!==expected||stats.changed<3||stats.peak<50)
                 throw Error('No usable effect frames '+key);
-            fs.renameSync(temp,path.join(root,'public/media',key+'.mp4'));
+            // Detail takes stay out of the 30 fps gallery and its frame counter.
+            fs.renameSync(temp,stride===1?path.join(dir,key+'-60.mp4'):path.join(root,'public/media',key+'.mp4'));
             await page.close();
         }
     }finally{

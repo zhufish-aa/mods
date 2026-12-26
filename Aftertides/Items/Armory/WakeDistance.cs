@@ -59,23 +59,6 @@ public sealed partial class WakeTrace
                 }
                 break;
             }
-            case 13: {
-                if(Frame<=flight){Flight(flight,1,21);break;}
-                if(beat==2) {
-                    for(int j=0;j<3;j++){
-                        float a=angle+Tau*j/3+g*1.3f;
-                        Vector2 point=Focus+Ray(a)*(12+101*g);
-                        Thread(point,Focus+Ray(a+Tau/3)*(12+101*g),14,1);
-                        Thread(Focus,point,11);
-                        Pin(point,.57f,a);
-                    }
-                } else {
-                    var chip=There(116*g,turn*37*Sin(f*PI));
-                    Bend(Focus,There(55*g,turn*47),chip,17);
-                    Pin(chip,.61f,angle+turn*f*3);
-                }
-                break;
-            }
             case 17: {
                 if(Frame<=flight){Flight(flight,0,24);break;}
                 for(int j=-2;j<=2;j++){
@@ -127,38 +110,6 @@ public sealed partial class WakeTrace
                     var back=L(Focus,Origin,Window(f,.35f,.82f));
                     Thread(Focus,back,19,4);
                     Seal(31,back,83,45,angle+PI,.82f,true);
-                }
-                break;
-            }
-            case 77: {
-                if(Verse==0){
-                    float w=Frame/16f;
-                    var boat=At(reach*w);
-                    Thread(At(reach*(w-.13f)),boat,21,1);
-                    Arc(boat,39,15,angle,0,PI,12);
-                    Thread(boat-D*26,boat-N*32,12,1);
-                    Thread(boat-N*32,boat+D*32,12,1);
-                    Band(14,boat-D*62,boat+D*62,64,.93f);
-                    Seal(46,boat-N*12,41,33,angle,.75f,true);
-                    Pin(boat,.57f,angle);
-                } else {
-                    float w=(Frame-17)/20f;
-                    Vector2 last=Focus;
-                    for(int j=1;j<=6;j++){
-                        float fold=Sat(w*6-j+1);
-                        if(j==1||fold>0){
-                            Vector2 p=At(reach*(1-(j-1+fold)/6f),fold*(j%2==0?-1:1)*37);
-                            var tangent=Side((p-last).SafeNormalize(-D));
-                            float lean=(j%2==0?-1:1)*17*fold;
-                            Bend(last,(last+p)*.5f+tangent*lean,p,15-j*.47f,j%2==0?1:3,5);
-                            Sheath(j%2==0?41:21,last,p,34-2*j,.63f-j*.03f);
-                            if(fold<1||j==6) {
-                                Seal(43,p,56,49,angle*.29f,.85f,true);
-                                Pin(p,.54f,angle+PI+j*.64f);
-                            }
-                            last=p;
-                        }
-                    }
                 }
                 break;
             }

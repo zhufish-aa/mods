@@ -15,6 +15,7 @@ namespace Aftertides;
 internal sealed class ParticleTrace {
     // Use the shipping grip code for every WakeTrace attack. The three
     // original melee gifts have their own player-driven hand controller.
+    internal static Vector3 CutStance(Player player) => player.GetModPlayer<WakeGrip>().Stance;
     internal static DrawData? WeaponPose(Player player) {
         var item=player.HeldItem;
         int i=GaleSmith.Index(item);

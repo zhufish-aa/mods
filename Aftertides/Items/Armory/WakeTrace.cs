@@ -13,10 +13,7 @@ public sealed partial class WakeTrace : WakeFigure
     int beat;
     float reach,angle,turn;
     Vector2 anchor;
-    Vector2 votiveTarget;
-    float votiveSpan;
-    int votiveNpc=-1;
-    bool votiveLocked,votiveAftermathSent;
+    bool loomAftermathSent;
     public override void SetStaticDefaults()=>ProjectileID.Sets.DrawScreenCheckFluff[Type]=1300;
     public override void SetDefaults()
     {
@@ -38,14 +35,14 @@ public sealed partial class WakeTrace : WakeFigure
         turn=((beat==1)^(((int)Projectile.ai[1]&8192)!=0))?-1:1;
         // A moving shooter releases the second round from their new position.
         // Freeze that point for the remainder of the flight and sync it once.
-        if ((Slot == 68 && frame == 9) || (Slot is 49 or 74 && frame == Spec.Repeat + 1) ||
+        if ((Slot is 13 or 28 && frame == 5) || (Slot == 68 && frame == 9) || (Slot is 49 or 74 && frame == Spec.Repeat + 1) ||
             (Slot == 45 && frame == 4) || (Slot == 69 && !reprise && frame == 12)) {
             Projectile.Center = owner.MountedCenter;
             if (Projectile.owner == Main.myPlayer) Projectile.netUpdate = true;
         }
         anchor=Projectile.Center;
-        bool fixedEcho=(Slot is 28 or 44)&&frame>Spec.Repeat;
-        bool inHand=(Slot==45 && frame<=4)||(Slot==69 && !reprise && frame<=12);
+        bool fixedEcho=Slot==44&&frame>Spec.Repeat;
+        bool inHand=(Slot==13 && frame<=5)||(Slot==45 && frame<=4)||(Slot==69 && !reprise && frame<=12);
         Vector2 from=inHand||(Slot%4==0&&!fixedEcho)||(reprise&&Slot==34)?owner.MountedCenter:anchor;
         Prepare(frame,from,Projectile.velocity);
         angle=D.ToRotation();
@@ -53,7 +50,8 @@ public sealed partial class WakeTrace : WakeFigure
         Opacity=.08f+.92f*VFXEasing.EaseInOutQuint((Spec.Duration+1-frame)/6f);
         // Older sustained casts fade behind a fresh release; do not cut their remaining contacts.
         if(Spec.Duration>Spec.Interval+6)Opacity*=1-.20f*Ease((Frame-Spec.Interval+2)/9f);
-        if(IsImpact(Slot))ImpactAttack(owner);
+        if(IsRush(Slot))RushAttack(owner);
+        else if(IsImpact(Slot))ImpactAttack(owner);
         else if(IsJet(Slot))JetAttack();
         else if(IsSurge(Slot))SurgeAttack();
         else if(Recast(Slot))UndertowAttack();
@@ -75,15 +73,10 @@ public sealed partial class WakeTrace : WakeFigure
         else if(beat==2&&WakeBook.ThirdBeat(Slot))
             modifiers.SourceDamage*=1.24f;
     }
-    protected override void OnColdVotiveHit(NPC target,Vector2 at)
-    {
-        if(IsFluxSlot(Slot)){OnFluxHit(target,at);return;}
-        votiveLocked=true;
-        votiveNpc=target.whoAmI;
-        votiveTarget=target.Center;
-    }
+    protected override void OnFluxContact(NPC target,Vector2 at) => OnFluxHit(target,at);
     protected override bool DrawCustomVFX(Vector2 camera,float ink,bool quiet)
     {
+        if(spent?.IsAlive()==true && IsRush(Slot))return true;
         if(jet?.IsAlive()==true||jetAux?.IsAlive()==true)return true;
         if(surge?.IsAlive()==true||overture?.IsAlive()==true||undertow?.IsAlive()==true)return true;
         if(IsFluxSlot(Slot)&&fluxReady)return true;
@@ -93,15 +86,7 @@ public sealed partial class WakeTrace : WakeFigure
             TideFX.DrawVesperLoomSlash(camera,Frame,Verse,Origin,anchor,D,seed,ownerWeight,quiet);
             return true;
         }
-        if(Slot!=46)return false;
-        int cvSeed=101+Projectile.identity*97+((int)Projectile.ai[1]&4095)*13;
-        Vector2 tgt=votiveTarget;
-        bool hasEnemy=votiveLocked;
-        if(hasEnemy&&(uint)votiveNpc<Main.maxNPCs&&Main.npc[votiveNpc].active)
-            tgt=Main.npc[votiveNpc].Center;
-        float cvOwnerWeight=Projectile.owner==Main.myPlayer?1f:.74f;
-        TideFX.DrawColdVotiveCast(camera,Frame-1f,Focus,tgt,hasEnemy,reprise,votiveSpan,cvSeed,cvOwnerWeight,quiet);
-        return true;
+        return false;
     }
     public override void OnKill(int timeLeft)
     {
@@ -113,21 +98,12 @@ public sealed partial class WakeTrace : WakeFigure
         surge?.Stop();
         releaseFlash?.Stop();
         if(IsFluxSlot(Slot)){StopFluxEffects();return;}
-        if(Slot==44&&!votiveAftermathSent&&Frame>=20){
-            votiveAftermathSent=true;
+        if(Slot==44&&!loomAftermathSent&&Frame>=20){
+            loomAftermathSent=true;
             int seed=211+Projectile.identity*89+((int)Projectile.ai[1]&4095)*17;
             float ownerWeight=Projectile.owner==Main.myPlayer?1f:.74f;
             TideFX.SpawnVesperLoomAftermath(anchor,D,seed,MathF.Max(27f,Frame),ownerWeight);
             return;
-        }
-        if(Slot==46&&!votiveAftermathSent&&Frame>=30){
-            votiveAftermathSent=true;
-            int seed=101+Projectile.identity*97+((int)Projectile.ai[1]&4095)*13;
-            Vector2 tgt=votiveTarget;
-            if(votiveLocked&&(uint)votiveNpc<Main.maxNPCs&&Main.npc[votiveNpc].active)
-                tgt=Main.npc[votiveNpc].Center;
-            float ownerWeight=Projectile.owner==Main.myPlayer?1f:.74f;
-            TideFX.SpawnColdVotiveAftermath(Focus,tgt,votiveLocked,votiveNpc,seed,MathF.Max(35f,Frame),ownerWeight);
         }
     }
     void ClosePhrase()
@@ -205,29 +181,6 @@ public sealed partial class WakeTrace : WakeFigure
                 }
                 Pin(At(r),1.06f,angle);break;
             }
-            case 28: { // Plant an inert seed at the first foothold. It only sprouts after the release.
-                float f=Verse==0?Ease(Frame/10f):Ease((Frame-13)/12f);
-                float bend=Verse==0?1:-1;
-                var foot=At(6,bend*21);
-                if(Verse==0)Seal(8,anchor+D*6-N*21,42,35,angle+.27f,.67f);
-                else Arc(foot,24+15*f,12,angle,0,Tau,-2,1);
-                for(int j=-1;j<=1;j++) {
-                    float r=Verse==0?166:215;
-                    var bud=At(47+f*(r-j*j*26),j*(27+48*f)-bend*16);
-                    var curl=At(88,bend*(42-66*f)+31*j);
-                    Bend(foot,curl,bud,14,j==0?1:0);
-                    var joint=L(L(foot,curl,.48f),L(curl,bud,.48f),.48f);
-                    Sheath(8,joint,bud,44+17*f,.82f);
-                    if(Verse!=0&&j!=0){
-                        var fork=L(joint,bud,.47f);
-                        var leaf=fork+D*41*f+N*(j*53*f);
-                        Thread(fork,leaf,11,1);
-                        Sheath(8,fork,leaf,28,.76f);
-                    }
-                    Pin(bud,.69f,angle+j*.46f);
-                }
-                break;
-            }
             case 36: { // Preserve the rising and forward contact sweeps, including the second hit on tick 13.
                 float lean=Ease((U-.38f)*1.95f);
                 Vector2 o=At(89+54*t),upright=Ray(angle-PI/2+lean*1.72f),across=Side(upright);
@@ -240,18 +193,6 @@ public sealed partial class WakeTrace : WakeFigure
                     Pin(end,.65f,angle+lean);
                 }
                 Thread(o-across*65,o+across*65,19,1);break;
-            }
-            case 40: { // A crescent caught by two separate winch lines; the spool runs backwards on return.
-                float r=37+286*Sin(PI*t);
-                var moon=At(r,48*Sin(Tau*t));
-                for(int s=-1;s<=1;s+=2){
-                    var cleat=At(r*.5f,s*(54-32*t));
-                    Bend(At(12),cleat,moon+N*(26*s),14,s<0?3:1);
-                }
-                Arc(moon,39,32,angle,-1.96f,3.92f,22);
-                Cameo(7,moon,104,88,angle+U*Tau,.89f);
-                Seal(7,At(25),40,40,angle+turn*Sin(PI*t)*Tau,.77f,true);
-                Pin(moon,1.1f,angle+U*Tau,1,32);break;
             }
             case 44: { // Cross once in the hand. The loose hem catches on the old position after release.
                 float f=Verse==0?Frame/13f:(Frame-13)/14f;

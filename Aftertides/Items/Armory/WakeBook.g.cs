@@ -110,7 +110,7 @@ internal static partial class WakeBook
         a[10]=new WakeSpec("StormVane", 33, 26, 5, 30, 14, "两股侧风错时穿过指向处", "Two crosswinds take turns crossing the cursor");
         a[11]=new WakeSpec("Foldling", 28, 30, 8, 48, -1, "纸燕高高飞起，再沿斜线俯冲", "A paper swallow climbs and dives diagonally");
         a[12]=new WakeSpec("KintsugiFan", 76, 26, 0, 18, -1, "蓄势砸下碎岩重锤，在落点震出金色冲击波", "Slam a heavy shale mallet to unleash a golden shockwave at the impact point");
-        a[13]=new WakeSpec("KilnBead", 39, 21, 0, 33, -1, "每第三颗釉珠会在落点裂成三角瓷片", "Every third bead opens a porcelain triangle on arrival");
+        a[13]=new WakeSpec("KilnBead", 39, 21, 0, 33, -1, "射出穿透冰箭，第三箭追加四枚交错飞行的冰矢", "Fire a piercing frost arrow. Every third shot looses four more crossing ice shards");
         a[14]=new WakeSpec("GlazeSeal", 58, 24, 4, 34, -1, "弧线掷出流光潮泡，命中溅起水花并弹向附近另一名敌人", "Arc a luminous tide pearl that splashes on impact and bounces once to a nearby foe");
         a[17]=new WakeSpec("PumicePod", 62, 19, 0, 30, -1, "黑石直行后破壳，火花从落点向上喷涌", "Pumice bursts into a rising fountain at the cursor");
         a[18]=new WakeSpec("MantleCup", 82, 24, 6, 20, -1, "向前方直刺出一道贯穿绯棘枪芒，在末端绽开绯红花影", "Drive a piercing crimson bramble lance straight ahead, blooming into a rosette at its tip");
@@ -121,7 +121,7 @@ internal static partial class WakeBook
         a[24]=new WakeSpec("GiltEscapement", 135, 24, 0, 24, -1, "以枪尖刺出电弧，第三刺放出远距离分叉雷电", "Thrust with a charged spear. Every third thrust releases forked lightning");
         a[26]=new WakeSpec("BrassHelix", 113, 26, 8, 44, 17, "两枚偏心齿轮相遇两次，夹住中央的敌人", "Eccentric gears close on the centre twice");
         a[27]=new WakeSpec("TinFin", 45, 26, 10, 38, -1, "黄铜飞鱼绕到身后，用测距线划过目标", "A brass fish flanks enemies and sweeps a survey line");
-        a[28]=new WakeSpec("MangroveHeel", 104, 26, 0, 29, 13, "挥出根须，稍后在原地再长一簇", "Sweep with roots. They spring up again at the first site");
+        a[28]=new WakeSpec("MangroveHeel", 104, 26, 0, 29, 13, "飞斧沿弧线旋出，折返时能再次命中", "Hurl a spinning axe that can strike again on its way back");
         a[29]=new WakeSpec("SeedKite", 122, 19, 0, 35, -1, "种荚飞到指向处，三枚嫩芽顺风滑向更远处", "Seedlings sail on beyond the drifting pod");
         a[30]=new WakeSpec("RingReader", 185, 23, 7, 26, -1, "上下交替绕弧放出流光萤火，触敌或到达落点时晶裂成范围星尘", "Arc a glowing fluorite wisp on alternating high and low curves that shatters into a crystal blast");
         a[33]=new WakeSpec("NoonShutter", 134, 22, 0, 16, -1, "轰出五路燧火霰弹扇面，第三枪射程更远且伤害更高", "Blast a five-pellet flintlock spread; every third shot fires farther with boosted power");
@@ -130,12 +130,12 @@ internal static partial class WakeBook
         a[36]=new WakeSpec("Portico", 238, 21, 0, 23, 12, "向上挑斩，随即向前劈落，可命中两次", "Slash upward, then sweep forward and down for a second hit");
         a[37]=new WakeSpec("CloudMail", 224, 16, 0, 31, -1, "射出高速穿甲弹，击穿沿途敌人", "Shoot a high-velocity piercing round");
         a[39]=new WakeSpec("RoofWhale", 110, 28, 12, 42, -1, "幼鲸分列，沿小檐轮流洒下阵雨", "Calves fan out above the mark and take turns showering it from the eaves");
-        a[40]=new WakeSpec("WellWinch", 361, 20, 0, 20, -1, "井绳兜住前方的月影，收绳时扫回身前", "Scoop up a moon and reel it back towards you");
+        a[40]=new WakeSpec("WellWinch", 361, 20, 0, 20, -1, "连续挥刀使出拔刀、反撩、重劈三式，最后一刀劈出绯红刀气", "Chain a quick draw, a rising cut and a heavy overhead slash that sends a crimson wave forward");
         a[42]=new WakeSpec("PupilMirror", 412, 24, 10, 35, 10, "从指向处向前连续劈下三道落雷", "Call down three advancing lightning strikes starting at the cursor");
         a[43]=new WakeSpec("LensManta", 75, 28, 12, 38, 15, "镜魟在两侧折光，折线经过它锁定的目标", "A glass ray bends its path of light through the mark");
         a[44]=new WakeSpec("VesperLoom", 360, 24, 0, 27, 13, "交叉两道祷带，离手后在原处再织一次", "Cross two ribbons. They weave again where you stood");
         a[45]=new WakeSpec("PilgrimLine", 276, 14, 0, 32, -1, "两刃交错穿过目标，第三次抛出五柄飞刀从上方落下", "Throw two crossing knives. Every third throw sends five knives diving from above");
-        a[46]=new WakeSpec("ColdVotive", 721, 22, 9, 36, -1, "把指向处的无火灯向最近的敌人倾倒", "Tip a flameless lamp towards the nearest enemy");
+        a[46]=new WakeSpec("ColdVotive", 721, 22, 9, 36, -1, "从杖尖释放一道贯穿敌人的分叉闪电", "Fire a branching bolt of lightning through enemies");
         a[49]=new WakeSpec("SandFerry", 243, 19, 0, 23, 9, "先向前扇射五枚灼砂，再补射三枚集束砂弹", "Fire five burning pellets followed by a tight burst of three");
         a[50]=new WakeSpec("HourTulip", 373, 24, 9, 57, 17, "冰层向前裂开，接连掀起冰棱，最后冲出一座碎裂的冰峰", "Fracture the ice in three surges, ending in a shattering ice spire");
         a[51]=new WakeSpec("MinuteFox", 117, 28, 12, 46, 19, "小狐穿过目标后停一拍，循足迹倒走", "A fox pauses mid-sprint and follows its tracks back");
@@ -158,7 +158,7 @@ internal static partial class WakeBook
         a[74]=new WakeSpec("LunarEstuary", 1064, 21, 11, 30, 12, "射出贯穿冰矛，紧接着沿原路追射一发烈焰", "Pierce enemies with an ice lance followed by a searing bolt");
         a[75]=new WakeSpec("TwoHomes", 192, 26, 15, 37, 16, "双头鱼以明暗两面交替靠近，尾迹相交", "Twin fish take turns to cross each other's wakes");
         a[76]=new WakeSpec("ShoreOfAll", 877, 19, 0, 24, 11, "大剑上挑后回斩，激起前后两道贴地冲击", "Swing upward, then cleave back to send low shock waves in both directions");
-        a[77]=new WakeSpec("AddressToSea", 589, 14, 0, 37, 16, "送出一艘纸船，海面从终点逐格折回", "Send a paper boat. Fold the sea back from its destination");
+        a[77]=new WakeSpec("AddressToSea", 589, 14, 0, 37, 16, "发射一枚加速火箭，在瞄准处爆炸", "Fire an accelerating rocket that explodes at the cursor");
         a[78]=new WakeSpec("OceanCadenza", 962, 22, 11, 39, 18, "卷起巨浪向前推进，回流能再次命中", "Send a breaking wave forward that strikes again on its return");
         return a;
     }
@@ -175,8 +175,8 @@ internal static partial class WakeBook
         30 => Atlas.L("右键 · 双星晶爆：同时放出上下两枚萤火绕弧交汇，在落点引发大范围晶爆","Right-click / Twin Geode: Launch two counter-curving wisps that converge and shatter together"),
         34 => Atlas.L("右键 · 喷火：朝前喷出一股持续灼烧的火焰","Right-click / Flame Jet: Unleash a stream of fire in front of you"),
         37 => Atlas.L("右键 · 破片弹  弹芯抵达瞄准处后分裂成五枚破片","Right-click to split a round into five fragments at the cursor"),
-        40 => Atlas.L("右键 · 倒挂：把月亮系在身上，让它从背后绕来","Right-click / Slung Moon: Swing a tethered moon from behind you"),
-        46 => Atlas.L("右键 · 守望：留下一盏不追敌的灯，向上下两边点亮海面","Right-click / Keep Watch: Leave the lamp still and shine straight up and down"),
+        40 => Atlas.L("右键 · 燎原  反手挑斩，刀锋掠过之处接连燃起烈焰","Right-click to launch a rising cut that ignites the ground in its wake"),
+        46 => Atlas.L("右键 · 雷暴  电流在瞄准处汇聚，随后向四周劈开","Right-click to gather lightning at the cursor and discharge it in all directions"),
         50 => Atlas.L("右键 · 瞬冻：立即刺出一丛巨大的冰棱，只命中一次","Right-click / Snap Freeze: Raise one large cluster immediately for a single hit"),
         53 => Atlas.L("右键 · 召回：在指向处爆发，再将弹芯拉回枪口","Right-click / Recall: Burst at the cursor and draw the round back to the muzzle"),
         56 => Atlas.L("右键 · 邀舞：分出背后的舞伴，向相反方向挑斩","Right-click / Invitation: A partner behind you dances the opposite turn"),
@@ -184,7 +184,7 @@ internal static partial class WakeBook
         65 => Atlas.L("右键 · 风卷  在瞄准处卷起旋风","Right-click / Updraft: Raise a whirlwind at the cursor"),
         69 => Atlas.L("右键 · 日落  引导烈焰从上方轰击瞄准处","Right-click / Sundown: Call down a solar blast at the cursor"),
         72 => Atlas.L("右键 · 交昼：两尾鱼从前后绞入，第二拍反转","Right-click / Overlap: Coil both fish inward, then reverse on beat two"),
-        77 => Atlas.L("右键 · 鸿雁：把船折成一对纸雁，交错飞到指向处再折返","Right-click / Paper Geese: Fold the boat into two geese that cross, then return"),
+        77 => Atlas.L("右键 · 齐射  三枚火箭从不同方向夹击目标","Right-click to converge three rockets on the target"),
         _ => ""
     };
 }

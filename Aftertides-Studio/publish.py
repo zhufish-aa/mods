@@ -15,7 +15,8 @@ EFFECTS = {17:'LavaFang', 6:'Briar', 9:'Copper', 13:'Mallet', 15:'Pearl',
            79:'Tidewall', 50:'Sandshot', 43:'Thunder', 75:'Frostfire', 35:'Fireball',
            5:'Flourish', 77:'Moonbreak', 51:'Glacier', 54:'Longshot', 59:'Meteor',
            66:'Shear', 70:'Sunjet', 62:'Gravity', 46:'Downpour', 25:'Overload',
-           69:'Forgefall',61:'Knockout',38:'Sabot',3:'Spring',63:'Judgment'}
+           69:'Forgefall',61:'Knockout',38:'Sabot',3:'Spring',63:'Judgment',
+           41:'Unsheathe',29:'Tomahawk',47:'Discharge',78:'Battery',14:'Whiteout'}
 
 def b64(file):
     return base64.b64encode(file.read_bytes()).decode('ascii')
@@ -81,19 +82,23 @@ def weapon_players(fx, rows):
     header, footer = page[:start], page[end:]
     data = json.loads(page[start:end])
     files = data['files']
+    for target,key in data.get('aliases',{}).items():
+        files[target] = files[key]
     players = PUBLIC/'players'
     players.mkdir(exist_ok=True)
     for weapon in data['weapons']:
         pack = weapon['effects'][0]['pack']
-        if pack not in ('Jet','Impact'):
+        if pack not in ('Jet','Impact','Rush'):
             continue
         names = {e['name'] for e in weapon['effects']}
         row, = [r for r in rows if r.get('effect') in names]
-        # Both packs’ models use Model/<project>_<layer>.efkmodel. Material and
+        # All three packs’ models use Model/<project>_<layer>.efkmodel. Material and
         # brush maps are shared, the steel knife texture only goes with w46.
         selected = {}
         for key, value in files.items():
             if not key.startswith(pack+'/'):
+                continue
+            if key.endswith('/Axe.png') and 'Tomahawk' not in names:
                 continue
             if key.endswith('/Sword.png') and 'Judgment' not in names:
                 continue
@@ -111,7 +116,7 @@ def weapon_players(fx, rows):
         dest = players/(row['clip']+'.html')
         dest.write_bytes(header+encoded+footer)
         row['player'] = dest.relative_to(PUBLIC).as_posix()
-        if pack=='Impact':row['sound']=True
+        if pack in ('Impact','Rush'):row['sound']=True
 
 def generate(args):
     PUBLIC.mkdir(exist_ok=True)

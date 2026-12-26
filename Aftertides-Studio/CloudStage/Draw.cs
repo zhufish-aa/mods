@@ -32,12 +32,24 @@ public sealed partial class Studio {
             string suit=family==21?"Skywhale":Terraria.ModLoader.ModContent.GetModNPC(Boss(family)).Name;
             string kit="Wardrobe/Atelier"+suit+outfit;
             void Layer(string part,int col=0,int row=0)=>batch.Draw(maps[kit+part],at-new Vector2(20,30),new Rectangle(col*40,row*56,40,56),Color.White);
-            Layer("Boots_Legs");Layer("Coat_Body");Layer("Helm_Head");
+            Layer("Boots_Legs");
+            Vector3 stance = !boss && id == 41 && player.itemAnimation > 0
+                ? (Vector3)Call("ParticleTrace","CutStance",player) : Vector3.Zero;
+            var shift = new Vector2(stance.X,stance.Y);
+            if (stance != Vector3.Zero) {
+                void Upper(string part,float offset,float tilt) => batch.Draw(maps[kit+part],
+                    at+shift+new Vector2(offset,0),new Rectangle(0,0,40,56),Color.White,tilt,
+                    new Vector2(20,30),1,SpriteEffects.None,0);
+                Upper("Coat_Body",0,stance.Z);
+                Upper("Helm_Head",stance.Z*6,stance.Z*.38f);
+            } else {
+                Layer("Coat_Body");Layer("Helm_Head");
+            }
             if(!boss&&!item.noUseGraphic&&player.itemAnimation>0){
                 if(Call("ParticleTrace","WeaponPose",player) is DrawData pose) {
                     // The isolated suit has no animated arm layer. Connect its
                     // shoulder to the same hand position as the client renderer.
-                    var shoulder=at+new Vector2(1,-4);
+                    var shoulder=at+shift+new Vector2(1,-4).RotatedBy(stance.Z);
                     Vector2 grip=pose.position;
                     if(!float.IsFinite(grip.X+grip.Y+pose.rotation) ||
                         Vector2.Distance(shoulder,grip)>36)throw new Exception($"Invalid hand position {id}: {grip-at}");

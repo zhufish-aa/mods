@@ -43,7 +43,7 @@ const server=http.createServer((req,res)=>{
                 if(variant==='variant'){
                     settings.seed=2039;
                     settings.background='#a49880';
-                    if(it.pack==='Undertow'||it.pack==='Surge'||it.pack==='Jet'||it.pack==='Impact'){
+                    if(it.pack==='Undertow'||it.pack==='Surge'||it.pack==='Jet'||it.pack==='Impact'||it.pack==='Rush'){
                         settings.aim=.51;
                         settings.zoom=1.42;
                         settings.reach=284;
@@ -51,7 +51,7 @@ const server=http.createServer((req,res)=>{
                 }
                 it.frames=byName(it.name).frames;
                 for(let i=0;i<it.frames;i++){
-                    if(variant==='interrupt' && i===Math.ceil(it.frames*.7)) {handle.stop(); if(current.join)joined?.stop();}
+                    if(variant==='interrupt' && i===Math.ceil(it.frames*.7)) {handle.stop(); if(current.join)joined?.stop(); nozzle?.stop();}
                     viewer.render(i);
                     pics.push(viewer.canvas.toDataURL().split(',')[1]);
                 }

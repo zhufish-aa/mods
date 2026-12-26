@@ -17,6 +17,11 @@ WEBGL = 'https://github.com/effekseer/Effekseer/releases/download/1808/Effekseer
 LICENSE = 'https://raw.githubusercontent.com/effekseer/EffekseerForWebGL/accb827e32e60d3986fe9924237ebe81d98b55f0/LICENSE'
 # Display order, inventory icon and the effect names used by LavaFang.cs and WakeFlux.cs.
 WEAPONS = [
+    ('绯烬太刀','Armory/Weapons/WellWinch','Unsheathe 一式·拔刀 Backcut 二式·反撩 Sundering 三式·重劈 PyreCut 右键燎原 Bloodsteel 斩击命中'),
+    ('岚牙飞斧','Armory/Weapons/MangroveHeel','Tomahawk 旋出与折返 Splinter 斧刃命中'),
+    ('紫霆权杖','Armory/Weapons/ColdVotive','Discharge 贯穿闪电 Fulmination 右键雷暴 Capacitor 杖尖 ArcBurn 电击命中'),
+    ('白磷火箭筒','Armory/Weapons/AddressToSea','Booster 火箭 Battery 右键齐射 Exhaust 尾焰 Detonation 引爆 Spall 破片命中'),
+    ('霜翎长弓','Armory/Weapons/KilnBead','Hailshot 冰箭 Whiteout 第三箭 Bowstring 弓弦 Rimebreak 碎冰命中'),
     ('圣铸巨锤','Armory/Weapons/IvoryKey','Forgefall 落锤与余震 Fault 地裂 Crush 命中'),
     ('爆裂拳铠','Armory/Weapons/NectarMoth','Drive 直拳 Hook 上勾拳 Knockout 第三拳 Smash 拳击命中 Ruin 重拳命中'),
     ('翠隼狙击枪','Armory/Weapons/CloudMail','Sabot 穿甲弹 Breach 右键破片弹 Blast 枪口 ExitWound 贯穿命中'),
@@ -111,7 +116,7 @@ def build(assets, out):
         js = z.read('effekseer.min.js').decode()
         wasm = b64(zlib.compress(z.read('effekseer.wasm')))
     files, projects, weapons = {}, {}, []
-    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact')]:
+    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush')]:
         with ZipFile(assets/'Effekseer'/f'{name}.efkpack') as z:
             for path in z.namelist():
                 data = z.read(path)
@@ -127,7 +132,15 @@ def build(assets, out):
         weapons.append(dict(name=weapon, icon=b64((assets/(icon+'.png')).read_bytes()), effects=effects))
     if projects:
         raise ValueError(f'Add these new projects to WEAPONS: {list(projects)}')
-    payload = json.dumps(dict(weapons=weapons, files=files, wasm=wasm), ensure_ascii=False, separators=(',',':')).replace('<','\\u003c')
+    # Share byte-identical textures, shaders and meshes across the offline packs.
+    aliases, unique = {}, {}
+    for key, value in list(files.items()):
+        if value in unique:
+            aliases[key] = unique[value]
+            del files[key]
+        else:
+            unique[value] = key
+    payload = json.dumps(dict(weapons=weapons, files=files, aliases=aliases, wasm=wasm), ensure_ascii=False, separators=(',',':')).replace('<','\\u003c')
     page = (HERE/'viewer.html').read_text(encoding='utf8')
     for key, value in [('LICENSE',license_text),('RUNTIME',js),('PLAYER',(HERE/'player.js').read_text(encoding='utf8')),('DATA',payload)]:
         page = page.replace('/*'+key+'*/', value)

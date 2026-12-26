@@ -184,10 +184,10 @@ Mods: {
 			}
 
 			KilnBead: {
-				DisplayName: Glaze in Thirds
+				DisplayName: Frostflight
 				Tooltip:
 					'''
-					Every third bead opens a porcelain triangle on arrival
+					Fire a piercing frost arrow. Every third shot looses four more crossing ice shards
 					+24% damage on every third primary cast · Uses no ammo
 					'''
 			}
@@ -273,8 +273,8 @@ Mods: {
 			}
 
 			MangroveHeel: {
-				DisplayName: Rootstep
-				Tooltip: Sweep with roots. They spring up again at the first site
+				DisplayName: Galefang
+				Tooltip: Hurl a spinning axe that can strike again on its way back
 			}
 
 			SeedKite: {
@@ -347,11 +347,11 @@ Mods: {
 			}
 
 			WellWinch: {
-				DisplayName: Moon on a Winch
+				DisplayName: Embersteel
 				Tooltip:
 					'''
-					Scoop up a moon and reel it back towards you
-					Right-click / Slung Moon: Swing a tethered moon from behind you
+					Chain a quick draw, a rising cut and a heavy overhead slash that sends a crimson wave forward
+					Right-click to launch a rising cut that ignites the ground in its wake
 					'''
 			}
 
@@ -384,11 +384,11 @@ Mods: {
 			}
 
 			ColdVotive: {
-				DisplayName: Cold Votive
+				DisplayName: Violet Thunder
 				Tooltip:
 					'''
-					Tip a flameless lamp towards the nearest enemy
-					Right-click / Keep Watch: Leave the lamp still and shine straight up and down
+					Fire a branching bolt of lightning through enemies
+					Right-click to gather lightning at the cursor and discharge it in all directions
 					'''
 			}
 
@@ -575,11 +575,11 @@ Mods: {
 			}
 
 			AddressToSea: {
-				DisplayName: Addressed to the Sea
+				DisplayName: Phosphor Launcher
 				Tooltip:
 					'''
-					Send a paper boat. Fold the sea back from its destination
-					Right-click / Paper Geese: Fold the boat into two geese that cross, then return
+					Fire an accelerating rocket that explodes at the cursor
+					Right-click to converge three rockets on the target
 					Uses no ammo
 					'''
 			}

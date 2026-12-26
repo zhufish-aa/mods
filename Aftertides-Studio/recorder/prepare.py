@@ -11,7 +11,7 @@ with tempfile.TemporaryDirectory(dir=root/'build') as stage:
     shutil.copytree(root.parent/'Aftertides', source,
                     ignore=shutil.ignore_patterns('bin','obj','.vs','compile_temp','__pycache__'))
     shutil.copyfile(root/'recorder/ParticleTrace.cs',source/'ParticleTrace.cs')
-    for name in ('LavaFang.cs','WakeFlux.cs','Overture.cs','Undertow.cs','Surge.cs','Jet.cs','Impact.cs','OrganPipe.cs'):
+    for name in ('LavaFang.cs','WakeFlux.cs','Overture.cs','Undertow.cs','Surge.cs','Jet.cs','Impact.cs','Rush.cs','OrganPipe.cs'):
         path = source/('VFX' if name=='OrganPipe.cs' else 'Items/Armory')/name
         code = path.read_text(encoding='utf-8-sig')
         if 'EffectInstance ' not in code or 'EffectManager.Play(' not in code:

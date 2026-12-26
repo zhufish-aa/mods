@@ -25,7 +25,10 @@ public sealed partial class WakeTrace
         float length = 0;
         // Apply recoil only after each shot leaves the muzzle. The second
         // shot resets the pose before its release, even while auto-firing.
-        if (IsImpact(Slot)) {
+        if (IsRush(Slot)) {
+            RushPose(Frame - 1, out axis, out float radius);
+            length = radius - 14;
+        } else if (IsImpact(Slot)) {
             ImpactPose(Frame - 1, out axis, out float radius);
             length = radius - 14;
         } else if (IsJet(Slot)) {
@@ -43,7 +46,7 @@ public sealed partial class WakeTrace
             length = Muzzle(Slot) - 14;
         }
         switch (Slot) {
-            case 28: case 40: case 56:
+            case 56:
                 axis = (FirstTip - Origin).SafeNormalize(D);
                 break;
             case 8: {
@@ -87,7 +90,7 @@ public sealed partial class WakeTrace
                 if (reprise) axis = (FirstTip - Origin).SafeNormalize(D);
                 break;
         }
-        owner.GetModPlayer<WakeGrip>().Sample(Slot, Frame, axis, length);
+        owner.GetModPlayer<WakeGrip>().Sample(Slot, Frame, axis, length, Slot == 40 ? CutBody(Frame - 1) : default);
     }
 }
 
@@ -98,19 +101,21 @@ public sealed class WakeGrip : ModPlayer
     int slot = -1, age, animation;
     ulong sampled;
     Vector2 direction;
+    Vector3 cut;
     float length;
     const Player.CompositeArmStretchAmount Full = Player.CompositeArmStretchAmount.Full;
 
-    internal static bool Reforged(int slot) => WakeTrace.IsImpact(slot) || WakeTrace.IsJet(slot) || WakeTrace.IsSurge(slot) || WakeTrace.Recast(slot) || slot is 5 or 8 or 12 or 14 or 21 or 30 or 33 or 36 or 52;
+    internal static bool Reforged(int slot) => WakeTrace.IsRush(slot) || WakeTrace.IsImpact(slot) || WakeTrace.IsJet(slot) || WakeTrace.IsSurge(slot) || WakeTrace.Recast(slot) || slot is 5 or 8 or 12 or 14 or 21 or 30 or 33 or 36 or 52;
     internal static string Art(int slot) => "Armory/" + (Reforged(slot) ? "Weapons/" : "") + WakeBook.Arts[slot].Key;
 
-    internal void Sample(int key, int frame, Vector2 axis, float size)
+    internal void Sample(int key, int frame, Vector2 axis, float size, Vector3 posture)
     {
         if (sampled == Main.GameUpdateCount && slot == key && frame > age) return;
         sampled = Main.GameUpdateCount;
         slot = key;
         age = frame;
         direction = axis;
+        cut = posture;
         length = size;
         animation = Player.itemAnimation;
         if (!Main.dedServ && Active()) SetArm();
@@ -121,8 +126,54 @@ public sealed class WakeGrip : ModPlayer
         !Player.stoned && !Player.noItems && Player.itemAnimation > 0 && Player.itemAnimation <= animation &&
         unchecked(Main.GameUpdateCount - sampled) <= (ulong)(animation - Player.itemAnimation + 1);
 
-    float Elbow => Atan2(direction.Y * Player.gravDir, direction.X) - MathHelper.PiOver2;
-    void SetArm() => Player.SetCompositeArmFront(true, Full, Elbow);
+    // Grounded feet, moving torso. The blade direction and wrist travel
+    // separately. The support hand follows the butt of the hilt.
+    bool Leaning => slot == 40 && !Player.mount.Active && Player.fullRotation == 0;
+    internal Vector3 Stance => Leaning && Active()
+        ? new Vector3(cut.Y * 10, cut.Z * Player.gravDir, cut.Y * .71f * Player.gravDir)
+        : Vector3.Zero;
+    float Elbow => (slot == 40 ? cut.X * Player.gravDir : Atan2(direction.Y * Player.gravDir, direction.X))
+                    - MathHelper.PiOver2;
+    void SetArm()
+    {
+        Player.SetCompositeArmFront(true, Full, Elbow);
+        if (slot == 40)
+            Player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.ThreeQuarters,
+                Elbow + .24f * Player.direction * Player.gravDir);
+    }
+
+    Vector2 savedHead, savedBody, wrist;
+    float savedPitch, savedTilt;
+    bool bent;
+    public override void ModifyDrawInfo(ref PlayerDrawSet drawInfo)
+    {
+        if (drawInfo.headOnlyRender || !Leaning || !Active()) return;
+        // Keep this adjustment local to one rendering pass. The renderer can
+        // draw the same character again for shadows or afterimages.
+        var p = Player;
+        wrist = Hand(drawInfo.usesCompositeTorso);
+        savedBody = p.bodyPosition;
+        savedHead = p.headPosition;
+        savedPitch = p.bodyRotation;
+        savedTilt = p.headRotation;
+        bent = true;
+        Vector3 s = Stance;
+        var shift = new Vector2(s.X,s.Y);
+        p.bodyPosition += shift;
+        p.headPosition += shift + new Vector2(s.Z * 6 * p.gravDir, 0);
+        p.bodyRotation += s.Z;
+        p.headRotation += s.Z * .38f;
+    }
+
+    public override void TransformDrawData(ref PlayerDrawSet drawInfo)
+    {
+        if (!bent) return;
+        Player.bodyPosition = savedBody;
+        Player.headPosition = savedHead;
+        Player.bodyRotation = savedPitch;
+        Player.headRotation = savedTilt;
+        bent = false;
+    }
 
     internal static DrawData? HeldPose(Player p, bool composite)
     {
@@ -156,14 +207,23 @@ public sealed class WakeGrip : ModPlayer
     DrawData DrawWeapon(bool composite)
     {
         var p = Player;
-        Vector2 hand = Hand(composite);
+        Vector2 hand = bent ? wrist : Hand(composite);
+        if (slot == 40) {
+            var s = Stance;
+            hand = p.MountedCenter + (hand - p.MountedCenter).RotatedBy(s.Z) + new Vector2(s.X,s.Y);
+        }
         bool reverse = p.direction * p.gravDir < 0;
         var flip = reverse ? SpriteEffects.FlipVertically : SpriteEffects.None;
         var texture = Ink.Art(Art(slot) + (Reforged(slot) ? "Held" : ""));
         Vector2 socket;
         float rotation, size;
         var itemScale = p.GetAdjustedItemScale(p.HeldItem);
-        if (WakeTrace.Recast(slot) || WakeTrace.IsSurge(slot) || WakeTrace.IsJet(slot) || WakeTrace.IsImpact(slot)) {
+        if (slot == 13) {
+            socket = new Vector2(30, 56);
+            hand = p.MountedCenter + direction * 17;
+            rotation = direction.ToRotation();
+            size = itemScale = 1;
+        } else if (WakeTrace.Recast(slot) || WakeTrace.IsSurge(slot) || WakeTrace.IsJet(slot) || WakeTrace.IsImpact(slot) || WakeTrace.IsRush(slot)) {
             // pack.cjs centres the grip at (30,36). Aim the active barrel
             // directly at the launch point, interpolating during recovery.
             socket = new Vector2(30, 36);
@@ -171,6 +231,7 @@ public sealed class WakeGrip : ModPlayer
                 (age - 1f) / Math.Max(1, WakeBook.Arts[slot].Repeat), 0, 1));
             float offset = slot switch {
                 4 => -4.7f, 50 => -.5f, 53 => -2.4f, 58 => -1.1f,
+                40 => -3.35f, 46 => -.7f, 77 => -7.9f,
                 37 => -3.8f, 2 => -.75f,
                 24 => -.08f, 45 => .1f, 61 => -5.7f, 69 => -5.5f,
                 49 => MathHelper.Lerp(-5.4f, -1.1f, change),
@@ -181,8 +242,8 @@ public sealed class WakeGrip : ModPlayer
             Vector2 aim = AimPoint - hand;
             rotation = aim.ToRotation() - port.ToRotation();
             size = aim.Length() / port.Length();
-            // Transfer the last held pose to the first pair of airborne knives.
-            if (slot == 45 && age > 4) size = 0;
+            // The airborne model takes over the held sprite until the catch.
+            if (slot == 45 && age > 4 || slot == 28 && age is >= 5 and <= 24) size = 0;
             itemScale = 1f;
         } else if (Reforged(slot)) {
             // Local +X is the blade or muzzle. All nine drawings share a socket.
@@ -196,7 +257,7 @@ public sealed class WakeGrip : ModPlayer
         } else {
             // Books and the map open above the palm. Tools with a handle pivot
             // at its base. The remaining small foci face the cast direction.
-            bool open = slot is 18 or 26 or 44 or 46 or 66;
+            bool open = slot is 18 or 26 or 44 or 66;
             bool pole = slot == 56;
             socket = texture.Size() * (open ? new Vector2(.5f,.72f) :
                 pole ? new Vector2(.22f,.78f) : new Vector2(.48f,.55f));

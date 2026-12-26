@@ -110,45 +110,8 @@ public sealed partial class WakeTrace
                 }
                 break;
             }
-            case 40: {
-                float a=angle+turn*Tau*(U-.5f);
-                var moon=Origin+Ray(a)*(119+44*Sin(U*PI));
-                Bend(Origin,Origin+Ray(a-.54f*turn)*86,moon,16);
-                Arc(moon,39,43,a,-1.88f,3.76f,19,1);
-                Cameo(7,moon,96,96,a,.84f);
-                Pin(moon,.79f,a,1,36);
-                break;
-            }
-            case 46: {
-                Cameo(10,Focus,70,78,0,.91f);
-                Pin(Focus,.66f,angle,0,33);
-                float h=241*Ease(Window(U,.09f,.62f));
-                votiveSpan=h;
-                for(int j=-1;j<=1;j+=2) {
-                    var end=Focus+y*h*j;
-                    Thread(Focus,end,22,1);
-                    Bend(Focus,Focus+x*j*62,end,13,4);
-                    Band(4,Focus,end,58,.82f);
-                    if(h>70)Seal(31,end-y*19*j,49,42,PI/2*j,.78f,true);
-                    Pin(end,.63f,PI/2*j);
-                }
-                break;
-            }
             case 56: Waltz();break;
             case 72: Eclipse();break;
-            case 77: {
-                for(int j=-1;j<=1;j+=2) {
-                    Vector2 Goose(float p)=>At(reach*(Verse==0?p:1-p),j*74*Sin(p*Tau)*sign);
-                    var head=Goose(t);
-                    Thread(Goose(Sat(t-.17f)),head,18,j<0?3:1);
-                    Vector2 wing=head-D*sign*41+N*j*(29+21*Sin(q*Tau*2));
-                    Thread(wing,head,14,j<0?1:3);
-                    Thread(wing,head-D*sign*29,11);
-                    Seal(j<0?41:21,head,97,58,angle+Verse*PI,.89f,true);
-                    Pin(head,.57f,angle+Verse*PI,0,24);
-                }
-                break;
-            }
         }
     }
 }

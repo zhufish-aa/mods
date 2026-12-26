@@ -1,10 +1,18 @@
 'use strict';
 const canvas = document.getElementById('stage');
+for (const [target,key] of Object.entries(data.aliases||{})) data.files[target]=data.files[key];
 const catalog = data.weapons.flatMap((weapon, id) =>
     weapon.effects.map(effect => ({...effect, weapon: weapon.name, group: id})));
 const byName = name => catalog.find(item => item.name === name);
 // Poster frame and camera fit (zoom, x, y) for each standalone project.
 const fit = {
+    Unsheathe:[8,2.84,1.65,.09], Backcut:[9,2.94,1.53,.18],
+    Sundering:[11,2.71,1.54,.19], PyreCut:[10,2.84,1.69,.37], Tomahawk:[9,3.09,1.78,-.11],
+    Discharge:[5,3.12,1.69,0], Fulmination:[10,2.55,0,0], Capacitor:[3,6,0,0],
+    Booster:[19,2.4,1.12,.33], Battery:[7,2.4,1.12,.33], Exhaust:[3,4,-.45,0], Detonation:[4,2.62,0,.3],
+    Hailshot:[8,1.65,3.94,0], Whiteout:[10,1.65,3.94,0], Bowstring:[3,5.2,0,0],
+    Bloodsteel:[2,4.7,0,0], Splinter:[3,4.6,0,0], ArcBurn:[2,4.7,0,0],
+    Spall:[2,4.7,0,0], Rimebreak:[3,4.4,0,0],
     Forgefall:[8,2.81,1.02,.55], Fault:[16,3.3,1.72,.56],
     Drive:[6,4.51,1.3,0], Hook:[7,3.6,1.28,.28], Knockout:[10,3.21,1.92,0],
     Sabot:[2,1.58,4.25,0], Breach:[9,3.12,-.65,0], Blast:[2,4.2,0,0],
@@ -45,7 +53,9 @@ const fit = {
     Blunder:[3,1.4,-.1,0], Cinder:[1,3.2,.55,-.1]
 };
 // In the game, the fireball moves from the muzzle to the chosen point.
-const joins = {Forgefall:['Fault',0], Breach:['Blast',0], Spring:['Wellcast',0],
+const joins = {Booster:['Detonation',16], Battery:['Detonation',16], Discharge:['Capacitor',0],
+    Fulmination:['Capacitor',0], Hailshot:['Bowstring',0], Whiteout:['Bowstring',0],
+    Forgefall:['Fault',0], Breach:['Blast',0], Spring:['Wellcast',0],
     Judgment:['Invoke',0], Decree:['Invoke',0], Gravity:['Collapse',13], Twister:['Nock',0], Daybreak:['Primer',0],
     Flourish:['Gale',7], Moonbreak:['Rumble',13],
     Glacier:['Frostcast',0], Shatter:['Frostcast',0], Meteor:['Firecast',0],
@@ -57,7 +67,7 @@ for (const [name,[part,tick]] of Object.entries(joins)){
         main.frames = Math.max(main.frames, tick+second.frames);
     }
 }
-let companion, joined;
+let companion, joined, exhaust, nozzle;
 const settings = {background:'#0e1924', zoom:0, seed:13217};
 let gl, ctx, current, effect, handle, frame = -1;
 const inflate = async str => {
@@ -94,7 +104,7 @@ async function init() {
 function stop() {
     ctx.stopAll();
     ctx.update(1);
-    joined = handle = null;
+    nozzle = joined = handle = null;
     frame = -1;
 }
 async function load(name) {
@@ -104,7 +114,9 @@ async function load(name) {
     stop();
     if (effect) { ctx.releaseEffect(effect); effect = null; }
     if (companion) {ctx.releaseEffect(companion); companion=null;}
+    if (exhaust) {ctx.releaseEffect(exhaust); exhaust=null;}
     current = item;
+    if (item.pack==='Rush' && ['Booster','Battery'].includes(item.name))exhaust=await openProject(byName('Exhaust'));
     if(item.join) companion = await openProject(item.join.item);
     effect = await openProject(item);
 }
@@ -156,6 +168,23 @@ function render(next) {
             handle.setLocation(x*Math.cos(angle),x*Math.sin(angle),0);
             handle.setRotation(0,0,angle+(back?Math.PI:0));
         }
+        if(current.pack==='Rush'){
+            const a=settings.aim||0, c=Math.cos(a), s=Math.sin(a);
+            if(!tick && current.name!=='Fulmination')handle.setRotation(0,0,a);
+            if(current.name==='Fulmination' && joined)joined.setLocation(-1.92*c,-1.92*s,0);
+            if(exhaust){
+                if(!tick){
+                    nozzle=ctx.play(exhaust,0,0,0);
+                    nozzle.setRandomSeed(settings.seed);
+                    nozzle.setRotation(0,0,a);
+                    nozzle.setSpeed(0);
+                }
+                const u=Math.min(1,tick/14),distance=(settings.reach||274)/100;
+                const x=distance*(.48*u+.52*u*u);
+                if(handle.exists)handle.setLocation(x*c,x*s,0);
+                if(joined){joined.setLocation(distance*c,distance*s,0);joined.setRotation(0,0,0);}
+            }
+        }
         if(current.pack==='Impact' && !tick){
             const a=settings.aim||0;
             if(['Forgefall','Fault','Drive','Hook','Knockout','Sabot','Blast'].includes(current.name)){
@@ -192,11 +221,12 @@ function render(next) {
             else handle.setRotation(0,0,settings.aim);
         }
         // Match the zero-delta first tick in Bridge.cpp, even when seeking.
-        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact') && !tick)handle.setSpeed(0);
+        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush') && !tick)handle.setSpeed(0);
         if(joined && tick===current.join.tick)joined.setSpeed(0);
         ctx.update(1);
-        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact') && !tick)handle.setSpeed(1);
+        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush') && !tick)handle.setSpeed(1);
         if(joined && tick===current.join.tick)joined.setSpeed(1);
+        if(nozzle && !tick)nozzle.setSpeed(1);
         frame++;
     }
     const rgb = settings.background.slice(1).match(/../g).map(s => parseInt(s,16)/255);
@@ -210,6 +240,7 @@ function render(next) {
     ctx.setCameraLookAt(x,y,50,x,y,0,0,1,0);
     if (current.join) {
         ctx.beginDraw();
+        if(nozzle?.exists)ctx.drawHandle(nozzle);
         if(handle.exists)ctx.drawHandle(handle);
         if(joined?.exists)ctx.drawHandle(joined);
         ctx.endDraw();

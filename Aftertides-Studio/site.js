@@ -41,8 +41,9 @@ $('favicon').href=$('brand').src='data:image/png;base64,'+catalog.logo;
 const sets={w:catalog.weapons,b:catalog.bosses};
 const entries=new Map([...sets.w,...sets.b].map(row=>[row.clip,row]));
 const editions=[
-  ['本次重制',['w69','w61','w38','w3','w63']],
-  ['上期重制',['w66','w70','w62','w46','w25']],
+  ['本次重制',['w41','w29','w47','w78','w14']],
+  ['上期重制',['w69','w61','w38','w3','w63']],
+  ['往期重制',['w66','w70','w62','w46','w25']],
   ['往期重制',['w5','w77','w51','w54','w59']],
   ['往期重制',['w79','w50','w43','w75','w35']],
   ['往期重制',['w67','w27','w37','w53','b14']]

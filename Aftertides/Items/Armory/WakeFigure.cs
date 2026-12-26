@@ -223,7 +223,7 @@ public abstract partial class WakeFigure : ModProjectile
         // the opposite end of a broad fan and is not necessarily where this NPC was touched.
         float best=float.MaxValue;
         float tilt=D.ToRotation();
-        bool followEdge=(Slot&1)==0 || Slot is 49 or 53 || WakeTrace.IsJet(Slot) || WakeTrace.IsImpact(Slot); // follow the actual striking segment
+        bool followEdge=(Slot&1)==0 || Slot is 49 or 53 || WakeTrace.IsJet(Slot) || WakeTrace.IsImpact(Slot) || WakeTrace.IsRush(Slot); // follow the actual striking segment
         var box=target.Hitbox;
         Vector2 corner=new(box.X,box.Y),size=new(box.Width,box.Height);
         for(int j=0;j<count;j++){
@@ -246,12 +246,12 @@ public abstract partial class WakeFigure : ModProjectile
             }
             best=dist;impact=Vector2.Clamp(at,target.position,target.position+target.Size);
         }
-        if(Slot==46||WakeTrace.IsFluxSlot(Slot)){OnColdVotiveHit(target,impact);return;}
+        if(WakeTrace.IsFluxSlot(Slot)){OnFluxContact(target,impact);return;}
         if(Slot==44){TideFX.SpawnVesperLoomHit(impact,Ray(tilt),Projectile.identity*79+target.whoAmI*17+Frame);return;}
         if(this is WakeTrace trace && trace.PlayContact(impact,tilt))return;
         WakeImpacts.Add(impact,Ray(tilt),Slot,hit.Crit,0,target.whoAmI);
     }
-    protected virtual void OnColdVotiveHit(NPC target,Vector2 at){}
+    protected virtual void OnFluxContact(NPC target,Vector2 at){}
     protected virtual bool DrawCustomVFX(Vector2 camera,float ink,bool quiet)=>false;
     protected virtual void DrawBody(SpriteBatch batch,float alpha){}
 }

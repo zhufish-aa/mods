@@ -143,24 +143,6 @@ public sealed partial class WakeTrace
                 }
                 break;
             }
-            case 46: { // This lamp alone may turn to an enemy. Keep its bend glass close to the wick.
-                var n=Spark.Nearest(Focus,294,owner);
-                var target=n==null?D:(n.Center-Focus).SafeNormalize(D);
-                float a=target.ToRotation()+turn*(1.28f-1.28f*Ease(U*1.81f));
-                var dir=Ray(a);
-                float pour=Ease(Window(U,.29f,.93f));
-                var tip=Focus+dir*(23+256*pour);
-                if(n!=null){ votiveLocked=true;votiveTarget=n.Center;votiveNpc=n.whoAmI; }
-                else if(!votiveLocked){ votiveTarget=Focus+dir*235f;votiveNpc=-1; }
-                Arc(Focus,38,29,a,-PI/2,PI,16,4);
-                var elbow=Focus+dir*(16+81*pour)-y*21;
-                Bend(Focus,elbow,tip,23,1);
-                Band(4,Focus,tip,48,.8f);
-                if(pour>.04f)Seal(31,tip-dir*24,67,51,a,.78f,true);
-                Cameo(10,Focus,61,71,dir.X*.39f,.91f);
-                Pin(Focus,.59f,a,0,28);
-                Pin(tip,.84f,a);break;
-            }
             case 66: { // Calipers sweep perpendicular courses. Centre the live bar halfway between
                 // samples so it cannot step over a narrow enemy at the crossing.
                 float a=angle+Verse*PI/2;
