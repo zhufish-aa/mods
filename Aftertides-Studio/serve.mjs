@@ -7,11 +7,11 @@ createServer((req,res)=>{
   if(!['GET','HEAD'].includes(req.method))return error(405);
   let path=req.url.split('?')[0];
   if(path==='/')path='/index.html';
-  if(!/^\/(index\.html|effects\.html|Aftertides-Studio\.html|media\/[wb]\d{1,2}\.mp4)$/.test(path))return error(404);
+  if(!/^\/(index\.html|effects\.html|Overture\.png|Aftertides-Studio\.html|media\/[wb]\d{1,2}\.mp4)$/.test(path))return error(404);
   const file=new URL(path==='/Aftertides-Studio.html'?'.'+path:'./public'+path,import.meta.url);
   const size=statSync(file,{throwIfNoEntry:false})?.size;
   if(!size)return error(404);
-  res.setHeader('Content-Type',path.endsWith('.mp4')?'video/mp4':'text/html; charset=utf-8');
+  res.setHeader('Content-Type',path.endsWith('.mp4')?'video/mp4':path.endsWith('.png')?'image/png':'text/html; charset=utf-8');
   res.setHeader('Accept-Ranges','bytes');
   res.setHeader('Cache-Control','private, no-cache');
   const range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);

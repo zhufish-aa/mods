@@ -48,7 +48,7 @@ async function main(){
                     g.fillStyle='#edf7ff';g.fillText(item.weapon+'   /   '+item.title,104,50);
                     g.font='16px monospace';g.fillStyle='#92adbf';g.fillText(item.pack+' / '+item.name,105,76);
                     g.textAlign='right';g.fillStyle='#7ce8d6';g.font='bold 18px monospace';
-                    g.fillText(String(id+1).padStart(2,'0')+'  /  26',1236,52);
+                    g.fillText(String(id+1).padStart(2,'0')+'  /  '+viewer.catalog.length,1236,52);
                     g.font='17px "Noto Sans CJK SC",sans-serif';g.fillStyle='#92adbf';
                     g.fillText('原速  →  0.25× 回放',1236,666);
                     g.textAlign='left';g.fillStyle='#cbdbe4';g.fillText('回潮纪    /    EFFEKSEER   1.80.8',42,666);

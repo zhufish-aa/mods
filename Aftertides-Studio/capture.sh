@@ -13,7 +13,7 @@ cp /workspace/.aftertides/fixture/Driftglass07.{wld,twld} "$save/Worlds/"
 # Keep this test-only package separate from the normal mod build.
 if [[ -L "$save/Mods/Aftertides.tmod" ]]; then unlink "$save/Mods/Aftertides.tmod"; fi
 mkdir -p build/fx
-rm -f build/fx/w*.json build/fx/w*.rgba
+rm -f build/fx/[wb]*.json build/fx/[wb]*.rgba
 cd "$TMLRoot"
 args=(tModLoader.dll -server -nosteam -tmlsavedirectory "$save" -steamworkshopfolder "$save/EmptyWorkshop" -modpath "$save/Mods")
 python3 "$STUDIO_ROOT/recorder/prepare.py" dotnet "${args[@]}"
@@ -24,7 +24,7 @@ echo '["Aftertides","CloudStage"]' > "$save/Mods/enabled.json"
 dotnet "${args[@]}" -world "$save/Worlds/Driftglass07.wld" -noupnp -noprompt -ip 127.0.0.1 -port 17794 -maxplayers 1
 cd "$STUDIO_ROOT"
 # Always use the current viewer resources, including newly built packs.
-if compgen -G 'build/fx/w*.json' >/dev/null; then
+if compgen -G 'build/fx/[wb]*.json' >/dev/null; then
     node recorder/composite.cjs
     python3 publish.py
 fi

@@ -5,6 +5,9 @@ const catalog = data.weapons.flatMap((weapon, id) =>
 const byName = name => catalog.find(item => item.name === name);
 // Poster frame and camera fit (zoom, x, y) for each standalone project.
 const fit = {
+    MeridianWake:[9,1.70,0,0], Northfall:[3,4.1,0,0], Escapement:[18,2.08,0,0], Swarf:[3,4.1,0,0],
+    CloudGate:[9,2.98,1.31,.37], Tilebreak:[3,4.1,0,0], Downbeat:[11,1.78,1.03,0],
+    Cadenza:[11,1.73,.55,0], Aftertone:[3,4.1,0,0], ReedJet:[8,1.15,6.35,0], ReedBreath:[35,1.15,6.35,0],
     LavaFang:[6,2.05,1.35,0], Backdraft:[33,4,0,0], Kindle:[48,3.2,0,.1],
     Briar:[3,3.4,-1.6,0], Quill:[1,3.3,0,0], Thickets:[2,1.7,.4,.1],
     Copper:[4,.85,1.6,-.6], Clink:[2,1.55,.85,-1.1], Mallet:[5,1.45,1.7,.8],

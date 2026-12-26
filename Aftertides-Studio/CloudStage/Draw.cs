@@ -2,6 +2,7 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.DataStructures;
 using Aftertides;
 using T=Terraria.Main;
 namespace CloudStage;
@@ -33,12 +34,33 @@ public sealed partial class Studio {
             void Layer(string part,int col=0,int row=0)=>batch.Draw(maps[kit+part],at-new Vector2(20,30),new Rectangle(col*40,row*56,40,56),Color.White);
             Layer("Boots_Legs");Layer("Coat_Body");Layer("Helm_Head");
             if(!boss&&!item.noUseGraphic&&player.itemAnimation>0){
-                var blade=maps[item.ModItem.Texture.Substring("Aftertides/Assets/".Length)];
-                float f=1-player.itemAnimation/(float)player.itemAnimationMax;
-                float angle=(id%4) switch { 1=>-1.15f+2.04f*MathHelper.SmoothStep(0,1,Math.Min(f*1.55f,1)),2=>-.07f,_=>-.45f-.45f*MathF.Sin(f*3.14f) };
-                var hilt=new Vector2(blade.Width*.23f,blade.Height*.77f);
-                var pos=at+new Vector2(1,1)+angle.ToRotationVector2()*13;
-                batch.Draw(blade,pos,null,Color.White,angle+MathHelper.PiOver4,hilt,Math.Min(1,48f/blade.Width),SpriteEffects.None,0);
+                if(Call("ParticleTrace","WeaponPose",player) is DrawData pose) {
+                    // The isolated suit has no animated arm layer. Connect its
+                    // shoulder to the same hand position as the client renderer.
+                    var shoulder=at+new Vector2(1,-4);
+                    Vector2 grip=pose.position;
+                    if(!float.IsFinite(grip.X+grip.Y+pose.rotation) ||
+                        Vector2.Distance(shoulder,grip)>36)throw new Exception($"Invalid hand position {id}: {grip-at}");
+                    var pixel=maps["FX/Pixel"];
+                    void Sleeve(Vector2 start,Vector2 end,float width,Color colour) {
+                        var d=end-start;
+                        batch.Draw(pixel,start,new Rectangle(0,0,1,1),colour,d.ToRotation(),new Vector2(0,.5f),
+                            new Vector2(d.Length(),width),SpriteEffects.None,0);
+                    }
+                    Sleeve(shoulder,grip,8,new Color(19,21,37));
+                    Sleeve(shoulder,grip,5,new Color(75,104,143));
+                    Sleeve(shoulder,Vector2.Lerp(shoulder,grip,.38f),6,new Color(168,160,126));
+                    if(pose.scale.X>0)pose.Draw(batch);
+                    Sleeve(Vector2.Lerp(shoulder,grip,.76f),grip,5,new Color(246,197,132));
+                    if(tick==0)Log($"Grip {id} offset={grip-at} angle={pose.rotation} scale={pose.scale.X}");
+                } else if(item.ModItem is not WakeArt art || art.Slot%4==3) {
+                    var blade=maps[item.ModItem.Texture.Substring("Aftertides/Assets/".Length)];
+                    float f=1-player.itemAnimation/(float)player.itemAnimationMax;
+                    float angle=id%4==2 ? -.07f : -.45f-.45f*MathF.Sin(f*3.14f);
+                    var pos=at+new Vector2(1,1)+angle.ToRotationVector2()*13;
+                    batch.Draw(blade,pos,null,Color.White,angle+MathHelper.PiOver4,blade.Size()*new Vector2(.23f,.77f),
+                        Math.Min(1,48f/blade.Width),SpriteEffects.None,0);
+                }
             }
             foreach(var p in T.ActiveProjectiles){
                 var col=Color.White;var m=p.ModProjectile;

@@ -38,6 +38,15 @@ function picture(row){
 $('favicon').href=$('brand').src='data:image/png;base64,'+catalog.logo;
 const sets={w:catalog.weapons,b:catalog.bosses};
 const entries=new Map([...sets.w,...sets.b].map(row=>[row.clip,row]));
+const reworks=['w67','w27','w37','w53','b14'];
+for(const clip of reworks){
+  const row=entries.get(clip);
+  const b=el('button');b.dataset.key=clip;b.title=row.name;
+  b.setAttribute('aria-label',row.name);
+  b.append(picture(row),clip[0]==='b'?'B14':'#'+row.id);
+  b.onclick=()=>show(row);
+  $('reworks').append(b);
+}
 const schools=['近战','远程','魔法','召唤'];
 const filters={w:['全部',...schools],b:['全部','主线','支线']};
 const mobile=matchMedia('(max-width:900px)');
@@ -133,6 +142,9 @@ function fillInfo(row){
     b.onclick=()=>{show(one);window.scrollTo({top:0});};
     return b;
   }));
+  $('reworks').hidden=!reworks.includes(row.clip);
+  for(const b of $('reworks').querySelectorAll('button'))
+    b.setAttribute('aria-pressed',String(b.dataset.key===row.clip));
   $('effects').hidden=!row.effect;
   document.title=row.name+' · 回潮纪图鉴';
 }

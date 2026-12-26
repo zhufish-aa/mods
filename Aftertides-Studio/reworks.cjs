@@ -1,0 +1,47 @@
+// Tap through the five connected entries, play their complete standalone
+// effects at normal and quarter speed, then restore each original video.
+const {chromium}=require('playwright-core');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const url=process.env.GALLERY_URL||'http://127.0.0.1:'+(process.env.PORT||3000)+'/';
+const entries={w37:'CloudGate',w27:'Escapement',w53:'Cadenza',w67:'MeridianWake',b14:'ReedJet'};
+(async()=>{
+    fs.mkdirSync('build',{recursive:true});
+    const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',
+        args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+    try {
+        const page=await browser.newPage({viewport:{width:390,height:800},isMobile:true,hasTouch:true});
+        const problems=[];
+        page.setDefaultTimeout(45000);
+        page.on('pageerror',error=>problems.push(error.message));
+        await page.goto(url+'#w37',{waitUntil:'domcontentloaded'});
+        for(const [clip,name] of Object.entries(entries)){
+            if(clip!=='w37')await page.locator('#reworks [data-key='+clip+']').tap();
+            await page.waitForFunction(id=>video.currentSrc.includes('/'+id+'.mp4')&&video.readyState>=2&&video.currentTime>.08,clip);
+            assert.equal(await page.locator('#reworks [aria-pressed=true]').getAttribute('data-key'),clip);
+            if(clip==='w37')await page.screenshot({path:'build/portico-mobile.png'});
+            await page.locator('#effects').tap();
+            const inspector=page.frameLocator('#frame iframe');
+            await inspector.locator('#weapon').waitFor();
+            await inspector.locator('#notice').waitFor({state:'hidden'});
+            assert.equal(await page.locator('video').count(),0);
+            assert.equal(await inspector.locator('#project').innerText(),'Overture / '+name);
+            await inspector.locator('#loop').tap();
+            for(const speed of ['1','0.25']){
+                await inspector.locator('#speed').selectOption(speed);
+                await inspector.locator('#restart').tap();
+                await inspector.locator('#play[aria-label="播放"]').waitFor();
+                const range=await inspector.locator('#seek').evaluate(x=>[x.value,x.max]);
+                assert.equal(range[0],range[1]);
+            }
+            if(clip==='w37'){
+                await inspector.locator('#seek').evaluate(x=>{x.value=9;x.dispatchEvent(new Event('input'));});
+                await page.screenshot({path:'build/portico-inspector.png'});
+            }
+            await page.locator('#laboratory .dismiss').tap();
+            await page.waitForFunction(()=>video.isConnected&&!video.paused&&video.currentTime>.1);
+            console.log('PASS',clip,name,'1x, 0.25x');
+        }
+        assert.deepEqual(problems,[]);
+    } finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

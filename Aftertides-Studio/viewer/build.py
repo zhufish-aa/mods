@@ -18,15 +18,20 @@ LICENSE = 'https://raw.githubusercontent.com/effekseer/EffekseerForWebGL/accb827
 # Display order, inventory icon and the effect names used by LavaFang.cs and WakeFlux.cs.
 WEAPONS = [
     ('赤熔牙','Gear/LavaFang','LavaFang 熔浪斩击 Backdraft 蓄力火流 Kindle 剑身聚焰'),
-    ('青芽弓','Armory/WickPost','Briar 青芽箭矢 Quill 离弦 Thickets 嫩叶荆棘'),
-    ('赤铜短刃','Armory/LeewardKnot','Copper 赤铜弧斩 Clink 击中火星'),
-    ('碎岩锤','Armory/KintsugiFan','Mallet 震地重击 Shale 碎岩迸裂'),
-    ('潮泡杖','Armory/GlazeSeal','Pearl 流光潮泡 Wake 水流尾迹 Spray 飞溅水花'),
+    ('青芽弓','Armory/Weapons/WickPost','Briar 青芽箭矢 Quill 离弦 Thickets 嫩叶荆棘'),
+    ('赤铜短刃','Armory/Weapons/LeewardKnot','Copper 赤铜弧斩 Clink 击中火星'),
+    ('碎岩锤','Armory/Weapons/KintsugiFan','Mallet 震地重击 Shale 碎岩迸裂'),
+    ('潮泡杖','Armory/Weapons/GlazeSeal','Pearl 流光潮泡 Wake 水流尾迹 Spray 飞溅水花'),
     ('绯棘书','Armory/MantleCup','Bramble 绯棘贯刺 Rosette 绯红花影'),
     ('霜旋刃','Armory/Hoarfork','Rime 回旋霜刃 Flurry 风雪尾迹 Frostchip 碎冰'),
-    ('蛛丝弩','Armory/GlacierComb','Thread 蛛丝弩箭 SilkWake 丝线尾迹 Lace 蛛网收束'),
-    ('萤石杖','Armory/RingReader','Wisp 流光萤火 Stardust 星尘尾迹 Geode 晶爆'),
-    ('燧火铳','Armory/NoonShutter','Blunder 霰弹齐射 Cinder 燃烧火星'),
+    ('蛛丝弩','Armory/Weapons/GlacierComb','Thread 蛛丝弩箭 SilkWake 丝线尾迹 Lace 蛛网收束'),
+    ('萤石杖','Armory/Weapons/RingReader','Wisp 流光萤火 Stardust 星尘尾迹 Geode 晶爆'),
+    ('没有北的地图','Armory/WindAtlas','MeridianWake 星流交斩 Northfall 命中'),
+    ('黄铜回旋厅','Armory/BrassHelix','Escapement 齿轮咬合 Swarf 命中'),
+    ('城阙行舟','Armory/Weapons/Portico','CloudGate 上挑回斩 Tilebreak 命中'),
+    ('休止符','Armory/Weapons/Choirmaster','Cadenza 第三拍 Downbeat 连斩 Aftertone 命中'),
+    ('沉管乐团','Boss/Fugue_Head_Boss','ReedJet 水柱 ReedBreath 预警'),
+    ('燧火铳','Armory/Weapons/NoonShutter','Blunder 霰弹齐射 Cinder 燃烧火星'),
 ]
 
 def verified(name, url, digest):
@@ -86,7 +91,7 @@ def build(assets, out):
         js = z.read('effekseer.min.js').decode()
         wasm = b64(zlib.compress(z.read('effekseer.wasm')))
     files, projects, weapons = {}, {}, []
-    for pack, name in [('Fang','LavaFang'), ('Flux','Flux')]:
+    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture')]:
         with ZipFile(assets/'Effekseer'/f'{name}.efkpack') as z:
             for path in z.namelist():
                 data = z.read(path)

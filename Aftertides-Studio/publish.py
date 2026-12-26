@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / 'public'
 BUILD = ROOT / 'build'
 EFFECTS = {17:'LavaFang', 6:'Briar', 9:'Copper', 13:'Mallet', 15:'Pearl',
-           19:'Bramble', 21:'Rime', 22:'Thread', 31:'Wisp', 34:'Blunder'}
+           19:'Bramble', 21:'Rime', 22:'Thread', 31:'Wisp', 34:'Blunder',
+           27:'Escapement', 37:'CloudGate', 53:'Cadenza', 67:'MeridianWake'}
 
 def b64(file):
     return base64.b64encode(file.read_bytes()).decode('ascii')
@@ -59,6 +60,8 @@ def catalog(repo):
         attack=stat('damage'), tips=['。'.join(tips[-3:])+'。'],lore=text(zh,'Bestiary.Whalebinder'),
         art='Whalebinder/Head'))
     for i, boss in enumerate(bosses,1):
+        if i==14:
+            boss['effect']='ReedJet'
         boss.update(id=i,clip='b'+str(i),icon=b64(mod/'Assets'/(boss.pop('art')+'_Head_Boss.png')))
     if (len(weapons),len(bosses)) != (84,21) or len({row['key'] for row in weapons+bosses})!=105:
         raise ValueError('Check the roster in CloudStage and Ledger.cs')

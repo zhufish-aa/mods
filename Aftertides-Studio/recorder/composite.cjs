@@ -70,8 +70,9 @@ async function render({trace,width,height}){
         ctx.update(1);
         for(const {handle} of fresh)handle.setSpeed(1);
         for(const [id,a] of actors)if(!a.handle.exists)actors.delete(id);
-        if(tick%2)continue;
-        const frame=tick/2;
+        const elapsed=tick-(trace.leadIn||0);
+        if(elapsed<0||elapsed%2)continue;
+        const frame=elapsed/2;
         const bytes=new Uint8Array(await (await fetch('/background/'+frame)).arrayBuffer());
         if(bytes.length!==out.length)throw Error('Missing FNA frame '+frame);
         gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -107,7 +108,7 @@ async function render({trace,width,height}){
 
 async function main(){
     const files=process.argv.length>2?process.argv.slice(2).map(k=>k+'.json'):
-        fs.readdirSync(dir).filter(k=>/^w\d+\.json$/.test(k)).sort();
+        fs.readdirSync(dir).filter(k=>/^[wb]\d+\.json$/.test(k)).sort();
     const original=path.join(root,'viewer/Aftertides.html');
     const html=fs.readFileSync(fs.existsSync(original)?original:path.join(root,'public/effects.html'),'utf8')
         .replace('antialias:true','antialias:false');
@@ -134,9 +135,9 @@ async function main(){
         browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM||'/usr/bin/chromium',
             args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
         for(const file of files){
-            if(!/^w\d+\.json$/.test(file))throw Error('Bad trace filename');
+            if(!/^[wb]\d+\.json$/.test(file))throw Error('Bad trace filename');
             const key=path.basename(file,'.json'),trace=JSON.parse(fs.readFileSync(path.join(dir,file)));
-            const expected=Math.ceil(trace.frames.length/2);
+            const expected=Math.ceil((trace.frames.length-(trace.leadIn||0))/2);
             base=path.join(dir,key+'.rgba');received=0;
             if(fs.statSync(base).size!==expected*size)throw Error('Frame count mismatch '+key);
             const temp=path.join(dir,key+'.mp4');
@@ -158,9 +159,10 @@ async function main(){
             await page.close();
         }
     }finally{
-        if(encoder&&encoder.exitCode===null)encoder.kill();
+        if(encoder&&encoder.exitCode===null){encoder.stdin.destroy();encoder.kill();}
         await browser?.close();
         server.close();
+        server.closeAllConnections?.();
     }
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
