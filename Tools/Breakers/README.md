@@ -9,14 +9,40 @@
 | [45 熔狱链锤](https://zhufish-aa.github.io/mods/#w45) | 手腕领起锁链，锤头滞后，从背后越过肩膀。甩直时锤头先撞，反手猛拉时再撞。链节沿弧长排布，锁链本身没有伤害 | 9、14，隔 24 帧重复 |
 | [68 烈羽猎隼](https://zhufish-aa.github.io/mods/#w68) | 振翅爬升，收拢初级飞羽俯冲，翻身回扑。近翼和远翼分开变形。无目标时跟随主人，右键指定猎物。只在掠过时沿身体路径判定 | 9、23，隔 35 帧重复 |
 | [57 绯月战镰](https://zhufish-aa.github.io/mods/#w57) | 上挑、回劈、旋身。第三击依次掀起三道刃风。右键放出回旋镰，离手期间隐藏手中版本，收势回到当前手位 | 5、25、43，右键在 66 帧施放，71 帧击中 |
-| [65 破晓圣剑](https://zhufish-aa.github.io/mods/#w65) | 肩后蓄势，下压停刃后上挑。最后一劈加重下沉，冲击前沿依次推出六股向上崩裂的光刃。保留灵液破甲 | 7、22、44 |
+| [65 破晓圣剑](https://zhufish-aa.github.io/mods/#w65) | 肩后蓄势，下压停刃后上挑。最后一劈加重下沉，圣光沿地面推进，在原来六处命中位置溅起碎光。保留灵液破甲 | 7、22、44 |
 | [55 星陨魔典](https://zhufish-aa.github.io/mods/#w55) | 掌上翻页，左右交替引落星火。第三次施法从三个高度和方向引落三颗。翻页随人，落点固定在施法时选中的位置 | 8、26、44 |
 
 圣剑和魔典都由原先的多发弹体改为一次挥击或施法对每个目标结算一次。圣剑前两击的伤害系数为 1.38，终击为 2.07。魔典前两次为 1.47，第三次为 2.04。战镰保留第三击加成和右键倍率。链锤去回分开结算。固定靶只用于核对动作与反馈时序，未据此推断实战 DPS。
 
+## 57 号的第三击
+
+[60 帧原速、四分之一速和局部定格](../../Aftertides-Studio/public/Scarlet.mp4) · [第 51 帧和原比例画面](../../Aftertides-Studio/public/Scarlet.png) · [同步分层与打断](../../Aftertides-Studio/previews/Scarlet-ABC.mp4) · [固定靶与反向挥空](../../Aftertides-Studio/previews/Scarlet-Hits.mp4)
+
+打开 `Breakers.efkpack` 中的 `Reaping.efkefc`。下面的帧号从旋斩开始计数。固定靶实录中，旋斩从第 38 帧开始。游戏和特效共用 [scarlet.py](scarlet.py) 的 `launch`、`controls` 和 `edge`。三道刃风的起点横坐标为 134、199 和 264 像素，依次延迟 1.5 帧。每道判定仍使用原先的 5 帧扫掠和 29 像素宽度。重新生成的 [BreakerTracks.g.cs](../../Aftertides/Items/Armory/BreakerTracks.g.cs) 与修改前逐字节一致。
+
+|工程帧|实录帧|观察重点|
+|---|---|---|
+|8|46|第一道从刃根展开。HonedEdge 沿实际判定轨迹前进，受光宽度在两端收窄。内侧的切口不参与外刃形变。|
+|13|51|第一道开始变薄，第二道通过峰值，第三道仍在抬升。GarnetBody 的暗面衬出 SplitFaces 的断面，Cleavage 和 Refraction 只在刃身上取样局部笔触。|
+|15–18|53–56|内侧侵蚀先于白刃。Wake 采样较早的刃面，Spall 继承剥离点速度。三个 Cut spark 发射器各带一条短寿命子 Ribbon。最后一帧收净。|
+
+[可编辑材质 Garnet](Garnet.efkmat) 从 Rill 分出独立图。Capillaries 节点以两组不同速度的 Panner 驱动 Bias 和 Glaze，RG 只扰动内流，透明度平方保留暗部。修改 UV 和遮罩时在解包目录的 Material 下操作，保留同级 Texture 目录，再将保存的材质放回本目录。网格离线生成，Effekseer 在运行时逐帧播放顶点动画、计算材质和生成独立粒子。视频只用于检查。
+
+第一版在无抗锯齿的游戏画面中出现刃尖断点和高频杂点。减少细纹覆盖，改用倾斜断面控制明暗，最后两个采样点再收尖。固定靶在第 5、25、43、71 帧同时触发 Drain 和命中声。反向打空时两者均未触发。上下对照视频左声道为上方固定靶，右声道为下方挥空。
+
+本轮用 Effekseer 1.80.8 命令行重开并导出工程。Linux tModLoader 负责动作、判定、音效事件和 FNA 场景，Effekseer WebGL 依照事件逐帧合成。640 × 360 Chromium SwiftShader 预热一轮，每帧绘制后同步读回一个像素，19 帧中位耗时 9.5 毫秒，第 8–16 帧中位 16.0 毫秒，WebGL 无报错。此数据只反映本次软件渲染。未测试 Windows DX11 客户端、编辑器 GUI 播放或多人联机。
+
+复现专用对照时，在下方构建循环每次导出后另执行 `EFK_PACK=Breakers PROJECTS=Reaping TAKES=Reaping node Tools/Overture/review.cjs "$mode" "scarlet-$mode"`。完成正式安装和图鉴构建后执行以下命令。录制器会重建本地录制缓存。
+
+```bash
+EFK_PACK=Breakers PROJECTS=Reaping TAKES=Reaping node Tools/Overture/review.cjs full scarlet-stop interrupt
+bash Aftertides-Studio/capture.sh w57 detail
+bash Tools/Breakers/scarlet.sh
+```
+
 ## 编辑与复现
 
-将 [Breakers.efkpack](../../Aftertides/Assets/Effekseer/Breakers.efkpack) 按 ZIP 解压，保留相对目录。用 Effekseer 1.80.8 打开任一 .efkefc。改工程前请另存副本，重建会覆盖输出。运行时用 Model 动画网格表现弧面、形变和局部器物，用 Sprite、Ribbon 表现散射和余迹。主体网格和接触采样都来自 [swings.py](swings.py)，游戏在 [Breakers.cs](../../Aftertides/Items/Armory/Breakers.cs) 使用同一帧、同一锚点和镜像方向。服务器只计算判定和动作。
+将 [Breakers.efkpack](../../Aftertides/Assets/Effekseer/Breakers.efkpack) 按 ZIP 解压，保留相对目录。用 Effekseer 1.80.8 打开任一 .efkefc。改工程前请另存副本，重建会覆盖输出。运行时用 Model 动画网格表现弧面、形变和局部器物，用 Sprite、Ribbon 表现散射和余迹。主体网格和接触采样由 [swings.py](swings.py) 和 [scarlet.py](scarlet.py) 生成，游戏在 [Breakers.cs](../../Aftertides/Items/Armory/Breakers.cs) 使用同一帧、同一锚点和镜像方向。服务器只计算判定和动作。
 
 - [Arms.png](Arms.png) 和 [Flight.png](Flight.png) 是本期 ImageGen 生成的 1024 × 1536 RGBA 透明原画。[import.cjs](import.cjs) 分离图层并清理透明边缘。握柄与工作点在持武图中相距 94 像素。魔典另以书脊定位。锤头、飞镰、猎隼身体、翅膀分别裁成 146 × 146、254 × 144、182 × 55、168 × 102 的贴图。飞羽沿翼根弯曲，翻转和俯冲分别驱动俯仰与拍翼。
 - [finish.py](finish.py) 复用 [Rush 的原始笔触](../Rush/Strokes.png) 和 [表面处理](../Rush/surface.py)。768 × 768 的 Strokes 以白色 RGB 和亮度 Alpha 保存局部笔触。刃口、火焰、冷光和风带按不同速度滚动并扰动 UV。Rill 使用仓库内的 [原生材质](../LavaFang/Rill.efkmat)。Glaze、Bias 和 Grain 取自模组 Ossuary 和 Spray 的 RGBA 图集，Plasma 和 Mote 由 Overture 的 SVG 导出。资源映射见 [art.py](../Undertow/art.py)。

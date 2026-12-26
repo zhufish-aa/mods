@@ -159,7 +159,7 @@ internal static partial class WakeBook
         a[75]=new WakeSpec("TwoHomes", 192, 26, 15, 37, 16, "双头鱼以明暗两面交替靠近，尾迹相交", "Twin fish take turns to cross each other's wakes");
         a[76]=new WakeSpec("ShoreOfAll", 877, 19, 0, 24, 11, "大剑上挑后回斩，激起前后两道贴地冲击", "Swing upward, then cleave back to send low shock waves in both directions");
         a[77]=new WakeSpec("AddressToSea", 589, 14, 0, 37, 16, "发射一枚加速火箭，在瞄准处爆炸", "Fire an accelerating rocket that explodes at the cursor");
-        a[78]=new WakeSpec("OceanCadenza", 962, 22, 11, 39, 18, "卷起巨浪向前推进，回流能再次命中", "Send a breaking wave forward that strikes again on its return");
+        a[78]=new WakeSpec("OceanCadenza", 962, 22, 11, 39, 18, "从杖尖射出高压水流，沿原路返回时可再次命中", "Fire a high-pressure water jet that can strike again on its way back");
         return a;
     }
     internal static bool ThirdBeat(int slot)=>slot is 4 or 8 or 13 or 24 or 33 or 45 or 52 or 56 or 60 or 65;

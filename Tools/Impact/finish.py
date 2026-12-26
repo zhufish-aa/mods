@@ -197,29 +197,32 @@ def particles(name):
     for i,(h,p,v,ink,g) in enumerate(events(name)):
         if i>1 and i%2==1 and name!='Spring':continue
         result.append(emitter(f'{ink} release {i}',h,p,v,2.7,g,tones[ink][3],8,3,
-                              name in ('Fault','Spring','Smash','Ruin','Crush') and i%3==0))
+                              name in ('Spring','Smash','Ruin','Crush') and i%3==0))
     return result
 
 def details(name,m,t):
     for j,(h,p,v,ink,g) in enumerate(events(name)):
         age=t-h
         if age<0 or age>12:continue
+        if name in ('Fault','Forgefall','Crush'):
+            shed(m,age,p,v,ink,2,437+j,g,7,3.2,.64)
+            continue
         shed(m,age,p,v,ink,5,437+j,g,10,4.8 if name in hits else 3.1,.94)
         if name in ('Spring','SplashHit'):
             spray(m,age,p,v,ink,j,g)
-        if name in ('Fault','Judgment','Decree','Breach','Spring','Knockout'):
+        if name in ('Judgment','Decree','Breach','Spring','Knockout'):
             mist(m,age,p,v*.54,dict(Fault='stone',Judgment='night',Decree='night',
                  Spring='surf',Breach='green',Knockout='red')[name],j,59,11,g*.26,.58 if name=='Fault' else .33)
     if name in hits:
         fracture(m,O,t,hits[name],-.13,1.17 if name in ('Ruin','Crush') else .78)
     elif name=='Fault':
-        fracture(m,b.bed,t-8,'ivory',1.22,1.33)
+        fracture(m,b.bed,t-8,'ivory',1.22,.68)
         for i in range(5):
             age=t-13-i
             p=b.quake(t,i)[0]
             mist(m,age,p,V(5,-2),'stone',i+3,98,10,.16,.68)
             mist(m,age,p,V(7,-4),'honey',i+7,82,10,.19,.64)
-            shed(m,age,p,V(8,-10),'honey',5,593+i,1.36,13,7,1.34)
+            shed(m,age,p,V(6,-9),'honey',2,593+i,1.36,9,3.6,.65)
     elif name in b.forms:
         start=5 if name=='Knockout' else 3
         for i in range(4):

@@ -44,10 +44,7 @@ def swing(m,t):
         h=np.stack([head(k) for k in s])
         f=1-phase(t,8,12)
         m.flow('Weight',h,(17+51*u)*bulge(u,.75)*f,'honey',f)
-        for j in (0,1,2):
-            mid=h*(.82+j*.158+.025*np.sin(u*10+2*j))[:,None]
-            m.flow('Gold',mid,(4+19*j)*bulge(u,.78)*f,'ivory' if j==1 else 'honey',.9*f,j)
-        m.flow('Glint',h*1.125,5*bulge(u)*f,'ivory',f)
+        m.flow('Gold',h,25*bulge(u,.72)*f,'honey',.78*f)
     if 7<=t<=10:m.burst(e,t-7,'ivory',36)
 def quake(t,i):
     g=t-13-i*1.14
@@ -65,7 +62,7 @@ def fault(m,t):
         f=1-phase(a,6,14)
         q=bed+X*j*radius
         beam(m,bed-X*j*6,q,15*f,'honey',f,'Gold')
-        beam(m,bed,q,3*f,'ivory',f)
+
         for i in range(5):
             age=a-i*.42
             if age<0:continue
@@ -73,8 +70,7 @@ def fault(m,t):
             v=V(j*(9+2*i),-(16-1.7*i+6*sin(21*i+j)))
             end=p+v*(age+.6)+Y*.73*age**2
             l=1-phase(age,2,9)
-            z=bend(p,along(p,end,.52)-Y*(4+i),end,u)
-            m.flow('Weight',z,(18-2*i)*bulge(u)*l,'honey',l,i)
+
             chip(m,end,rot(j*i+age*.37),17*l,'stone',l,i)
     if t<13:return
     for i in range(5):
@@ -91,19 +87,9 @@ def fault(m,t):
             chip(m,e,rot(g*.27+5*i+j*4),f*(8+6*j),'stone',f,9*i+j)
         m.flow('Crust',k,w,'stone',f,i)
         m.flow('Gold',k+n*w[:,None]*.33,w*.48,'honey',f,i)
-        m.flow('Glint',k+n*(w*.49)[:,None],3*f*bulge(u),'ivory',f)
-        beam(m,p,q+V(22,-25),9*f,'ivory',f,'Gold')
-        # The sunlit seam chases the rising rock, then crumbles at the crest.
-        flash=phase(g,-1,1)*(1-phase(g,2,7))
-        seam=k-n*(w*(.31+.24*np.sin(u*8+i*3)))[:,None]
-        m.flow('Lava',seam,w*.59*bulge(u),'honey',flash,i)
-        m.flow('Spec',seam,w*.158*bulge(u),'ivory',flash)
-        for j in (0,1):
-            root=p+X*(11-30*j)
-            peak=root+V(42-23*j,-65-31*sin(2*i+j))*phase(g,-2,3+j)
-            beam(m,root,peak,12*flash,'honey',flash,'Lava')
-            beam(m,root,peak,3*flash,'ivory',flash,'Spec')
-        m.flare(q,17*f,1.28,'honey')
+        # Only the newly exposed rock face catches the light.
+        flash=phase(g,-1,1)*(1-phase(g,2,5))
+        m.flare(q,14*flash,1.28,'honey')
 
 # 61. The jab punches straight through, the hook rolls upwards and the
 # third blow releases a bigger pressure front AFTER the knuckles stop.

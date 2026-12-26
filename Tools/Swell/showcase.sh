@@ -16,7 +16,7 @@ shots 49 4 29 '49   断刻长刀   ·   上挑' '重劈出刃'
 shots 74 2 4 '74   霆轨双铳   ·   击发' '贯穿'
 shots 8 7 9 '08   琥萤杖   ·   俯冲投弹' '琥珀燃起'
 shots 28 5 7 '28   蒸汽拳杖   ·   推进' '冲拳排气'
-shots 40 8 11 '40   潮铃杖   ·   压水' '涌浪回卷'
+shots 40 8 11 '40   潮铃杖   ·   喷水' '命中水花'
 montage build/Swell/{49,74,8,28,40}{a,b}.png -background '#152535' -tile 2x -geometry +1+2 public/Swell.png
 # Trim each decoded AAC pad to the corresponding 30 fps video frame count.
 tracks=

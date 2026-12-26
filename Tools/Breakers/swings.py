@@ -5,6 +5,7 @@ import numpy as np
 from Stage import V,rot,side,key,phase,unit,delta
 from motion import X,Y,O,sample,along,bend,curve,bulge
 from rush import beam,shard,norm
+import scarlet
 
 def wake(m,guide,t,start,span,w,ink,hot,kind='Fire',f=1,seed=0):
     if t<=start or f<=.005:return
@@ -139,22 +140,12 @@ def reaper(m,t,i):
         times=np.linspace(lo,t,len(u))
         edge=np.stack([claw(s,i,.43) for s in times])
         tip=np.stack([claw(s,i) for s in times])
-        m.film('Slash',edge,tip,'wine',alpha*bulge(u,.44))
-        m.flow('Steel',tip,(14+17*u)*bulge(u),'wine',alpha)
-        m.flow('Edge',tip,4*bulge(u),'blood',alpha)
-        m.flow('Fire',edge,18*bulge(u),'wine',.83*alpha)
-        m.flow('Edge',edge,2.4*bulge(u),'bone',.8*alpha)
-        m.flow('Edge',np.stack([claw(t,i,s) for s in u]),3.3*bulge(u),'bone',alpha)
-        m.flare(claw(t,i),25*alpha,a,'blood')
+        # One swept surface, ending at the actual cutting edge. The grip and
+        # the inside of the blade stay dark even on the spinning finisher.
+        m.film('Blade',edge,tip,'wine',alpha*bulge(u,.43))
+        m.flare(claw(t,i),18*alpha,a,'blood')
     if i==2:
-        for j in range(3):
-            g=t-7-j*1.5
-            if g<=0:continue
-            p=V(134+j*65,28-j*7)
-            def cut(s):return bend(p,p+V(92,-41),p+V(33,-158+24*j),phase(s,0,5))
-            f=1-phase(g,4,8)
-            wake(m,cut,g,0,4.3,44-5*j,'wine','blood',f=f,seed=j)
-            wake(m,lambda z:cut(z)+V(-8,5),g,0,3.6,9,'blood','bone',f=f)
+        scarlet.draw(m,t)
 
 # 65. Shoulder draw, low parry into a counter, then a full overhead break.
 swords={'Sunfall':0,'Sunsurge':1,'Daystar':2}
@@ -184,47 +175,44 @@ def sword(m,t,i):
         q=tip*(.3+.7*a)
         m.flare(q,13+22*a,pose(n,t)[0],'dawn')
         beam(m,q*.44,q,13*a,'dawn',1,'Steel')
-        if i==2:
-            for j in (-1,1):
-                k=curve(tip*.25,tip*.23+Y*j*32,tip*.95+X*22,q,u)
-                m.flow('Steel',k,13*bulge(u),'dawn',a,j)
     if -4<g<6:
         s=np.linspace(max(start[i]-4,t-3.6),min(t,start[i]+3),len(u))
         blade=np.stack([socket(n,x) for x in s])
         f=1-phase(g,1,6)
-        m.film('Slash',blade*(.24+.5*(1-u)**2)[:,None],blade*1.015,'dawn',bulge(u,.36)*f)
-        m.flow('Steel',blade*.93,31*bulge(u,.45),'dawn',f)
-        m.flow('Edge',blade,5.5*bulge(u),'bone',f)
-        m.flare(tip,34*f,pose(n,t)[0],'bone')
+        m.film('Blade',blade*(.24+.5*(1-u)**2)[:,None],blade,'dawn',bulge(u,.36)*f)
+        m.flare(tip,26*f,pose(n,t)[0],'bone')
     if g<0:return
     count=(4,3,6)[i]
-    # A hard pressure front drives successive sheaves of light out of the cut.
-    front=V(102+count*55*unit(g/(count*1.14+2)),21)
-    fade=1-phase(g,count*1.14,count*1.14+4)
-    beam(m,V(75,22),front,33*fade,'dawn',fade,'Fire')
-    beam(m,V(75,22),front,6*fade,'bone',fade)
+    # The low pulse spreads from the cutting point. The former separate
+    # columns now sample the height of one advancing sheet of light.
+    strength=1-phase(g,count*1.14,count*1.14+4)
+    front=V(100+count*54*unit((g+.5)/(count*1.14+1)),21)
+    if strength>.002:
+        m.flow('Pressure',along(V(72,21),front,u),18*bulge(u,.54),'dawn',strength)
+        m.flare(front,26*strength,0,'dawn')
+    j=(count-1)*u
+    elapsed=g-1.14*j
+    lift=phase(elapsed,-.6,3.35)*(1-phase(elapsed,3.1,6))
+    if max(lift)<.001:return
+    foot=np.column_stack((113+53*j,23-3*np.sin(3*j)))
+    h=(89,62,144)[i]*(.98+.075*np.cos(4.2*j))
+    crest=foot+np.column_stack(((48+8*np.sin(4.73*j))*lift,-h*lift))
+    m.film('Radiance',foot,crest,'dawn',bulge(u,.38)*lift**.55)
     for j in range(count):
         p,q,h=fissure(t,i,j)
-        if not -.5<h<9:continue
-        r=norm(q-p)
-        f=1-phase(h,2.75,8)
-        mid=along(q,p,f)
-        k=bend(mid,(q+mid)*.5-X*5,q,u)
-        w=bulge(u,.73)*(1.3-u)*((46,27,61)[i]+11*cos(j))
-        m.flow('Steel',k,w,'dawn',f,j)
-        m.flow('Edge',k+X*4,5*bulge(u),'bone',f)
-        if i==2:
-            # Split the heavy final thrust into one leading crest with a
-            # thinner sheared-off lip. Leave gaps between successive eruptions.
-            edge=k-X*(w*.47)[:,None]-Y*(10*u)[:,None]
-            m.flow('Fire',edge,w*.44,'heat',f,j)
-            m.flow('Steel',edge,4*bulge(u),'bone',f)
-            splinter(m,p,V(10+6*cos(j),-19-7*sin(j)),h-.3,23,'dawn','bone',j)
-        shard(m,q,r,45*f,11*f,'bone',f,j)
-        m.flare(p,29*f,-.7,'dawn')
-        for l in (-1,1):
-            splinter(m,p,V(4+7*l,-8-4*cos(2*j+l)),h,14,'dawn','bone',j)
-    m.flare(front,38*fade,.1,'dawn')
+        if not .05<h<5.7:continue
+        # A sliver breaks away from each contact and travels up the
+        # fissure. Progressively shorten it as the tip loses momentum.
+        f=1-phase(h,1.8,5.7)
+        d=norm(q-p)
+        extent=min(np.linalg.norm(q-p),(34+17*sin(j*4.6+i))*f)
+        s=sample(8)
+        mid=q+np.outer(s-1,d)*extent
+        width=(4+6*cos(j*2+i)**2)*bulge(s,.76)*f
+        faces=mid[:,None,:]+side(d)*width[:,None,None]*np.array([-.58,.12,.42])[None,:,None]
+        m.page('Spangles').grid(*faces.transpose(2,0,1),0,0,
+            [(148,64,13),(255,202,70),(255,255,217)],f*bulge(s,.36)[:,None])
+        m.flare(p,21*f,0,'dawn')
 
 # 55. A slanted, accelerating comet. Outer streams lag the hard head, collapse
 # along its flight vector and scatter obliquely when it reaches the cursor.
@@ -359,10 +347,9 @@ def collisions(n,t):
                 if i!=3:yield a*.27,a,16
         if i==2:
             for j in range(3):
-                g=t-7-j*1.5
+                g=t-scarlet.launch(j)
                 if 0<g<=5:
-                    p=V(134+j*65,28-j*7)
-                    yield p,bend(p,p+V(92,-41),p+V(33,-158+24*j),phase(g,0,5)),29
+                    yield scarlet.edge(j,0),scarlet.edge(j,phase(g,0,5)),29
     if n in swords:
         i=swords[n]
         if start[i]-2<=t<=start[i]+2:

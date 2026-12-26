@@ -317,58 +317,82 @@ def jelly(m,t,idle=False):
         for j in (-1,0,1):
             beam(m,p+X*j*8,p+V(j*15+5*sin(t*.41),31),4,'ion')
     if idle:return
-    # Fill the bell up from its skirt, then expel the heavy drop.
-    if 5<t<14:
-        v=phase(t,5,11)*(1-phase(t,11,14))
-        for i in (-1,1):
-            k=bend(p+V(i*20,23),p+V(i*17,4),p+Y*11,sample(16))
-            stroke(m,k,11,'lagoon',v*.73,i,'Dew')
-    if 12<t<24:
-        u=sample(33)
-        f=phase(t,12,15)*(1-phase(t,17,24))
-        k=np.array([spout(z) for z in np.linspace(max(12,t-6.2),min(19,t),len(u))])
-        k+=X*(np.sin(6*u-.5*t)*bulge(u)*8)[:,None]
-        m.flow('Dew',k,(10+32*u*u)*bulge(u,.52),'lagoon',f,1)
-        m.flare(k[-1],15*f,.96,'foam')
+    # A short pulse stays connected to the mouth until the bell relaxes.
+    # The front follows the exact positions sampled by the damage test.
+    nozzle=p+Y*9
+    f=phase(t,8,12)*(1-phase(t,13,16))
+    if f>0:
+        bead(m,nozzle+Y*3,Y,5*f,1.1,f)
+    if 12<t<21:
+        u=sample(21)
+        head=spout(min(t,19))
+        tail=along(nozzle,head,phase(t,15,21))
+        pressure=phase(t,12,14)*(1-phase(t,16,21))
+        d=norm(head-tail)
+        # Let the leading lip thicken without twisting the stream.
+        path=along(tail,head,u)
+        width=(13+7*u+5*np.exp(-((u-.85)/.13)**2))*bulge(u,.28)
+        width*=1+.065*np.sin(14*u-2*t)
+        m.flow('Jet',path,width,'lagoon',pressure,1)
+        for j in (-1,1):
+            if t<14 or t>20:continue
+            q=path[12+j*3]+side(d)*j*(11+abs(t-16))
+            bead(m,q,d,1.9,1.55,pressure*.84)
+        m.flare(head,9*pressure,1.57,'foam')
 
-def crest(t,u):
-    # Spread along the impact plane, then steal the foot's momentum
-    # to throw a crest back over the incoming column.
-    g=phase(t,-1,5)
-    h=phase(t,1,9)
-    fall=phase(t,8,19)
-    return curve(V(-53*g,9*g),V(18*g,55*g-33*h),
-        V(101*g-6*h,17*g-39*h),V(42*g-25*h,-63*h+58*fall),u)+Y*(24*fall)+X*(11*fall)
+def bead(m,p,d,r,stretch,f):
+    # An individual round drop, stretched along its own velocity.
+    if r<.25 or f<.03:return
+    u=sample(8)[:,None]
+    v=sample(7)[None,:]
+    axis=(u-.5)*2
+    width=np.sqrt(np.maximum(0,1-axis*axis))*(.91+.17*axis)
+    pts=p+r*((axis*stretch)[...,None]*d+((v*2-1)*width)[...,None]*side(d))
+    if hasattr(m,'drop'):
+        m.drop(p,pts,d,r,stretch,f)
+    else:
+        m.page('Drops').grid(*pts.transpose(2,0,1),0,0,(159,235,255),f)
+
+# Outward velocity, birth tick and radius of the larger drops. The water
+# leaves the impact in two unequal clusters, then falls under gravity.
+spray_impulses=((-6.9,-3.7,0,3.8),(-4.7,-8.4,1,3.1),(-3.7,2.8,2,2.0),
+                (7.4,-5.9,0,4.3),(4.3,-8.9,1,2.8),(5.9,1.9,2,2.6))
 
 def splash(m,t):
-    u=sample(35)
-    f=phase(t,-1,3)*(1-phase(t,8,19))
-    p=crest(t,u)
-    k=phase(t,0,6)
-    d=phase(t,1,9)
-    w=bulge(u,.66)*(22+24*k)*(1+.28*np.sin(10*u-.47*t))
-    m.flow('Tide',p,w,'lagoon',f,1)
-    for i in range(2):
-        foot=p[9+4*i]
-        tip=foot+V(-k*(66-i*19),-(29+12*i)*k-8*d+1.8*t)
-        q=bend(foot,foot+V(-47*k,9*i),tip,u)
-        stroke(m,q,21-10*i,'lagoon',f*(1-.42*d),i+1,'Dew')
-    # Spray tears off the lip with the local velocity and separates
-    # into thinning strata as the crest settles.
-    if 3<t<17:
-        for j in (0,2):
-            a=t-j
-            if a<3:continue
-            k=.53+.13*j
-            z=crest(a,k)
-            v=z-crest(a-1,k)
-            edge=crest(a,k+.11)
-            dr=V(11-4*j,-7-j)*d+v
-            fan=bend(z,edge+dr*.77,edge+dr*1.63+Y*(a*.49),u)
-            stroke(m,fan,11-j*3,'lagoon',.79*f,j+3,'Dew')
-        q=bend(p[29],p[31]+V(-3,-22*d),p[-1]+V(-26*d,13*d),u)
-        stroke(m,q,9,'lagoon',f*.75,3,'Dew')
-    if t<6:m.flare(O,29*(1-phase(t,1,6)),.1,'foam')
+    # The contact is the origin. A compact burst opens across the hit
+    # surface, breaks into rounded drops, and clears the target quickly.
+    u=sample(13)
+    k=phase(t,-1,2)*(1-phase(t,2,5))
+    if k>0:
+        # A brief dense patch right under the jet, then only free water.
+        for q in (-1,0,1):
+            bead(m,V(q*(3+2*t),t-2*q*q),Y,(8-2*abs(q))*k,1.1,k*.79)
+    for i,(vx,vy,at,r) in enumerate(spray_impulses):
+        age=t-at
+        if age<0:continue
+        v=V(vx,vy)
+        start=V(4 if vx>0 else -4,1)
+        g=1.19+.08*(i%3)
+        # The short initial sheet loses contact with the bead as it breaks.
+        if age<6:
+            h=age+.65
+            tip=start+v*(h-.022*h*h)+Y*(.5*g*h*h)
+            tail=start+v*(.46*age*phase(age,1,6))
+            strength=phase(h,0,1.4)*(1-phase(h,1.6,4))
+            w=bulge(u,.52)*(10-4*u)*(1+.12*sin(i*1.7))
+            m.flow('Splash',along(tail,tip,u),w,'lagoon',strength,i)
+        for j in range(2 if i%2 else 3):
+            a=age-j
+            if a<0:continue
+            life=16-j*2-i%3
+            scale=1-phase(a,life*.47,life)
+            if scale<=0:continue
+            vel=v*(1-j*.21)+V(j*.93*sin(i*7.3),j*1.23*cos(i*5.61))
+            drift=1-.043*a
+            pos=start+vel*(a-.0215*a*a)+Y*(g*a*a*.5)
+            speed=vel*drift+Y*(g*a)
+            bead(m,pos,norm(speed),r*.77*scale*(1-j*.29),1+min(1.1,.097*np.linalg.norm(speed)),scale)
+    if t<6:m.flare(O,25*(1-phase(t,1,6)),.04,'foam')
 
 projects=dict(Drawsteel=(21,lambda m,t:swipe(m,'Drawsteel',t,4,9)),
               Passado=(21,stab),Hammerfall=(21,lambda m,t:swipe(m,'Hammerfall',t,6,11,True)),

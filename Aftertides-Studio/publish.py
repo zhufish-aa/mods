@@ -163,7 +163,7 @@ def weapon_players(fx, rows):
                 if part.get(Path(key).name, row['effect']) not in names:
                     continue
             if pack == 'Breakers':
-                part = {'Ball.png':'Brimstone','Hook.png':'Bloodwheel','Bird.png':'Stooping','Wing.png':'Stooping'}
+                part = {'Ball.png':'Brimstone','Hook.png':'Bloodwheel','Garnet.efkmat':'Reaping','Bird.png':'Stooping','Wing.png':'Stooping'}
                 dependency = part.get(Path(key).name)
                 if dependency and dependency not in names:
                     continue
@@ -216,6 +216,9 @@ def generate(args):
     def version(path):
         return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
     standalone, projects = weapon_players(source, data['weapons'])
+    for weapon in data['weapons']:
+        if weapon.get('effect') == 'Tidewall':
+            weapon['sound'] = True
     data['fxVersion'] = version(fx)
     for row in data['weapons']+data['bosses']:
         row['version'] = version(PUBLIC/'media'/(row['clip']+'.mp4'))

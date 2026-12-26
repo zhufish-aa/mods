@@ -582,7 +582,7 @@ Mods: {
 
 			OceanCadenza: {
 				DisplayName: Breaker Staff
-				Tooltip: Send a breaking wave forward that strikes again on its return
+				Tooltip: Fire a high-pressure water jet that can strike again on its way back
 			}
 
 			WakeClasp: {
@@ -5368,7 +5368,7 @@ Mods: {
 
 			NorthStar: {
 				DisplayName: Dawnbreaker
-				Tooltip: Cleave and lift, then split the ground with blades of light. Hits reduce defense
+				Tooltip: Cleave and lift, then send a wave of holy light along the ground. Hits reduce defense
 			}
 
 			Compass: {

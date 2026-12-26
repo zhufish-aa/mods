@@ -23,7 +23,7 @@ def curve(a,b,c,d,u):
 def bulge(u,p=.65):
     return np.maximum(0,np.sin(pi*u))**p
 
-# 79. One pitched crest runs away from the hand. The trough then rushes back.
+# 79. Keep the exact outward and returning damage samples in UndertowTracks.
 def tide(t):
     if t<18:
         q=(t+1)/18
@@ -31,38 +31,85 @@ def tide(t):
     q=unit((t-18)/15)
     return 400*(1-ease(q)), 59*(1-.46*phase(t,24,33))
 
-def ridge(t,s):
-    x,h=tide(t)
-    sign=1 if t<18 else -1
-    travel=phase(t,-1,6) if t<18 else phase(t,17,24)
-    roll=phase(t,4,17) if t<18 else phase(t,20,31)
-    tail=V(x-sign*158*travel,h*.66)
-    top=V(x-sign*(23-19*roll),-h*.78)
-    tip=V(x+sign*(16+9*travel),h*(-.49+.67*roll))
-    return (curve(tail,tail+V(102*travel*sign,-8),top+V(-96*travel*sign,11),top,unit(s/.72))
-            +curve(top,top+V(39*sign,-7),tip+V(14*sign,-31),tip,unit((s-.72)/.28))-top)
+def water_piece(m,p,d,width,length,f):
+    """Small displaced volumes stretch with velocity and turn with gravity."""
+    if width<.6 or length<.6 or f<.035:return
+    d=d/max(.01,np.linalg.norm(d))
+    u=sample(7)[:,None]
+    v=sample(6)[None,:]
+    skin=bulge(u,.49)*(.83+.25*u)
+    pts=p+d*((u-.5)*length)[...,None]+V(-d[1],d[0])*((v-.5)*width*skin)[...,None]
+    if hasattr(m,'droplet'):
+        m.droplet(pts,p,d,width,length,f)
+    else:
+        m.page('Drops').grid(*pts.transpose(2,0,1),0,0,(152,218,247),f)
+
+def spray_source(i,j):
+    x,h=tide(i)
+    dx=x-tide(i-1)[0]
+    sign=-1 if j%2 else 1
+    k=1.75*i+j*3.76
+    p=V(x-38+13*sin(k),h*(.36+.24*cos(k))*sign)
+    v=V(.49*dx+5*sin(3*k),sign*(3.1+4.6*sin(2*k)))
+    return p,v
 
 def tidewall(m,t):
-    u=sample(36)
     x,h=tide(t)
-    j=1 if t<18 else -1
-    weight=(1-.4*phase(t,14,18)) if t<18 else .87*(1-phase(t,31,38))
-    p=ridge(t,u)
-    foot=curve(p[0],p[0]+V(48*j,8),V(x+j*18,h*.76),p[-1],u)
-    m.film('Water',foot,p,'ocean',weight,edge=bulge(u,.38))
-    for i in range(5):
-        root=foot[9+4*i]
-        crest=p[24+i*2]
-        q=curve(root,root+V(52*j,-12),crest+V(-36*j,-3),crest,u)
-        m.flow('Uplift',q,(20+14*cos(7*i))*bulge(u),'ocean',.85*weight,i)
-    m.flow('Breaker',p,(21+.17*h)*bulge(u,.59),'ocean',weight)
-    m.flow('Foam',p-Y*5,13*bulge(u,.44),'foam',weight)
-    for i in range(3):
-        start=ridge(t,.61+.16*i)
-        tip=start+V(j*(23+17*cos(t*.45+i)),-18+13*i+14*sin(t*.43+i*3))
-        wave=bend(start,start+V(22*j,-28+i*9),tip,u)
-        m.flow('Foam',wave,9*bulge(u),'foam',weight,i+1)
-    m.burst(V(400,3),t-16,'foam',57)
+    u=sample(58)
+    # The bore advances along the aim axis. The tip stalls for a moment,
+    # then draws a narrower stream back into the same muzzle.
+    flow=1-phase(t,29,34)
+    swell=phase(t,0,7)*(1-phase(t,14,22))
+    reach=x+13*flow
+    pressure=phase(t,-2,3)*(1-.34*phase(t,16,22))*flow
+    if t<34:
+        # The staff recoils through 0.093 radians during its first eight ticks.
+        recoil=V(0,-66*.093*sin(pi*unit(t/8)))
+        path=along(recoil,V(reach,0),u)
+        phase_x=u*reach*.048-.81*min(t,17)+.77*max(t-17,0)
+        width=(18+10*swell+11*u)*(1+.06*np.sin(phase_x)+.04*np.cos(1.81*phase_x))
+        width+=h*.17*np.exp(-((1-u)*reach/47)**2)
+        width*=((1-phase(u,.96,1))*(.37+.63*phase(u,0,.11)))**.41
+        m.flow('Bore',path,width,'ocean',pressure)
+        # A broken foamy mass marks the *moving* damage plane. Its upper and
+        # lower lobes never pivot across the axis or form a circular rim.
+        v=sample(19)
+        for i in range(7):
+            k=i*3.61
+            off=((i-3.1)*.147+.042*sin(t*.72+k))*h
+            length=min(x,45+37*(1+cos(k+t*.49)))
+            p=V(x+19-abs(off)*1.1+18*cos(t*.57+k),off)
+            q=V(min(p[0]-9,x-length-abs(off)*.45),off*.78)
+            shape=bulge(v,.52)*(.59+.64*v)
+            w=(16+h*.113)*(1+.16*np.cos(8*v+k-t*.35))
+            m.flow('Aeration',along(q,p,v),shape*w,'foam',pressure*(.84-.085*abs(i-3)),i+1)
+        m.flare(V(x+5,0),39*pressure,0,'foam')
+    for start in range(max(1,t-11),min(33,t+1),1):
+        age=t-start
+        for j in range(2):
+            p,v=spray_source(start,j)
+            k=2.33*start+j*5.54
+            f=(1-phase(age,3,10))*(1-phase(t,32,38))
+            at=p+v*age*(1-.03*age)+Y*.33*age**2
+            speed=v*(1-.06*age)+Y*.66*age
+            r=3.5+1.63*sin(k)
+            water_piece(m,at,speed,r*f,(r+np.linalg.norm(speed)*.68)*f,f)
+    m.burst(O,t,'foam',31)
+    m.burst(V(400,0),t-15,'foam',42)
+    m.burst(O,t-30,'ocean',19)
+
+def brine_hit(m,t):
+    # Short directional ejection of water at the enemy surface.
+    m.burst(O,t,'foam',34)
+    for i in range(12):
+        age=t-i%3
+        if age<0:continue
+        k=i*2.399
+        v=V(3+5*cos(k),sin(k)*(5+3*cos(4*k)))
+        p=v*(age+.6)*(1-.034*age)+Y*(age*age*.34)
+        f=1-phase(age,3,10-i%3)
+        w=(5+2.34*sin(3*k))*f
+        water_piece(m,p,v+Y*(age*.68),w,(w+8)*f,f)
 
 # 50. Opening blast, then a tighter burst, both fixed to the muzzle.
 def pellets(t):
@@ -239,6 +286,6 @@ def frostfire(m,t,hot=False):
             p=lance(11)+V(-7,9*sin(i*3.9))+along(v*max(0,age-.7),v*(age+1),u)
             m.flow('Trace',p,2*bulge(u),ink,1-phase(age,2,6),i)
 
-projects={'Tidewall':(39,tidewall),'Sandshot':(14,sandshot),'Volley':(14,lambda m,t:sandshot(m,t,9)),
+projects={'Tidewall':(39,tidewall),'SaltSpray':(12,brine_hit),'Sandshot':(14,sandshot),'Volley':(14,lambda m,t:sandshot(m,t,9)),
           'Thunder':(35,thunder),'Frostfire':(18,frostfire),'EmberLance':(18,lambda m,t:frostfire(m,t,True)),
           'Fireball':(12,fireball),'Inferno':(20,inferno),'FlameJet':(32,flamethrower)}

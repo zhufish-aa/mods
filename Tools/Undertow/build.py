@@ -84,12 +84,13 @@ def export(name,spec,*,args,canvas,art,out,sync_models,pad_tail):
         node.find('Name').text=node.findtext('Name').split('_',1)[1]
         common=node.find('RendererCommonValues')
         mat=common.findtext('ColorTexture')
-        if mat in ('Texture/Flat.png','Texture/Rill.png'):
+        shader=mat in ('Texture/Rill.png','Texture/Garnet.png')
+        if mat=='Texture/Flat.png' or shader:
             common.remove(common.find('ColorTexture'))
             common.remove(common.find('Wrap'))
-        if mat=='Texture/Rill.png':
+        if shader:
             ET.SubElement(common,'Material').text='128'
-            ET.SubElement(ET.SubElement(common,'MaterialFile'),'Path').text='Material/Rill.efkmat'
+            ET.SubElement(ET.SubElement(common,'MaterialFile'),'Path').text=f'Material/{Path(mat).stem}.efkmat'
     if args.mode=='full':
         children.extend(art.particles(name))
     ET.indent(tree)

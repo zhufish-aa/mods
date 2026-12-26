@@ -78,7 +78,60 @@ class Paint:
         half=n*(.5*np.asarray(width)/scale)[:,None]
         self.film(name,p-half,p+half,ink,alpha,seed=seed)
 
+    def droplet(self,pts,p,d,width,length,f):
+        c=tones['ocean']
+        self.page('Drops').grid(*pts.transpose(2,0,1),0,0,c[[2,3,2,2,3,4]],f*np.array([.4,.87,.95,.91,.96,.5]))
+        if width>2.5:
+            self.page('Glint','Plasma').card(1,p-Y*.16*width,width*1.2,width,0,c[4],f*.93)
+
+    def jet(self,name,a,b,alpha,seed):
+        # The pressure core is one continuous translucent volume. Texture
+        # coordinates travel with the stream, independently of the silhouette.
+        t=self.t
+        v=sample(11)[None,:]
+        u=sample(len(a))[:,None]
+        stem=name=='Bore'
+        p=(a+b)*.5
+        h=(b-a)*.5
+        clock=min(t,17)-.89*max(0,t-18)
+        dist=p[:,0:1]
+        r=gust(.0041*dist,.53*clock,seed)
+        z=dist*.095-clock*1.31+seed*5.31
+        offset=.039*r+.034*np.sin(z+3*v)
+        radius=(1+.058*np.sin(z*.73)+.057*r) if stem else (1+.25*r)
+        skin=p[:,None,:]+h[:,None,:]*((2*v-1)*radius+offset)[...,None]
+        c=tones['ocean']
+        strength=alpha*bulge(u,.22)
+        if stem:
+            # Clear dark water sits under the broken, lit surface.
+            tint=c[[2,2,2,1,2,2,3,2,2,2,2]]
+            self.page('WaterBody').grid(*skin.transpose(2,0,1),0,0,tint,
+                strength*[0,.86,.95,.96,.96,1,.97,.98,.9,.79,0])
+        else:
+            strength=strength*unit(.6+.37*r+.24*np.sin(6*v+z))
+        x=dist*.006-.071*clock+.32*seed+.13*np.sin(v*4.6+z*.39)
+        y=.03+.94*v+.056*r
+        self.page('Flow','Rill').grid(*skin.transpose(2,0,1),x,y,
+            c[[2,3,2,2,3,3,3,3,2,2,3]],strength*[0,.66,.91,.98,.97,.99,.9,.82,.74,.63,0])
+        row=current if stem else foam
+        tx=np.clip(u+.063*r+.093*np.sin(.24*z+v*3),.002,.998)
+        ty=row[0]+(row[1]-row[0])*unit(v+.046*np.sin(z+v*3))
+        self.page('Whitewater','Brushes').grid(*skin.transpose(2,0,1),tx,ty,
+            c[3 if stem else 4],strength*(.64 if stem else 1.22))
+        if stem:
+            # Light only the compressed patches. No persistent outline.
+            q=unit(.52+.37*r-.22*np.cos(4*v+z))
+            foam_v=foam[0]+(foam[1]-foam[0])*v
+            self.page('Bubbles','Brushes').grid(*skin.transpose(2,0,1),1-tx,foam_v,
+                 c[4],strength*q*.55)
+        if self.full and stem:
+            width=np.linalg.norm(h,axis=1)
+            for i in range(4,len(a)-2,7):
+                self.page('Bounce','Plasma',2).card(1,p[i],105,5*width[i],0,c[2],.29*alpha)
+
     def film(self,name,a,b,ink,alpha,edge=1,seed=0):
+        if name in ('Bore','Aeration'):
+            return self.jet(name,a,b,alpha,seed)
         # Follow long primary silhouettes more closely than short, broken edges.
         cap=36 if name in ('Water','Breaker','HotEdge') else 21 if name in wet or name in masks else 12
         if len(a)>cap:
@@ -183,7 +236,7 @@ def impact(ink,k):
     return hit
 
 impacts={'Cinders':'ember','Rain':'moon','Silica':'sand','Spindrift':'moon','SaltSpray':'foam'}
-contacts={k:(12,impact(c,i)) for i,(k,c) in enumerate(impacts.items())}
+contacts={k:(12,impact(c,i)) for i,(k,c) in enumerate(impacts.items()) if k!='SaltSpray'}
 
 def particles(name):
     # Native PVA emitters sample the event position and its incoming velocity.
@@ -195,15 +248,16 @@ def particles(name):
         for scale in node.findall('ScalingValues/Fixed/Scale/*'):
             scale.text='.065' if ink in ('gold','sand') else '.088'
         nodes.append(node)
-    if name in impacts:
+    if name=='SaltSpray':
+        for j in (-1,1):
+            emit('Spray'+str(j),1,O,V(4,j*3.4),'foam',4,2.1,.64,7)
+    elif name in impacts:
         for j in range(3):
             emit('Chip'+str(j),j//2,O,rot(.4+2.19*j)*3.9,impacts[name],3,2.1,.36,8,j==0)
     if name=='Tidewall':
-        for t in (2,5,8,11,13,16,19,23,27,30,33):
-            j=1 if t<18 else -1
-            p=motion.ridge(t,.82)
-            v=p-motion.ridge(t-1,.82)
-            emit('Crest'+str(t),t,p,v*.22+V(-2*j,-4),'foam',4,3.2,.75,10,t in (8,19))
+        for t in (2,5,8,11,14,17,19,23,27,30):
+            p,v=motion.spray_source(t,t%2)
+            emit('Spray'+str(t),t,p,v*.72,'foam',3,2.5,.67,8)
     elif name in ('Sandshot','Volley'):
         emit('Exhaust',0,O,V(6,-1),'gold',6,3,.38,9)
         for j,p in enumerate(motion.pellets(4 if name=='Sandshot' else 13)):
@@ -329,30 +383,13 @@ def fracture(m,p,t,ink,angle=0,scale=1):
 
 def details(name,m,t):
     if name=='Tidewall':
-        fracture(m,V(400,3),t-16,'foam',-1.19,.88)
-        # The spray that broke away before the turn still has positive X velocity.
-        for i in range(max(0,t-12),min(t+1,34)):
-            j=1 if i<18 else -1
-            u=.78+.16*sin(i*2.41)
-            p=motion.ridge(i,u)
-            v=p-motion.ridge(max(0 if i<18 else 18,i-1),u)
-            v=v*.24+V(1.7*j,-4)
-            spray(m,t-i,p,v,'foam',i+7)
-            shed(m,t-i,p,v,'foam',6,31+i,.74,10,4.3)
-            mist(m,t-i,p,v*.64,'foam',i,33+12*sin(i*4.),9,.46)
-            x,h=motion.tide(i)
-            base=V(x,h*.53)
-            mist(m,t-i,base,V(-j*4,-2),'ocean',45+i,48,11,.22,.89)
-            spray(m,t-i,base,V(-5*j,-4),'moon',36+i)
-            if i in (15,16,17,18):
-                shed(m,t-i,p,V(2,-7),'foam',7,71+i,.43,13,5.2,1.33)
-        for k in range(14):
-            u=(k+.56)/14
-            p=motion.ridge(t,u)
-            d=motion.ridge(t,u+.01)-p
-            d/=max(.01,np.linalg.norm(d))
-            size=18+11*sin(3*k-t*.59)
-            flake(m,6,p-d*3,d,size*1.74,size,tones['foam'][4],.89*bulge(u)*(1-phase(t,30,38)))
+        # Short aerated spray, never a second copy of the travelling front.
+        for i in range(max(1,t-7),min(33,t+1)):
+            p,v=motion.spray_source(i,i%2)
+            spray(m,t-i,p,v*.74,'foam',53+i,.75)
+    elif name=='SaltSpray':
+        for j in (-1,1):
+            spray(m,t,O,V(5,4.4*j),'foam',42+j,.71)
     elif name in ('Sandshot','Volley'):
         delay=0 if name=='Sandshot' else 9
         fracture(m,X*19,t,'gold',.12,.62)

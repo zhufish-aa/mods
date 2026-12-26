@@ -166,3 +166,28 @@ for j in range(14):
 sweep(134,394,733,.17,32,26)
 noise(126,410,3529,.21,53,9)
 save('Splume',382)
+
+# 79. The pressurized discharge and the quieter return share the same
+# low resonance. A separate, short splash only fires on real contact.
+noise(0,103,790,.42,112,4)
+noise(4,1304,7100,.23,135,13,24)
+noise(14,367,3100,.32,102,16,15)
+sweep(0,286,63,.76,73,28)
+sweep(18,830,132,.29,140,63,24)
+for j in range(13):
+    f=rng.uniform(360,1650)
+    sweep(rng.uniform(15,153),f*.65,f*1.11,.12,11,13)
+save('JetCast',460)
+noise(0,245,1530,.34,94,42)
+noise(17,1128,6508,.28,76,36,17)
+sweep(14,120,385,.26,87,94,33)
+noise(115,182,781,.30,66,58)
+save('JetBack',342)
+sweep(0,263,76,.78,55,19)
+noise(0,265,1542,.48,39,1)
+noise(1,1181,6413,.38,45,4)
+noise(6,272,2075,.26,108,21,14)
+for j in range(18):
+    f=rng.uniform(350,2320)
+    sweep(rng.uniform(2,82),f,f*1.52,rng.uniform(.08,.19),rng.uniform(6,19),15)
+save('HydroBurst',324)

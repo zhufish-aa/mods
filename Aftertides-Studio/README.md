@@ -1,5 +1,7 @@
 # 回潮纪 · 武器和 Boss 动态图鉴
 
+[57 绯月战镰](https://zhufish-aa.github.io/mods/#w57) · [60 帧连招与月牙慢放](public/Scarlet.mp4) · [原比例和局部定格](public/Scarlet.png) · [材质分层和打断](previews/Scarlet-ABC.mp4) · [命中与反向挥空](previews/Scarlet-Hits.mp4) · [可编辑工程和复验记录](../Tools/Breakers/README.md)
+
 [进入本期五把武器](https://zhufish-aa.github.io/mods/#w49) · [原速有声](public/Swell.mp4) · [新旧对照与慢放](public/Swell-Compare.mp4) · [和怒潮权杖同批武器对照](public/Swell-Reference.mp4) · [三只仆从换靶](public/Swell-Minions.mp4) · [十张实帧](public/Swell.png) · [动作与材质拆分](previews/Swell-ABC.mp4) · [命中和挥空](previews/Swell-Hits.mp4)
 
 [往期 33 把武器逐帧对齐的调整前后实录](public/Swell-Polish.mp4) · [改动范围和复验说明](../Tools/Swell/README.md)

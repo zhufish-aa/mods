@@ -10,6 +10,7 @@ from art import tones,colors,shed,mist,fracture,gust
 from rush import norm,beam,shard
 import surface
 import swings as b
+import scarlet
 
 tones.update(
     iron=colors('110e1e 3c2730 593d38 c27948 f6deab'),
@@ -26,6 +27,7 @@ tones.update(
 
 def setup(out,mode):
     surface.setup(out,mode)
+    scarlet.material(out)
     (out/'Texture/Axe.png').unlink()
     subprocess.run(['node',str(Path(__file__).with_name('import.cjs')),str(out/'Texture')],check=True)
 
@@ -55,6 +57,39 @@ class Paint(surface.Paint):
             if far:self.sprite('Hawk','Bird',p,a*facing,79*facing,23.7,.58,.55)
 
     def film(self,name,a,b,ink,alpha,edge=1,seed=0):
+        if name in ('Blade','Pressure','Radiance'):
+            u=sample(len(a))[:,None]
+            v=sample(10)[None,:]
+            grid=a[:,None,:]+(b-a)[:,None,:]*v[...,None]
+            c=tones[ink]
+            if name=='Blade':
+                # One clean rim. The inside is lit through the surface, with
+                # no strip, streak, or second curved outline along the back.
+                opacity=[0,.10,.19,.3,.4,.54,.72,.86,1,1]
+                tones_at=c[[0,0,1,1,1,2,2,2,3,4]]
+            elif name=='Pressure':
+                opacity=[0,.24,.46,.79,1,1,.73,.48,.16,0]
+                tones_at=c[[1,1,2,3,4,4,3,2,1,1]]
+            else:
+                opacity=[.94,.59,.31,.15,.07,.035,.015,0,0,0]
+                tones_at=c[[3,3,3,2,2,2,2,2,3,4]]
+            strength=np.asarray(alpha)[...,None]
+            self.page(name).grid(*grid.transpose(2,0,1),0,0,tones_at,strength*opacity)
+            if name=='Radiance':
+                # Low light on the ground. Higher up only the released
+                # fragments should remain, with air between the fragments.
+                self.page('Sunstones','Strokes',2).grid(*grid.transpose(2,0,1),
+                    .31+.61*v-.019*(self.t-6)+.039*np.sin(7*u),
+                    .788+.139*u+.01*np.sin(v*9+u*14-.64*self.t),c[3],
+                    strength*(1-v)**2*.81)
+                return
+            self.page('Transmission','Rill').grid(*grid.transpose(2,0,1),
+                .83*u-.037*self.t,.82*v+.05+.03*np.sin(6*u-self.t*.41),
+                c[[1,2,2,2,2,3,3,3,3,4]],.42*strength*bulge(v,.59))
+            if self.full:
+                self.page('Bounce','Plasma',2).grid(*grid.transpose(2,0,1),
+                    .251+.247*u,.002+.246*v,c[2],strength*.26)
+            return
         if name=='Link':
             self.page('Chain').grid(*np.stack([a,b],axis=1).transpose(2,0,1),0.,0.,tones[ink][2 if ink=='iron' else 3],alpha)
             return
@@ -75,14 +110,10 @@ def contact(name):
         ink=hits[name]
         f=1-phase(t,1,9)
         m.burst(O,t,ink,38 if name in ('Clang','Rayburst') else 28)
-        if name=='Drain':
-            v=rot(-1.18)
-            beam(m,-v*41*f,v*49*phase(t,-1,3),13*f,'wine',f,'Steel')
-            beam(m,-v*36*f,v*49*phase(t,-1,3),3*f,'bone',f)
-        if name=='Rayburst':
-            v=rot(.22)
-            beam(m,-v*55*f,v*77*phase(t,-1,3),7*f,'bone',f)
-        for j in range(8):
+        if name in ('Drain','Rayburst'):
+            # A local impact, without a detached line through the enemy.
+            m.burst(O,t,'bone',22)
+        for j in range(4 if name in ('Drain','Rayburst') else 8):
             v=rot(1.15*sin(4.571*j)-.54)*(6+7*sin(1.83*j)**2)
             p=v*(t+.38)*(1-.045*t)+Y*.36*t*t
             if name=='Clang':
@@ -126,22 +157,25 @@ def events(name):
             yield t,b.fly(t),.2*(b.fly(t)-b.fly(t-1)),'feather',.13
 
 def particles(name):
-    return [emitter(f'{ink} spray {j}',t,p,v,2.8,g,tones[ink][3],8,3,j%4==0)
-            for j,(t,p,v,ink,g) in enumerate(events(name)) if j%2==0]
+    nodes=[emitter(f'{ink} spray {j}',t,p,v,2.8,g,tones[ink][3],8,2 if name in (*b.hooks,*b.swords,'Drain','Rayburst') else 3,
+                    j%4==0 and name not in (*b.hooks,*b.swords,'Drain','Rayburst'))
+            for j,(t,p,v,ink,g) in enumerate(events(name)) if j%2==0 and name not in b.hooks]
+    if name=='Reaping':nodes.extend(scarlet.particles())
+    return nodes
+
 def details(name,m,t):
     for j,(k,p,v,ink,g) in enumerate(events(name)):
         h=t-k
+        if name in (*b.hooks,*b.swords,'Drain','Rayburst'):
+            shed(m,h,p,v,ink,2,77+j,g,6,2.6,.72)
+            continue
         shed(m,h,p,v,ink,4,77+j,g,11,4 if name in hits else 3,1)
         if name=='Brimstone':
             mist(m,h,p,v*.35,'iron',j,76,11,-.3,.81)
             mist(m,h,p,v*.33,'heat',j+6,57,7,-.35,.64)
         if name in ('Starfall','Bolide'):
             mist(m,h,p,v*.42,'night',j,67,11,-.27,.54)
-        if name in b.swords and ink=='dawn':
-            mist(m,h,p,v*.28,'dawn',j,61,9,-.26,.39)
-        if name in b.hooks:
-            mist(m,h,p,v*.35,'wine',j,44,8,-.37,.39)
-    if name in hits:fracture(m,O,t,hits[name],-.22,1 if name!='Talon' else .57)
+    if name in hits and name not in ('Drain','Rayburst'):fracture(m,O,t,hits[name],-.22,1 if name!='Talon' else .57)
     if name in ('Starfall','Bolide'):
         for j in ([0] if name=='Bolide' else [0,-1,1]):
             _,p,_,h=b.comet(t,j)

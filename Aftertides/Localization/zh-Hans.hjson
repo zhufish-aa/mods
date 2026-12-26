@@ -582,7 +582,7 @@ Mods: {
 
 			OceanCadenza: {
 				DisplayName: 怒潮权杖
-				Tooltip: 卷起巨浪向前推进，回流能再次命中
+				Tooltip: 从杖尖射出高压水流，沿原路返回时可再次命中
 			}
 
 			WakeClasp: {
@@ -5253,7 +5253,7 @@ Mods: {
 
 			NorthStar: {
 				DisplayName: 破晓圣剑
-				Tooltip: 重劈后反手上挑，第三击震起一排圣光锋刃并削弱护甲
+				Tooltip: 重劈后反手上挑，第三击让圣光沿地面推进并削弱护甲
 			}
 
 			Compass: {

@@ -7,7 +7,7 @@ from Stage import V,rot,side,unit,phase
 from motion import X,Y,O,sample,along,bend,bulge
 from native import emitter
 from rush import norm,beam,shard
-from art import tones,colors,shed,spray,gust
+from art import tones,colors,shed,gust
 from Tempest.paint import Paint as Base,layer_order as order
 import art
 import acts as b
@@ -25,7 +25,7 @@ tones.update(
     ion=colors('080f43 182db6 2577f1 3cf2ff eeffff'),
     fire=colors('4d123a a82133 f05120 ffbe3c fffbd4'),
     honey=colors('501638 aa341c ff8d14 ffd049 fffaca'),
-    lagoon=colors('041836 083e58 008779 3df8d8 defff7'))
+    lagoon=colors('072149 0d5898 12bbe8 71edf9 ebffff'))
 
 def setup(out,mode):
     art.setup(out,mode)
@@ -97,6 +97,14 @@ class Paint(Base):
             size=width[k]
             self.page('Diffusion','Plasma',2).card(1,p[k],size,size,0,tint,density[k])
 
+    def drop(self,p,pts,d,r,stretch,f):
+        # Glossy beads have a blue shadow, a refracted foot and one sun glint.
+        c=tones['lagoon']
+        light=np.array([.6,.9,1,.98,.95,.89,.49])
+        self.page('Drops').grid(*pts.transpose(2,0,1),0,0,c[[2,3,2,1,2,3,3]],light*f)
+        if r>1.15:
+            self.page('BeadGlint','Plasma').card(1,p-V(.27,.37)*r,1.65*r,1.54*r,0,c[4],f)
+
     def liquid(self,name,a,bottom,ink,alpha,seed):
         # Lightweight deformed skins. The thickness pass absorbs the scene,
         # the opposite UV flow only catches on the moving folds. No outline.
@@ -108,7 +116,7 @@ class Paint(Base):
         h=bottom-p
         z=seed*1.76
         fog=name=='VapourJet'
-        water=name in ('Tide','Dew')
+        water=name in ('Jet','Splash')
         arc=name=='Channel'
         amber=name=='Pollen'
         n=gust(.63*u,.83*t,z)
@@ -133,15 +141,16 @@ class Paint(Base):
             skin('VaporRim',3,1.24,.04,c[4],(.52+.19*r),.19,True)
             return
         if water:
-            # The dull jade underside should still be legible against the
-            # night sky. Refract the core below the returning white cap.
-            skin('Depth',0,1.53,0,c[[1,0,1,2,1,1,1,0,0]],1.6,.22)
-            skin('Suspension',0,1.08,-.12,c[[1,2,2,3,3,2,1,2,1]],1.31,.36,True)
-            skin('Refraction',1,1.24,.04,c[[0,1,2,2,3,3,3,3,2]],1.06,.28)
-            skin('Fringe',1,.86,.27,c[4],unit(.42+.54*r+.18*n),.35,True)
-            if name=='Tide':
-                lip=p+h*(.52+.23*n+.11*r)[:,None]
-                self.page('Specular').strip(0,*lip.T,1.4*bulge(u,.44),c[4],f*unit(.27+.62*n))
+            # A transparent centre with two different transmission bands.
+            # Keep the brightest values on the compressed front of the jet.
+            jet=name=='Jet'
+            front=unit((u-.38)*1.9) if jet else .54
+            self.page('Volume').grid(*(p[:,None,:]+h[:,None,:]*(2*v-1)[...,None]).transpose(2,0,1),
+                0,0,c[[2,3,2,1,1,1,2,3,2]],f[:,None]*[0,.83,.95,.84,.7,.82,.9,.76,0])
+            skin('Depth',0,1.25,0,c[[1,1,2,2,2,1,1,2,1]],1.15,.24)
+            skin('Suspension',0,.95,-.13,c[[2,2,3,3,3,2,2,2,1]],1.12,.35,True)
+            skin('Refraction',1,1.07,.04,c[[2,3,3,4,3,3,3,3,2]],.62+.58*front,.26)
+            skin('Fringe',1,1.1,.02,c[4],unit(.45+.27*r+.49*front),.47,True)
         elif amber:
             skin('Depth',0,1.47,.04,c[1],1.0,.18)
             skin('Suspension',0,.94,.19,c[[1,1,2,2,3,3,3,2,1]],1.62,.22,True)
@@ -155,7 +164,7 @@ class Paint(Base):
             skin('Depth',0,1.23,0,c[1],1.22,.21)
             skin('Slivers',2,1.21,0,c[[0,1,2,1,2,2,3,2,0]],1.41,.35)
             skin('Fringe',2,1.35,-.11,c[3],unit(.61+.37*r),.28,True)
-        self.scatter(p,(4.4 if water else 5)*width,c[2],f*(.34 if water else .22))
+        if not water or name=='Jet':self.scatter(p,(3 if water else 5)*width,c[2],f*(.18 if water else .22))
 
     def film(self,name,a,bottom,ink,alpha,edge=1,seed=0):
         if name=='Slipstream':
@@ -169,7 +178,7 @@ class Paint(Base):
             self.page('Stratus','Fluids').grid(*q.transpose(2,0,1),x[:,None],y,
                  tones[ink][3],(alpha*bulge(u,.43))[:,None]*[0,.39,.77,1,.86,.49,0])
             return
-        if name in ('Tide','Dew','Channel','Pollen','VapourJet','Slag'):
+        if name in ('Jet','Splash','Channel','Pollen','VapourJet','Slag'):
             return self.liquid(name,a,bottom,ink,alpha,seed)
         if name not in ('Cutting','Curl','Shear','Furnace','Foamwall'):
             return super().film(name,a,bottom,ink,alpha,edge,seed)
@@ -279,9 +288,8 @@ contacts={n:(14 if n=='Cinderpop' else 12,hit(n)) for n in hits if n!='Splume'}
 
 def sources(n):
     if n=='Splume':
-        for t,u in ((2,.65),(3,.53),(5,.91),(7,.86),(8,.94)):
-            p=b.crest(t,u)
-            yield t,p,(p-b.crest(t-1,u))*.61+V(1,-2),'lagoon',.59
+        for vx,vy,t,r in b.spray_impulses:
+            yield t,V(4 if vx>0 else -4,1),V(vx,vy)*.82,'foam',1.1
         return
     if n in hits:
         for j in range(4 if n in ('Tinsel','Ionspall') else 3):
@@ -314,22 +322,25 @@ def sources(n):
         for t in (14,16,18):yield t,b.spout(t),V(4*sin(t),4),'foam',.46
 
 def particles(n):
-    if n not in ('Drawsteel','Hammerfall','Riftwave','Railshot','Medusa','Honeyspark'):return []
-    return [emitter(f'{c} flecks {j}',t,p,v,2,g,tones[c][3],8,2,False)
+    if n not in ('Drawsteel','Hammerfall','Riftwave','Railshot','Medusa','Honeyspark','Splume'):return []
+    nodes=[emitter(f'{c} flecks {j}',t,p,v,2,g,tones[c][3],8,2,False)
         for j,(t,p,v,c,g) in enumerate(sources(n)) if j%2==0]
+    if n in ('Medusa','Splume'):
+        for node in nodes:
+            for scale in node.findall('ScalingValues/Fixed/Scale/*'):
+                scale.text='.045'
+    return nodes
 
 def details(n,m,t):
     for i,(at,p,v,c,g) in enumerate(sources(n)):
         h=t-at
         if not 0<=h<=10:continue
-        if n in ('Medusa','Splume'):
-            spray(m,h,p,v,'foam',411+i,g)
-            continue
+        if n in ('Medusa','Splume'):continue
         little=n in ('Honeyspark','Pilejack','Cinderpop','Clangor')
         shed(m,h,p,v,c,2 if little else 3,741+i,g,9,2.4 if little else 4,.65 if little else .86)
     if n in hits:
         c=tones[hits[n]]
-        strength=1-phase(t,1,9)
+        strength=1-phase(t,1,5 if n=='Splume' else 9)
         light=m.page('ReflectedLight','Plasma',2)
         # A broad, faint bounce beneath the concentrated glint. There is no
         # hard ellipse or stamped floor in mid-air.

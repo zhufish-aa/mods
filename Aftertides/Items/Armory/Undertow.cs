@@ -107,6 +107,8 @@ public sealed partial class WakeTrace
                 if (t>=Wave.Length) break;
                 var head = source+D*Wave[t].X;
                 float height = Wave[t].Y;
+                if (t==0) ImpactAudio("JetCast",source,.53f);
+                if (t==Spec.Repeat) ImpactAudio("JetBack",head,.36f);
                 Thread(head-N*height*.75f,head+N*height*.63f,54);
                 if (t>0) Thread(source+D*Wave[t-1].X,head,32);
                 Pin(head-N*height*.47f,1,angle);
@@ -137,6 +139,7 @@ public sealed partial class WakeTrace
         if (undertow?.IsAlive()!=true) return false;
         if (Frame-lastContact<3) return true;
         lastContact=Frame;
+        if (Slot==78) ImpactAudio("HydroBurst",point,.43f);
         string key = Slot switch {
             34 => "Cinders", 42 => "Rain", 49 => "Silica",
             74 => Verse==0 ? "Spindrift" : "Cinders", _ => "SaltSpray"

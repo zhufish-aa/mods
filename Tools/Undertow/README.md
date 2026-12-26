@@ -2,7 +2,7 @@
 
 [五把武器原速合集](../../Aftertides-Studio/public/Undertow.mp4) · [实际画面](../../Aftertides-Studio/public/Undertow.png) · [分层、中断与慢放](../../Aftertides-Studio/previews/Undertow-ABC.mp4) · [连发、落空与判定](../../Aftertides-Studio/previews/Undertow-Hits.mp4) · [在线图鉴](https://zhufish-aa.github.io/mods/#w79)
 
-先看原速合集中怒潮权杖的第一发。在人物大小不变时，可以看出浪头前冲、浪肩压缩、回流变矮。转向前甩出的飞沫仍向前落。后续制作对照[项目规范](../../Docs/SkillVFX.zh-Hans.md)，根据武器自身的动作选择结构。合集中只有原速回放和左上角标注，画面中的光效均来自工程。
+这里留存五把武器的历史实录和工程说明。79 号怒潮权杖的造型不作新武器参考。当前制作与验收请看[项目规范](../../Docs/SkillVFX.zh-Hans.md)。
 
 ## 技能和事件
 
@@ -10,7 +10,7 @@
 
 | 图鉴 | 按时间触发的工程 | 真实命中事件 |
 | --- | --- | --- |
-| [79 怒潮权杖](https://zhufish-aa.github.io/mods/#w79) | Tidewall 的 Water 和 Breaker 在第 0–17 帧推向前方。第 18 帧开始回流，回程可再命中一次。Crest 发射器和 Spray 保留之前的惯性 | SaltSpray |
+| [79 怒潮权杖](https://zhufish-aa.github.io/mods/#w79) | Tidewall 从杖尖直射，在第 0–17 帧前进。第 18 帧开始回流，回程可再命中一次。出手、回流、命中分别触发 JetCast、JetBack 和 HydroBurst | SaltSpray |
 | [75 霜焰双杖](https://zhufish-aa.github.io/mods/#w75) | 第 0 帧上晶尖发出 Frostfire，第 12 帧下晶尖发出 EmberLance。压力前沿最亮，后方的 Reflections 先后熄灭 | 冰矛 Spindrift，追焰 Cinders |
 | [50 燧砂霰弹枪](https://zhufish-aa.github.io/mods/#w50) | 第 0 帧上管扇射五发 Sandshot，第 9 帧下管集束三发 Volley。每次发射后枪口才上抬 | Silica |
 | [43 引雷枝](https://zhufish-aa.github.io/mods/#w43) | Thunder 在第 3、13、23 帧接地。后两击沿朝向各前移 82 像素，雷柱按世界竖直方向下落 | Rain |
@@ -22,8 +22,8 @@
 
 用 ZIP 工具解开 [Undertow.efkpack](../../Aftertides/Assets/Effekseer/Undertow.efkpack)，保留 Model、Material、Texture 文件夹，直接用 Effekseer 1.80.8 打开根目录的 14 个 .efkefc 工程。修改某一层时可暂时隐藏其他层。原生 Sprite 和 Ribbon 节点控制生成时间、速度、重力、颜色与寿命。动态 Model 节点按层保存顶点、UV、颜色和拓扑。工程没有整张技能动画帧或视频。
 
-- [motion.py](motion.py) 定义浪、弹道、闪电、冰火和喷流的运动曲线。[tracks.py](tracks.py) 从相同函数导出 C# 采样表。改变运动后同时检查判定和技能时间窗。
-- [art.py](art.py) 编排形变表面、Rill 材质、局部高光、引擎粒子和脱落物。需要改变浪沫脱离时机时可调整 Crest 的时间及其取样位置，Wave 伤害轨迹独立。
+- [motion.py](motion.py) 定义水柱、弹道、闪电、冰火和喷流的运动曲线。[tracks.py](tracks.py) 从相同函数导出 C# 采样表。改变运动后同时检查判定和技能时间窗。
+- [art.py](art.py) 编排形变表面、Rill 材质、局部高光、引擎粒子和脱落物。喷溅的起点和速度由 motion.py 的 spray_source 生成。Wave 伤害轨迹保持原样。
 - [Armory.png](Armory.png) 为 ImageGen 原创 1024 × 1536 透明 RGBA 五武器图集。[pack.cjs](pack.cjs) 依测量的握点和枪口导出 128 × 72 手持图和 52 × 52 物品图。握点位于 (30, 36)，各喷口的纵向差由 [WakeGrip](../../Aftertides/Items/Armory/WakeGrip.cs) 补偿。
 - [Brushes.png](Brushes.png) 为 ImageGen 原创 1254 × 1254 透明 RGBA 局部纹理。自上而下是浪沫、透光水纹、火舌和砂尘。SurfaceDetail 节点按区域采样亮度与透明度，扭曲 UV 随表面速度变化。安全间隔见 art.py 的四组纵向范围。
 - 复用本项目 LavaFang 的 Rill.efkmat、Ossuary 的 Glaze 和 Bias、Spray 的 Grain，以及 Overture 的 Mote、Plasma 和原生粒子导出器。参考录像仅用于研究发力节奏和明暗关系。

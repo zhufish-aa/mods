@@ -29,8 +29,8 @@ const entries={...swell,...shoal,...breakwater,...flare,...tempest,...breakers,.
             else await page.locator('#reworks [data-key='+clip+']').tap();
             await page.waitForFunction(id=>video.currentSrc.includes('/'+id+'.mp4')&&video.readyState>=2&&video.currentTime>.08,clip);
             assert.equal(await page.locator('#reworks [aria-pressed=true]').getAttribute('data-key'),clip);
-            assert.equal(await page.locator('#sound').isVisible(),clip in swell || clip in shoal || clip in breakwater || clip in flare || clip in tempest || clip in breakers || clip in rush || clip in impact);
-            if(clip==='w49' || clip==='w7' || clip==='w81' || clip==='w73' || clip==='w33' || clip==='w45' || clip==='w41' || clip==='w69'){
+            assert.equal(await page.locator('#sound').isVisible(),clip==='w79' || clip in swell || clip in shoal || clip in breakwater || clip in flare || clip in tempest || clip in breakers || clip in rush || clip in impact);
+            if(clip==='w79' || clip==='w49' || clip==='w7' || clip==='w81' || clip==='w73' || clip==='w33' || clip==='w45' || clip==='w41' || clip==='w69'){
                 if(clip==='w73')assert.ok(await page.locator('video').evaluate(v=>v.muted));
                 for(const width of [320,360,390]){
                     await page.setViewportSize({width,height:800});
@@ -103,11 +103,11 @@ const entries={...swell,...shoal,...breakwater,...flare,...tempest,...breakers,.
                 w62:['Collapse','UmbraDust'],w46:['Scissors','Bloodsilk'],w25:['Jab','Uppercut','Spark'],
                 w5:['Jade','Gale','Whirl','JadeChips'],w77:['Rumble','MoonDust'],
                 w51:['Shatter','Frostcast','FrostChips'],w54:['Rebound','Breech','Percussion'],
-                w59:['Firecast','Carbon']};
+                w59:['Firecast','Carbon'],w79:['SaltSpray']};
             for(const part of extra[clip]||[]){
                 await inspector.locator('[data-name='+part+']').tap();
                 await inspector.locator('#notice').waitFor({state:'hidden'});
-                assert.equal(await inspector.locator('#project').innerText(),(clip in swell?'Swell':clip in shoal?'Shoal':clip in breakwater?'Breakwater':clip in flare?'Flare':clip in tempest?'Tempest':clip in breakers?'Breakers':clip in rush?'Rush':clip in impact?'Impact':clip in jet?'Jet':'Surge')+' / '+part);
+                assert.equal(await inspector.locator('#project').innerText(),(clip in swell?'Swell':clip in shoal?'Shoal':clip in breakwater?'Breakwater':clip in flare?'Flare':clip in tempest?'Tempest':clip in breakers?'Breakers':clip in rush?'Rush':clip in impact?'Impact':clip in jet?'Jet':clip==='w79'?'Undertow':'Surge')+' / '+part);
                 await inspector.locator('#restart').tap();
                 await inspector.locator('#play[aria-label="播放"]').waitFor();
             }
@@ -117,7 +117,7 @@ const entries={...swell,...shoal,...breakwater,...flare,...tempest,...breakers,.
             }
             await page.locator('#laboratory .dismiss').tap();
             await page.waitForFunction(()=>video.isConnected&&!video.paused&&video.currentTime>.1);
-            assert.equal(await page.locator('video').evaluate(v=>v.muted),!(clip in swell || clip in shoal || clip in breakwater || clip in flare || clip in tempest || clip in breakers || clip in rush || clip in impact));
+            assert.equal(await page.locator('video').evaluate(v=>v.muted),!(clip==='w79'||clip in swell || clip in shoal || clip in breakwater || clip in flare || clip in tempest || clip in breakers || clip in rush || clip in impact));
             console.log('PASS',clip,name,'1x, 0.25x');
         }
         assert.deepEqual(problems,[]);
