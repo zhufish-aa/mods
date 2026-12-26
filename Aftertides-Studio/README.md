@@ -1,6 +1,6 @@
 # 回潮纪 · 武器和 Boss 动态图鉴
 
-[进入本期五把武器](https://zhufish-aa.github.io/mods/#w81) · [原速有声](public/Breakwater.mp4) · [与怒潮权杖同批武器对照](public/Breakwater-Reference.mp4) · [新旧对照与两套近战慢放](public/Breakwater-Compare.mp4) · [十二张实帧](public/Breakwater.png) · [动作、材质、转向与中断](previews/Breakwater-ABC.mp4) · [命中和挥空](previews/Breakwater-Hits.mp4)
+[进入本期五把武器](https://zhufish-aa.github.io/mods/#w81) · [原速有声](public/Breakwater.mp4) · [83 号沧渊权杖水流改版对照](public/Breakwater-83.mp4) · [与怒潮权杖同批武器对照](public/Breakwater-Reference.mp4) · [新旧对照与两套近战慢放](public/Breakwater-Compare.mp4) · [十二张实帧](public/Breakwater.png) · [动作、材质、转向与中断](previews/Breakwater-ABC.mp4) · [命中和挥空](previews/Breakwater-Hits.mp4)
 
 [进入上期五把武器](https://zhufish-aa.github.io/mods/#w73) · [新旧对照和长刀慢放](public/Flare-Compare.mp4) · [原速有声合集](public/Flare.mp4) · [三只仆从同时换靶](public/Flare-Minions.mp4) · [十二张实帧](public/Flare.png) · [分层、转向和中断](previews/Flare-ABC.mp4) · [连发与判定](previews/Flare-Hits.mp4)
 

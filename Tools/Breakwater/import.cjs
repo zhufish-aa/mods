@@ -34,6 +34,7 @@ async function install(){
     }
 }
 async function textures(dir){
+    await sharp(path.join(__dirname,'Refraction.png')).resize(768).png().toFile(path.join(dir,'Refraction.png'));
     await sharp(await region(pieces[1][0])).resize(232).png().toFile(path.join(dir,'Falx.png'));
     for(const [batch,name] of [['Jet','Veins'],['Impact','Fibers']]){
         const {data,info}=await sharp(path.join(__dirname,'..',batch,name+'.png'))

@@ -129,6 +129,8 @@ def weapon_players(fx, rows):
         for key, value in files.items():
             if not key.startswith(pack+'/'):
                 continue
+            if pack == 'Breakwater' and key.endswith('/Refraction.png') and 'Geyser' not in names:
+                continue
             if key.endswith('/Falx.png') and 'Wheelride' not in names:
                 continue
             if pack == 'Flare':

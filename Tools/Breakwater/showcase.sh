@@ -15,7 +15,7 @@ shots(){
 shots 81 4 20 '81   熔日巨剑   ·   突刺' '上挑   ·   反手再斩'
 shots 81 43 46 '沉肩重劈' '剑气离刃' 81alt
 shots 1 18 31 '01   碧潮双刃   ·   回旋投掷' '接刃   ·   双斩'
-shots 83 3 9 '83   沧渊权杖   ·   双潮合流' '冲天水柱'
+shots 83 3 8 '83   沧渊权杖   ·   急流合拢' '破水上冲'
 shots 30 4 6 '30   穿林重弩   ·   出弩' '矢身裂为三支'
 shots 42 4 5 '42   碎星长弓   ·   贯穿' '碎晶飞散'
 montage build/Breakwater/{81,81alt,1,83,30,42}{a,b}.png -background '#152535' -tile 2x -geometry +1+2 public/Breakwater.png

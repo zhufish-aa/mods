@@ -192,8 +192,7 @@ def hand(m,t,n):
         beam(m,back,p+rot(a)*(-39)+side(rot(a))*j*43,2,'quartz',v*f,'Razor')
     m.flare(p,47*v*f,a,'quartz')
 
-# Two converging crests force a central column up. A rolling cap breaks
-# under gravity while the narrower stem is still feeding from below.
+# Shared with the previously shipped contact samples.
 def tide(t,j):
     v=phase(t+(1 if j<0 else 0),-.5,10)
     return V(j*(217-222*v),23-62*sin(pi*v))
@@ -205,71 +204,133 @@ def spout(t,u):
     q=curve(foot,V(29*h,28-87*h),neck+V(-27,89),neck,u)
     q[:,0]+=np.sin(u*7.7-.48*t)*10*h
     return q
+# Pressure travels up the same line as the second hit. Only the lip and
+# the water torn off it continue beyond the last damaging sample.
+def crest_point(t):
+    neck=spout(min(t,18),sample(5))[-1]
+    h=max(0,t-16)
+    return neck+V(-1.38*h,-41*phase(t,10,16)-min(14,h*4)+1.07*max(0,h-4)**2)
+
+def jet_edges(t,u):
+    v=phase(t,11,16)
+    nose=crest_point(t)
+    release=phase(t,18,24)
+    base=V(2,56-49*release)
+    k=curve(base,along(base,nose,.3)+X*29*v,
+            along(base,nose,.68)-X*13*v,nose,u)
+    # The rising front swells just before it breaks. Pressure drains
+    # from the bottom first and the leading edge outruns the sides.
+    load=.56*phase(t,9,12)+.44*v
+    slide=phase(t,11,18)
+    throat=phase(u,-.08,.28)*phase(1-u,-.03,.24)
+    pulse=np.exp(-((u-.32-.48*slide)/.217)**2)
+    w=(23+14*u+12*pulse+18*(1-u)**5)*load
+    w*=.21+.79*throat
+    l=k-X*(w*(.91+.13*np.sin(9*u-.49*t)))[:,None]
+    r=k+X*(w*(.97+.15*np.sin(8*u-.44*t)))[:,None]
+    l[:,1]+=26*u**4*load
+    r[:,1]+=14*u**4*load
+    return l,r
+
+def offshoot(t,i,s):
+    # Slide water off each flank, retaining the vertical velocity.
+    start,sign,idx,travel,reach,life=[
+        (10,-1,3,12,63,8),(11,1,4,19,40,9),(13,-1,14,16,21,8),
+        (13,1,13,12,57,7),(15,-1,20,12,46,8),(16,1,20,9,38,7)][i]
+    age=t-start
+    if age<0 or age>=life:return None
+    l,r=jet_edges(t,sample(33))
+    side=l if sign<0 else r
+    v=phase(age,-1,life-3)
+    g=phase(age,life-4,life)
+    stem=side[idx]
+    p=side[idx+travel]+V(sign*reach*v,-16*v+42*g)
+    k=bend(stem,along(stem,p,.44)+V(-sign*11,-21*v),p,s*(v-g*.23)+.23*g)
+    return k,v*(1-g)
+
 def geyser(m,t):
-    u=sample(29)
-    for j in [-1,1]:
-        v=phase(t,-1,6)
-        f=v*(1-phase(t,9,14))
-        if f<.001:continue
-        p=tide(t,j)
-        heel=p+V(j*(47+121*v),81*v)
-        k=curve(heel,heel+V(-j*72,36),p+V(j*23,-99*v),p,u)
-        foot=bend(heel,p+V(j*42,81),p,u)
-        m.film('Current',foot,k,'deep',f*bulge(u,.32),seed=j)
-        for i in range(3):
-            q=along(foot,k,.34+i*.31+.08*np.sin(13*u+t*.36))
-            line(m,q,54,'surf',.8*f,i+j,'Foam')
-        line(m,k,25,'surf',f,j,'Comb')
-        line(m,k,4,'spray',f,j,'Razor')
-        m.flare(p,37*f,1.3,'surf')
-    if t<9:return
-    rise=phase(t,8,16)
-    fall=phase(t,17,31)
-    f=1-phase(t,20,33)
-    z=phase(t,8,12)*f
-    k=spout(t,u)
-    rad=(49+21*np.cos(6*u-.41*t)+22*u)*z*bulge(u,.33)
-    a=k-X*rad[:,None]
-    b=k+X*rad[:,None]
-    m.film('Current',a,b,'deep',z*bulge(u,.21),seed=5)
-    for j in range(5):
-        q=along(a,b,.16+j*.17+.126*np.sin(6*u-.44*t+1.18*j))
-        line(m,q,73,'surf' if j!=2 else 'deep',z,j,'Foam')
-        if j%2==0:line(m,q,15,'spray',.71*z,j,'Comb')
-    # Sheets tear at different pressures. The fast center throws a lip
-    # forward. The lower, darker billow is swept sideways and collapses.
-    for i,(j,start,offset,height,spread,curl,width) in enumerate([
-            (1,8,8,71,97,74,87),(-1,10,5,38,61,32,51),(-1,12,12,5,139,79,55),
-            (1,13,18,-57,116,46,35),(-1,9,17,96,45,24,25)]):
-        load=phase(t,start,start+7)
-        g=phase(t,start+5,start+15)
-        drain=phase(t,start+10,start+21)
-        a=k[28-offset]
-        cap=k[-1]+V(j*spread*(.19*load+.77*g),-height*load+66*g*g+68*drain)
-        p=cap+V(j*curl*g,(curl+74*drain)*g)
-        # One continuously changing sheet with the last active cross-section
-        # leading the mist. Keep pressure at the throat of the jet.
-        lip=curve(a,a+V(j*width*.68,-(124+i*5)*rise),cap+V(-j*29,-82*g),p,u)
-        back=curve(a,a+V(-j*width*.85,-28),cap+V(-j*52,47*load),p,u)
-        w=load*(1-drain)*(1-.5*fall)
-        m.film('Current',back,lip,'deep',w*bulge(u,.46),seed=i+5)
-        line(m,lip,39,'surf',w,i,'Comb')
-        line(m,lip,68,'spray',w,i,'Foam')
-        if i in [0,2]:line(m,lip,3,'spray',w,i,'Razor')
-        # The crest frays into smaller droplets with inherited velocity,
-        # each far enough from the lip to retain its silhouette.
-        for r in (0,1,2):
-            delay=phase(t,start+5+r,start+13+r)
-            spread=V(j*(28+21*cos(3*i+r)),(75*delay-62)*(1+.81*sin(i+3*r)))
-            tail=delay*spread
-            frag=bend(lip[-3]+tail*.65,p+tail*.88-Y*14,p+tail,u[::3])
-            line(m,frag,12+8*r,'spray',w*delay,r,'Foam')
-        m.flare(p,18*w,1,'surf')
-    for j in [-1,1]:
-        toe=bend(V(0,-35*rise),V(20*j,71),V(j*179*rise,34+fall*68),u)
-        line(m,toe,64,'deep',z,j,'Foam')
-        line(m,toe,32,'spray',z,j,'Foam')
-    m.flare(V(-3,7),118*(1-phase(t,9,15)),1.5,'surf')
+    # A very short pressure front marks the incoming contacts. Almost
+    # horizontal, so the eye reads the vertical impulse as the main act.
+    for j in (-1,1):
+        f=phase(t,-.6,3)*(1-phase(t,7,10))
+        if f<=.002:continue
+        u=sample(13)
+        tip=tide(t,j)+Y*14
+        width=(42+71*phase(t,0,6))*(1-phase(t,7,10))
+        k=curve(tip+V(j*width,25+7*j),tip+V(j*width*.48,21),
+                tip+V(j*width*.31,-17),tip,u)
+        line(m,k,39,'deep',f,j,'Foam')
+        line(m,k+Y*(11*bulge(u,.77))[:,None],15,'surf',f,j,'Uplift')
+        line(m,k,13,'surf',f,j,'Comb')
+        line(m,k,2.2,'spray',.82*f,j,'Razor')
+        m.flare(tip,18*f,0,'surf')
+    if not 8<=t<24:return
+    seat=phase(t,7,10)*(1-phase(t,15,21))
+    if seat>.01:
+        u=sample(17)
+        for j in (-1,1):
+            w=21+(72 if j==-1 else 54)*phase(t,9,17)
+            # Water pushed away from the foot peels into two low sprays.
+            tip=V(j*w,51-13*sin(j+t*.48))
+            q=bend(V(-9*j,34),V(j*12,59),tip,u)
+            line(m,q,38,'deep',seat,5+j,'Foam')
+            line(m,q,18,'surf',seat,6+j,'Comb')
+            rush=phase(t,9,16)*(1-phase(t,13,17))
+            k=bend(V(0,47),V(j*28,28),V(w*.94*j,26+j*19),u)
+            line(m,k,29,'surf',rush,7-j,'Foam')
+        m.flare(V(0,43),56*seat,0,'surf')
+    if t<10:return
+    u=sample(33)
+    l,r=jet_edges(t,u)
+    stop=phase(t,16,22)
+    a=(1-stop)*phase(t,9,11)
+    alive=a*phase(u,.76*stop-.016,.76*stop+.11)*phase(1-u,-.015,.13)
+    m.film('Current',l,r,'deep',alive,seed=2)
+    # Foam on the accelerating, forward edge, not a line around the outline.
+    q=along(l,r,.29+.18*np.sin(6*u-t*.49))
+    m.flow('Uplift',q,(17+13*u)*bulge(u,.65),'surf',alive*.81,4)
+    m.flow('Uplift',r,44*bulge(u,.39),'deep',alive*.62,3)
+    for i in range(6):
+        result=offshoot(t,i,sample(13))
+        if not result:continue
+        k,f=result
+        line(m,k,34 if i in (0,3) else 25,'surf',.92*f,i,'Foam')
+        line(m,k,7,'spray',.88*f,i,'Comb')
+    # The front widens under pressure. It shears apart before the upper
+    # spray starts to fall and leaves no thick, stationary cap.
+    front=phase(t,11,14)*(1-phase(t,16,20))
+    if front>.003:
+        for j,offset in ((-1,11),(1,31)):
+            stem=along(l[18],r[18],.48+j*.2)
+            p=crest_point(t)+V(j*offset,-12+6*j)
+            q=bend(stem,along(stem,p,.78)-X*18,p,sample(17))
+            line(m,q,45,'surf',front,5+j,'Foam')
+    # The faster strands outrun the rising lip, then detach at the foot.
+    for i in range(len(jets)):
+        k,f=streamer(t,i,sample(13))
+        if f<.002:continue
+        line(m,k,33 if i%2 else 19,'surf',f,i+11,'Foam')
+        line(m,k,7 if i%2 else 4,'spray',.77*f,i+14,'Comb')
+
+# Time of separation, lateral reach, vertical lead, and the point where
+# each thin stream separates from the bulk of the jet.
+jets=((11,-57,-15,14),(12,-16,22,18),(14,-78,-30,15),
+      (13,19,8,17),(15,73,-35,13),(14,47,31,22),(16,-26,17,20))
+
+def streamer(t,i,u):
+    when,x,y,idx=jets[i]
+    h=t-when
+    f=phase(h,0,3)*(1-phase(h,3,6+i%3))
+    if f<=0:return None,0.
+    l,r=jet_edges(t,sample(33))
+    stem=along(l[idx],r[idx],.21 if x<0 else .72)
+    lip=crest_point(t)
+    tip=lip+V(x*phase(h,0,6),-y*phase(h,0,4)+2.37*max(0,h-3)**2)
+    lead=phase(h,0,3)
+    tail=phase(h,2,7)
+    k=bend(stem,along(stem,tip,.53)+V(-.22*x-13,-21),
+           tip,lead*(u+(1-u)*tail))
+    return k,f
 
 def bolt(t):return V(84+66*t,0)
 def dart(t,j):
