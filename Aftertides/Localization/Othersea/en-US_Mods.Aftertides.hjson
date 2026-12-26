@@ -94,7 +94,49 @@ NPCs.KilnWarden.DisplayName: Kiln Warden
 NPCs.TideFang.DisplayName: Tidelure Eel
 Projectiles.SporePod.DisplayName: Lantern Spore
 Projectiles.KilnShard.DisplayName: Kiln Shard
+NPCs.HazelBoar.DisplayName: Hazel Boar
+NPCs.OrchidBlade.DisplayName: Orchid Mantis
+NPCs.DuneRoller.DisplayName: Dune Roller
+NPCs.SnowLynx.DisplayName: Snow Lynx
+NPCs.ReefPorter.DisplayName: Pearl Hermit
+NPCs.GeodeMole.DisplayName: Geode Mole
+NPCs.MycelBell.DisplayName: Mycelium Bell
+NPCs.CoalDrake.DisplayName: Cinder Drake
+NPCs.PrismHart.DisplayName: Prism Hart
+NPCs.GloomLamprey.DisplayName: Gloom Lamprey
+NPCs.VeinSpinner.DisplayName: Vein Spinner
+NPCs.VaultBow.DisplayName: Vault Arbalist
+NPCs.StormFalcon.DisplayName: Storm Falcon
+NPCs.KeyMarten.DisplayName: Key Marten
+NPCs.SunProwler.DisplayName: Sunstone Panther
+NPCs.DeckGunner.DisplayName: Wreck Gunner
+NPCs.TrenchSquid.DisplayName: Trench Squid
+NPCs.PostKoi.DisplayName: Letter Koi
+Projectiles.ReefPearl.DisplayName: Reef Pearl
+Projectiles.LavaSeed.DisplayName: Lava Seed
+Projectiles.SilkPod.DisplayName: Blood Silk
+Projectiles.CryptBolt.DisplayName: Crypt Bolt
+Projectiles.DeckShot.DisplayName: Wreck Shot
+Projectiles.SquidInk.DisplayName: Deep Ink
 FieldNotes: {
+    HazelBoar: It paws the leaves for nuts and for traction. Light its path to cut the charge short.
+    OrchidBlade: The petals open before the sickles fall. Back away as they rise. Light cuts the lunge short.
+    DuneRoller: Sand between its scales helps it rebound once off a wall. Light robs the scales of their grip.
+    SnowLynx: It drags its tail through the snow before pouncing. Raise the light to slip under a higher leap.
+    ReefPorter: Watch the claw rise above the shell. Light makes the arcing pearl fall short.
+    GeodeMole: Its whiskers hear echoes in stone. Light it to locate nearby ore on this side of the world.
+    MycelBell: Three spores fall from its bell. Shine a light and stay beneath the bell to escape the two outer spores.
+    CoalDrake: Its spines kindle one by one. Light it after the first ember to stop the next two.
+    PrismHart: When it lowers its antlers, hold your ground. Light on the tines makes it leap back.
+    GloomLamprey: Its jaws snap shut once. It cannot bite on the retreat. Light makes it recoil early.
+    VeinSpinner: The silk fans into three strands. Light leaves only the central strand. Move to either side.
+    VaultBow: Stay behind cover after the first bolt. Light the crossbow to stop a second shot.
+    StormFalcon: It picks a landing spot before folding its wings. Sidestep the dive. Light makes it pull up early.
+    KeyMarten: The old key fits no lock. Light its keeper for a bearing to the nearest dormant habitat.
+    SunProwler: It leaps, then drops hard. Light the forepaws and step back beyond the shortened leap.
+    DeckGunner: Recoil lifts it off the deck. Light the muzzle to make the cannonball fall short.
+    TrenchSquid: One ink drop tests the current. Light the squid as it draws back to stop the next two.
+    PostKoi: It still waits for a reply. Invite it into the light for a bearing to the nearest unread bottle.
     MossCrown: It keeps the last rainy season in its throat. Light it before takeoff and the water weighs it down.
     AmberSting: Its tail rings like little bells. Light the curled sting to make it retreat.
     HoarfrostOwl: Its shadow comes before its call. Sidestep when the wings fold. Light shortens the dive.

@@ -14,7 +14,7 @@ namespace Aftertides;
 
 // Terraria handles movement and tile collision. The four synchronised AI
 // fields carry phase, age and the direction/velocity committed at wind-up.
-public abstract class Forager : ModNPC
+public abstract partial class Forager : ModNPC
 {
     internal abstract Species Kind {get;}
     Animal Data=>Book[(int)Kind];
@@ -25,9 +25,9 @@ public abstract class Forager : ModNPC
         get=>new(NPC.ai[2],NPC.ai[3]);
         set{NPC.ai[2]=value.X;NPC.ai[3]=value.Y;}
     }
-    bool Flying=>Kind is Owl or Moth or Warden or Eel;
+    bool Flying=>Airborne(Kind);
     bool Landed=>NPC.collideY&&NPC.velocity.Y>=0;
-    bool Contact=>Kind is not (Cap or Warden)&&(State is Phase.Strike or Phase.Return);
+    bool Contact=>Kind>Skate?NativeContact:Kind is not (Cap or Warden)&&(State is Phase.Strike or Phase.Return);
     public override string Texture=>"Aftertides/Assets/Othersea/"+Name;
     public override void SetStaticDefaults()=>Main.npcFrameCount[Type]=12;
     public override void SetDefaults(){
@@ -38,11 +38,16 @@ public abstract class Forager : ModNPC
         NPC.knockBackResist=Kind is Warden or Scorpion?.14f:.38f;
         NPC.HitSound=Kind is Warden or Scorpion?SoundID.NPCHit4:SoundID.NPCHit1;
         NPC.DeathSound=Kind==Warden?SoundID.NPCDeath6:SoundID.NPCDeath1;
+        if(Scout(Kind)){
+            NPC.chaseable=false;NPC.dontTakeDamage=true;NPC.value=0;
+        }
+        if(Kind is Boar or Roller or Prowler)NPC.knockBackResist=.08f;
     }
     public override void SetBestiary(BestiaryDatabase db,BestiaryEntry entry)
         =>entry.Info.Add(new FlavorTextBestiaryInfoElement("Mods.Aftertides.FieldNotes."+Name));
     public override float SpawnChance(NPCSpawnInfo info)=>0;
     public override void ModifyNPCLoot(NPCLoot loot){
+        if(Scout(Kind))return;
         loot.Add(ItemDropRule.Common(ModContent.ItemType<WindowGlass>(),4));
         loot.Add(ItemDropRule.Common(Data.Supply,8));
     }
@@ -191,6 +196,7 @@ public abstract class Forager : ModNPC
             Face(NPC.velocity.X);return;
         }
         NPC.ai[1]++;
+        if(Kind>Skate){NativeAI(p,delta,lit);return;}
         switch(State){
             case Phase.Stalk: Stalk(p,delta,lit);break;
             case Phase.Windup: case Phase.Turn: Brace(p,delta,lit);break;
@@ -208,7 +214,7 @@ public abstract class Forager : ModNPC
         int walk=(int)NPC.frameCounter%4;
         // A pounce has one extension and one landing. Repeating a launch
         // during the flight makes the legs pump and the head pop backwards.
-        int frame=State switch{
+        int frame=Kind>Skate?NativeFrame(walk):State switch{
             Phase.Windup=>4+Math.Min(3,Age*4/Data.Charge),
             Phase.Turn=>4+Math.Min(3,Age*4/18),
             Phase.Strike or Phase.Return=>Kind switch{
@@ -232,7 +238,7 @@ public abstract class Forager : ModNPC
         int h=art.Height/Main.npcFrameCount[Type];
         bool lit=NPC.IsABestiaryIconDummy||Othersea.Bright(NPC.Center);
         Color tint=Color.Lerp(light,lit?Color.White:new Color(226,224,246),.89f);
-        if(!NPC.IsABestiaryIconDummy&&State is Phase.Windup or Phase.Turn){
+        if(!NPC.IsABestiaryIconDummy&&!Scout(Kind)&&State is Phase.Windup or Phase.Turn){
             float f=Age/(State==Phase.Turn?18f:Data.Charge);
             tint=Color.Lerp(tint,new Color(255,202,170),f*f);
         }
@@ -240,7 +246,8 @@ public abstract class Forager : ModNPC
         var pivot=new Vector2(art.Width/2,Flying?h/2:h-6);
         var pos=(Flying?NPC.Center:NPC.Bottom)-screen;
         // Center the body, not the trailing fur or long tail, on the hitbox.
-        if(Kind is Eel or Hound)pos.X-=8*NPC.spriteDirection;
+        if(Kind is Eel or Hound or Lynx or Prowler or Kite or Lamprey or Drake or Marten)pos.X-=8*NPC.spriteDirection;
+        if(Kind==Kite)pos.Y+=(NPC.frame.Y/h) switch{0=>-13,1=>-12,2=>10,3=>8,11=>-13,_=>0};
         b.Draw(art,pos,new Rectangle(0,NPC.frame.Y,art.Width,h),tint*NPC.Opacity,NPC.rotation,pivot,1,
             NPC.spriteDirection<0?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
         return false;

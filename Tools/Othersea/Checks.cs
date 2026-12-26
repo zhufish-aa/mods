@@ -177,6 +177,7 @@ public sealed partial class Studio
         p.Center=Port(3);p.velocity=Vector2.Zero;Inspect(p,2,0);
         Require(Vector2.Distance(p.Center,Port(0))<40,"lit station teleport");
         if(Environment.GetEnvironmentVariable("OTHERSEA_MOVIE")=="1")Footage(p);
+        if(CheckWildlife)Encounters(p,null,true);
         T.dedServ=true;T.gameMenu=true;T.myPlayer=255;p.active=false;T.netMode=NetmodeID.Server;
         sub.GetType().GetMethod("CopySubworldData",All).Invoke(sub,null);
         Put("current",null);Put("cache",sub);Invoke("LoadWorld");

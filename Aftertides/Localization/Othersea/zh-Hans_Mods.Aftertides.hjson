@@ -94,7 +94,49 @@ NPCs.KilnWarden.DisplayName: 窑火面守
 NPCs.TideFang.DisplayName: 引潮鳗
 Projectiles.SporePod.DisplayName: 灯孢
 Projectiles.KilnShard.DisplayName: 窑火碎片
+NPCs.HazelBoar.DisplayName: 榛甲野猪
+NPCs.OrchidBlade.DisplayName: 兰刃螳螂
+NPCs.DuneRoller.DisplayName: 金沙穿山甲
+NPCs.SnowLynx.DisplayName: 雪松猞猁
+NPCs.ReefPorter.DisplayName: 礁珠寄居蟹
+NPCs.GeodeMole.DisplayName: 晶簇矿鼹
+NPCs.MycelBell.DisplayName: 萤伞水母
+NPCs.CoalDrake.DisplayName: 熔脊火蜥
+NPCs.PrismHart.DisplayName: 虹角鹿
+NPCs.GloomLamprey.DisplayName: 噬光七鳃
+NPCs.VeinSpinner.DisplayName: 血绡蛛
+NPCs.VaultBow.DisplayName: 缄骨弩手
+NPCs.StormFalcon.DisplayName: 逐雷隼
+NPCs.KeyMarten.DisplayName: 拾钥貂
+NPCs.SunProwler.DisplayName: 曜石豹
+NPCs.DeckGunner.DisplayName: 沉船炮手
+NPCs.TrenchSquid.DisplayName: 暮渊乌贼
+NPCs.PostKoi.DisplayName: 寄信锦鲤
+Projectiles.ReefPearl.DisplayName: 礁珠
+Projectiles.LavaSeed.DisplayName: 熔核
+Projectiles.SilkPod.DisplayName: 血丝
+Projectiles.CryptBolt.DisplayName: 缄骨弩矢
+Projectiles.DeckShot.DisplayName: 沉船炮弹
+Projectiles.SquidInk.DisplayName: 暮渊墨滴
 FieldNotes: {
+    HazelBoar: 它刨开落叶找榛果，也用这个动作起跑。前蹄一落，举灯让它提前刹住。
+    OrchidBlade: 兰瓣张开时双镰还没落下。等它举镰再退，灯光会缩短那一步突刺。
+    DuneRoller: 它把沙粒夹在鳞片里，撞墙还能反滚一次。照亮鳞片，它就抓不住墙了。
+    SnowLynx: 尾尖贴雪，下一步就要飞扑。举灯让它跃得更高，贴地从腹下走过。
+    ReefPorter: 钳子举过贝壳时，留意那颗抛来的海珠。灯光会让它落在你脚尖之前。
+    GeodeMole: 它的胡须能听见岩里的回声。照亮它，看看附近哪块石头藏着矿。
+    MycelBell: 它从伞下抖落三束孢子。举灯时正中的孢子不会落下，留在伞心下方。
+    CoalDrake: 脊鳞逐片发亮，一口气能吐出三枚熔核。第一枚飞出后举灯，截断余下两枚。
+    PrismHart: 鹿角压低时别往前凑。光线沿着角尖折回去，它也会向后跃开。
+    GloomLamprey: 它借着阴影咬住猎物，退去时牙关已经合拢。用光逼它提前松口。
+    VeinSpinner: 血丝在离口时分成三股。灯光下只剩中间一股，向两侧避开。
+    VaultBow: 听到第一声弩响，别急着离开掩体。照住它的弩机，第二箭就不会来。
+    StormFalcon: 收翅时它已经选好落点。横移躲开俯冲，照亮它会让它提早拉起。
+    KeyMarten: 钥匙早就开不了门了。照亮它，它还认得离这里最近、仍在沉睡的故乡。
+    SunProwler: 它先跃起，半空里突然下压。让灯光照住它的前爪，后退避开缩短的扑击。
+    DeckGunner: 后坐力能让它双脚离地。炮口抬起时举灯，炮弹便会提前坠落。
+    TrenchSquid: 一滴墨试探水流，随后两滴封住退路。趁它向后缩时照亮它，避开追射。
+    PostKoi: 它还在等收信人。让它游进灯光，寻找最近一只未读的漂流瓶。
     MossCrown: 它把从前的雨季藏进了喉囊。起跳前照亮它，沉甸甸的水会让它跳得更近。
     AmberSting: 尾节摩擦时像一串小铃。举灯照住卷起的尾刺，它会缩钳后退。
     HoarfrostOwl: 在雪地上投下的影子比它的叫声更早抵达。它收翅时向两侧让开，灯能让它提前收势。

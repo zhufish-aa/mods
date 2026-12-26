@@ -163,6 +163,8 @@ internal static partial class OtherseaUI
             return true;
         }
         if(Open&&field){Guide(b,w,h,p);return true;}
+        if(!Open&&!Busy()&&p.GetModPlayer<FieldNotes>().Hint is {Length:>0} hint)
+            Text(b,hint,w*.5f,151,.86f,Gold,w-60);
         if(Reflection.Here){Journey(b,w,h,p);return true;}
         if(Open){Chart(b,w,h);return true;}
         if(Busy())return true;
