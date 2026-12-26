@@ -1,6 +1,6 @@
 # 回潮纪 · 武器和 Boss 动态图鉴
 
-[进入本期五把武器](https://zhufish-aa.github.io/mods/#w5) · [原速合集](public/Surge.mp4) · [六张实帧](public/Surge.png) · [分层、转向和中断](previews/Surge-ABC.mp4) · [连发与判定](previews/Surge-Hits.mp4)
+[进入本期五把武器](https://zhufish-aa.github.io/mods/#w5) · [原速合集](public/Surge.mp4) · [六张实帧](public/Surge.png) · [分层、转向和中断](previews/Surge-ABC.mp4) · [连发与判定](previews/Surge-Hits.mp4) · [双刀远靶对照](public/Surge-Range.mp4)
 
 [上一期五把武器](https://zhufish-aa.github.io/mods/#w79) · [原速合集](public/Undertow.mp4) · [六张实帧](public/Undertow.png) · [分层、转向和中断](previews/Undertow-ABC.mp4) · [连发与判定](previews/Undertow-Hits.mp4)
 
