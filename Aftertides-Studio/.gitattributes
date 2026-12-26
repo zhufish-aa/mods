@@ -1,0 +1,3 @@
+public/media/*.mp4 binary
+public/effects.html -diff -text
+public/index.html -diff -text

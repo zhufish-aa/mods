@@ -1,0 +1,220 @@
+'use strict';
+const canvas = document.getElementById('stage');
+const catalog = data.weapons.flatMap((weapon, id) =>
+    weapon.effects.map(effect => ({...effect, weapon: weapon.name, group: id})));
+const byName = name => catalog.find(item => item.name === name);
+// Poster frame and camera fit (zoom, x, y) for each standalone project.
+const fit = {
+    LavaFang:[6,2.05,1.35,0], Backdraft:[33,4,0,0], Kindle:[48,3.2,0,.1],
+    Briar:[3,3.4,-1.6,0], Quill:[1,3.3,0,0], Thickets:[2,1.7,.4,.1],
+    Copper:[4,.85,1.6,-.6], Clink:[2,1.55,.85,-1.1], Mallet:[5,1.45,1.7,.8],
+    Shale:[5,1.75,0,-.3], Pearl:[11,3.9,-.8,0], Wake:[0,5,0,0],
+    Spray:[6,1.2,.3,-.9], Bramble:[5,1.4,.3,.5], Rosette:[5,1.6,.45,.45],
+    Rime:[9,2.1,-1.2,.8], Flurry:[0,4,0,0], Frostchip:[3,1.85,0,.25],
+    Thread:[4,3.1,-1.25,0], SilkWake:[0,6,0,0], Lace:[3,2.25,-.3,0],
+    Wisp:[14,4,-.4,0], Stardust:[0,5,0,0], Geode:[1,1.85,0,.15],
+    Blunder:[3,1.4,-.1,0], Cinder:[1,3.2,.55,-.1]
+};
+const settings = {background:'#0e1924', zoom:0, seed:13217};
+let gl, ctx, current, effect, handle, frame = -1;
+const inflate = async str => {
+    const bytes = typeof Uint8Array.fromBase64 === 'function'
+        ? Uint8Array.fromBase64(str) : Uint8Array.from(atob(str), c => c.charCodeAt(0));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+    return new Response(stream).arrayBuffer();
+};
+async function resource(path) {
+    path = path.replace(/\\/g, '/');
+    if (!Object.hasOwn(data.files, path)) throw Error('缺少资源 ' + path);
+    const buf = await inflate(data.files[path]);
+    if (!path.toLowerCase().endsWith('.png')) return buf;
+    const image = new Image();
+    image.src = URL.createObjectURL(new Blob([buf], {type:'image/png'}));
+    try { await image.decode(); return image; }
+    finally { URL.revokeObjectURL(image.src); }
+}
+async function init() {
+    gl = canvas.getContext('webgl2',{alpha:false, antialias:true, preserveDrawingBuffer:true});
+    if (!gl) throw Error('需要 WebGL 2。请使用支持 WebGL 2 的新版浏览器。');
+    const url = URL.createObjectURL(new Blob([await inflate(data.wasm)], {type:'application/wasm'}));
+    try {
+        await new Promise((resolve, reject) => effekseer.initRuntime(url, resolve, () => reject(Error('WASM 初始化失败'))));
+    } finally { URL.revokeObjectURL(url); }
+    ctx = effekseer.createContext();
+    ctx.init(gl, {instanceMaxCount:4608, squareMaxCount:5120});
+    ctx.setResourceLoader((path, ok, fail) => {
+        // WebGL compiles the source .efkmat when no optional precompiled .efkmatd exists.
+        if (path.endsWith('.efkmatd') && !Object.hasOwn(data.files, path)) return;
+        resource(path).then(ok).catch(e => fail(String(e),path));
+    });
+}
+function stop() {
+    ctx.stopAll();
+    ctx.update(1);
+    handle = null;
+    frame = -1;
+}
+async function load(name) {
+    const item = byName(name);
+    if (!item) throw Error('找不到工程 ' + name);
+    if (current === item && effect) return;
+    stop();
+    if (effect) { ctx.releaseEffect(effect); effect = null; }
+    current = item;
+    const bytes = await resource(item.key);
+    await new Promise((resolve,reject) => {
+        const timer = setTimeout(() => reject(Error(name + ' 资源加载超时')), 30000);
+        effect = ctx.loadEffect(bytes, 1,
+            () => { clearTimeout(timer); resolve(); },
+            (reason,path) => { clearTimeout(timer); reject(Error(reason+' '+path)); },
+            path => item.pack + '/' + path);
+    });
+}
+function render(next) {
+    if (!effect || next < 0 || next >= current.frames) throw Error('帧号超出范围');
+    if (next < frame) stop();
+    if (!handle) {
+        // Match Tools/Effekseer/EditorReference.ps1 offsets and Reference.cjs timing.
+        const x = ['Blunder','Bramble'].includes(current.name) ? -4 : 0;
+        handle = ctx.play(effect, x, 0, 0);
+        if (!handle) throw Error('播放失败 ' + current.name);
+        handle.setRandomSeed(settings.seed);
+    }
+    while (frame < next) { ctx.update(1); frame++; }
+    const rgb = settings.background.slice(1).match(/../g).map(s => parseInt(s,16)/255);
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.clearColor(...rgb,1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const [,fitZoom,cx,cy] = fit[current.name];
+    const zoom = settings.zoom || fitZoom;
+    const x = settings.zoom === 1 ? 0 : cx, y = settings.zoom === 1 ? 0 : cy;
+    ctx.setProjectionOrthographic(16/zoom,9/zoom,.1,190);
+    ctx.setCameraLookAt(x,y,50,x,y,0,0,1,0);
+    ctx.draw();
+    const err = gl.getError();
+    if (err || gl.isContextLost()) throw Error('WebGL 异常 ' + err);
+}
+window.viewer = {ready:init(), catalog, fit, load, render, settings, canvas, get frame(){return frame;}};
+
+function wire() {
+    const $ = id => document.getElementById(id);
+    let busy = true, playing = false, loop = true, last = 0, carry = 0, animation;
+    const pressed = (button, active) => button.setAttribute('aria-pressed', String(active));
+    function lock(value, message) {
+        busy = value;
+        $('notice').hidden = !value;
+        $('notice').textContent = message || '正在加载…';
+        document.querySelectorAll('button,select,input').forEach(el => el.disabled = value);
+    }
+    function draw(n) {
+        render(n);
+        $('seek').value = n;
+        $('seek').style.setProperty('--played', (n/(current.frames-1)*100)+'%');
+        $('time').innerHTML = '<b>'+String(n).padStart(2,'0')+'</b> / '+(current.frames-1)+' 帧';
+    }
+    function tick(now) {
+        if (!playing) return;
+        carry += Math.max(0,Math.min(120,now-last))*.06*Number($('speed').value);
+        last = now;
+        const step = Math.floor(carry);
+        carry -= step;
+        if (step) {
+            if (frame+step >= current.frames && !loop) {
+                draw(current.frames-1);
+                play(false);
+                return;
+            }
+            draw((frame+step) % current.frames);
+        }
+        animation = requestAnimationFrame(tick);
+    }
+    function play(value) {
+        cancelAnimationFrame(animation);
+        playing = value;
+        $('playicon').setAttribute('d',value?'M6 4h4v16H6zM14 4h4v16h-4z':'M6 4v16l14-8z');
+        $('play').setAttribute('aria-label',value?'暂停':'播放');
+        if (!value) return;
+        if (frame>=current.frames-1) draw(0);
+        last = performance.now(); carry = 0;
+        animation = requestAnimationFrame(tick);
+    }
+    function error(e) {
+        play(false);
+        lock(true,String(e.message || e));
+        console.error(e);
+    }
+    async function select(name) {
+        const item = byName(name), group = data.weapons[item.group];
+        const resume = playing;
+        play(false);
+        $('weapon').textContent = item.weapon;
+        $('project').textContent = item.pack+' / '+name;
+        Array.from($('weapons').children).forEach((btn,i)=>pressed(btn,i===item.group));
+        $('effects').replaceChildren(...group.effects.map(e=>{
+            const btn = document.createElement('button');
+            btn.textContent = e.title; btn.title = e.name;
+            btn.dataset.name = e.name;
+            pressed(btn,e.name===name);
+            btn.onclick = () => select(e.name);
+            return btn;
+        }));
+        lock(true,'正在加载 '+name+'…');
+        try {
+            await viewer.ready;
+            await load(name);
+            $('seek').max = current.frames-1;
+            draw(resume ? 0 : fit[name][0]);
+            lock(false);
+            if (resume) play(true);
+        } catch(e) { error(e); }
+    }
+    data.weapons.forEach(w=>{
+        const btn=document.createElement('button');
+        const image=new Image();
+        image.src='data:image/png;base64,'+w.icon;
+        image.alt='';
+        const count=document.createElement('small');
+        count.textContent=String(w.effects.length).padStart(2,'0');
+        btn.append(image,w.name,count);
+        btn.onclick=()=>select(w.effects[0].name);
+        $('weapons').append(btn);
+    });
+    for(const [color,title] of [['#0e1924','深海'],['#000000','纯黑'],['#69515b','黄昏'],['#96a4b2','浅灰']]){
+        const button=document.createElement('button');
+        button.style.setProperty('--bg',color);
+        button.title=title;button.setAttribute('aria-label',title);
+        pressed(button, settings.background===color);
+        button.onclick=()=>{
+            settings.background=color;
+            Array.from($('colors').children).forEach(b=>pressed(b,b===button));
+            draw(frame);
+        };
+        $('colors').append(button);
+    }
+    $('play').onclick=()=>play(!playing);
+    $('restart').onclick=()=>{draw(0);play(true);};
+    $('loop').onclick=()=>{loop=!loop; pressed($('loop'),loop);};
+    const seek=n=>{play(false);draw(Math.min(Math.max(n,0),current.frames-1));};
+    $('prev').onclick=()=>seek(frame-1);
+    $('next').onclick=()=>seek(frame+1);
+    $('seek').oninput=e=>seek(+e.target.value);
+    $('zoom').onchange=e=>{settings.zoom=+e.target.value;draw(frame);};
+    $('export').onclick=()=>{
+        play(false);
+        const a=document.createElement('a');
+        a.download=current.name+'-'+String(frame).padStart(3,'0')+'.png';
+        a.href=canvas.toDataURL();
+        a.click();
+    };
+    window.addEventListener('keydown',e=>{
+        if(busy||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('select'))return;
+        if (e.key===' ') play(!playing);
+        else if (e.key==='ArrowLeft') seek(frame-1);
+        else if (e.key==='ArrowRight') seek(frame+1);
+        else return;
+        e.preventDefault();
+    });
+    canvas.addEventListener('webglcontextlost',()=>error(Error('WebGL 上下文已丢失，请刷新页面。')));
+    select(catalog[0].name);
+}
+if(!new URLSearchParams(location.search).has('render')) wire();

@@ -1,0 +1,58 @@
+# 回潮纪 · 武器和 Boss 动态图鉴
+
+对应 zhufish-aa/mods 的 8beec4b，模组 v0.4.0。含 84 把武器、21 位 Boss 和 105 段独立无声录像。武器按近战、远程、魔法、召唤排序，前 80 把对应 20 位主线 Boss，最后 4 把对应支线绾潮。
+
+## 怎么看
+
+下载本分支或克隆仓库，双击 [public/index.html](public/index.html) 即可在浏览器中打开。请保留同目录的 media 文件夹与 effects.html。GitHub 文件页面会显示源码，需在本地打开网页或将 public 目录部署到静态网站。
+
+| 武器 | Boss |
+| --- | --- |
+| ![磬壳攻击预览](previews/Weapons.png) | ![夜光莲攻击预览](previews/Boss.png) |
+
+在上方切换武器或 Boss。小屏上点「图鉴」打开列表。输入名称、代码名或编号后回车即可选择第一项。武器页的 Boss 名称和 Boss 页的四把武器都可以点击。地址末尾可加 #w84 或 #b21 定位到应鲸弦或绾潮。
+
+空格播放或暂停，左右键逐帧，上下键切换结果，R 重播，F 全屏，斜杠搜索。右下角可以慢放、循环、保存单段 MP4。画面有快速闪光，启用系统减少动态效果后默认暂停。
+
+## 画面和数据来源
+
+- CloudStage 是一个独立的 tModLoader 测试模组，只在专用离屏录制进程和一次性测试世界副本内工作。请勿将它安装进日常游戏。录制使用 SDL2、FNA3D、Mesa OpenGL 和 FFmpeg。主模组、原测试世界与原仓库文件均保留。
+- 武器由 WakeBook 和 Whalebinder 系列注册表取得。测试角色在固定距离调用物品的 Shoot，推进投射物、召唤物 AI 与命中判定，在支持的条目里按时序尝试右键。人物使用模组套装图层和简化的持物姿势，光圈标出固定靶位。画面不包含完整游戏人物动作。靶位命中数值不作为实战伤害或 DPS。
+- Boss 由 Atlas 和 Whalebinder 注册，运行 AI、FindFrame 与 PreDraw，展示战斗中的一小段。角色、相机和场地属于试验环境，片段不覆盖所有阶段或难度。使用原模组天气背景、弹幕及绘制通道。视频为 800 × 450、30 fps，逻辑每秒 60 次更新。
+- 攻击、魔力和使用时间来自无词缀物品。使用时间单位为游戏逻辑帧。Boss 基础值来自 Ledger.cs 与 Whalebinder.cs。说明文字、图标和名称提取自项目的本地化文件和贴图。
+- 录制未启用 Windows 原生 DX11 特效桥，部分粒子沿用模组备用显示。10 把武器另有「独立特效」按钮，调用内置 Effekseer for WebGL 1.80.8，查看 26 个原始工程。使用时需要 WebGL 2、WASM 和 DecompressionStream。运行库的 MIT 许可见 effects.html。网站不包含音乐或音效。
+
+## 在云端运行
+
+进入仓库的 Aftertides-Studio 目录。已生成的站点只需 Node.js，或用任意静态服务器托管 public 目录，无需 .NET 或 Steam。serve.mjs 只提供站点、视频和已有的单文件版，默认监听 3000，支持 HTTP 字节范围。若该端口已有本图鉴服务，无需重复启动。
+
+    cd /workspace/mods/Aftertides-Studio
+    node serve.mjs
+
+云端访问需要环境开启 3000 的 HTTP Preview。云端地址以环境给出的链接为准。
+
+## 重建网页或导出单文件版
+
+已提交目录数据、全部视频和独立特效页。在本目录用 Python 3.10 或更高版本即可重建站点，命令会同时导出 Aftertides-Studio.html。单文件版超过 GitHub 的单文件限制，仅在本地生成。
+
+    python3 publish.py --offline
+
+需要更新 Effekseer 资源时，先运行 `python3 viewer/build.py`，再运行上面的命令。脚本会下载并校验官方 WebGL 运行库，许可见 [MIT 许可文件](viewer/runtime/LICENSE)。
+
+## 重新录制
+
+重新录制需要在 /workspace/mods 检出此分支，并提前配置好 /workspace/.aftertides 下的 SDK、模组构建脚本与测试世界。Linux 云端环境使用 .NET 8.0.428、tModLoader 2026.10.3.1、Mesa、FFmpeg 和 Python 3。录制器依赖此版本 FNA 的内部委托。完整重建会更新工作目录内的生成物，覆盖原片段和网页。
+
+    cd /workspace/mods/Aftertides-Studio
+    bash rebuild.sh
+
+若已有模组包和测试世界，也可单项重录。w 表示武器，b 表示 Boss。full 更新正式片段，test 只在 build 下稀疏采样用于排查。只改前端时运行最后一条命令即可。
+
+    bash capture.sh w17,w84,b21 full
+    python3 publish.py --offline
+
+启动服务后，用 Chromium 和 playwright-core 检查操作和播放。verify.cjs 会在 build 下保存每条视频的取样图与验证数据。
+
+    node inspect.cjs
+    node inspect.cjs --offline
+    node verify.cjs

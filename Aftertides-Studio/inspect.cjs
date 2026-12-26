@@ -1,0 +1,66 @@
+const {chromium}=require('playwright-core');
+const assert=require('node:assert/strict');
+(async()=>{
+ require('node:fs').mkdirSync('build',{recursive:true});
+ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'],headless:true});
+ try{
+ const page=await browser.newPage({viewport:{width:1440,height:930}});
+ const errors=[];
+ page.on('pageerror',e=>{console.error(e);errors.push(e.message)});
+ page.on('console',m=>{if(m.type()==='error')console.error(m.text().slice(0,180))});
+ page.setDefaultTimeout(12000);
+ const offline=process.argv.includes('--offline');
+ const base='http://127.0.0.1:'+(process.env.PORT||3000)+'/'+(offline?'Aftertides-Studio.html':'');
+ await page.goto(base,{waitUntil:'domcontentloaded'});
+ const $=s=>page.locator(s);
+ async function ready(id){
+   await page.waitForFunction(id=>location.hash==='#'+id&&document.querySelector('video').readyState>=2&&document.querySelector('video').currentTime>.03,id);
+   assert.equal(await $('#error').isVisible(),false);
+ }
+ async function shot(key){await page.screenshot({path:'build/'+key+'.png'});}
+ await ready('w1');
+ assert.equal(await $('#list button').count(),84);
+ await shot('desktop');
+ await $('#play').click();
+ const t=await $('video').evaluate(v=>v.currentTime);
+ await $('#forward').click();
+ assert.ok(await $('video').evaluate(v=>v.paused&&v.currentTime)>t);
+ await $('#speed').selectOption('.5');
+ await $('#restart').click();
+ assert.equal(await $('video').evaluate(v=>v.playbackRate),.5);
+ await $('nav [data-tab=b]').click();
+ await ready('b1');
+ assert.equal(await $('#list button').count(),21);
+ await $('#list [data-clip=b16]').click();
+ await ready('b16');
+ await page.waitForTimeout(450);
+ await shot('boss');
+ assert.equal(await $('#links button').count(),4);
+ await $('#links button').last().click();
+ await ready('w64');
+ await $('#links button').click();
+ await ready('b16');
+ await $('#query').fill('21');
+ await $('#query').press('Enter');await ready('b21');
+ await $('#links button').last().click();await ready('w84');
+ for(let i=1;i<=4;i++){
+    await $('#filters button').nth(i).click();assert.equal(await $('#list button').count(),21);
+ }
+ await $('#filters button').first().click();
+ await $('#query').fill('青芽');await $('#query').press('Enter');await ready('w6');
+ await $('#effects').click();
+ const frame=page.frameLocator('#frame iframe');
+ await frame.locator('#weapon').waitFor();
+ await frame.locator('#notice').waitFor({state:'hidden',timeout:25000});
+ console.log('FX',await frame.locator('#weapon').innerText(),await frame.locator('#project').innerText());
+ assert.equal(await frame.locator('#weapon').innerText(),'青芽弓');
+ await $('#laboratory .dismiss').click();
+ await page.setViewportSize({width:390,height:844});
+ await $('#openShelf').click();await $('#query').fill('');await shot('mobilelist');
+ await $('#list [data-clip=w17]').click();await ready('w17');await shot('mobile');
+ await $('nav [data-tab=b]').click();await $('#list [data-clip=b20]').click();await ready('b20');await shot('mobileboss');
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ assert.equal(errors.length,0);
+ console.log('PASS',base);
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

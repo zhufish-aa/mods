@@ -1,0 +1,27 @@
+// Only expose the compiled gallery and its media. Seek by HTTP byte ranges.
+import {createServer} from 'node:http';
+import {createReadStream,statSync} from 'node:fs';
+const port=Number(process.env.PORT||3000);
+createServer((req,res)=>{
+  function error(status){res.writeHead(status);res.end();}
+  if(!['GET','HEAD'].includes(req.method))return error(405);
+  let path=req.url.split('?')[0];
+  if(path==='/')path='/index.html';
+  if(!/^\/(index\.html|effects\.html|Aftertides-Studio\.html|media\/[wb]\d{1,2}\.mp4)$/.test(path))return error(404);
+  const file=new URL(path==='/Aftertides-Studio.html'?'.'+path:'./public'+path,import.meta.url);
+  const size=statSync(file,{throwIfNoEntry:false})?.size;
+  if(!size)return error(404);
+  res.setHeader('Content-Type',path.endsWith('.mp4')?'video/mp4':'text/html; charset=utf-8');
+  res.setHeader('Accept-Ranges','bytes');
+  res.setHeader('Cache-Control','private, no-cache');
+  const range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
+  const start=range?Number(range[1]):0, end=range?.[2]?Math.min(size-1,Number(range[2])):size-1;
+  if(start>end){res.setHeader('Content-Range','bytes */'+size);return error(416);}
+  if(range)res.setHeader('Content-Range','bytes '+start+'-'+end+'/'+size);
+  res.writeHead(range?206:200,{'Content-Length':end-start+1});
+  if(req.method==='HEAD')return res.end();
+  const stream=createReadStream(file,{start,end});
+  stream.on('error',()=>res.destroy());
+  res.on('close',()=>stream.destroy());
+  stream.pipe(res);
+}).listen(port,'0.0.0.0',()=>console.log('Aftertides Studio listening on '+port));

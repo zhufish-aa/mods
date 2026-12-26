@@ -1,0 +1,105 @@
+"""Assemble the locally hosted and self-contained editions of the preview gallery."""
+import argparse
+import base64
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+PUBLIC = ROOT / 'public'
+BUILD = ROOT / 'build'
+EFFECTS = {17:'LavaFang', 6:'Briar', 9:'Copper', 13:'Mallet', 15:'Pearl',
+           19:'Bramble', 21:'Rime', 22:'Thread', 31:'Wisp', 34:'Blunder'}
+
+def b64(file):
+    return base64.b64encode(file.read_bytes()).decode('ascii')
+
+def name_and_tip(text, key):
+    block = re.search(r'(?ms)^\s*'+re.escape(key)+r':\s*\{\s*DisplayName:\s*([^\n]+)\n\s*Tooltip:\s*(.*?)\n\s*\}', text)
+    if not block:
+        raise ValueError(f'No localization for {key}')
+    name, tip = block.groups()
+    lines = [line.strip() for line in tip.strip().strip("'").strip().splitlines()]
+    return name.strip().strip('"'), [line.strip('"') for line in lines if line]
+
+def catalog(repo):
+    mod = repo/'Aftertides'
+    loc = mod/'Localization'
+    zh = (loc/'zh-Hans.hjson').read_text() + '\n' + next((loc/'WhaleRefrain').glob('zh-Hans*.hjson')).read_text()
+    weapons = json.loads((ROOT/'catalog.json').read_text())
+    for item in weapons:
+        i = item['id']
+        item['en'] = item['name']
+        item['name'], item['tips'] = name_and_tip(zh, item['key'])
+        item['group'] = (i-1)//4+1
+        item['school'] = (i-1)%4
+        item['clip'] = 'w'+str(i)
+        item['icon'] = b64(repo/(item.pop('texture')+'.png'))
+        if i in EFFECTS:
+            item['effect'] = EFFECTS[i]
+    bosses = []
+    for line in (mod/'Core/Ledger.cs').read_text().splitlines():
+        if 'new Tide(' not in line:
+            continue
+        key, name, en, song, _, tip, _, lore, _ = re.findall(r'"([^"]*)"', line)
+        life, defense, attack = map(int,re.search(r'",(\d+),(\d+),(\d+),',line).groups())
+        bosses.append(dict(key=key, name=name, en=en, life=life, defense=defense,
+                           attack=attack,tips=[tip],lore=lore, art='Boss/'+key))
+    zh = next((loc/'Whalebinder').glob('zh-Hans*.hjson')).read_text()
+    en = next((loc/'Whalebinder').glob('en-US*.hjson')).read_text()
+    def text(s, key):
+        return re.search(re.escape(key)+r':\s*([^\n]+)',s)[1].strip()
+    _, tips = name_and_tip(zh,'WhalebinderCall')
+    code = (mod/'Bosses/Whalebinder/Whalebinder.cs').read_text()
+    def stat(key):
+        return int(re.search(r'NPC\.'+key+r'\s*=\s*(\d+)',code)[1])
+    bosses.append(dict(key='Whalebinder', name=text(zh,'Whalebinder.DisplayName'),
+        en=text(en,'Whalebinder.DisplayName'), life=stat('lifeMax'), defense=stat('defense'),
+        attack=stat('damage'), tips=['。'.join(tips[-3:])+'。'],lore=text(zh,'Bestiary.Whalebinder'),
+        art='Whalebinder/Head'))
+    for i, boss in enumerate(bosses,1):
+        boss.update(id=i,clip='b'+str(i),icon=b64(mod/'Assets'/(boss.pop('art')+'_Head_Boss.png')))
+    if (len(weapons),len(bosses)) != (84,21) or len({row['key'] for row in weapons+bosses})!=105:
+        raise ValueError('Check the roster in CloudStage and Ledger.cs')
+    return dict(weapons=weapons,bosses=bosses,logo=b64(mod/'icon.png'))
+
+def generate(args):
+    PUBLIC.mkdir(exist_ok=True)
+    BUILD.mkdir(exist_ok=True)
+    data = catalog(args.repo)
+    index = (ROOT/'site.html').read_text()
+    index = index.replace('/*STYLE*/',(ROOT/'site.css').read_text())
+    index = index.replace('/*CODE*/',(ROOT/'site.js').read_text())
+    index = index.replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
+    if args.viewer.exists():
+        fx = args.viewer.read_text()
+        fx = fx.replace('select(catalog[0].name);','select(byName(window.name)?.name || catalog[0].name);')
+        (PUBLIC/'effects.html').write_text(fx)
+    if not (PUBLIC/'effects.html').exists():
+        raise RuntimeError('Missing the original Effekseer viewer. Run python3 viewer/build.py first.')
+    marker = '<!--MEDIA-->'
+    (PUBLIC/'index.html').write_text(index.replace(marker,''))
+    if args.offline:
+        before,after = index.split(marker)
+        out = ROOT/'Aftertides-Studio.html'
+        with (BUILD/'offline.tmp').open('w') as f:
+            f.write(before)
+            def embed(key, file):
+                f.write(f'<script type="application/octet-stream" id="raw-{key}">')
+                f.write(b64(file))
+                f.write('</script>\n')
+            for entry in data['weapons']+data['bosses']:
+                clip=entry['clip']
+                embed(clip,PUBLIC/'media'/(clip+'.mp4'))
+            embed('effects',PUBLIC/'effects.html')
+            f.write(after)
+        (BUILD/'offline.tmp').replace(out)
+        print('Offline HTML',out.stat().st_size)
+    print('Catalog',len(data['weapons']),len(data['bosses']))
+
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--repo',type=Path,default=ROOT.parent)
+    parser.add_argument('--viewer',type=Path,default=ROOT/'viewer/Aftertides.html')
+    parser.add_argument('--offline',action='store_true')
+    generate(parser.parse_args())

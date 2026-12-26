@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090f19">
+<title>回潮纪 · 武器与 Boss 图鉴</title>
+<link id="favicon" rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><img id="brand" alt=""><div><strong>回潮纪</strong><span>AFTERTIDES</span></div></div>
+  <nav aria-label="图鉴类别">
+    <button data-tab="w"><i data-i="blade"></i>武器<span>84</span></button>
+    <button data-tab="b"><i data-i="boss"></i>Boss<span>21</span></button>
+  </nav>
+  <button id="help"><i data-i="info"></i><span>预览说明</span></button>
+</div></header>
+<main>
+  <aside id="shelf">
+    <div class="tools">
+      <div class="asidehead"><h2 id="shelfTitle">武器图鉴</h2><span id="count"></span><button id="closeShelf" aria-label="关闭图鉴"><i data-i="close"></i></button></div>
+      <label class="search"><i data-i="search"></i><input type="search" id="query" placeholder="搜索名称或编号" autocomplete="off" aria-label="搜索名称或编号"><kbd>/</kbd></label>
+      <div id="filters" role="group" aria-label="筛选"></div>
+    </div>
+    <div id="list"></div>
+  </aside>
+  <div id="shade"></div>
+  <article>
+    <div class="heading">
+      <div id="portrait"></div>
+      <div class="titlebar">
+        <div class="title"><h1 id="name"></h1><span id="kind"></span></div>
+        <div class="subtitle"><span id="number"></span><span id="english"></span></div>
+      </div>
+      <div class="turn">
+        <button id="prev" title="上一项  ↑" aria-label="上一项"><i data-i="left"></i></button>
+        <button id="openShelf" title="打开图鉴" aria-label="打开图鉴"><i data-i="grid"></i><span>图鉴</span></button>
+        <button id="next" title="下一项  ↓" aria-label="下一项"><i data-i="right"></i></button>
+      </div>
+    </div>
+    <section id="player" aria-label="动作预览">
+      <video playsinline muted preload="auto" loop disablepictureinpicture></video>
+      <div id="error" hidden>视频加载失败，请检查媒体文件或浏览器的 H.264 支持。<button id="retry">重试</button></div>
+      <button id="centerPlay" aria-label="播放" hidden><i data-i="play"></i></button>
+      <div id="controls">
+        <input type="range" id="seek" min="0" max="1" step="any" value="0" aria-label="播放进度">
+        <div class="transport">
+          <button id="play" title="播放 / 暂停  空格"></button>
+          <button id="restart" title="从头播放  R" aria-label="从头播放"><i data-i="rewind"></i></button>
+          <button id="back" title="上一帧  ←" aria-label="上一帧"><i data-i="back"></i></button>
+          <button id="forward" title="下一帧  →" aria-label="下一帧"><i data-i="forward"></i></button>
+          <div class="time"><span id="time">0:00</span> / <span id="duration">0:00</span></div>
+          <span id="frameCount"></span><label class="speed" title="播放速度"><span id="rate">1×</span><select id="speed" aria-label="播放速度">
+            <option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+          </select></label>
+          <button id="loop" title="循环播放" aria-label="循环播放" aria-pressed="true"><i data-i="loop"></i></button>
+          <a id="save" title="下载此片段" aria-label="下载此片段" download><i data-i="save"></i></a>
+          <button id="full" title="全屏  F" aria-label="全屏"><i data-i="full"></i></button>
+        </div>
+      </div>
+    </section>
+    <section class="details">
+      <div id="stats"></div>
+      <div id="tips"></div>
+      <div class="related"><h2 id="linkTitle"></h2><div id="links"></div><button id="effects" hidden><i data-i="star"></i>独立特效</button></div>
+    </section>
+  </article>
+</main>
+<dialog id="guide"><div class="dialogbar"><h2>预览说明</h2><button class="dismiss" aria-label="关闭说明"><i data-i="close"></i></button></div>
+  <p>回潮纪 v0.4.0 · 84 把武器与 21 位 Boss。可按中文名、英文名、代码名或编号搜索。点击关联条目，在 Boss 和对应武器间切换。</p>
+  <p>无声片段由 Linux 离屏运行模组逻辑与绘制代码生成。武器对准固定靶位，人物采用模组套装示意。Boss 展示一段攻击，数值为基础值。</p>
+  <p>部分粒子使用模组的备用绘制路径，画面与游戏客户端可能有差异。支持独立特效的 10 把武器可以打开 Effekseer 播放器，查看共 26 个原始工程。</p>
+  <p>画面含快速闪光。可以暂停、逐帧查看或降低播放速度。</p>
+  <div class="keys"><kbd>空格</kbd>播放或暂停<kbd>← →</kbd>逐帧<kbd>↑ ↓</kbd>切换条目<kbd>/</kbd>搜索<kbd>F</kbd>全屏<kbd>R</kbd>重播</div>
+</dialog>
+<dialog id="laboratory"><div class="dialogbar"><h2>Effekseer · 独立特效</h2><button class="dismiss" aria-label="关闭特效播放器"><i data-i="close"></i></button></div><div id="frame"></div></dialog>
+<noscript>请启用 JavaScript 以浏览回潮纪图鉴。</noscript>
+<!--MEDIA-->
+<script>const catalog=/*DATA*/;
+/*CODE*/</script>
+</body>
+</html>

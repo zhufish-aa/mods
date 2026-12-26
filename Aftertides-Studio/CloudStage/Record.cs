@@ -1,0 +1,155 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Diagnostics;
+using System.Collections.Generic;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Terraria;
+using Terraria.ModLoader;
+using Terraria.DataStructures;
+using Terraria.ID;
+using Aftertides;
+using T=Terraria.Main;
+namespace CloudStage;
+public sealed partial class Studio {
+    Player player; Vector2 home;
+    static readonly FieldInfo countField=typeof(T).GetField("_gameUpdateCount",All);
+    int clock=4000;
+    readonly byte[] pixels=new byte[W*H*4];
+    static int Weapon(int id)=>id switch {
+        81=>ModContent.ItemType<WhalebinderBlade>(),82=>ModContent.ItemType<WhalebinderBow>(),
+        83=>ModContent.ItemType<WhalebinderBook>(),84=>ModContent.ItemType<WhalebinderHarp>(),
+        _=>(int)Call("WakeBook","For",(id-1)/4,(id-1)%4)
+    };
+    static int Boss(int id)=>id==21?ModContent.NPCType<Whalebinder>():(int)Call("Atlas","Enemy",id-1);
+    void Reset(int id){
+        T.myPlayer=0;T.rand=new Terraria.Utilities.UnifiedRandom(3377+id);
+        foreach(var p in T.ActiveProjectiles)p.active=false;
+        foreach(var n in T.ActiveNPCs)n.active=false;
+        Call("TideFX","Reset");Call("AbyssalCinema","Reset");
+        Call("SurgeFragments","Replay",true);Call("WakeImpacts","Replay",true);
+        T.player[0]=player=new Player();
+        player.whoAmI=0;player.name="Studio";player.active=true;player.dead=player.ghost=false;
+        player.statLife=player.statLifeMax=player.statLifeMax2=500;
+        player.statMana=player.statManaMax=player.statManaMax2=400;
+        player.selectedItem=1;player.maxMinions=4;player.Center=home;player.direction=1;player.immune=true;
+        player.inventory[54]=new Item(ItemID.WoodenArrow,999);
+        T.mouseRight=T.mouseLeft=false;T.screenPosition=home-new Vector2(W/2,H/2);
+    }
+    void Catalog(){
+        var rows=new List<object>();
+        for(int id=1;id<=84;id++){
+            var item=new Item(Weapon(id));var m=item.ModItem;
+            rows.Add(new {id,key=m.Name,name=item.Name,texture=m.Texture,damage=item.damage,mana=item.mana,time=item.useTime,alt=m.AltFunctionUse(player)});
+        }
+        File.WriteAllText(root+"/catalog.json",System.Text.Json.JsonSerializer.Serialize(rows));
+    }
+    partial void Run(){
+        home=new Vector2(T.spawnTileX*16+8,1600-21);
+        for(int x=T.spawnTileX-130;x<T.spawnTileX+130;x++)
+        for(int y=45;y<150;y++){
+            var tile=T.tile[x,y];tile.ClearEverything();
+            if(y==100){tile.HasTile=true;tile.TileType=TileID.Platforms;tile.TileFrameX=18;}
+        }
+        Reset(0);Catalog();
+        string mode=Environment.GetEnvironmentVariable("STUDIO_MODE");
+        var names=new List<string>();
+        foreach(var key in Environment.GetEnvironmentVariable("STUDIO_SET").Split(',')){
+            if(key is "all" or "weapons" or "bosses"){
+                if(key!="bosses")names.AddRange(Enumerable.Range(1,84).Select(i=>"w"+i));
+                if(key!="weapons")names.AddRange(Enumerable.Range(1,21).Select(i=>"b"+i));
+            }else names.Add(key);
+        }
+        int fail=0;
+        foreach(string key in names){
+            if(mode=="missing"&&File.Exists(root+"/public/media/"+key+".mp4"))continue;
+            try{Clip(key,mode=="test");}
+            catch(Exception ex){
+                fail++;Log($"ERROR {key} {ex}");T.dedServ=true;
+                try{batch.End();}catch{}
+                g.SetRenderTarget(null);
+            }
+        }
+        if(fail>0)throw new Exception(fail+" clip errors");
+    }
+    void Clip(string key,bool test){
+        bool boss=key[0]=='b';int id=int.Parse(key.Substring(1));
+        Reset(id);
+        int family=boss?id:(id+3)/4;
+        int type=Boss(boss?id:1);
+        var watch=Stopwatch.StartNew();
+        var n=T.npc[NPC.NewNPC(player.GetSource_Misc("Stage"),(int)home.X,(int)home.Y,type,1,0,0,1,0,0)];
+        n.target=0;
+        int distance=boss?290:id switch {1=>225,17 or 49 or 81=>108,19 or 31 or 63=>120,_=>id%4==1?94:258};
+        n.Center=home+new Vector2(distance,boss?-135:-17);
+        if(n.oldPos!=null)Array.Fill(n.oldPos,n.position);
+        if(!boss){n.life=n.lifeMax=1500000;n.dontTakeDamage=false;n.defense=0;n.noGravity=true;n.knockBackResist=0;}
+        else if(id==21&&!((bool)typeof(Whalebinder).GetMethod("Rig",All).Invoke(n.ModNPC,new object[]{home+new Vector2(869,-208),1})))throw new Exception("Whale rig failed");
+        var item=player.inventory[1]=boss?new Item():new Item(Weapon(id));
+        int period=Math.Max(item.useTime,item.useAnimation);
+        bool summon=!boss&&id%4==0,charge=!boss&&id is 17 or 49;
+        bool alt=!boss&&item.ModItem.AltFunctionUse(player);
+        int second=id switch {81=>50,83=>72,_=>summon?90:Math.Max(96,period*3+10)};
+        int start=boss?id>=15&&id<=20?155:88:0;
+        int length=boss?310:alt?second+(charge?141:112):summon?208:Math.Max(150,period*4+53);
+        int vw=boss?id==21?1584:1152:640,vh=vw*9/16;T.screenWidth=vw;T.screenHeight=vh;
+        Vector2 cam=home+new Vector2(distance*.5f,boss?-100:-36);
+        var scale=Matrix.CreateScale(W/(float)vw,H/(float)vh,1);
+        var src=new EntitySource_ItemUse_WithAmmo(player,item,0);
+        var path=root+"/build/"+key+".mp4";
+        var seen=new HashSet<string>();
+        Log($"Begin {key} {(boss?n.ModNPC.Name:item.ModItem.Name)} alt={alt} {length}");
+        using var proc=Process.Start(new ProcessStartInfo("ffmpeg",$"-nostdin -v error -y -f rawvideo -pix_fmt rgba -s {W}x{H} -r 30 -i pipe:0 -an -c:v libx264 -threads 2 -preset veryfast -crf 20 -pix_fmt yuv420p -movflags +faststart {path}"){UseShellExecute=false,RedirectStandardInput=true});
+        try{
+            for(int k=0;k<start+length;k++){
+                clock++;
+                countField?.SetValue(countField.IsStatic?null:T.instance,(uint)clock);
+                T.timeForVisualEffects=clock;T.GlobalTimeWrappedHourly=clock/60f;
+                T.screenPosition=cam-new Vector2(vw/2,vh/2);
+                if(boss){
+                    if(n.oldPos!=null&&n.oldPos.Length>0){Array.Copy(n.oldPos,0,n.oldPos,1,n.oldPos.Length-1);n.oldPos[0]=n.position;}
+                    n.ModNPC.AI();n.position+=n.velocity;
+                    if(id!=21)n.ModNPC.FindFrame(maps["Boss/"+n.ModNPC.Name].Width);
+                    if(!n.active)throw new Exception("Inactive boss "+k);
+                    Vector2 center=Vector2.Lerp(home,n.Center,.54f);
+                    cam=Vector2.Lerp(cam,center,.083f);
+                    T.screenPosition=cam-new Vector2(vw/2,vh/2);
+                }else{
+                    player.numMinions=0;player.slotsMinions=0;Array.Clear(player.ownedProjectileCounts);
+                    if(n.immune[0]>0)n.immune[0]--;
+                    if(player.itemAnimation>0)player.itemAnimation--;
+                    if(player.itemTime>0)player.itemTime--;
+                    var aim=n.Center;
+                    if(summon&&k<40)aim=home+new Vector2(90,-83);
+                    if(id==83&&k<second)aim+=k<35?new Vector2(-94,-70):new Vector2(85,-29);
+                    T.mouseX=(int)(aim.X-T.screenPosition.X);T.mouseY=(int)(aim.Y-T.screenPosition.Y);
+                    bool right=alt&&k>=second&&k<second+(charge?58:2);
+                    bool cast=summon||id==81?k==0:id==83?k==0||k==37:k%period==0&&k<(alt?3:4)*period;
+                    T.mouseRight=player.controlUseTile=Terraria.GameInput.PlayerInput.Triggers.Current.MouseRight=right;
+                    T.mouseLeft=player.controlUseItem=cast;player.channel=right;
+                    if(cast||alt&&k==second){
+                        player.altFunctionUse=right?2:0;player.statMana=400;
+                        if(item.ModItem.CanUseItem(player)){
+                            player.itemAnimationMax=player.itemAnimation=item.useAnimation;player.itemTime=item.useTime;
+                            var v=(aim-player.Center).SafeNormalize(Vector2.UnitX)*item.shootSpeed;
+                            item.ModItem.Shoot(player,src,player.MountedCenter,v,item.shoot,item.damage,item.knockBack);
+                        }
+                    }
+                }
+                for(int q=0;q<T.maxProjectiles;q++){
+                    var p=T.projectile[q];if(!p.active)continue;
+                    seen.Add(p.ModProjectile?.Name??"vanilla");p.Update(q);
+                }
+                Call("AbyssalCinema","TickDirector");
+                if(k<start||(k-start)%(test?12:2)!=0)continue;
+                Draw(n,boss,family,k,scale,item,id);
+                target.GetData(pixels);proc.StandardInput.BaseStream.Write(pixels);
+            }
+        }finally{proc.StandardInput.Close();proc.WaitForExit();}
+        if(proc.ExitCode!=0||(!boss&&seen.Count==0))throw new Exception("No shot or encoder failed");
+        if(!test)File.Move(path,root+"/public/media/"+key+".mp4",true);
+        Log($"Done {key} {watch.Elapsed.TotalSeconds:0.0}s {n.lifeMax-n.life} {string.Join(",",seen)}");
+    }
+}

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export STUDIO_ROOT="$PWD"
+source /workspace/.aftertides/activate.sh
+export STUDIO_ASSETS="$(dirname "$STUDIO_ROOT")/Aftertides/Assets"
+export HOME="$DOTNET_CLI_HOME" SDL_VIDEODRIVER=offscreen FNA_PLATFORM_BACKEND=SDL2 FNA3D_FORCE_DRIVER=OpenGL LP_NUM_THREADS=3 LIBGL_ALWAYS_SOFTWARE=1
+export LD_LIBRARY_PATH="$TMLRoot/Libraries/Native/Linux:${LD_LIBRARY_PATH:-}"
+export STUDIO_SET="${1:-w1,b1}" STUDIO_MODE="${2:-test}"
+save="$PWD/build/save"
+mkdir -p "$save"/{Worlds,Players,Mods,EmptyWorkshop} public/media
+cp /workspace/.aftertides/fixture/Driftglass07.{wld,twld} "$save/Worlds/"
+if [[ ! -f "$save/Mods/Aftertides.tmod" ]]; then ln -s /workspace/.aftertides/lab/Mods/Aftertides.tmod "$save/Mods/Aftertides.tmod"; fi
+cd "$TMLRoot"
+args=(tModLoader.dll -server -nosteam -tmlsavedirectory "$save" -steamworkshopfolder "$save/EmptyWorkshop" -modpath "$save/Mods")
+if [[ ! -f "$save/Mods/CloudStage.tmod" || -n "$(find "$STUDIO_ROOT/CloudStage" -newer "$save/Mods/CloudStage.tmod" -print -quit)" ]]; then
+  dotnet "${args[@]}" -build "$STUDIO_ROOT/CloudStage"
+fi
+echo '["Aftertides","CloudStage"]' > "$save/Mods/enabled.json"
+dotnet "${args[@]}" -world "$save/Worlds/Driftglass07.wld" -noupnp -noprompt -ip 127.0.0.1 -port 17794 -maxplayers 1

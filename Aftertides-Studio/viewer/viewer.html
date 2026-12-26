@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>回潮纪 · 武器特效图鉴</title>
+<style>
+:root {color-scheme:dark; --ink:#f0f5f9; --hint:#9aadb9; --line:#263440; --sea:#81e5cd; --flat:#101b26; --mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+* {box-sizing:border-box}
+body {margin:0; background:#090f16; color:var(--ink);font:14px/1.45 'Noto Sans CJK SC','PingFang SC','Microsoft Yahei',sans-serif}
+button,select {background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;border-radius:7px}
+button:disabled,select:disabled {opacity:.45; cursor:wait}
+button:hover:not(:disabled),select:hover {background:#20303c}
+button:focus-visible,select:focus-visible,input:focus-visible {outline:2px solid var(--sea);outline-offset:3px}
+svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.65;vertical-align:middle}
+header,.row,button,.status,.brand,nav,.backgrounds,.stageInfo {display:flex;align-items:center}
+header {height:74px;border-bottom:1px solid var(--line);justify-content:space-between;padding:0 clamp(18px,3.5vw,72px);background:#0e161f}
+.brand {gap:13px;white-space:nowrap}
+.brand svg {width:40px;height:40px;color:var(--sea);stroke-width:1.55}
+.brand b {font: bold 23px 'Noto Serif CJK SC',serif;letter-spacing:3px}
+.brand span {border-left:1px solid #354858;padding-left:18px;margin-left:3px;font-size:15px;letter-spacing:2px;color:#c3d0da}
+.status {gap:14px;color:var(--hint);font:12px var(--mono)}
+.status i {height:7px;width:7px;background:var(--sea);border-radius:50%;box-shadow:0 0 10px #61ffce70;margin-right:-6px}
+.status span {color:#c1d3df}
+.status em {font-style:normal;border-left:1px solid #3a4552;padding-left:14px}
+main {width:min(94%, calc(139vh + 8px), 1480px);min-width:min(94%,1020px);display:grid;grid-template-columns:clamp(200px,17vw,240px) minmax(0,1fr);gap:clamp(20px,2.6vw,44px);margin:clamp(22px,3.6vh,50px) auto 12px}
+aside {border-right:1px solid var(--line);padding-right:clamp(14px,1.8vw,30px)}
+.label {display:flex;justify-content:space-between;align-items:center;color:var(--hint);font-size:13px;letter-spacing:1px;padding:6px 8px 15px}
+.label small {font:12px var(--mono);letter-spacing:0;color:#b7c6d0}
+#weapons {display:grid;gap:4px}
+#weapons button {text-align:left;padding:4px 12px;gap:14px;height:clamp(45px,6.35vh,64px);border:1px solid transparent;position:relative;color:#d0dbe2;font-size:15px}
+#weapons button[aria-pressed=true] {background:#162f32;color:var(--sea);border-color:#2e5453}
+#weapons button[aria-pressed=true]::before {content:'';position:absolute;left:-1px;top:27%;bottom:27%;width:3px;border-radius:2px;background:var(--sea)}
+#weapons img {width:31px;height:31px;object-fit:contain;image-rendering:pixelated}
+#weapons small {font:12px var(--mono);margin-left:auto;color:#8195a7}
+#weapons button[aria-pressed=true] small {color:var(--sea)}
+section {min-width:0}
+.title {justify-content:space-between;margin:0 0 16px;gap:14px}
+h1{font-size:24px;letter-spacing:1.4px;margin:0;font-weight:600;white-space:nowrap}
+#export {font-size:13px;justify-content:center;gap:9px;padding:8px 15px;border:1px solid #384958;background:#15212c;color:#dceaf1}
+#export:hover {background:#253947}
+nav {gap:6px;flex-wrap:wrap}
+nav button {padding:7px 14px;font-size:14px;color:#a9bac7}
+nav button[aria-pressed=true] {background:#1f3e3e;color:var(--sea)}
+.player {background:var(--flat);border:1px solid #2a3946;border-radius:13px;overflow:hidden}
+.screen {position:relative;background:#0e1924}
+canvas {width:100%;display:block;aspect-ratio:16/9}
+.stageInfo {justify-content:space-between;position:absolute;top:0;left:0;right:0;padding:16px 18px;color:#a6bac9;pointer-events:none}
+.stageInfo span,.stageInfo select {pointer-events:auto;font:12px var(--mono);background:#0a131cca;color:#c7d8e1;border:1px solid #91aec325;padding:7px 10px;border-radius:6px;line-height:16px}
+.stageInfo select {font:12px sans-serif}
+.backgrounds {position:absolute;bottom:17px;right:18px;gap:10px;padding:8px 12px;background:#0a131cd9;border:1px solid #91aec32c;border-radius:20px}
+.backgrounds button {background:var(--bg)!important;width:17px;height:17px;border:1px solid #cadae366;border-radius:50%}
+.backgrounds button[aria-pressed=true] {outline:2px solid var(--sea);outline-offset:2px}
+#notice {position:absolute;inset:0;background:#0e1924d9;display:grid;place-content:center;text-align:center;padding:20px;color:#c6dae3}
+#notice[hidden] {display:none}
+.controls {border-top:1px solid var(--line);padding:14px 22px 16px;background:#121f2a}
+.track {gap:20px}
+input[type=range] {appearance:none;background:linear-gradient(to right,var(--sea) var(--played,0%),#3b4b58 var(--played,0%)) no-repeat center/100% 4px;height:22px;cursor:pointer;margin:0;width:100%;min-width:60px}
+input::-webkit-slider-thumb {appearance:none;width:13px;height:13px;border-radius:100%;background:var(--sea);box-shadow:0 0 0 4px #81e5cd17}
+input::-moz-range-thumb {background:var(--sea);border:none;border-radius:100%}
+output {font:13px var(--mono);white-space:nowrap;color:#b1c3cf}
+output b {color:var(--sea);font-weight:500}
+.playback {justify-content:space-between;margin-top:10px}
+.playback .row {gap:10px}
+.playback button {justify-content:center;height:36px;width:36px;color:#b5c6d4}
+.playback button[aria-pressed=true] {color:var(--sea);background:#203a3e}
+button#play {width:42px;height:42px;background:var(--sea);border-radius:50%;color:#082426}
+#play:hover {background:#adf2e3}
+#play svg{fill:currentColor;stroke-width:1.2}
+#speed {font:14px var(--mono);padding:8px;border:1px solid #344656;color:#e5f2fa}
+select option {background:#101b26;color:#eee}
+.foot {margin:14px 0;color:#8ca1b0;font-size:12px;gap:15px;justify-content:space-between}
+.foot code {font:12px var(--mono)}
+kbd {border:1px solid #31414d;border-radius:4px;font:12px sans-serif;color:#bdcbd3;margin:0 4px;padding:2px 5px}
+@media(max-width:950px){
+  .brand span {font-size:13px} .foot span:first-child {display:none}
+  main {grid-template-columns:162px minmax(0,1fr);gap:16px}
+  #weapons button {font-size:14px;gap:8px;padding-inline:7px}
+  .title{flex-wrap:wrap;gap:10px} nav {order:3;flex:0 0 100%}
+  nav button {font-size:13px;padding:7px 11px}
+}
+@media(max-width:730px) {
+  header{height:58px;padding:0 14px} .brand{gap:7px}.brand b{font-size:19px}
+  .brand svg{width:32px}.brand span{padding-left:10px;letter-spacing:1px}.status em{display:none}
+  main {display:block;margin:12px auto;width:94%}
+  aside{border:none;padding:0}
+  .label{padding:2px 2px 9px}
+  #weapons{display:flex;overflow-x:auto;gap:6px;padding:1px 0 10px;scrollbar-width:thin}
+  #weapons button {flex:none;height:42px;padding-inline:10px;background:#131e29}
+  #weapons small{display:none} #weapons img{width:24px;height:24px}
+  h1{font-size:21px}.title{margin:10px 0 12px}
+  #export{font-size:12px;padding:6px 10px}
+  .stageInfo{padding:8px}.stageInfo span,.stageInfo select{font-size:11px;padding:4px 6px}
+  .backgrounds{bottom:9px;right:9px;padding:6px 9px;gap:9px}
+  .backgrounds button{width:14px;height:14px}
+  .controls{padding:9px 10px 13px}.playback .row{gap:3px}
+  .playback button{width:32px;height:34px}.track{gap:10px}
+  .foot {font-size:11px;flex-wrap:wrap;gap:6px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M5 23a17 17 0 1 1 34 0M13 20l9-13 9 13-9 7zM22 8v18m-16 3c9-9 19 10 32-2M9 35c7-6 18 7 26-2M16 39q6 3 12 0"/></svg>
+    <b>回潮纪</b><span>武器特效图鉴</span>
+  </div>
+  <div class="status"><i></i><span>WebGL 2</span><em>Effekseer 1.80.8</em></div>
+</header>
+<main>
+  <aside>
+    <div class="label">武器库 <small>10 件 / 26 项</small></div>
+    <div id="weapons"></div>
+  </aside>
+  <section>
+    <div class="row title">
+      <h1 id="weapon"></h1><nav aria-label="特效工程" id="effects"></nav>
+      <button id="export" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出 PNG</button>
+    </div>
+    <div class="player">
+      <div class="screen">
+        <canvas id="stage" width="1280" height="720" aria-label="实时特效画面"></canvas>
+        <div class="stageInfo"><span id="project"></span>
+          <select id="zoom" aria-label="镜头缩放"><option value="0">适配画面</option><option value="1">原始 1×</option><option value="2">放大 2×</option><option value="3">放大 3×</option><option value="4">放大 4×</option></select>
+        </div>
+        <div class="backgrounds" id="colors" aria-label="画布背景"></div>
+        <div id="notice" role="status">正在加载 Effekseer…</div>
+      </div>
+      <div class="controls">
+        <div class="row track"><input id="seek" type="range" min="0" max="22" value="0" aria-label="当前帧"><output id="time"></output></div>
+        <div class="row playback">
+          <div class="row">
+            <button id="restart" aria-label="从头播放" title="从头播放"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 2 8"/></svg></button>
+            <button id="prev" aria-label="上一帧" title="上一帧"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7z"/></svg></button>
+            <button id="play" aria-label="播放"><svg viewBox="0 0 24 24"><path id="playicon" d="M6 4v16l14-8z"/></svg></button>
+            <button id="next" aria-label="下一帧" title="下一帧"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z"/></svg></button>
+          </div>
+          <div class="row">
+            <button id="loop" aria-pressed="true" aria-label="循环播放" title="循环播放"><svg viewBox="0 0 24 24"><path d="m16 2 4 4-4 4M20 6H8a5 5 0 0 0-5 5m5 11-4-4 4-4M4 18h12a5 5 0 0 0 5-5"/></svg></button>
+            <select id="speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row foot"><span><kbd>空格</kbd> 播放 / 暂停　<kbd>←</kbd><kbd>→</kbd> 逐帧</span><span>独立工程预览　<code>1280 × 720　60 FPS</code></span></div>
+  </section>
+</main>
+<!-- Effekseer for WebGL 1.80.8
+/*LICENSE*/ -->
+<script>/*RUNTIME*/</script>
+<script>const data=/*DATA*/;</script>
+<script>/*PLAYER*/</script>
+</body>
+</html>

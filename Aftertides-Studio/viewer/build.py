@@ -1,0 +1,119 @@
+"""Build a self-contained, offline viewer from the original Aftertides .efkpack files."""
+import argparse
+import base64
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import struct
+from urllib.request import urlopen
+from zipfile import ZipFile
+import zlib
+
+HERE = Path(__file__).resolve().parent
+RUNTIME = HERE/'runtime'
+VERSION = '1.80.8'
+WEBGL = 'https://github.com/effekseer/Effekseer/releases/download/1808/EffekseerForWebGL1.80.8.zip'
+LICENSE = 'https://raw.githubusercontent.com/effekseer/EffekseerForWebGL/accb827e32e60d3986fe9924237ebe81d98b55f0/LICENSE'
+# Display order, inventory icon and the effect names used by LavaFang.cs and WakeFlux.cs.
+WEAPONS = [
+    ('赤熔牙','Gear/LavaFang','LavaFang 熔浪斩击 Backdraft 蓄力火流 Kindle 剑身聚焰'),
+    ('青芽弓','Armory/WickPost','Briar 青芽箭矢 Quill 离弦 Thickets 嫩叶荆棘'),
+    ('赤铜短刃','Armory/LeewardKnot','Copper 赤铜弧斩 Clink 击中火星'),
+    ('碎岩锤','Armory/KintsugiFan','Mallet 震地重击 Shale 碎岩迸裂'),
+    ('潮泡杖','Armory/GlazeSeal','Pearl 流光潮泡 Wake 水流尾迹 Spray 飞溅水花'),
+    ('绯棘书','Armory/MantleCup','Bramble 绯棘贯刺 Rosette 绯红花影'),
+    ('霜旋刃','Armory/Hoarfork','Rime 回旋霜刃 Flurry 风雪尾迹 Frostchip 碎冰'),
+    ('蛛丝弩','Armory/GlacierComb','Thread 蛛丝弩箭 SilkWake 丝线尾迹 Lace 蛛网收束'),
+    ('萤石杖','Armory/RingReader','Wisp 流光萤火 Stardust 星尘尾迹 Geode 晶爆'),
+    ('燧火铳','Armory/NoonShutter','Blunder 霰弹齐射 Cinder 燃烧火星'),
+]
+
+def verified(name, url, digest):
+    path = RUNTIME/name
+    if path.exists():
+        data = path.read_bytes()
+    else:
+        with urlopen(url, timeout=90) as response:
+            data = response.read()
+    if sha256(data).hexdigest() != digest:
+        raise ValueError(f'Checksum mismatch: {name}')
+    if not path.exists():
+        RUNTIME.mkdir(exist_ok=True)
+        path.write_bytes(data)
+    return data
+
+def frame_count(data):
+    # The 1.80.8 EDIT chunk stores two UTF-8 tables, then the serialized project tree.
+    stream = BytesIO(data)
+    if stream.read(4) != b'EFKE':
+        raise ValueError('Expected EFKE')
+    stream.read(4)
+    while True:
+        tag, size = struct.unpack('<4sI', stream.read(8))
+        payload = stream.read(size)
+        if tag == b'EDIT':
+            break
+    xml = BytesIO(zlib.decompress(payload))
+    def number():
+        return struct.unpack('<H', xml.read(2))[0]
+    def table():
+        result = {}
+        for _ in range(number()):
+            text = xml.read(number()).decode()
+            result[number()] = text
+        return result
+    tags, values = table(), table()
+    def nodes(depth=0):
+        for _ in range(number()):
+            key = tags[number()]
+            value = values[number()] if struct.unpack("<I", xml.read(4))[0] else None
+            yield depth, key, value
+            if struct.unpack("<I", xml.read(4))[0]:
+                yield from nodes(depth+1)
+    root = {key: value for depth, key, value in nodes() if depth == 1}
+    if int(root['StartFrame']) != 0:
+        raise ValueError('Nonzero StartFrame')
+    return int(root['EndFrame']) + 1
+
+def b64(data):
+    return base64.b64encode(data).decode('ascii')
+
+def build(assets, out):
+    runtime = verified('webgl.zip', WEBGL, 'cf52e634f7db0c46d925561341170b0c44cfb33b3299c852ee72018e18fce57e')
+    license_text = verified('LICENSE', LICENSE, '9686573243a6e4732edef9e39ac1356371dc7f4a17d995bea32777e36463cb29').decode()
+    with ZipFile(BytesIO(runtime)) as z:
+        js = z.read('effekseer.min.js').decode()
+        wasm = b64(zlib.compress(z.read('effekseer.wasm')))
+    files, projects, weapons = {}, {}, []
+    for pack, name in [('Fang','LavaFang'), ('Flux','Flux')]:
+        with ZipFile(assets/'Effekseer'/f'{name}.efkpack') as z:
+            for path in z.namelist():
+                data = z.read(path)
+                key = f'{pack}/{path}'
+                files[key] = b64(zlib.compress(data, 5))
+                if path.endswith('.efkefc'):
+                    projects[path[:-7]] = dict(key=key, frames=frame_count(data), pack=pack)
+    for weapon, icon, spec in WEAPONS:
+        effects = []
+        fields = iter(spec.split())
+        for name, title in zip(fields, fields):
+            effects.append(dict(name=name, title=title, **projects.pop(name)))
+        weapons.append(dict(name=weapon, icon=b64((assets/(icon+'.png')).read_bytes()), effects=effects))
+    if projects:
+        raise ValueError(f'Add these new projects to WEAPONS: {list(projects)}')
+    payload = json.dumps(dict(weapons=weapons, files=files, wasm=wasm), ensure_ascii=False, separators=(',',':')).replace('<','\\u003c')
+    page = (HERE/'viewer.html').read_text(encoding='utf8')
+    for key, value in [('LICENSE',license_text),('RUNTIME',js),('PLAYER',(HERE/'player.js').read_text(encoding='utf8')),('DATA',payload)]:
+        page = page.replace('/*'+key+'*/', value)
+    out.write_text(page, encoding='utf8')
+    effects = [e for w in weapons for e in w['effects']]
+    print(f'{out}: {len(effects)} projects, {sum(e["frames"] for e in effects)} frames, {len(files)} files')
+    print(' '.join(f'{e["name"]}={e["frames"]}' for e in effects))
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repo', type=Path, default=HERE.parent.parent)
+    parser.add_argument('--out', type=Path, default=HERE/'Aftertides.html')
+    args = parser.parse_args()
+    build(args.repo/'Aftertides'/'Assets', args.out)
