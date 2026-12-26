@@ -439,10 +439,10 @@ Mods: {
 			}
 
 			BellowsEel: {
-				DisplayName: Bellows Eel
+				DisplayName: Stormfin Staff
 				Tooltip:
 					'''
-					An eel expands and contracts to play two rising chords
+					Summon a moray that discharges lightning from below and above its prey
 					Uses 1 minion slot. Right-click to mark a target
 					'''
 			}
@@ -547,11 +547,11 @@ Mods: {
 			}
 
 			EbbThread: {
-				DisplayName: Far End of the Eclipse
+				DisplayName: Moonwake Glaive
 				Tooltip:
 					'''
-					Hook the sun to the far shore. Move to bend the moonfish’s return
-					Right-click / Overlap: Coil both fish inward, then reverse on beat two
+					Sweep up to launch a piercing cut. A second wave bursts along the cut
+					Right-click to bring the blade down at the cursor and split the shockwave to both sides
 					'''
 			}
 
@@ -5046,8 +5046,8 @@ Mods: {
 			}
 
 			Ceramic: {
-				DisplayName: Pocket Theatre
-				Tooltip: Summon a moth that stitches pairs of glass threads
+				DisplayName: Jade Lion Staff
+				Tooltip: Summon a jade lion that leaps and smashes down with its claws. Uses one minion slot. Right-click to mark prey
 			}
 
 			Glaze: {
@@ -5121,8 +5121,8 @@ Mods: {
 			}
 
 			CogRail: {
-				DisplayName: Orrery Wheel
-				Tooltip: A clockwork wheel ricochets four times. Needs no ammo
+				DisplayName: Foundry Cannon
+				Tooltip: Fire a piercing shell that erupts in cinders on contact. Uses no ammo
 			}
 
 			Caliper: {
@@ -5396,8 +5396,8 @@ Mods: {
 			}
 
 			Beacon: {
-				DisplayName: Ivory Elegy
-				Tooltip: A piercing beacon splinters into ivory rain
+				DisplayName: Solar Crown
+				Tooltip: Call down three rays of sunlight at the cursor. The third strikes hardest
 			}
 
 			BeaconLens: {
@@ -5625,8 +5625,8 @@ Mods: {
 			}
 
 			BellowsEelPact: {
-				DisplayName: Bellows Eel
-				Description: An eel expands and contracts to play two rising chords
+				DisplayName: Stormfin
+				Description: Summon a moray that discharges lightning from below and above its prey
 			}
 
 			CourtPeacockPact: {
@@ -5761,7 +5761,7 @@ Mods: {
 			}
 
 			CeramicBond: {
-				DisplayName: Glaze Wing
+				DisplayName: Jade Lion
 				Description: Your companion is near
 			}
 

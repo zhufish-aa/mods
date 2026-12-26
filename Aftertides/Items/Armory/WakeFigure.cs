@@ -222,7 +222,7 @@ public abstract partial class WakeFigure : ModProjectile
         // the opposite end of a broad fan and is not necessarily where this NPC was touched.
         float best=float.MaxValue;
         float tilt=D.ToRotation();
-        bool followEdge=(Slot&1)==0 || Slot is 31 or 47 or 49 or 53 or 67 || WakeTrace.IsJet(Slot) || WakeTrace.IsImpact(Slot) || WakeTrace.IsRush(Slot); // follow the actual striking segment
+        bool followEdge=(Slot&1)==0 || FlareSlots.Has(Slot) || Slot is 31 or 47 or 49 or 53 or 67 || WakeTrace.IsJet(Slot) || WakeTrace.IsImpact(Slot) || WakeTrace.IsRush(Slot); // follow the actual striking segment
         var box=target.Hitbox;
         Vector2 corner=new(box.X,box.Y),size=new(box.Width,box.Height);
         for(int j=0;j<count;j++){
@@ -237,7 +237,7 @@ public abstract partial class WakeFigure : ModProjectile
                 float along=0;
                 // A minion has a single swept edge. Keep the tip even if the
                 // enemy's contact box differs from its normal hitbox after a hit.
-                if(!TempestSlots.Companion(Slot) && !Collision.CheckAABBvLineCollision(corner,size,r.A,r.B,r.Width,ref along))continue;
+                if(!AnimatedPet && !Collision.CheckAABBvLineCollision(corner,size,r.A,r.B,r.Width,ref along))continue;
                 tilt=d.LengthSquared()>5?d.ToRotation():D.ToRotation();
             }
             if(Slot==27){
@@ -246,9 +246,10 @@ public abstract partial class WakeFigure : ModProjectile
                 if(d.LengthSquared()>.01f)tilt=(-d).ToRotation();
             }
             best=dist;
-            impact=TempestSlots.Companion(Slot)?at:Vector2.Clamp(at,target.position,target.position+target.Size);
+            impact=AnimatedPet?at:Vector2.Clamp(at,target.position,target.position+target.Size);
         }
         if(WakeTrace.IsFluxSlot(Slot)){OnFluxContact(target,impact);return;}
+        if(FlareSlots.Has(Slot)){FlareContact(impact,tilt);return;}
         if(TempestSlots.Has(Slot)){
             if(Slot==22)target.AddBuff(BuffID.Frostburn,184);
             if(Slot==31)target.AddBuff(BuffID.Poisoned,120);

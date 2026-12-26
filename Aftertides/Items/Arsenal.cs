@@ -33,12 +33,12 @@ public abstract class Gift:CargoItem
         Item.UseSound=Soundboard.Call(Index);
         Item.shootSpeed=s.Speed;
         Item.shoot=pact?ModContent.ProjectileType<Chorus>():ModContent.ProjectileType<Spark>();
-        if(Index is 5 or 8 or 9 or 13 or 16){
+        if(Index is 5 or 6 or 8 or 9 or 13 or 16 or 17){
             Item.noMelee=true;Item.UseSound=null;
             Item.shoot=ModContent.ProjectileType<WakeTrace>();
         }
         if(pact)Item.buffType=Bond.For(Index);
-        if(Index is 7 or 11){
+        if(Index is 3 or 7 or 11){
             Item.shoot=ModContent.ProjectileType<WakeFriend>();
             Item.UseSound=null;
         }
@@ -48,8 +48,8 @@ public abstract class Gift:CargoItem
     public override bool Shoot(Player owner,EntitySource_ItemUse_WithAmmo src,Vector2 at,Vector2 velocity,int type,int damage,float knockback)
     {
         if(owner.whoAmI!=Main.myPlayer)return false;
-        if(Index is 5 or 8 or 9 or 13 or 16){
-            int slot=Index switch {5=>22,8=>32,9=>38,13=>54,_=>64};
+        if(Index is 5 or 6 or 8 or 9 or 13 or 16 or 17){
+            int slot=Index switch {5=>22,6=>25,8=>32,9=>38,13=>54,16=>64,_=>70};
             int phase=owner.GetModPlayer<WakeMusician>().Strike(slot)%3;
             float distance=Vector2.Distance(Main.MouseWorld,owner.MountedCenter);
             int code=(int)Math.Clamp(float.IsFinite(distance)?distance:200,24,740)+1024*phase;
@@ -62,7 +62,7 @@ public abstract class Gift:CargoItem
             Vector2 delta=Main.MouseWorld-owner.Center;
             if(delta.LengthSquared()>500*500)delta=delta.SafeNormalize(Vector2.UnitY)*500;
             int id=Projectile.NewProjectile(src,owner.Center+delta,Vector2.Zero,type,damage,knockback,
-                owner.whoAmI,Index is 7 or 11?Index*4+3:Index);
+                owner.whoAmI,Index is 3 or 7 or 11?Index*4+3:Index);
             if(id>=0&&id<Main.maxProjectiles)Main.projectile[id].originalDamage=Item.damage;
             return false;
         }

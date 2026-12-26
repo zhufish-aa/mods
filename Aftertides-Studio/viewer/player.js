@@ -8,6 +8,10 @@ const catalog = data.weapons.flatMap((weapon, id) =>
 const byName = name => catalog.find(item => item.name === name);
 // Poster frame and camera fit (zoom, x, y) for each standalone project.
 const fit = {
+    Drawtide:[16,1.06,4.99,.44], Rift:[10,1.16,5.87,.52], Moonfall:[11,1.53,1.39,.92], Verdict:[5,1.57,0,1.04],
+    Howitzer:[10,1.12,5.35,0], Warhead:[7,1.14,5.46,0], Helios:[14,1.36,0,1.86], Prayer:[5,3.6,.61,.82],
+    Pounce:[18,7.1,-.41,.34], Crouch:[13,15,-.06,0], Disrupt:[12,6.1,-.59,.13], Glide:[6,14,-.18,.03],
+    Nick:[3,3.38,.08,0], Wildfire:[4,2.65,.3,.26], Sunburst:[3,3.27,0,0], Ampere:[3,13,0,0], Jadebreak:[3,11.8,.05,0],
     Dragcut:[17,1.05,5.47,.5], Stoke:[17,1.03,5.52,.37], Caldera:[22,1.04,5.26,1.03],
     Sunrise:[10,1.19,6.54,.54], Brand:[10,1.19,6.35,.24], Landslide:[10,1.16,6.1,1.05],
     Revenant:[11,2.21,.08,.46], Vigil:[6,5.8,0,0], Sidewinder:[14,2.67,-1.23,.07], Nest:[9,3.8,-.31,0],
@@ -69,7 +73,8 @@ const fit = {
     Blunder:[3,1.4,-.1,0], Cinder:[1,3.2,.55,-.1]
 };
 // In the game, the fireball moves from the muzzle to the chosen point.
-const joins = {Dragcut:['Sunrise',8], Stoke:['Brand',8], Caldera:['Landslide',12],
+const joins = {Drawtide:['Rift',7], Moonfall:['Verdict',7], Howitzer:['Warhead',3],
+    Dragcut:['Sunrise',8], Stoke:['Brand',8], Caldera:['Landslide',12],
     Booster:['Detonation',16], Battery:['Detonation',16], Discharge:['Capacitor',0],
     Fulmination:['Capacitor',0], Hailshot:['Bowstring',0], Whiteout:['Bowstring',0],
     Forgefall:['Fault',0], Breach:['Blast',0], Spring:['Wellcast',0],
@@ -187,6 +192,10 @@ function render(next) {
             joined.setRandomSeed(settings.seed);
             if(settings.aim && current.name!=='Fireball')joined.setRotation(0,0,settings.aim);
         }
+        if(current.name==='Moonfall' && joined && tick===7){
+            const a=settings.aim||0;
+            joined.setLocation(3.87*Math.cos(a),3.87*Math.sin(a),0);
+        }
         if(current.name==='Fireball' && tick<12) {
             const d=(settings.reach || 240)/100*((tick+1)/12-1);
             handle.setLocation(d*Math.cos(settings.aim||0),Math.sin(settings.aim||0)*d,0);
@@ -202,7 +211,7 @@ function render(next) {
             handle.setLocation(x*Math.cos(angle),x*Math.sin(angle),0);
             handle.setRotation(0,0,angle+(back?Math.PI:0));
         }
-        if((current.pack==='Breakers'||current.pack==='Tempest') && !tick) handle.setRotation(0,0,settings.aim||0);
+        if((current.pack==='Breakers'||current.pack==='Tempest'||current.pack==='Flare') && !tick) handle.setRotation(0,0,settings.aim||0);
         if(current.pack==='Rush'){
             const a=settings.aim||0, c=Math.cos(a), s=Math.sin(a);
             if(!tick && current.name!=='Fulmination')handle.setRotation(0,0,a);
@@ -256,10 +265,10 @@ function render(next) {
             else handle.setRotation(0,0,settings.aim);
         }
         // Match the zero-delta first tick in Bridge.cpp, even when seeking.
-        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush'||(current.pack==='Breakers'||current.pack==='Tempest')) && !tick)handle.setSpeed(0);
+        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush'||(current.pack==='Breakers'||current.pack==='Tempest'||current.pack==='Flare')) && !tick)handle.setSpeed(0);
         if(joined && tick===current.join.tick)joined.setSpeed(0);
         ctx.update(1);
-        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush'||(current.pack==='Breakers'||current.pack==='Tempest')) && !tick)handle.setSpeed(1);
+        if((current.pack==='Undertow'||current.pack==='Surge'||current.pack==='Jet'||current.pack==='Impact'||current.pack==='Rush'||(current.pack==='Breakers'||current.pack==='Tempest'||current.pack==='Flare')) && !tick)handle.setSpeed(1);
         if(joined && tick===current.join.tick)joined.setSpeed(1);
         if(nozzle && !tick)nozzle.setSpeed(1);
         frame++;

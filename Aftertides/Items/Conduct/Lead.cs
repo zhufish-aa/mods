@@ -25,7 +25,7 @@ internal sealed partial class Lead
     internal int Cue=>signal;
     internal int Target=>mark;
     internal int Serial=>serial;
-    internal static bool Plays(int s)=>s is not (31 or 47 or 67)&&(uint)s<80&&(s&3)==3;
+    internal static bool Plays(int s)=>s is not (15 or 31 or 47 or 55 or 67)&&(uint)s<80&&(s&3)==3;
     internal static int Staff(Item item)=>item?.ModItem switch{
         WakeArt a when (a.Slot&3)==3=>a.Slot,
         Gift g when g.Index is 3 or 7 or 11 or 15 or 19 =>g.Index*4+3,

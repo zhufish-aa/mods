@@ -110,7 +110,6 @@ public sealed partial class WakeTrace
                 }
                 break;
             }
-            case 72: Eclipse();break;
         }
     }
 }

@@ -44,7 +44,7 @@ public sealed partial class WakeFriend : WakeFigure
         if(!ValidFigure||Slot%4!=3||(uint)Projectile.owner>=Main.maxPlayers){Projectile.Kill();return;}
         var p=Main.player[Projectile.owner];
         if(!p.active||p.dead){Projectile.Kill();return;}
-        if(Projectile.owner==Main.myPlayer&&!p.HasBuff(TempestSlots.Companion(Slot)?Bond.For(Slot/4):WakeBook.Pact(Slot))){Projectile.Kill();return;}
+        if(Projectile.owner==Main.myPlayer&&!p.HasBuff(Slot is 15 or 31 or 47?Bond.For(Slot/4):WakeBook.Pact(Slot))){Projectile.Kill();return;}
         // The owning player sends cancellation; a spectator need not have received the buff yet.
         Projectile.timeLeft=4;
         if(Vector2.DistanceSquared(p.Center,Projectile.Center)>1700*1700){
@@ -70,23 +70,23 @@ public sealed partial class WakeFriend : WakeFigure
                 Array.Clear(Projectile.localNPCImmunity);
                 int seat=Math.Max(0,Projectile.minionPos);
                 // Wait in the rest measure till each first full attack can actually wind up.
-                // The first partial cycle of a Tempest companion is spent
+                // The first partial cycle of an animated companion is spent
                 // hovering. Starting in a dive could deal damage on acquisition.
-                tick=Slot switch{31 or 47=>Spec.Duration-seat*5%19,39=>seat==0?0:42-((seat*8)%27),71=>seat==0?0:40-((seat*7)%19),_=>seat==0?0:Spec.Duration-(seat*7%Math.Min(23,Spec.Duration-1))};
+                tick=Slot switch{15 or 31 or 47 or 55=>Spec.Duration-seat*5%19,39=>seat==0?0:42-((seat*8)%27),71=>seat==0?0:40-((seat*7)%19),_=>seat==0?0:Spec.Duration-(seat*7%Math.Min(23,Spec.Duration-1))};
             }
             target=next;
         }
         Projectile.ai[2]=tick+1;
         int frame=tick%Spec.Duration+1;
         float sine=tick*.048f+Projectile.minionPos*2.4f;
-        if(target==null || TempestSlots.Companion(Slot) && tick<Spec.Duration){
+        if(target==null || AnimatedPet && tick<Spec.Duration){
             CutChorus();
             var idle=p.Center+new Vector2(-p.direction*(49+27*(Projectile.minionPos%4)+22*Cos(sine)),
                 -50-31*(Projectile.minionPos/4)+23*Sin(sine*.72f));
             Follow(idle,18,.21f);
             Prepare(frame,Projectile.Center,Vector2.UnitX);
             if(Slot==67)Falcon(p,null,tick);
-            if(TempestSlots.Companion(Slot))Hunt(p,null,tick);
+            if(AnimatedPet)Hunt(p,null,tick);
             flip=p.direction<0;
             Finish();
             return;
@@ -95,7 +95,7 @@ public sealed partial class WakeFriend : WakeFigure
         Focus=target.Center;
 
         if(Slot==67){Falcon(p,target,tick);Finish();return;}
-        if(TempestSlots.Companion(Slot)){Hunt(p,target,tick);Finish();return;}
+        if(AnimatedPet){Hunt(p,target,tick);Finish();return;}
         if(Slot==39)CarryRain(target,frame);
         else if(Slot==71)WatchPier(target,frame);
         else RunSchool(target,tick,frame);
@@ -106,10 +106,10 @@ public sealed partial class WakeFriend : WakeFigure
     }
     protected override void DrawBody(SpriteBatch batch,float alpha)
     {
-        if(Slot==67 || TempestSlots.Companion(Slot)){
+        if(Slot==67 || AnimatedPet){
             var fallback=Ink.Art(Slot==67?"Armory/LongitudeTernPact":WakeGrip.Art(Slot)+"Pact");
             batch.Draw(fallback,Projectile.Center-Main.screenPosition,null,Color.White*alpha,0,
-                fallback.Size()*.5f,1.6f,flightSide<0?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
+                fallback.Size()*.5f,FlareSlots.Pet(Slot)?.78f:1.6f,flightSide<0?SpriteEffects.FlipHorizontally:SpriteEffects.None,0);
             return;
         }
         var art=Ink.Art(Spec.SwimArt);

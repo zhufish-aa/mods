@@ -48,7 +48,8 @@ public sealed partial class WakeTrace : WakeFigure
         Opacity=.08f+.92f*VFXEasing.EaseInOutQuint((Spec.Duration+1-frame)/6f);
         // Older sustained casts fade behind a fresh release; do not cut their remaining contacts.
         if(Spec.Duration>Spec.Interval+6)Opacity*=1-.20f*Ease((Frame-Spec.Interval+2)/9f);
-        if(TempestSlots.Has(Slot))TempestAttack(owner);
+        if(FlareSlots.Has(Slot))FlareAttack(owner);
+        else if(TempestSlots.Has(Slot))TempestAttack(owner);
         else if(IsBreaker(Slot))BreakerAttack(owner);
         else if(IsRush(Slot))RushAttack(owner);
         else if(IsImpact(Slot))ImpactAttack(owner);
@@ -62,14 +63,15 @@ public sealed partial class WakeTrace : WakeFigure
             case 1:LongPhrase();break;
             case 2:Spells(owner);break;
         }
-        if(!IsFluxSlot(Slot)&&!IsBreaker(Slot)&&!TempestSlots.Has(Slot))PoseWeapon(owner);
+        if(!IsFluxSlot(Slot)&&!IsBreaker(Slot)&&!TempestSlots.Has(Slot)&&!FlareSlots.Has(Slot))PoseWeapon(owner);
         if(IsOverture(Slot))PlayOverture();
         Finish();
     }
     public override void ModifyHitNPC(NPC target,ref NPC.HitModifiers modifiers)
     {
         // The third beat is telegraphed by a different figure, never an invisible random multiplier.
-        if(Slot==32)modifiers.SourceDamage*=beat==2?2.54f:1.85f;
+        if(Slot==70)modifiers.SourceDamage*=Frame>=14?.86f:.49f;
+        else if(Slot==32)modifiers.SourceDamage*=beat==2?2.54f:1.85f;
         else if(Slot==22)modifiers.SourceDamage*=Frame>=18?.95f:.78f;
         else if(Slot==38)modifiers.SourceDamage*=.85f;
         else if(Slot==54)modifiers.SourceDamage*=beat==2?2.04f:1.47f;
@@ -203,7 +205,6 @@ public sealed partial class WakeTrace : WakeFigure
                 }
                 break;
             }
-            case 72: Eclipse();break;
         }
     }
 }

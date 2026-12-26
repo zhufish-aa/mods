@@ -439,10 +439,10 @@ Mods: {
 			}
 
 			BellowsEel: {
-				DisplayName: 风箱鳗
+				DisplayName: 雷鳍杖
 				Tooltip:
 					'''
-					风箱鳗伸缩身体，放出两道竖直的和声
+					召唤雷鳗，从猎物下方和上方先后放电
 					占用 1 个仆从栏位 · 右键指定目标
 					'''
 			}
@@ -547,11 +547,11 @@ Mods: {
 			}
 
 			EbbThread: {
-				DisplayName: 日蚀的另一端
+				DisplayName: 溯月长刀
 				Tooltip:
 					'''
-					日鱼在前方系锚，走位改变月鱼游回的路径
-					右键 · 交昼：两尾鱼从前后绞入，第二拍反转
+					上挑送出贯穿刃风，随后沿切痕掀起第二道气浪
+					右键重劈，在指向处斩落刀光，着力处向两侧爆开
 					'''
 			}
 
@@ -4931,8 +4931,8 @@ Mods: {
 			}
 
 			Ceramic: {
-				DisplayName: 碎瓷小戏台
-				Tooltip: 召唤一只瓷蛾，交替射出一对釉线
+				DisplayName: 踏玉狮杖
+				Tooltip: 召唤玉狮跃起扑击，落爪震碎玉石。占用一个仆从栏位，右键指定目标
 			}
 
 			Glaze: {
@@ -5006,8 +5006,8 @@ Mods: {
 			}
 
 			CogRail: {
-				DisplayName: 星轨轮
-				Tooltip: 抛出能在地形间反弹四次的飞轮，不消耗弹药
+				DisplayName: 铸炉重炮
+				Tooltip: 发射贯穿重弹，击中时迸出熔火。不消耗弹药
 			}
 
 			Caliper: {
@@ -5281,8 +5281,8 @@ Mods: {
 			}
 
 			Beacon: {
-				DisplayName: 白塔挽歌
-				Tooltip: 照出一束贯穿的白光，命中后裂成骨雨
+				DisplayName: 日冕权杖
+				Tooltip: 在指向处先后降下三道日光，最后一束最强
 			}
 
 			BeaconLens: {
@@ -5510,8 +5510,8 @@ Mods: {
 			}
 
 			BellowsEelPact: {
-				DisplayName: 风箱鳗
-				Description: 风箱鳗伸缩身体，放出两道竖直的和声
+				DisplayName: 雷鳗
+				Description: 召唤雷鳗，从猎物下方和上方先后放电
 			}
 
 			CourtPeacockPact: {
@@ -5646,7 +5646,7 @@ Mods: {
 			}
 
 			CeramicBond: {
-				DisplayName: 釉翼
+				DisplayName: 玉狮
 				Description: 共鸣仍在继续
 			}
 

@@ -26,11 +26,11 @@ internal static class TempestSlots
 
 public abstract partial class WakeFigure
 {
-    private protected void TempestLayer(ref EffectInstance fx,string name,Vector2 pivot,
+    private protected void ArmoryLayer(ref EffectInstance fx,string name,Vector2 pivot,
         float angle,Vector2 scale,int tick,float opacity=1)
     {
         if (!EffectManager.CanRun) return;
-        fx ??= EffectManager.Play("Tempest/"+name,pivot,EffectRenderLayer.FrontProjectiles,6,
+        fx ??= EffectManager.Play(name,pivot,EffectRenderLayer.FrontProjectiles,6,
             Projectile.identity*31+Slot,tick);
         float alpha=(Projectile.owner==Main.myPlayer?1:.68f)*opacity*(Glass.Quiet?.80f:1);
         fx.SetPosition(pivot).SetRotation(angle).SetScale(new Vector3(scale,1))
@@ -73,7 +73,7 @@ public sealed partial class WakeTrace
         if(elapsed>=path.Length)return;
         var scale=new Vector2(1,Facing);
         JetTrace(path,elapsed,Projectile.Center,angle,scale,Vector2.Zero);
-        TempestLayer(ref jetAux,name,Projectile.Center,angle,scale,elapsed);
+        ArmoryLayer(ref jetAux,"Tempest/"+name,Projectile.Center,angle,scale,elapsed);
     }
 
     void TempestAttack(Player player)
@@ -109,14 +109,14 @@ public sealed partial class WakeTrace
         if(Slot==38){
             // Wind rises vertically even when the caster looks straight up.
             // The feed from the rod follows the hand but the vortex stays put.
-            if(t<16)TempestLayer(ref jetAux,"Zephyr",player.MountedCenter,angle,scale,t);
+            if(t<16)ArmoryLayer(ref jetAux,"Tempest/Zephyr",player.MountedCenter,angle,scale,t);
             pivot=Focus;
             scale=new Vector2(Facing,1);
             aim=0;
             if(t==5)ImpactAudio("Vortex",pivot,.48f);
         }
         JetTrace(bars,t,pivot,aim,scale,Vector2.Zero);
-        TempestLayer(ref jet,name,pivot,aim,scale,t,Opacity);
+        ArmoryLayer(ref jet,"Tempest/"+name,pivot,aim,scale,t,Opacity);
     }
 }
 
@@ -127,10 +127,15 @@ public sealed partial class WakeFriend
     Vector2 startOffset;
     void Hunt(Player player,NPC target,int tick)
     {
-        bool sword=Slot==47,attack=target!=null;
+        bool attack=target!=null;
         int t=attack?Frame-1:tick%32;
         int selected=target?.whoAmI??-1;
-        var body=sword?RevenantBody:SidewinderBody;
+        var (body,path,action,idle,call)=Slot switch {
+            15=>(PounceBody,PouncePath,"Flare/Pounce","Flare/Crouch","Lioncall"),
+            55=>(DisruptBody,DisruptPath,"Flare/Disrupt","Flare/Glide","Surgecall"),
+            47=>(RevenantBody,RevenantPath,"Tempest/Revenant","Tempest/Vigil","Unsheathe"),
+            _=>(SidewinderBody,SidewinderPath,"Tempest/Sidewinder","Tempest/Nest","Whisper")
+        };
         if(selected!=lastHunt || t==0 || flightSide==0){
             bool change=selected!=lastHunt;
             if(attack && change)
@@ -149,20 +154,26 @@ public sealed partial class WakeFriend
             var delta=next-Projectile.Center;
             Projectile.velocity=delta.SafeNormalize(Vector2.Zero)*Min(35,delta.Length());
             Projectile.Center=next;
-            var path=sword?RevenantPath:SidewinderPath;
             foreach(var bar in path[t])Thread(pivot+bar.A*mirror,pivot+bar.B*mirror,bar.Width);
-            if(sword && t is 6 or 23)ImpactAudio(t==6?"Wisp":"Plummet",next,.36f);
-            if(!sword && t is 4 or 10)ImpactAudio(t==4?"Rattle":"Lunge",next,.35f);
+            if(Slot==47 && t is 6 or 23)ImpactAudio(t==6?"Wisp":"Plummet",next,.36f);
+            if(Slot==15 && t is 8 or 15)ImpactAudio(t==8?"Lioncoil":"Lionfall",next,.26f);
+            if(Slot==55 && t is 8 or 22)ImpactAudio("Livewire",next,.23f);
+            if(Slot==31 && t is 4 or 10)ImpactAudio(t==4?"Rattle":"Lunge",next,.35f);
         }
         if(player.itemAnimation>0 && WakeGrip.Matches(player.HeldItem,Slot)){
             int age=System.Math.Max(0,player.itemAnimationMax-player.itemAnimation);
-            float lift=sword?-.31f-1.07f*Sin(PI*Sat(age/18f)):-.25f-.73f*Cos(PI*Sat(age/12f));
+            float lift=Slot switch {
+                15=>-.49f-.98f*Sin(PI*Sat(age/17f))+.63f*Sin(PI*Sat((age-17)/11f)),
+                55=>-.81f+.72f*Cos(PI*Sat(age/10f))+.76f*Ease((age-13)/10f),
+                47=>-.31f-1.07f*Sin(PI*Sat(age/18f)),
+                _=>-.25f-.73f*Cos(PI*Sat(age/12f))
+            };
             float a=player.direction<0?PI-lift:lift;
             player.GetModPlayer<WakeGrip>().Sample(Slot,age+1,Ray(a),60,
                 new Vector3(a,.25f*Sin(age*.22f)*player.direction,2));
-            if(age==0 && Projectile.minionPos==0)ImpactAudio(sword?"Unsheathe":"Whisper",player.Center,.42f);
+            if(age==0 && Projectile.minionPos==0)ImpactAudio(call,player.Center,.42f);
         }
-        string name=sword?(attack?"Revenant":"Vigil"):(attack?"Sidewinder":"Nest");
-        TempestLayer(ref familiar,name,pivot,0,mirror,t,1/(1+.09f*Projectile.minionPos));
+        string name=attack?action:idle;
+        ArmoryLayer(ref familiar,name,pivot,0,mirror,t,1/(1+.09f*Projectile.minionPos));
     }
 }

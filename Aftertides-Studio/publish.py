@@ -18,10 +18,13 @@ EFFECTS = {17:'LavaFang', 6:'Briar', 9:'Copper', 13:'Mallet', 15:'Pearl',
            69:'Forgefall',61:'Knockout',38:'Sabot',3:'Spring',63:'Judgment',
            41:'Unsheathe',29:'Tomahawk',47:'Discharge',78:'Battery',14:'Whiteout',
            45:'Brimstone',68:'Stooping',57:'Reaping',65:'Daystar',55:'Starfall',
-           33:'Caldera',48:'Revenant',32:'Sidewinder',39:'Maelstrom',23:'Serac'}
+           33:'Caldera',48:'Revenant',32:'Sidewinder',39:'Maelstrom',23:'Serac',
+           73:'Drawtide',26:'Howitzer',71:'Helios',16:'Pounce',56:'Disrupt'}
 
 # Old saves keep the same item IDs. Keep their former display names searchable.
 ALIASES = {
+    73: ['日蚀的另一端', 'Far End of the Eclipse'], 26: ['星轨轮', 'Orrery Wheel'],
+    71: ['白塔挽歌', 'Ivory Elegy'], 16: ['碎瓷小戏台', 'Pocket Theatre'], 56: ['风箱鳗', 'Bellows Eel'],
     33: ['蚀日双弧', 'Eclipse Arcs'], 48: ['无火龛', 'Unlit Shrine'],
     32: ['寄生兰', 'Symbiont Orchid'], 39: ['云海号角', 'Cloudhorn'],
     23: ['霜弦', 'Rime Strings'],
@@ -113,7 +116,7 @@ def weapon_players(fx, rows):
     players.mkdir(exist_ok=True)
     for weapon in data['weapons']:
         pack = weapon['effects'][0]['pack']
-        if pack not in ('Jet','Impact','Rush','Breakers','Tempest'):
+        if pack not in ('Jet','Impact','Rush','Breakers','Tempest','Flare'):
             continue
         names = {e['name'] for e in weapon['effects']}
         row, = [r for r in rows if r.get('effect') in names]
@@ -123,6 +126,11 @@ def weapon_players(fx, rows):
         for key, value in files.items():
             if not key.startswith(pack+'/'):
                 continue
+            if pack == 'Flare':
+                part = {'Round.png':'Warhead', 'Moray.png':'Disrupt', 'EelTail.png':'Disrupt',
+                        'Mane.png':'Pounce', 'Haunch.png':'Pounce', 'Foreleg.png':'Pounce'}
+                if part.get(Path(key).name, row['effect']) not in names:
+                    continue
             if pack == 'Tempest':
                 part = {'Wraith.png':'Revenant','Cobra.png':'Sidewinder','Scales.png':'Sidewinder','Icicle.png':'Serac'}
                 if part.get(Path(key).name, row['effect']) not in names:
@@ -150,7 +158,7 @@ def weapon_players(fx, rows):
         dest = players/(row['clip']+'.html')
         dest.write_bytes(header+encoded+footer)
         row['player'] = dest.relative_to(PUBLIC).as_posix()
-        if pack in ('Impact','Rush','Breakers','Tempest'):row['sound']=True
+        if pack in ('Impact','Rush','Breakers','Tempest','Flare'):row['sound']=True
 
     groups = {}
     for key,value in files.items():
@@ -166,7 +174,7 @@ def weapon_players(fx, rows):
     small = dict(weapons=data['weapons'],files={},wasm=data['wasm'],bundles=links)
     encoded = json.dumps(small,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').encode()
     (PUBLIC/'effects.html').write_bytes(header+encoded+footer)
-    return fx
+    return fx, sum(len(w['effects']) for w in data['weapons'])
 
 def generate(args):
     PUBLIC.mkdir(exist_ok=True)
@@ -180,11 +188,12 @@ def generate(args):
     # the inspector, so an updated page cannot accidentally show an old clip.
     def version(path):
         return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
-    standalone = weapon_players(source, data['weapons'])
+    standalone, projects = weapon_players(source, data['weapons'])
     data['fxVersion'] = version(fx)
     for row in data['weapons']+data['bosses']:
         row['version'] = version(PUBLIC/'media'/(row['clip']+'.mp4'))
     index = (ROOT/'site.html').read_text()
+    index = index.replace('<!--WEAPONS_FX-->', str(len(EFFECTS))).replace('<!--PROJECTS-->', str(projects))
     index = index.replace('/*STYLE*/',(ROOT/'site.css').read_text())
     index = index.replace('/*CODE*/',(ROOT/'site.js').read_text())
     index = index.replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))

@@ -141,7 +141,7 @@ internal static partial class WakeBook
         a[51]=new WakeSpec("MinuteFox", 117, 28, 12, 46, 19, "小狐穿过目标后停一拍，循足迹倒走", "A fox pauses mid-sprint and follows its tracks back");
         a[52]=new WakeSpec("Choirmaster", 865, 24, 0, 24, -1, "拍棒依次落下，第三拍同时指挥整个半圆", "Tap down in order. Conduct a semicircle on the third beat");
         a[53]=new WakeSpec("FugueReel", 322, 18, 0, 38, 17, "射出一发重弹，在指向处二次加速，贯穿前方敌人", "Fire a heavy round that accelerates again at the cursor and pierces ahead");
-        a[55]=new WakeSpec("BellowsEel", 126, 26, 13, 43, 17, "风箱鳗伸缩身体，放出两道竖直的和声", "An eel expands and contracts to play two rising chords");
+        a[55]=new WakeSpec("BellowsEel", 126, 26, 13, 43, 17, "召唤雷鳗，从猎物下方和上方先后放电", "Summon a moray that discharges lightning from below and above its prey");
         a[56]=new WakeSpec("CourtyardWaltz", 699, 19, 0, 19, -1, "挑斩、回劈，第三击旋身扫出三道上扬的刃风", "Hook upward, slash back, then spin to unleash three rising cuts");
         a[58]=new WakeSpec("GlassCorsage", 602, 21, 9, 46, 18, "在指向处聚起烈火，随后引落陨火，向两侧卷起热浪", "Gather fire at the cursor and call down a meteor that sends heat surging to both sides");
         a[59]=new WakeSpec("CourtPeacock", 142, 28, 13, 43, 17, "孔雀在目标身后开屏，再将翎羽合回中央", "A peacock fans out and folds its train back through the mark");
@@ -154,7 +154,7 @@ internal static partial class WakeBook
         a[68]=new WakeSpec("IvoryKey", 880, 23, 0, 28, 13, "重锤砸下，余震沿前方掀起碎岩", "Smash down and send a second upheaval of shattered rock forward");
         a[69]=new WakeSpec("EmberLift", 745, 15, 0, 34, -1, "从炮口喷出贯穿目标的熔流", "Burn through targets with a sustained jet of molten plasma");
         a[71]=new WakeSpec("Watchling", 181, 27, 15, 40, 16, "守塔鸮分守两侧，短灯轮流探路", "Owls guard either flank and take turns probing ahead with short lamps");
-        a[72]=new WakeSpec("EbbThread", 751, 21, 0, 26, 13, "日鱼在前方系锚，走位改变月鱼游回的路径", "Hook the sun to the far shore. Move to bend the moonfish’s return");
+        a[72]=new WakeSpec("EbbThread", 751, 21, 0, 26, 13, "上挑送出贯穿刃风，随后沿切痕掀起第二道气浪", "Sweep up to launch a piercing cut. A second wave bursts along the cut");
         a[74]=new WakeSpec("LunarEstuary", 1064, 21, 11, 30, 12, "射出贯穿冰矛，紧接着沿原路追射一发烈焰", "Pierce enemies with an ice lance followed by a searing bolt");
         a[75]=new WakeSpec("TwoHomes", 192, 26, 15, 37, 16, "双头鱼以明暗两面交替靠近，尾迹相交", "Twin fish take turns to cross each other's wakes");
         a[76]=new WakeSpec("ShoreOfAll", 877, 19, 0, 24, 11, "大剑上挑后回斩，激起前后两道贴地冲击", "Swing upward, then cleave back to send low shock waves in both directions");
@@ -183,7 +183,7 @@ internal static partial class WakeBook
         62 => Atlas.L("右键 · 终裁  降下一柄巨剑，连续两次追加重击","Right-click to summon a greatsword that strikes twice more after landing"),
         65 => Atlas.L("右键 · 风卷  在瞄准处卷起旋风","Right-click / Updraft: Raise a whirlwind at the cursor"),
         69 => Atlas.L("右键 · 日落  引导烈焰从上方轰击瞄准处","Right-click / Sundown: Call down a solar blast at the cursor"),
-        72 => Atlas.L("右键 · 交昼：两尾鱼从前后绞入，第二拍反转","Right-click / Overlap: Coil both fish inward, then reverse on beat two"),
+        72 => Atlas.L("右键重劈，在指向处斩落刀光，着力处向两侧爆开","Right-click to bring the blade down at the cursor and split the shockwave to both sides"),
         77 => Atlas.L("右键 · 齐射  三枚火箭从不同方向夹击目标","Right-click to converge three rockets on the target"),
         _ => ""
     };

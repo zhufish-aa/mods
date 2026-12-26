@@ -17,6 +17,11 @@ WEBGL = 'https://github.com/effekseer/Effekseer/releases/download/1808/Effekseer
 LICENSE = 'https://raw.githubusercontent.com/effekseer/EffekseerForWebGL/accb827e32e60d3986fe9924237ebe81d98b55f0/LICENSE'
 # Display order, inventory icon and the effect names used by LavaFang.cs and WakeFlux.cs.
 WEAPONS = [
+    ('溯月长刀','Armory/Weapons/EbbThread','Drawtide 上挑破浪 Rift 刃风与二次翻卷 Moonfall 右键下劈 Verdict 落斩 Nick 切痕'),
+    ('铸炉重炮','Armory/Weapons/CogRail','Howitzer 开火与贯穿 Warhead 炮弹 Wildfire 熔火命中'),
+    ('日冕权杖','Armory/Weapons/Beacon','Helios 三重天光 Prayer 举杖 Sunburst 日光命中'),
+    ('踏玉狮杖','Armory/Weapons/Ceramic','Pounce 凌空扑击 Crouch 待命 Jadebreak 碎玉'),
+    ('雷鳍杖','Armory/Weapons/BellowsEel','Disrupt 双段放电 Glide 游弋 Ampere 电击'),
     ('烬山巨剑','Armory/Weapons/SunArc','Dragcut 拖刃上挑 Stoke 贯穿横斩 Caldera 崩山重劈 Sunrise 上挑剑气 Brand 横斩剑气 Landslide 重劈剑气 Scoria 碎岩'),
     ('冥锋剑杖','Armory/Weapons/SaintBell','Revenant 灵剑突刺与坠击 Vigil 待命 Riposte 剑锋命中'),
     ('碧牙蛇杖','Armory/Weapons/Orchid','Sidewinder 蓄势扑咬 Nest 游弋 Venom 毒牙命中'),
@@ -126,7 +131,7 @@ def build(assets, out):
         js = z.read('effekseer.min.js').decode()
         wasm = b64(zlib.compress(z.read('effekseer.wasm')))
     files, projects, weapons = {}, {}, []
-    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush'), ('Breakers','Breakers'), ('Tempest','Tempest')]:
+    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush'), ('Breakers','Breakers'), ('Tempest','Tempest'), ('Flare','Flare')]:
         with ZipFile(assets/'Effekseer'/f'{name}.efkpack') as z:
             for path in z.namelist():
                 data = z.read(path)

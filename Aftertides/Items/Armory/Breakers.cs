@@ -17,8 +17,8 @@ public abstract partial class WakeFigure
         return new(item.Key,item.Power,item.Interval,item.Mana,duration,-1,"","");
     }
     static readonly WakeSpec tome = GiftScore(13,26), dawn = GiftScore(16,23);
-    protected bool ValidFigure => Slot is 54 or 64 || TempestSlots.Has(Slot) || WakeBook.Valid(Slot);
-    internal WakeSpec Spec => Slot switch { 54 => tome, 64 => dawn, _ => TempestSlots.Score(Slot) ?? WakeBook.Arts[Slot] };
+    protected bool ValidFigure => Slot is 54 or 64 || FlareSlots.Gift(Slot) || TempestSlots.Has(Slot) || WakeBook.Valid(Slot);
+    internal WakeSpec Spec => Slot switch { 15 => lion, 25 => cannon, 70 => solar, 54 => tome, 64 => dawn, _ => TempestSlots.Score(Slot) ?? WakeBook.Arts[Slot] };
 
     protected void ImpactAudio(string file, Vector2 point, float gain)
     {
@@ -163,6 +163,6 @@ public sealed partial class WakeFriend
             .SetColor(new Color(255,255,255,Projectile.owner == Main.myPlayer ? 255 : 172));
     }
     protected override bool DrawCustomVFX(Vector2 camera,float ink,bool quiet) =>
-        Slot == 67 && bird?.IsAlive() == true || TempestSlots.Companion(Slot) && familiar?.IsAlive() == true;
+        Slot == 67 && bird?.IsAlive() == true || AnimatedPet && familiar?.IsAlive() == true;
     public override void OnKill(int timeLeft) { bird?.Stop(); familiar?.Stop(); }
 }

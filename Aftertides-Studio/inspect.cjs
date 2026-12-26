@@ -20,9 +20,9 @@ const assert=require('node:assert/strict');
  async function shot(key){await page.screenshot({path:'build/'+key+'.png'});}
  await ready('w1');
  assert.deepEqual(await page.locator('#reworks button:visible').evaluateAll(bs=>bs.map(b=>b.dataset.key)),
-    ['w33','w48','w32','w39','w23']);
+    ['w73','w26','w71','w16','w56']);
  assert.equal(await $('#list button').count(),84);
- for (const [id,name] of [[33,'蚀日双弧'],[48,'无火龛'],[32,'寄生兰'],[39,'云海号角'],[23,'霜弦'],[45,'晚祷织机'],[68,'经线燕鸥'],[57,'珊瑚华尔兹'],[65,'寻北针'],[55,'鲸骨管风琴']]) {
+ for (const [id,name] of [[73,'日蚀的另一端'],[26,'星轨轮'],[71,'白塔挽歌'],[16,'碎瓷小戏台'],[56,'风箱鳗'],[33,'蚀日双弧'],[48,'无火龛'],[32,'寄生兰'],[39,'云海号角'],[23,'霜弦'],[45,'晚祷织机'],[68,'经线燕鸥'],[57,'珊瑚华尔兹'],[65,'寻北针'],[55,'鲸骨管风琴']]) {
    await $('#query').fill(name);
    assert.equal(await $('#list button').count(),1);
    assert.equal(await $('#list button').getAttribute('data-clip'),'w'+id);
