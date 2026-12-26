@@ -5,3 +5,4 @@ homepage =
 includeSource = false
 includePDB = false
 buildIgnore = *.csproj, *.user, *.bak, *.old, bin/*, obj/*, .git/*, .vs/*
+sortAfter = SubworldLibrary

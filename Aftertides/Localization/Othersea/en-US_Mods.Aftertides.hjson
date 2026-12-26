@@ -1,0 +1,63 @@
+Items: {
+    GlassSextant: {
+        DisplayName: Tideglass Sextant
+        Tooltip: Carry to track nearby lit vaults and switches in gold or bottles in teal
+    }
+    WindPennon: {
+        DisplayName: Inverted Pennon
+        Tooltip:
+            '''
+            Longer flight, higher jumps and immunity to fall damage
+            Sail faster in Othersea and hold down with jump for level flight
+            '''
+    }
+    InnerLantern: {
+        DisplayName: Lantern of the Inner Sea
+        Tooltip:
+            '''
+            After Moon Lord, use anywhere to cross or right-click at a coast to sail (requires Subworld Library)
+            Keep it in your pack. Stand still with a pickaxe or the lantern to spread the light
+            Mining yields the visible material and empties that space on both shores
+            Up + interact to lower or raise it. Other lamps keep shining
+            Use to inspect, right-click to plant or retrieve a post, down + use to go home
+            Also works with the Othersea interaction and logbook keys
+            '''
+    }
+    WindowGlass: {
+        DisplayName: Salvaged Sea Glass
+        Tooltip: Windows from a city under the tide. Show the Guide.
+    }
+    SeaOfStars: {
+        DisplayName: Star of the Home Fleet
+        Tooltip:
+            '''
+            Negates fall damage and increases movement speed by 10%
+            Multiplies Briar Bow, Copper Dirks, Shale Mallet and Tidepearl Staff damage by 2.8
+            Multiplies Bramble Grimoire, Rime Glaive, Silkthread Crossbow, Fluorite Staff and Flint Blunderbuss damage by 1.72
+            '''
+    }
+}
+Tiles.Thalassite.MapEntry: Tidemarked Basalt
+NPCs.DuskRay.DisplayName: Dusk Ray
+Keybinds.Kindle.DisplayName: Othersea interaction
+Keybinds.Logbook.DisplayName: Othersea logbook
+Subworlds.OtherseaReach.DisplayName: Othersea
+OtherseaForge: After lighting the Sanctuary in Othersea
+OtherseaRay: A thousand years asleep beneath a whale. In lamplight it remembers its own weight.
+Tiles.LivingLoam.MapEntry: Orchard Loam
+Tiles.FallenMasonry.MapEntry: Fallen Masonry
+Tiles.LostStair.MapEntry: Mossy Causeway
+Tiles.MirrorStone.MapEntry: Old Earth
+Subworlds.DrownedSmall.DisplayName: The Other Shore
+Subworlds.DrownedMedium.DisplayName: The Other Shore
+Subworlds.DrownedLarge.DisplayName: The Other Shore
+Items.RootClay.DisplayName: Rootbound Clay
+Items.SpringLoam.DisplayName: Spring Loam
+Items.Windstone.DisplayName: Windworn Sandstone
+Items.HoneySand.DisplayName: Honey Sand
+Items.SplinterIce.DisplayName: Splintered Ice
+Items.PetalSnow.DisplayName: Downy Snow
+Items.FaultRock.DisplayName: Fault Rock
+Items.VeilRock.DisplayName: Mossvein Rock
+Items.CinderAmber.DisplayName: Cinder Amber Ore
+Items.DewJade.DisplayName: Dew Jade Ore

@@ -20,6 +20,7 @@ public sealed partial class Aftertides : Mod
     {
         if(reader.BaseStream.Length<=reader.BaseStream.Position)return;
         int opcode=reader.ReadByte();
+        if(Othersea.Receive(reader,opcode,whoAmI))return;
         if(WhalebinderWorld.Receive(reader,opcode,whoAmI))return;
         if(Crossing.Receive(reader,opcode,whoAmI))return;
         if(IsletPost.ReadPacket(reader,opcode,whoAmI))return;
@@ -45,6 +46,7 @@ public sealed partial class Aftertides : Mod
 
 public sealed class Voyage : ModSystem
 {
+    internal static void MergeCharts(uint mask) => Completed |= mask & 0xfffffu;
     public static uint Completed {get; private set;}
     public static bool Cleared(int i) => i >= 0 && i < Atlas.Count && (Completed & (1u<<i))!=0;
     public static int Progress => System.Numerics.BitOperations.PopCount(Completed);

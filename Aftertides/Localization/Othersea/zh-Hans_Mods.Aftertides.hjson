@@ -1,0 +1,63 @@
+Items: {
+    GlassSextant: {
+        DisplayName: 寻潮仪
+        Tooltip: 随身携带时，金针指向已点亮门廊下的密库或机关，青针指向漂流瓶
+    }
+    WindPennon: {
+        DisplayName: 倒悬风帆
+        Tooltip:
+            '''
+            增加飞行时间和跳跃速度，免疫跌落伤害
+            在彼岸乘风更快，向下与跳跃同时按住可平飞
+            '''
+    }
+    InnerLantern: {
+        DisplayName: 里世提灯
+        Tooltip:
+            '''
+            月亮倒下后，左键穿越至故乡的另一面，在任一海岸右键远航至群岛（需 Subworld Library）
+            放在背包即可照出旧世地形。持镐或持灯站定，光会渐渐铺开
+            根据当前显现的土石和矿脉掉落，挖空的位置在两侧共用
+            按住上再交互可以收灯或举灯，队友和灯柱的光仍然有效
+            左键调查，右键放置或收回灯柱，按住下再左键返航
+            也可用「彼岸交互」和「彼岸航海簿」快捷键
+            '''
+    }
+    WindowGlass: {
+        DisplayName: 旧窗琉璃
+        Tooltip: 从废墟中取回的窗玻璃。向导知道它能制成什么。
+    }
+    SeaOfStars: {
+        DisplayName: 归航星章
+        Tooltip:
+            '''
+            免疫跌落伤害，移动速度提高 10%
+            青芽弓、赤铜短刃、碎岩锤、潮泡杖伤害乘以 2.8
+            绯棘书、霜旋刃、蛛丝弩、萤石杖、燧火铳伤害乘以 1.72
+            '''
+    }
+}
+Tiles.Thalassite.MapEntry: 潮痕岩
+NPCs.DuskRay.DisplayName: 灯影鳐
+Keybinds.Kindle.DisplayName: 彼岸交互
+Keybinds.Logbook.DisplayName: 彼岸航海簿
+Subworlds.OtherseaReach.DisplayName: 彼岸 · 沉镜残界
+OtherseaForge: 在彼岸点亮归海神殿后
+OtherseaRay: 它躲在鲸的影子里睡了一千年。把它引到灯下，它就会想起自己的重量。
+Tiles.LivingLoam.MapEntry: 旧世芳土
+Tiles.FallenMasonry.MapEntry: 坍塌城垣
+Tiles.LostStair.MapEntry: 青苔石阶
+Tiles.MirrorStone.MapEntry: 旧土
+Subworlds.DrownedSmall.DisplayName: 故乡的另一面
+Subworlds.DrownedMedium.DisplayName: 故乡的另一面
+Subworlds.DrownedLarge.DisplayName: 故乡的另一面
+Items.RootClay.DisplayName: 枯根土
+Items.SpringLoam.DisplayName: 春芽土
+Items.Windstone.DisplayName: 风蚀砂岩
+Items.HoneySand.DisplayName: 蜜金沙
+Items.SplinterIce.DisplayName: 碎层冰
+Items.PetalSnow.DisplayName: 绒雪块
+Items.FaultRock.DisplayName: 断层岩
+Items.VeilRock.DisplayName: 苔纹岩
+Items.CinderAmber.DisplayName: 烬珀矿
+Items.DewJade.DisplayName: 露玉矿
