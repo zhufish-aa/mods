@@ -131,6 +131,8 @@ public sealed partial class WakeFriend
         int t=attack?Frame-1:tick%32;
         int selected=target?.whoAmI??-1;
         var (body,path,action,idle,call)=Slot switch {
+            63=>(NeedlewingBody,NeedlewingPath,"Shoal/Needlewing","Shoal/Hover","Nectar"),
+            79=>(PorpoiseBody,PorpoisePath,"Shoal/Porpoise","Shoal/Sounding","Orcacall"),
             15=>(PounceBody,PouncePath,"Flare/Pounce","Flare/Crouch","Lioncall"),
             55=>(DisruptBody,DisruptPath,"Flare/Disrupt","Flare/Glide","Surgecall"),
             47=>(RevenantBody,RevenantPath,"Tempest/Revenant","Tempest/Vigil","Unsheathe"),
@@ -155,6 +157,8 @@ public sealed partial class WakeFriend
             Projectile.velocity=delta.SafeNormalize(Vector2.Zero)*Min(35,delta.Length());
             Projectile.Center=next;
             foreach(var bar in path[t])Thread(pivot+bar.A*mirror,pivot+bar.B*mirror,bar.Width);
+            if(Slot==63 && t is 7 or 19)ImpactAudio("Flit",next,.23f);
+            if(Slot==79 && t==11)ImpactAudio("Upswell",next,.34f);
             if(Slot==47 && t is 6 or 23)ImpactAudio(t==6?"Wisp":"Plummet",next,.36f);
             if(Slot==15 && t is 8 or 15)ImpactAudio(t==8?"Lioncoil":"Lionfall",next,.26f);
             if(Slot==55 && t is 8 or 22)ImpactAudio("Livewire",next,.23f);
@@ -163,6 +167,8 @@ public sealed partial class WakeFriend
         if(player.itemAnimation>0 && WakeGrip.Matches(player.HeldItem,Slot)){
             int age=System.Math.Max(0,player.itemAnimationMax-player.itemAnimation);
             float lift=Slot switch {
+                63=>-.28f-.86f*Sin(PI*Sat(age/15f))+.32f*Sin(PI*Sat((age-15)/9f)),
+                79=>-.91f+.84f*Cos(PI*Sat(age/12f))+.53f*Ease((age-12)/12f),
                 15=>-.49f-.98f*Sin(PI*Sat(age/17f))+.63f*Sin(PI*Sat((age-17)/11f)),
                 55=>-.81f+.72f*Cos(PI*Sat(age/10f))+.76f*Ease((age-13)/10f),
                 47=>-.31f-1.07f*Sin(PI*Sat(age/18f)),

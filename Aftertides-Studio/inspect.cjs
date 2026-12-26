@@ -18,11 +18,11 @@ const assert=require('node:assert/strict');
    assert.equal(await $('#error').isVisible(),false);
  }
  async function shot(key){await page.screenshot({path:'build/'+key+'.png'});}
- await ready('w1');
+ await ready('w7');
  assert.deepEqual(await page.locator('#reworks button:visible').evaluateAll(bs=>bs.map(b=>b.dataset.key)),
-    ['w81','w1','w83','w30','w42']);
+    ['w7','w10','w58','w64','w80']);
  assert.equal(await $('#list button').count(),84);
- for (const [id,name] of [[81,'断缆'],[1,'磬壳'],[83,'双汐书'],[30,'乘风种荚'],[42,'深井重光'],[73,'日蚀的另一端'],[26,'星轨轮'],[71,'白塔挽歌'],[16,'碎瓷小戏台'],[56,'风箱鳗'],[33,'蚀日双弧'],[48,'无火龛'],[32,'寄生兰'],[39,'云海号角'],[23,'霜弦'],[45,'晚祷织机'],[68,'经线燕鸥'],[57,'珊瑚华尔兹'],[65,'寻北针'],[55,'鲸骨管风琴']]) {
+ for (const [id,name] of [[7,'苇书'],[10,'风筝线'],[58,'猩红回廊'],[64,'夜莲籽'],[80,'大海的心跳'],[81,'断缆'],[1,'磬壳'],[83,'双汐书'],[30,'乘风种荚'],[42,'深井重光'],[73,'日蚀的另一端'],[26,'星轨轮'],[71,'白塔挽歌'],[16,'碎瓷小戏台'],[56,'风箱鳗'],[33,'蚀日双弧'],[48,'无火龛'],[32,'寄生兰'],[39,'云海号角'],[23,'霜弦'],[45,'晚祷织机'],[68,'经线燕鸥'],[57,'珊瑚华尔兹'],[65,'寻北针'],[55,'鲸骨管风琴']]) {
    await $('#query').fill(name);
    assert.equal(await $('#list button').count(),1);
    assert.equal(await $('#list button').getAttribute('data-clip'),'w'+id);

@@ -14,7 +14,6 @@ public sealed class LeadHint:GlobalItem
         var line=Lead.Staff(item) switch{
             3=>Atlas.L("右键标敌，背钟蟹低扫双响。第一响后新按跳跃，回铃改挑高空","Mark to sweep twice. Tap jump after the first chime to hook high instead."),
             39=>Atlas.L("右键标敌，旧檐落雨。留守则原地追高；移开五格，鲸随你的高低向那侧送浪","Mark to drop the eaves. Stay to lift the rain, or move five tiles to carry your ascent or drop into the surf."),
-            79=>Atlas.L("右键标敌穿行，合瓣时再标可抢拍。复点直追回，另标读新敌动向；不点沿旧迹倒游","Mark to cut through. Tap again as the shell closes to chase, tap another to read its turn, or wait to retrace the tide."),
             7=>Atlas.L("右键标敌降灯。在旧地九格内接灯，萤火从你手中扑向标敌；远离则循芦上挑","Mark for a lantern. Be within nine tiles to relay its fire; stay away to reel upward."),
             11=>Atlas.L("右键标敌，立即将准星往想飞的方向折；不动则斜穿，只掠一次","Mark and flick your cursor along the desired flight. Leave it still for a diagonal pass."),
             19=>Atlas.L("右键标敌，炉口预判落下。立刻瞄回十七格内可另放炉口。半秒内直走两格铺火，迈出半格再跨回起点卷高焰；停下则原地喷发","Mark to anticipate or aim back within 17 tiles to place the kiln. In half a second, walk two tiles to spread the fire or step half a tile and cross back to lift it. Stay to vent in place."),
@@ -24,7 +23,6 @@ public sealed class LeadHint:GlobalItem
             43=>Atlas.L("右键标敌后划动准星，改变侧镜出射方向；停在旧点则沿原路折回","Mark, then flick the cursor to tilt the mirror. Leave it to reflect straight back."),
             51=>Atlas.L("右键标敌，0.7 秒内离原位两格再折回一格内，狐能抢回一次长掠","Mark, step two tiles out and return to within one tile of your print for a long pounce."),
             59=>Atlas.L("右键标敌，开屏时将准星移至落点十二格外可收羽为远刺，不移则近拢","Mark, then pull the cursor twelve tiles clear of the fan for a long needle. Otherwise it folds close."),
-            63=>Atlas.L("右键标敌扎莲。准星移到旧标下三格可让莲暂眠，抬回时三瓣依次上挑","Mark a bed. Point three tiles below the mark to hold the flower closed. Lift the cursor to bloom."),
             71=>Atlas.L("右键标敌，左右移准星引灯。灯光遇墙停，在第一处触壁点回扫","Mark and steer the beam sideways. It stops at terrain and sweeps back from its first contact."),
             75=>Atlas.L("右键标敌，白鱼离岸后再标另一敌人可分流，随即推开准星三格可拐一次；守原岸则合旋","Mark another foe as dawn departs to split the tide. Immediately aim three tiles beyond to bend once. Keep one mark for an eddy."),
             _=>null

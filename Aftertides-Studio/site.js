@@ -41,8 +41,9 @@ $('favicon').href=$('brand').src='data:image/png;base64,'+catalog.logo;
 const sets={w:catalog.weapons,b:catalog.bosses};
 const entries=new Map([...sets.w,...sets.b].map(row=>[row.clip,row]));
 const editions=[
-  ['本次重制',['w81','w1','w83','w30','w42']],
-  ['上期重制',['w73','w26','w71','w16','w56']],
+  ['本次重制',['w7','w10','w58','w64','w80']],
+  ['上期重制',['w81','w1','w83','w30','w42']],
+  ['往期重制',['w73','w26','w71','w16','w56']],
   ['往期重制',['w33','w48','w32','w39','w23']],
   ['往期重制',['w45','w68','w57','w65','w55']],
   ['往期重制',['w41','w29','w47','w78','w14']],
@@ -315,6 +316,6 @@ document.addEventListener('keydown',e=>{
     ArrowDown:()=>move(1),r:$('restart').onclick,f:$('full').onclick,'/':()=>{drawer(true);$('query').focus();}}[e.key];
   if(action){e.preventDefault();action();}
 });
-function route(){show(entries.get(location.hash.slice(1))||sets.w[0]);}
+function route(){show(entries.get(location.hash.slice(1))||entries.get(editions[0][1][0]));}
 window.addEventListener('hashchange',route);
 route();

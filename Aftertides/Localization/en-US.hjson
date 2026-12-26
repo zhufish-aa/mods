@@ -4992,8 +4992,8 @@ Mods: {
 			}
 
 			LampBook: {
-				DisplayName: Reed Psalm
-				Tooltip: Twin lamps fan out, then seek an enemy
+				DisplayName: Star Surge
+				Tooltip: Fire a star bolt, then channel a short, piercing surge of starlight
 			}
 
 			ReedEmber: {
@@ -5017,8 +5017,8 @@ Mods: {
 			}
 
 			KiteFan: {
-				DisplayName: Kite String
-				Tooltip: Three feathers converge downwind. Needs no ammo
+				DisplayName: Greenwing
+				Tooltip: A leading arrow followed by two banking arrows. Each target takes one hit per volley. Uses no ammo
 			}
 
 			Knot: {
@@ -5317,8 +5317,8 @@ Mods: {
 			}
 
 			Rose: {
-				DisplayName: The Red Arcade
-				Tooltip: A rose casts curling petals on impact. Needs no ammo
+				DisplayName: Emberlock
+				Tooltip: Fire a succession of hot piercing rounds that shed splinters on impact. Uses no ammo
 			}
 
 			CourtMedal: {
@@ -5342,8 +5342,8 @@ Mods: {
 			}
 
 			SeedStar: {
-				DisplayName: Midnight Seed
-				Tooltip: Summon a nocturnal flower with homing pollen
+				DisplayName: Nectarwing
+				Tooltip: Summon a hummingbird that changes height between two thorn shots. Uses one minion slot. Right-click to mark prey
 			}
 
 			NightNectar: {
@@ -5442,8 +5442,8 @@ Mods: {
 			}
 
 			TidalSoul: {
-				DisplayName: Heartbeat of the Sea
-				Tooltip: Summon a small sea deity alternating volleys and pursuit
+				DisplayName: Tidejumper
+				Tooltip: Summon an orca calf that dives below its target and breaches through it. Uses one minion slot. Right-click to mark prey
 			}
 
 			LastPearl: {
@@ -5772,12 +5772,12 @@ Mods: {
 			}
 
 			LotusBond: {
-				DisplayName: Night Bloom
+				DisplayName: Nectarwing
 				Description: Your companion is near
 			}
 
 			HeartBond: {
-				DisplayName: Little Sea
+				DisplayName: Orca Calf
 				Description: Your companion is near
 			}
 

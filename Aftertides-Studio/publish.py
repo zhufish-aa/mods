@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / 'public'
 BUILD = ROOT / 'build'
-EFFECTS = {81:'Headsman',1:'Castoff',83:'Geyser',30:'Arbalest',42:'Longdraw',
+EFFECTS = {7:'Twinfall',10:'Longspur',58:'Redline',64:'Needlewing',80:'Porpoise',
+           81:'Headsman',1:'Castoff',83:'Geyser',30:'Arbalest',42:'Longdraw',
            17:'LavaFang', 6:'Briar', 9:'Copper', 13:'Mallet', 15:'Pearl',
            19:'Bramble', 21:'Rime', 22:'Thread', 31:'Wisp', 34:'Blunder',
            27:'Escapement', 37:'CloudGate', 53:'Cadenza', 67:'MeridianWake',
@@ -24,6 +25,11 @@ EFFECTS = {81:'Headsman',1:'Castoff',83:'Geyser',30:'Arbalest',42:'Longdraw',
 
 # Old saves keep the same item IDs. Keep their former display names searchable.
 ALIASES = {
+    7:['苇书','Reed Psalm','双彗法杖','Twinfall'],
+    10:['风筝线','Kite String'],
+    58:['猩红回廊','The Red Arcade'],
+    64:['夜莲籽','Midnight Seed'],
+    80:['大海的心跳','Heartbeat of the Sea'],
     81:['断缆','Cut the Line'], 1:['磬壳','Shell Chime'], 83:['双汐书','A Book of Two Tides'],
     30:['乘风种荚','Mangrove Drifter'], 42:['深井重光','Wellglint'],
     73: ['日蚀的另一端', 'Far End of the Eclipse'], 26: ['星轨轮', 'Orrery Wheel'],
@@ -119,7 +125,7 @@ def weapon_players(fx, rows):
     players.mkdir(exist_ok=True)
     for weapon in data['weapons']:
         pack = weapon['effects'][0]['pack']
-        if pack not in ('Jet','Impact','Rush','Breakers','Tempest','Flare','Breakwater'):
+        if pack not in ('Jet','Impact','Rush','Breakers','Tempest','Flare','Breakwater','Shoal'):
             continue
         names = {e['name'] for e in weapon['effects']}
         row, = [r for r in rows if r.get('effect') in names]
@@ -129,6 +135,11 @@ def weapon_players(fx, rows):
         for key, value in files.items():
             if not key.startswith(pack+'/'):
                 continue
+            if pack == 'Shoal':
+                owner = {'Case.png':'Redline','Flight.png':'Longspur','Yew.png':'Longspur',
+                         'Swift.png':'Needlewing','Wing.png':'Needlewing','Bud.png':'Needlewing','Calf.png':'Porpoise'}
+                if owner.get(Path(key).name,row['effect']) not in names:
+                    continue
             if pack == 'Breakwater' and key.endswith('/Refraction.png') and 'Geyser' not in names:
                 continue
             if key.endswith('/Falx.png') and 'Wheelride' not in names:
@@ -165,7 +176,7 @@ def weapon_players(fx, rows):
         dest = players/(row['clip']+'.html')
         dest.write_bytes(header+encoded+footer)
         row['player'] = dest.relative_to(PUBLIC).as_posix()
-        if pack in ('Impact','Rush','Breakers','Tempest','Flare','Breakwater'):row['sound']=True
+        if pack in ('Impact','Rush','Breakers','Tempest','Flare','Breakwater','Shoal'):row['sound']=True
 
     groups = {}
     for key,value in files.items():

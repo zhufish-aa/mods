@@ -4877,8 +4877,8 @@ Mods: {
 			}
 
 			LampBook: {
-				DisplayName: 苇书
-				Tooltip: 两盏灯先散开，再追向最近的敌人
+				DisplayName: 星涌法杖
+				Tooltip: 射出一颗星弹，随即从杖尖释放贯穿敌人的星光洪流
 			}
 
 			ReedEmber: {
@@ -4902,8 +4902,8 @@ Mods: {
 			}
 
 			KiteFan: {
-				DisplayName: 风筝线
-				Tooltip: 同时送出三片逐渐收束的飞羽，不消耗弹药
+				DisplayName: 翠羽长弓
+				Tooltip: 中箭先发，双翼箭从上下合拢。三箭共享一次伤害，不消耗弹药
 			}
 
 			Knot: {
@@ -5202,8 +5202,8 @@ Mods: {
 			}
 
 			Rose: {
-				DisplayName: 猩红回廊
-				Tooltip: 把玫瑰射向敌人，绽出回旋花瓣，不消耗弹药
+				DisplayName: 赤膛连铳
+				Tooltip: 连续发射炽热的贯穿弹，命中迸出铁屑。不消耗弹药
 			}
 
 			CourtMedal: {
@@ -5227,8 +5227,8 @@ Mods: {
 			}
 
 			SeedStar: {
-				DisplayName: 夜莲籽
-				Tooltip: 召唤夜光花，绽出追逐敌人的花粉
+				DisplayName: 花翎短杖
+				Tooltip: 召唤蜂鸟悬停，变换高度点射两枚花刺。占用一个仆从栏，右键指定目标
 			}
 
 			NightNectar: {
@@ -5327,8 +5327,8 @@ Mods: {
 			}
 
 			TidalSoul: {
-				DisplayName: 大海的心跳
-				Tooltip: 召唤微型海神，交替使出潮汐齐射与追猎
+				DisplayName: 跃潮短杖
+				Tooltip: 召唤幼年虎鲸潜到敌人下方，跃出水面穿过目标。占用一个仆从栏，右键指定目标
 			}
 
 			LastPearl: {
@@ -5657,12 +5657,12 @@ Mods: {
 			}
 
 			LotusBond: {
-				DisplayName: 夜光花
+				DisplayName: 花翎蜂鸟
 				Description: 共鸣仍在继续
 			}
 
 			HeartBond: {
-				DisplayName: 微型海神
+				DisplayName: 跃潮幼鲸
 				Description: 共鸣仍在继续
 			}
 

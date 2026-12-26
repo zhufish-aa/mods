@@ -222,7 +222,7 @@ public abstract partial class WakeFigure : ModProjectile
         // the opposite end of a broad fan and is not necessarily where this NPC was touched.
         float best=float.MaxValue;
         float tilt=D.ToRotation();
-        bool followEdge=BreakwaterSlots.Has(Slot) || (Slot&1)==0 || FlareSlots.Has(Slot) || Slot is 31 or 47 or 49 or 53 or 67 || WakeTrace.IsJet(Slot) || WakeTrace.IsImpact(Slot) || WakeTrace.IsRush(Slot); // follow the actual striking segment
+        bool followEdge=ShoalSlots.Has(Slot) || BreakwaterSlots.Has(Slot) || (Slot&1)==0 || FlareSlots.Has(Slot) || Slot is 31 or 47 or 49 or 53 or 67 || WakeTrace.IsJet(Slot) || WakeTrace.IsImpact(Slot) || WakeTrace.IsRush(Slot); // follow the actual striking segment
         var box=target.Hitbox;
         Vector2 corner=new(box.X,box.Y),size=new(box.Width,box.Height);
         for(int j=0;j<count;j++){
@@ -249,6 +249,7 @@ public abstract partial class WakeFigure : ModProjectile
             impact=AnimatedPet?at:Vector2.Clamp(at,target.position,target.position+target.Size);
         }
         if(WakeTrace.IsFluxSlot(Slot)){OnFluxContact(target,impact);return;}
+        if(ShoalSlots.Has(Slot)){ShoalContact(impact,tilt);return;}
         if(BreakwaterSlots.Has(Slot)){BreakwaterContact(impact,tilt);return;}
         if(FlareSlots.Has(Slot)){FlareContact(impact,tilt);return;}
         if(TempestSlots.Has(Slot)){

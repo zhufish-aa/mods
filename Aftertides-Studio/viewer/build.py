@@ -17,6 +17,11 @@ WEBGL = 'https://github.com/effekseer/Effekseer/releases/download/1808/Effekseer
 LICENSE = 'https://raw.githubusercontent.com/effekseer/EffekseerForWebGL/accb827e32e60d3986fe9924237ebe81d98b55f0/LICENSE'
 # Display order, inventory icon and the effect names used by LavaFang.cs and WakeFlux.cs.
 WEAPONS = [
+    ('星涌法杖','Armory/Weapons/LampBook','Twinfall 星弹与星涌 Starwake 星光洪流 AstralBurst 星火迸裂'),
+    ('翠羽长弓','Armory/Weapons/KiteFan','Longspur 拉弓齐射 Pinion 三箭飞行 Barb 碎芒'),
+    ('赤膛连铳','Armory/Weapons/Rose','Redline 后坐与抛壳 Slug 穿甲弹 HotChip 铁火飞溅'),
+    ('花翎短杖','Armory/Weapons/SeedStar','Needlewing 悬停点射 Hover 振翅 Dew 花刺命中'),
+    ('跃潮短杖','Armory/Weapons/TidalSoul','Porpoise 下潜与跃击 Sounding 摆尾 Brine 水花'),
     ('熔日巨剑','Armory/Weapons/WhalebinderBlade','Headsman 重劈与剑气 Lunge 突刺 Ripcut 挑斩与反斩 Sunblade 离刃剑气 Cleave 重击'),
     ('碧潮双刃','Armory/Weapons/BellHorn','Castoff 抛刃折返 Skate 近身旋斩 Wheelride 回旋飞刃 Scissor 接刃双斩 Grind 刃击'),
     ('沧渊权杖','Armory/Weapons/WhalebinderBook','Geyser 合流与上涌 Estuary 施法 Foamshock 水压冲击'),
@@ -136,7 +141,7 @@ def build(assets, out):
         js = z.read('effekseer.min.js').decode()
         wasm = b64(zlib.compress(z.read('effekseer.wasm')))
     files, projects, weapons = {}, {}, []
-    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush'), ('Breakers','Breakers'), ('Tempest','Tempest'), ('Flare','Flare'), ('Breakwater','Breakwater')]:
+    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush'), ('Breakers','Breakers'), ('Tempest','Tempest'), ('Flare','Flare'), ('Breakwater','Breakwater'), ('Shoal','Shoal')]:
         with ZipFile(assets/'Effekseer'/f'{name}.efkpack') as z:
             for path in z.namelist():
                 data = z.read(path)
