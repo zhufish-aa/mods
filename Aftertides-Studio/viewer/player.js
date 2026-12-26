@@ -5,6 +5,13 @@ const catalog = data.weapons.flatMap((weapon, id) =>
 const byName = name => catalog.find(item => item.name === name);
 // Poster frame and camera fit (zoom, x, y) for each standalone project.
 const fit = {
+    Jade:[9,1.92,.86,0], Flourish:[11,1.9,1.89,0], Whirl:[11,2.96,0,0],
+    Moonbreak:[17,1.61,.15,0], Glacier:[41,2.69,0,.59], Shatter:[7,2.69,0,.59],
+    Meteor:[21,1.84,-.25,1.03], Longshot:[8,2.92,1.13,0], Rebound:[23,2.9,1.12,0],
+    Rumble:[5,2.31,.57,.29], Gale:[6,3.1,3.21,.17],
+    Frostcast:[3,6,.16,0], Firecast:[3,6,.16,0],
+    Breech:[2,4.13,.42,0], JadeChips:[3,4.7,0,0], FrostChips:[3,4.7,0,0],
+    Percussion:[3,4.7,0,0], Carbon:[3,4.7,0,0], MoonDust:[3,4.7,0,0],
     Tidewall:[12,2.05,1.78,0], Sandshot:[5,2.52,1.88,0], Thunder:[14,2.58,.82,.85],
     Frostfire:[7,2.5,2.1,0], Fireball:[18,2.23,-1,0], Inferno:[6,2.55,0,0], FlameJet:[15,2.66,1.36,0],
     Volley:[5,2.52,1.88,0], EmberLance:[6,2.5,2.1,0],
@@ -24,7 +31,9 @@ const fit = {
     Blunder:[3,1.4,-.1,0], Cinder:[1,3.2,.55,-.1]
 };
 // In the game, the fireball moves from the muzzle to the chosen point.
-const joins = {Fireball:['Inferno',12], Sandshot:['Volley',9], Frostfire:['EmberLance',12]};
+const joins = {Flourish:['Gale',7], Moonbreak:['Rumble',13],
+    Glacier:['Frostcast',0], Shatter:['Frostcast',0], Meteor:['Firecast',0],
+    Longshot:['Breech',0], Fireball:['Inferno',12], Sandshot:['Volley',9], Frostfire:['EmberLance',12]};
 for (const [name,[part,tick]] of Object.entries(joins)){
     const main = byName(name), second = byName(part);
     if (main && second) {
@@ -86,13 +95,17 @@ async function load(name) {
 async function openProject(item) {
     const name=item.name;
     const bytes = await resource(item.key);
-    return new Promise((resolve,reject) => {
+    // Cached dependencies can make the runtime call onload before loadEffect returns.
+    // Read its return value only after both operations have finished.
+    let loaded;
+    await new Promise((resolve,reject) => {
         const timer = setTimeout(() => reject(Error(name + ' 资源加载超时')), 30000);
-        const loaded = ctx.loadEffect(bytes, 1,
-            () => { clearTimeout(timer); resolve(loaded); },
+        loaded = ctx.loadEffect(bytes, 1,
+            () => { clearTimeout(timer); resolve(); },
             (reason,path) => { clearTimeout(timer); reject(Error(reason+' '+path)); },
             path => item.pack + '/' + path);
     });
+    return loaded;
 }
 function render(next) {
     if (!effect || next < 0 || next >= current.frames) throw Error('帧号超出范围');
@@ -116,15 +129,35 @@ function render(next) {
             const d=(settings.reach || 240)/100*((tick+1)/12-1);
             handle.setLocation(d*Math.cos(settings.aim||0),Math.sin(settings.aim||0)*d,0);
         }
+        if (current.name==='Longshot' || current.name==='Rebound') {
+            const back=current.name==='Rebound';
+            const clamp=x=>Math.max(0,Math.min(x,1));
+            const ease=x=>clamp(x)**2*(3-2*clamp(x));
+            const q=back ? 1-ease((tick-16)/16) : 1-(1-clamp((tick+1)/17))**1.38;
+            const kick=back ? 0 : .81*ease((tick-20)/14);
+            const x=(settings.reach||196)*q/100+kick;
+            const angle=settings.aim||0;
+            handle.setLocation(x*Math.cos(angle),x*Math.sin(angle),0);
+            handle.setRotation(0,0,angle+(back?Math.PI:0));
+        }
+        if(settings.aim && !tick && current.pack==='Surge'){
+            if(['Glacier','Shatter','Meteor'].includes(current.name))handle.setScale(-1,1,1);
+            else if(!['Glacier','Shatter','Rebound'].includes(current.name))handle.setRotation(0,0,settings.aim);
+        }
+        if(joined && ['Glacier','Shatter','Meteor'].includes(current.name) && tick<12){
+            const side=settings.aim?-1:1, a=.14*Math.sin(Math.PI*Math.min(1,tick/10));
+            joined.setLocation(side*(-2.66+.6*Math.cos(a)),.6*Math.sin(a),0);
+            joined.setRotation(0,0,side===1?a:Math.PI-a);
+        }
         if (settings.aim && !tick && current.pack==='Undertow') {
             if(current.name==='Thunder')handle.setScale(-1,1,1);
             else handle.setRotation(0,0,settings.aim);
         }
         // Match the zero-delta first tick in Bridge.cpp, even when seeking.
-        if(current.pack==='Undertow' && !tick)handle.setSpeed(0);
+        if((current.pack==='Undertow'||current.pack==='Surge') && !tick)handle.setSpeed(0);
         if(joined && tick===current.join.tick)joined.setSpeed(0);
         ctx.update(1);
-        if(current.pack==='Undertow' && !tick)handle.setSpeed(1);
+        if((current.pack==='Undertow'||current.pack==='Surge') && !tick)handle.setSpeed(1);
         if(joined && tick===current.join.tick)joined.setSpeed(1);
         frame++;
     }

@@ -19,13 +19,7 @@ async function render({trace,width,height}){
         const [pack,project]=name.split('/');
         const item=viewer.catalog.find(e=>e.pack===pack&&e.name===project);
         if(!item)throw Error('Unregistered project '+name);
-        const content=await resource(item.key);
-        const effect=await new Promise((resolve,reject)=>{
-            const timer=setTimeout(()=>reject(Error('Effect timeout '+name)),30000);
-            const asset=ctx.loadEffect(content,1,()=>{
-                clearTimeout(timer);resolve(asset);
-            },(why,file)=>reject(Error(why+' '+file)),file=>pack+'/'+file);
-        });
+        const effect=await openProject(item);
         programs.set(name,effect);
     }
     const texture=gl.createTexture(),background=gl.createFramebuffer();

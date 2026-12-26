@@ -14,7 +14,7 @@ public sealed partial class WakeTrace
         Vector2 h=L(Origin,Focus,u),tail=L(Origin,Focus,(Frame-1.8f)/frames);
         Thread(tail,h,width,dye);
         Thread(L(Origin,Focus,(Frame-4)/frames),tail,-2,dye);
-        int mark=Slot switch {5 or 37=>43,17=>26,29=>8,33=>31,53=>33,69=>19,_=>-1};
+        int mark=Slot switch {5 or 37=>43,17=>26,29=>8,33=>31,69=>19,_=>-1};
         if(mark>=0){
             float tilt=Slot is 5 or 37 or 69?D.Y*.27f:angle;
             Seal(mark,h,Slot is 5 or 37?64:54,47,tilt,.88f,true);
@@ -163,35 +163,6 @@ public sealed partial class WakeTrace
                     Thread(L(Origin,Focus,Sat(w-.13f)),lamp,13,1);
                     if(w>0&&w<.97f)Seal(19,lamp,28,35,Sin(w*Tau)*.3f,.84f,true);
                     Pin(lamp,.52f,angle);
-                }
-                break;
-            }
-            case 53: {
-                if(Verse==0){
-                    Flight(17,1,21);
-                    for(int j=-2;j<=2;j++)
-                        Thread(At(0,j*12),At(reach*Frame/17f,j*12),-1.5f,j==0?4:0);
-                    for(int j=1;j<=3;j++)
-                        if(Frame>=4*j){
-                            var key=At(reach*.25f*j,(j%2==0?-1:1)*12);
-                            Seal(33,key,43,42,angle*.28f,.9f,true);
-                            Pin(key,.45f,angle);
-                        }
-                } else {
-                    // Hold the penultimate note for three ticks, then strike through the
-                    // cursor rather than stopping the echo a few pixels short of a moving target.
-                    float w=Window(Frame,20,35);
-                    var note=At(reach*.75f,-12);
-                    Thread(note,Focus,-2,4);
-                    Seal(33,note,53,53,w*.35f,.82f,true);
-                    Pin(note,.66f,angle+w*2);
-                    if(w>0){
-                        var tip=L(note,There(81),Ease(w));
-                        Bend(note,There(-reach*.12f,19),tip,19,1);
-                        Thread(There(-48),There(48),17,4);
-                        Band(6,note,tip,34,.78f);
-                        Pin(tip,.73f,angle,1,22);
-                    }
                 }
                 break;
             }

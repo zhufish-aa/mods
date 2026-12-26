@@ -37,18 +37,6 @@ public sealed partial class WakeTrace
                 }
                 break;
             }
-            case 4: {
-                float a=angle+turn*(U-.5f)*Tau;
-                for(int j=0;j<3;j++){
-                    float rot=a+j*Tau/3;
-                    var tip=Origin+Ray(rot)*(93+18*Sin(U*PI));
-                    Bend(Origin,Origin+Ray(rot-turn*.79f)*69,tip,16,j==1?1:0);
-                    Arc(Origin,98,98,rot,-turn*.62f,.62f*turn,12,1,5);
-                    Sheath(1,Origin,tip,52,.86f);
-                    Pin(tip,.65f,rot);
-                }
-                break;
-            }
             case 10: {
                 if(Frame>12){
                     // The crossing is over. The silk fans out, with no second damage window.
@@ -165,51 +153,6 @@ public sealed partial class WakeTrace
                     Band(4,Focus,end,58,.82f);
                     if(h>70)Seal(31,end-y*19*j,49,42,PI/2*j,.78f,true);
                     Pin(end,.63f,PI/2*j);
-                }
-                break;
-            }
-            case 50: {
-                if(Frame>13){
-                    // Falling shards are visual only; the first beat has spent the whole bloom.
-                    float tail=Window(Frame,13,24);
-                    if(tail>=1){Projectile.Kill();return;}
-                    Opacity=.45f*(1-tail);
-                    for(int j=0;j<7;j++){
-                        float a=angle+.51f+j*Tau/7;
-                        var drift=Focus+Ray(a)*(172+11*tail)+y*(49*tail*tail);
-                        Seal(32,drift,42-20*tail,25-9*tail,a+tail*1.52f,.82f,true);
-                    }
-                    return;
-                }
-                float g=Ease(Frame/12f);
-                Flower(Focus,28+144*g,7,angle+g*.51f,19,1);
-                for(int j=0;j<7;j++) {
-                    var a=angle+g*.51f+j*Tau/7;
-                    var petal=Focus+Ray(a)*(28+144*g);
-                    Thread(Focus,petal,18,j%2);
-                    Sheath(32,L(Focus,petal,.28f),petal,53,.76f);
-                    Pin(petal,.67f,a);
-                }
-                Seal(42,Focus,87,87,angle+g,.9f,true);
-                Pin(Focus,.78f,angle+g,4,41);Opacity=1-.56f*g;break;
-            }
-            case 53: {
-                if(Verse==0){
-                    Seal(33,Focus,83,83,-.33f*t,.93f,true);
-                    Pin(Focus,.68f,angle-t*.36f,0,29);
-                    for(int j=-2;j<=2;j++) {
-                        Thread(There(-125*t,j*17),There(125*t,j*17),14,j%2==0?0:1);
-                    }
-                }else{
-                    float z=Ease(Window(q,0,.94f));
-                    var note=At(reach*(1-z),34*Sin(z*2*Tau));
-                    var last=At(reach*(1-Sat(z-.19f)),34*Sin(Sat(z-.19f)*2*Tau));
-                    Thread(last,note,23,1);
-                    for(int j=-1;j<=1;j++){
-                        var p=note+N*33*j;
-                        Seal(33,p,38,37,.22f*j,.78f,true);
-                        Pin(p,j==0?.71f:.54f,angle+PI,0,19);
-                    }
                 }
                 break;
             }

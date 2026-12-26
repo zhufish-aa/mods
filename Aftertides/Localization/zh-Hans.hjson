@@ -120,11 +120,11 @@ Mods: {
 			}
 
 			ReedCurtain: {
-				DisplayName: 垂帘听雨
+				DisplayName: 翠风刀
 				Tooltip:
 					'''
-					荡开柳帘，第三次挥动会伸展到远端
-					右键 · 回帘：收短苇帘，环身扫开近处的敌人
+					挥刀带起疾风，第三刀向前甩出一道飞行风刃
+					右键 · 旋斩：转身挥刀，扫开近处的敌人
 					左键第三拍伤害 +24%
 					'''
 			}
@@ -402,11 +402,11 @@ Mods: {
 			}
 
 			HourTulip: {
-				DisplayName: 迟开的花
+				DisplayName: 冰棘杖
 				Tooltip:
 					'''
-					花苞在指向处停留，依次开放三层花瓣
-					右键 · 早春：立刻开放所有花瓣，只响一次，总伤害较低
+					冰层向前裂开，接连掀起冰棱，最后冲出一座碎裂的冰峰
+					右键 · 瞬冻：立即刺出一丛巨大的冰棱，只命中一次
 					'''
 			}
 
@@ -429,11 +429,11 @@ Mods: {
 			}
 
 			FugueReel: {
-				DisplayName: 赋格卷轴
+				DisplayName: 雷铜重铳
 				Tooltip:
 					'''
-					一行乐谱飞出，停顿后倒数第二音再响
-					右键 · 倒带：从指向处倒放乐谱，先敲终点，再奏回程
+					射出一发重弹，在指向处二次加速，贯穿前方敌人
+					右键 · 召回：在指向处爆发，再将弹芯拉回枪口
 					无需弹药
 					'''
 			}
@@ -458,8 +458,8 @@ Mods: {
 			}
 
 			GlassCorsage: {
-				DisplayName: 碎钻胸花
-				Tooltip: 镜花旋开，先响花心，再响交错的花萼
+				DisplayName: 陨火杖
+				Tooltip: 在指向处聚起烈火，随后引落陨火，向两侧卷起热浪
 			}
 
 			CourtPeacock: {
@@ -570,8 +570,8 @@ Mods: {
 			}
 
 			ShoreOfAll: {
-				DisplayName: 所有河的岸
-				Tooltip: 收拢三条河，继而向外送出环身回潮
+				DisplayName: 霜月大剑
+				Tooltip: 大剑上挑后回斩，激起前后两道贴地冲击
 			}
 
 			AddressToSea: {

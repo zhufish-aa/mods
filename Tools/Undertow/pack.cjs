@@ -3,7 +3,7 @@
 const path = require('node:path');
 const sharp = require('sharp');
 const root = path.resolve(__dirname, '../../Aftertides/Assets/Armory/Weapons');
-const atlas = path.join(__dirname, 'Armory.png');
+
 const clear = {r:0,g:0,b:0,alpha:0};
 const rows = [
     ['OceanCadenza',   0, 354, 222,185, 993],
@@ -12,7 +12,7 @@ const rows = [
     ['LunarEstuary', 908,1188, 216,1042,1004], // points at 994 and 1090
     ['UmbraFolio',  1188,1536, 224,1336, 977],
 ];
-async function pack([key, top, bottom, gx, gy, tip]) {
+async function pack(atlas, [key, top, bottom, gx, gy, tip]) {
     const row = () => sharp(atlas).extract({left:0, top, width:1024,height:bottom-top});
     const scale = 63 / (tip-gx);
     const left = 30-Math.round(gx*scale), y = 36-Math.round((gy-top)*scale);
@@ -23,4 +23,9 @@ async function pack([key, top, bottom, gx, gy, tip]) {
     const icon = await sharp(diagonal).trim({threshold:32}).png().toBuffer();
     await sharp(icon).resize(52,52,{fit:'contain',background:clear}).png().toFile(path.join(root,key+'.png'));
 }
-Promise.all(rows.map(pack)).catch(e=>{console.error(e);process.exitCode=1;});
+function importRows(folder, measurements) {
+    const atlas = path.join(folder, 'Armory.png');
+    return Promise.all(measurements.map(row => pack(atlas, row)));
+}
+module.exports = importRows;
+if(require.main===module)importRows(__dirname,rows).catch(e=>{console.error(e);process.exitCode=1;});

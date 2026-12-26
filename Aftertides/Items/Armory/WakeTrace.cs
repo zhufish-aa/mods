@@ -51,7 +51,8 @@ public sealed partial class WakeTrace : WakeFigure
         Opacity=.08f+.92f*VFXEasing.EaseInOutQuint((Spec.Duration+1-frame)/6f);
         // Older sustained casts fade behind a fresh release; do not cut their remaining contacts.
         if(Spec.Duration>Spec.Interval+6)Opacity*=1-.20f*Ease((Frame-Spec.Interval+2)/9f);
-        if(Recast(Slot))UndertowAttack();
+        if(IsSurge(Slot))SurgeAttack();
+        else if(Recast(Slot))UndertowAttack();
         else if(IsFluxSlot(Slot))FluxScore(owner);
         else if(reprise)Refrain();
         else switch(Slot%4) {
@@ -79,7 +80,7 @@ public sealed partial class WakeTrace : WakeFigure
     }
     protected override bool DrawCustomVFX(Vector2 camera,float ink,bool quiet)
     {
-        if(overture?.IsAlive()==true||undertow?.IsAlive()==true)return true;
+        if(surge?.IsAlive()==true||overture?.IsAlive()==true||undertow?.IsAlive()==true)return true;
         if(IsFluxSlot(Slot)&&fluxReady)return true;
         if(Slot==44){
             int seed=211+Projectile.identity*89+((int)Projectile.ai[1]&4095)*17;
@@ -102,6 +103,8 @@ public sealed partial class WakeTrace : WakeFigure
         overture?.Stop();
         undertow?.Stop();
         spent?.Stop();
+        surge?.Stop();
+        releaseFlash?.Stop();
         if(IsFluxSlot(Slot)){StopFluxEffects();return;}
         if(Slot==44&&!votiveAftermathSent&&Frame>=20){
             votiveAftermathSent=true;
@@ -124,27 +127,6 @@ public sealed partial class WakeTrace : WakeFigure
     {
         float t=Ease(U);
         switch(Slot) {
-            case 4: { // The reeds bow on the upswing; the final frond sheds a heavy bead of dew.
-                for(int j=0;j<5;j++) {
-                    float f=Ease((U-j*.046f)*1.28f);
-                    float a=angle+turn*(2.56f*f-1.28f);
-                    float swing=Sin(PI*f);
-                    float r=123-6*j+(beat==2?153:99)*swing;
-                    var tip=Origin+Ray(a)*r;
-                    var handle=Origin+Ray(a)*13;
-                    var crook=Origin+Ray(a-turn*(.27f+.20f*swing))*(r*.65f);
-                    Bend(handle,crook,tip,j==0?18:8,j%2,6);
-                    if(j%2==0)Sheath(1,L(L(handle,crook,.33f),L(crook,tip,.33f),.33f),
-                        tip,j==2?61:43,j==2?.91f:.69f);
-                    if(j==0||j==4)Pin(tip,.67f,a);
-                    if(j==0&&beat==2&&swing>.24f) {
-                        var dew=tip+Ray(a-turn*.89f)*(36*swing);
-                        Thread(tip,dew,11,1);
-                        Seal(47,dew,32,32,a-U,.79f,true);
-                    }
-                }
-                break;
-            }
             case 8: { // The line pays out quickly. The second loop gathers the slack on the way home.
                 float pull=Ease(U/.39f)-Ease(Window(U,.55f,1));
                 float r=61+151*pull;
@@ -366,44 +348,6 @@ public sealed partial class WakeTrace : WakeFigure
                 Pin(end,.79f,a);break;
             }
             case 72: Eclipse();break;
-            case 76: { // Three tributaries close, then a travelling broken tide opens behind you.
-                float f=Verse==0?Frame/11f:(Frame-11)/13f;
-                if(Verse==0) {
-                    for(int j=-1;j<=1;j++) {
-                        Vector2 start=At(74+186*(1-f),j*149*(1-f));
-                        Bend(start,At(125,j*70),At(18),19,j==0?1:3);
-                        Band(12,start,L(start,At(18),.74f),40,.67f);
-                        Seal(j==0?21:41,start,86,59,(At(18)-start).ToRotation(),.85f,true);
-                        Pin(start,.72f,angle+PI);
-                    }
-                } else {
-                    float r=24+256*Ease(f);
-                    for(int j=0;j<3;j++) {
-                        float a=angle+j*Tau/3+f;
-                        var last=Origin+Ray(a-1.05f)*r;
-                        // The rising front is broken by three curling crests. Each local
-                        // crest, including its leading rim, is part of this single note.
-                        for(int k=1;k<=18;k++){
-                            float step=k/18f;
-                            float lip=Sin(step*PI)*Sin(3*step*PI+.91f*j)*23*f;
-                            var crest=Origin+Ray(a-1.05f+2.10f*step)*(r+lip);
-                            Thread(last,crest,22,j==2?3:j);
-                            if((k==5||k==15)&&r>80){
-                                var tangent=(crest-last).ToRotation();
-                                Seal(0,crest,59,41,tangent,.78f,true);
-                            }
-                            if(k==9){
-                                Cameo(13,crest,76,76,a,.91f);
-                                Pin(crest,.67f,a);
-                            }
-                            last=crest;
-                        }
-                    }
-                    Thread(At(8),At(r),17,1);
-                    if(r>51)Band(12,At(10),At(r),40,.69f,false);
-                }
-                break;
-            }
         }
     }
 }

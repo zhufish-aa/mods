@@ -180,54 +180,6 @@ public sealed partial class WakeTrace
                 Pin(Focus,.59f,a,0,28);
                 Pin(tip,.84f,a);break;
             }
-            case 50: { // The last flower is a stationary trap, not a pursuer. It opens into the
-                // gaps left by the shorter earlier petals; only its outer layer cuts both ways.
-                float bud=Ease(Window(phase,.05f,.74f));
-                float r=12+(Verse==0?56:Verse==1?100:161)*bud;
-                int n=3+Verse;
-                float spin=angle+Verse*.53f+.28f*bud+.19f*Ease(Window(phrase,.61f,1));
-                for(int j=0;j<n;j++){
-                    float a=spin+Tau*j/n;
-                    var tip=Focus+Ray(a)*r;
-                    var mid=Focus+Ray(a+.64f)*r*.7f;
-                    Bend(Focus,mid,tip,16,j%2,6);
-                    Bend(Focus,Focus+Ray(a-.64f)*r*.7f,tip,Verse==2?12:-1.75f,1,6);
-                    if(r>32){
-                        var budBase=L(L(Focus,mid,.58f),L(mid,tip,.58f),.58f);
-                        Sheath(32,budBase,tip,19+17*bud,.76f);
-                        Pin(tip,.57f,a);
-                    }
-                }
-                Seal(42,Focus,64+Verse*8,64+Verse*8,spin,.87f,true);
-                Pin(Focus,.68f+Verse*.02f,spin,4,29);
-                break;
-            }
-            case 58: { // One stamped blossom. Its petals are picked out again by the three closing arcs.
-                if(Verse==0) {
-                    Flower(Focus,24+53*t,5,angle+t*.71f,12);
-                    if(t>.16f)for(int j=0;j<5;j++) {
-                        float a=angle+t*.71f+Tau*j/5;
-                        var petal=Focus+Ray(a)*(24+53*t);
-                        Seal(16,petal,21+16*t,15+12*t,a,.84f,true);
-                    }
-                    Seal(34,Focus,48+56*t,48+56*t,angle+t*.71f,.8f,true);
-                    Pin(Focus,.78f,t*3,1,38);
-                    Ring(Focus,12+17*Sin(t*PI),13,1);
-                } else {
-                    for(int j=0;j<3;j++){
-                        float a=angle+PI*j/3+Ease(phrase);
-                        // Cross through the actual centre. A constant bow left a 19 px
-                        // blind spot precisely where the player had placed the flower.
-                        Vector2 p=Ray(a)*132,q=Side(p)*(.4f*Cos(PI*phrase));
-                        Bend(Focus-p,Focus+q,Focus+p,15,j%2);
-                        var heart=Focus+q*.5f;
-                        Band(7,heart,Focus+p,42,.74f);
-                        Band(7,heart,Focus-p,42,.74f);
-                        Pin(Focus+p,.62f,a);Pin(Focus-p,.62f,a+PI);
-                    }
-                }
-                break;
-            }
             case 62: { // A vertical opening, an oblique crossing, then a spreading canopy. The
                 // outer leaves lag the centre and the final crowns split into trailing buds.
                 for(int j=-2;j<=2;j++) {

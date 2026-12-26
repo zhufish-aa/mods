@@ -38,9 +38,12 @@ function picture(row){
 $('favicon').href=$('brand').src='data:image/png;base64,'+catalog.logo;
 const sets={w:catalog.weapons,b:catalog.bosses};
 const entries=new Map([...sets.w,...sets.b].map(row=>[row.clip,row]));
-const reworks=['w79','w50','w43','w75','w35'];
-const previous=['w67','w27','w37','w53','b14'];
-for(const clip of [...reworks,...previous]){
+const editions=[
+  ['本次重制',['w5','w77','w51','w54','w59']],
+  ['上期重制',['w79','w50','w43','w75','w35']],
+  ['往期重制',['w67','w27','w37','w53','b14']]
+];
+for(const clip of editions.flatMap(([,clips])=>clips)){
   const row=entries.get(clip);
   const b=el('button');b.dataset.key=clip;b.title=row.name;
   b.setAttribute('aria-label',row.name);
@@ -143,10 +146,10 @@ function fillInfo(row){
     b.onclick=()=>{show(one);window.scrollTo({top:0});};
     return b;
   }));
-  const earlier=previous.includes(row.clip);
-  const group=earlier?previous:reworks;
-  $('reworks').hidden=!group.includes(row.clip);
-  $('reworks').querySelector('span').textContent=earlier?'上期重制':'本次重制';
+  const [label,group]=editions.find(([,clips])=>clips.includes(row.clip))||
+    (row===sets.w[0]?editions[0]:['',[]]);
+  $('reworks').hidden=!group.length;
+  $('reworks').querySelector('span').textContent=label;
   for(const b of $('reworks').querySelectorAll('button')){
     b.hidden=!group.includes(b.dataset.key);
     b.setAttribute('aria-pressed',String(b.dataset.key===row.clip));

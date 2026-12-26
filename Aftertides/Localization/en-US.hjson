@@ -120,11 +120,11 @@ Mods: {
 			}
 
 			ReedCurtain: {
-				DisplayName: Reed Blind
+				DisplayName: Verdant Sabre
 				Tooltip:
 					'''
-					Sweep a curtain of reeds. The third sweep reaches farther
-					Right-click / Draw the Blinds: Draw the reeds in and sweep around yourself
+					Slash twice, then launch a flying wind blade with the third cut
+					Right-click / Spin: Sweep nearby enemies with a turning slash
 					+24% damage on every third primary cast
 					'''
 			}
@@ -402,11 +402,11 @@ Mods: {
 			}
 
 			HourTulip: {
-				DisplayName: The Late Bloom
+				DisplayName: Rime Spire
 				Tooltip:
 					'''
-					A lingering bud opens three tiers of petals
-					Right-click / Early Spring: Open every petal at once for one stronger, lower-total hit
+					Fracture the ice in three surges, ending in a shattering ice spire
+					Right-click / Snap Freeze: Raise one large cluster immediately for a single hit
 					'''
 			}
 
@@ -429,11 +429,11 @@ Mods: {
 			}
 
 			FugueReel: {
-				DisplayName: Fugue Reel
+				DisplayName: Thunderbrass Rifle
 				Tooltip:
 					'''
-					A score flies out. Its penultimate note sounds again
-					Right-click / Rewind: Start with the final note, then play back towards you
+					Fire a heavy round that accelerates again at the cursor and pierces ahead
+					Right-click / Recall: Burst at the cursor and draw the round back to the muzzle
 					Uses no ammo
 					'''
 			}
@@ -458,8 +458,8 @@ Mods: {
 			}
 
 			GlassCorsage: {
-				DisplayName: Glass Corsage
-				Tooltip: A mirror flower sounds its heart, then its crossed sepals
+				DisplayName: Starfall Rod
+				Tooltip: Gather fire at the cursor and call down a meteor that sends heat surging to both sides
 			}
 
 			CourtPeacock: {
@@ -570,8 +570,8 @@ Mods: {
 			}
 
 			ShoreOfAll: {
-				DisplayName: Shore of Every River
-				Tooltip: Gather three rivers, then launch a tide around yourself
+				DisplayName: Moonfrost Greatsword
+				Tooltip: Swing upward, then cleave back to send low shock waves in both directions
 			}
 
 			AddressToSea: {
