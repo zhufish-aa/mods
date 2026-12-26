@@ -17,6 +17,11 @@ WEBGL = 'https://github.com/effekseer/Effekseer/releases/download/1808/Effekseer
 LICENSE = 'https://raw.githubusercontent.com/effekseer/EffekseerForWebGL/accb827e32e60d3986fe9924237ebe81d98b55f0/LICENSE'
 # Display order, inventory icon and the effect names used by LavaFang.cs and WakeFlux.cs.
 WEAPONS = [
+    ('逐岚弩','Armory/Weapons/Draftsman','Squall 贯穿风矢 Shear 第三箭分流 Twister 右键风卷 Nock 离弦 JetDust 命中'),
+    ('熔日重炮','Armory/Weapons/EmberLift','Sunjet 熔流 Daybreak 右键日落 Primer 炮口点火 Slag 命中'),
+    ('蚀夜榴弹炮','Armory/Weapons/PlumeSpool','Gravity 暗核与坍缩 Collapse 裂隙 UmbraDust 命中'),
+    ('绯羽飞刀','Armory/Weapons/PilgrimLine','Scissors 交错投掷 Downpour 第三投俯冲 Bloodsilk 命中'),
+    ('霆击长枪','Armory/Weapons/GiltEscapement','Jab 突刺 Overload 第三击放电 Uppercut 右键挑雷 Spark 命中'),
     ('翠风刀','Armory/Weapons/ReedCurtain','Jade 风斩 Flourish 第三刀 Gale 飞行风刃 Whirl 右键旋斩 JadeChips 命中'),
     ('霜月大剑','Armory/Weapons/ShoreOfAll','Moonbreak 上挑与回斩 Rumble 贴地冲击 MoonDust 命中'),
     ('冰棘杖','Armory/Weapons/HourTulip','Glacier 裂地冰峰 Shatter 右键瞬冻 Frostcast 杖尖凝霜 FrostChips 命中'),
@@ -101,7 +106,7 @@ def build(assets, out):
         js = z.read('effekseer.min.js').decode()
         wasm = b64(zlib.compress(z.read('effekseer.wasm')))
     files, projects, weapons = {}, {}, []
-    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge')]:
+    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet')]:
         with ZipFile(assets/'Effekseer'/f'{name}.efkpack') as z:
             for path in z.namelist():
                 data = z.read(path)

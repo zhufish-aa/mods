@@ -129,7 +129,7 @@ public sealed partial class WakeTrace
     }
 
     internal bool PlayContact(Vector2 point,float tilt)
-        => IsSurge(Slot) ? SurgeContact(point,tilt) :
+        => IsJet(Slot) ? JetContact(point,tilt) : IsSurge(Slot) ? SurgeContact(point,tilt) :
             IsOverture(Slot) ? OvertureContact(point,tilt) : UndertowContact(point,tilt);
 
     bool UndertowContact(Vector2 point,float tilt)

@@ -25,7 +25,10 @@ public sealed partial class WakeTrace
         float length = 0;
         // Apply recoil only after each shot leaves the muzzle. The second
         // shot resets the pose before its release, even while auto-firing.
-        if (IsSurge(Slot)) {
+        if (IsJet(Slot)) {
+            JetPose(Frame - 1, out axis, out float tip);
+            length = tip - 14;
+        } else if (IsSurge(Slot)) {
             SurgePose(Frame - 1, out axis, out float radius);
             length = radius - 14;
         } else if (Recast(Slot)) {
@@ -37,7 +40,7 @@ public sealed partial class WakeTrace
             length = Muzzle(Slot) - 14;
         }
         switch (Slot) {
-            case 24: case 28: case 40: case 56: case 60: case 68:
+            case 28: case 40: case 56: case 60: case 68:
                 axis = (FirstTip - Origin).SafeNormalize(D);
                 break;
             case 8: {
@@ -95,7 +98,7 @@ public sealed class WakeGrip : ModPlayer
     float length;
     const Player.CompositeArmStretchAmount Full = Player.CompositeArmStretchAmount.Full;
 
-    internal static bool Reforged(int slot) => WakeTrace.IsSurge(slot) || WakeTrace.Recast(slot) || slot is 5 or 8 or 12 or 14 or 21 or 30 or 33 or 36 or 52;
+    internal static bool Reforged(int slot) => WakeTrace.IsJet(slot) || WakeTrace.IsSurge(slot) || WakeTrace.Recast(slot) || slot is 5 or 8 or 12 or 14 or 21 or 30 or 33 or 36 or 52;
     internal static string Art(int slot) => "Armory/" + (Reforged(slot) ? "Weapons/" : "") + WakeBook.Arts[slot].Key;
 
     internal void Sample(int key, int frame, Vector2 axis, float size)
@@ -157,7 +160,7 @@ public sealed class WakeGrip : ModPlayer
         Vector2 socket;
         float rotation, size;
         var itemScale = p.GetAdjustedItemScale(p.HeldItem);
-        if (WakeTrace.Recast(slot) || WakeTrace.IsSurge(slot)) {
+        if (WakeTrace.Recast(slot) || WakeTrace.IsSurge(slot) || WakeTrace.IsJet(slot)) {
             // pack.cjs centres the grip at (30,36). Aim the active barrel
             // directly at the launch point, interpolating during recovery.
             socket = new Vector2(30, 36);
@@ -165,6 +168,7 @@ public sealed class WakeGrip : ModPlayer
                 (age - 1f) / Math.Max(1, WakeBook.Arts[slot].Repeat), 0, 1));
             float offset = slot switch {
                 4 => -4.7f, 50 => -.5f, 53 => -2.4f, 58 => -1.1f,
+                24 => -.08f, 45 => .1f, 61 => -5.7f, 69 => -5.5f,
                 49 => MathHelper.Lerp(-5.4f, -1.1f, change),
                 74 => MathHelper.Lerp(-3.84f, 3.84f, change),
                 _ => 0
@@ -173,6 +177,8 @@ public sealed class WakeGrip : ModPlayer
             Vector2 aim = AimPoint - hand;
             rotation = aim.ToRotation() - port.ToRotation();
             size = aim.Length() / port.Length();
+            // Transfer the last held pose to the first pair of airborne knives.
+            if (slot == 45 && age > 4) size = 0;
             itemScale = 1f;
         } else if (Reforged(slot)) {
             // Local +X is the blade or muzzle. All nine drawings share a socket.
@@ -187,7 +193,7 @@ public sealed class WakeGrip : ModPlayer
             // Books and the map open above the palm. Tools with a handle pivot
             // at its base. The remaining small foci face the cast direction.
             bool open = slot is 18 or 26 or 44 or 46 or 66;
-            bool pole = slot is 56 or 65 or 68;
+            bool pole = slot is 56 or 68;
             socket = texture.Size() * (open ? new Vector2(.5f,.72f) :
                 pole ? new Vector2(.22f,.78f) : new Vector2(.48f,.55f));
             rotation = direction.ToRotation() + (pole ? MathHelper.PiOver4 : 0);

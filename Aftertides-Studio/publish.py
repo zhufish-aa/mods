@@ -13,7 +13,8 @@ EFFECTS = {17:'LavaFang', 6:'Briar', 9:'Copper', 13:'Mallet', 15:'Pearl',
            19:'Bramble', 21:'Rime', 22:'Thread', 31:'Wisp', 34:'Blunder',
            27:'Escapement', 37:'CloudGate', 53:'Cadenza', 67:'MeridianWake',
            79:'Tidewall', 50:'Sandshot', 43:'Thunder', 75:'Frostfire', 35:'Fireball',
-           5:'Flourish', 77:'Moonbreak', 51:'Glacier', 54:'Longshot', 59:'Meteor'}
+           5:'Flourish', 77:'Moonbreak', 51:'Glacier', 54:'Longshot', 59:'Meteor',
+           66:'Shear', 70:'Sunjet', 62:'Gravity', 46:'Downpour', 25:'Overload'}
 
 def b64(file):
     return base64.b64encode(file.read_bytes()).decode('ascii')
@@ -69,6 +70,40 @@ def catalog(repo):
         raise ValueError('Check the roster in CloudStage and Ledger.cs')
     return dict(weapons=weapons,bosses=bosses,logo=b64(mod/'icon.png'))
 
+def jet_players(fx, rows):
+    # Reuse the exact verified runtime, shaders, project metadata and license
+    # from the full offline viewer. Keep each embedded page self-contained.
+    page = fx.read_bytes()
+    marker = b'<script>const data='
+    start = page.index(marker) + len(marker)
+    end = page.index(b';</script>',start)
+    header, footer = page[:start], page[end:]
+    data = json.loads(page[start:end])
+    files = {k:v for k,v in data['files'].items() if k.startswith('Jet/')}
+    players = PUBLIC/'players'
+    players.mkdir(exist_ok=True)
+    for weapon in data['weapons']:
+        if weapon['effects'][0]['pack'] != 'Jet':
+            continue
+        names = {e['name'] for e in weapon['effects']}
+        row, = [r for r in rows if r.get('effect') in names]
+        # Jet models use Model/<project>_<layer>.efkmodel. Material and
+        # brush maps are shared, the steel knife texture only goes with w46.
+        selected = {}
+        for key, value in files.items():
+            if key.endswith('.efkefc') and Path(key).stem not in names:
+                continue
+            if key.endswith('.efkmodel') and Path(key).stem.split('_',1)[0] not in names:
+                continue
+            if key.endswith('/Kunai.png') and 'Scissors' not in names:
+                continue
+            selected[key] = value
+        payload = dict(weapons=[weapon],files=selected,wasm=data['wasm'])
+        encoded = json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').encode()
+        dest = players/(row['clip']+'.html')
+        dest.write_bytes(header+encoded+footer)
+        row['player'] = dest.relative_to(PUBLIC).as_posix()
+
 def generate(args):
     PUBLIC.mkdir(exist_ok=True)
     BUILD.mkdir(exist_ok=True)
@@ -83,6 +118,7 @@ def generate(args):
     def version(path):
         return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
     data['fxVersion'] = version(fx)
+    jet_players(fx, data['weapons'])
     for row in data['weapons']+data['bosses']:
         row['version'] = version(PUBLIC/'media'/(row['clip']+'.mp4'))
     index = (ROOT/'site.html').read_text()

@@ -7,7 +7,7 @@ createServer((req,res)=>{
   if(!['GET','HEAD'].includes(req.method))return error(405);
   let path=req.url.split('?')[0];
   if(path==='/')path='/index.html';
-  if(!/^\/((Surge|Undertow)\.(png|mp4)|index\.html|effects\.html|Surge-Range\.mp4|Overture\.png|Grip\.(png|mp4)|Aftertides-Studio\.html|media\/[wb]\d{1,2}\.mp4)$/.test(path))return error(404);
+  if(!/^\/((Jet|Surge|Undertow)\.(png|mp4)|index\.html|effects\.html|players\/w\d{1,2}\.html|Surge-Range\.mp4|Overture\.png|Grip\.(png|mp4)|Aftertides-Studio\.html|media\/[wb]\d{1,2}\.mp4)$/.test(path))return error(404);
   const file=new URL(path==='/Aftertides-Studio.html'?'.'+path:'./public'+path,import.meta.url);
   const size=statSync(file,{throwIfNoEntry:false})?.size;
   if(!size)return error(404);

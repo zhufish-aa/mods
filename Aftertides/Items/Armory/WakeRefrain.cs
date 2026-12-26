@@ -97,18 +97,6 @@ public sealed partial class WakeTrace
                 }
                 break;
             }
-            case 24: {
-                float open=Ease(Window(U,.3f,.83f)),r=31+121*open;
-                Ring(Origin,r,15,0,19);
-                Cameo(1,Origin,r*2.41f,r*2.41f,angle-U*1.3f+open*2.1f,.85f,false);
-                for(int j=0;j<8;j++) {
-                    float a=angle+Tau*j/8-U*1.3f+open*2.1f;
-                    var tip=Origin+Ray(a)*(r+23);
-                    Thread(Origin+Ray(a)*r*.78f,tip,19,j%2==0?4:1);
-                    if(j%2==0)Pin(tip,.82f,a);
-                }
-                break;
-            }
             case 30: {
                 // Both notes stay on the launch anchor even if you move.
                 float r=Verse==0?26+138*t:164-138*t;
@@ -169,21 +157,6 @@ public sealed partial class WakeTrace
                 }
                 break;
             }
-            case 65: {
-                float a=angle+turn*U*Tau;
-                Vector2 edge=Focus+Ray(a)*187;
-                Ring(Focus,187,-2,3,23);
-                Thread(Focus,edge,18,0);
-                for(int j=1;j<=8;j++){
-                    Vector2 point=L(Focus,edge,j/9f);
-                    Thread(point,point+Side(Ray(a))*(j%2==0?19:10),10,1);
-                }
-                Band(8,Focus,edge,37,.87f);
-                Cameo(9,Focus,75,75,a,.84f);
-                Pin(Focus,.55f,a,1,29);Pin(edge,.66f,a);
-                break;
-            }
-            case 69: Lift();break;
             case 72: Eclipse();break;
             case 77: {
                 for(int j=-1;j<=1;j+=2) {

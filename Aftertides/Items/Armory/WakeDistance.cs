@@ -14,9 +14,9 @@ public sealed partial class WakeTrace
         Vector2 h=L(Origin,Focus,u),tail=L(Origin,Focus,(Frame-1.8f)/frames);
         Thread(tail,h,width,dye);
         Thread(L(Origin,Focus,(Frame-4)/frames),tail,-2,dye);
-        int mark=Slot switch {5 or 37=>43,17=>26,29=>8,33=>31,69=>19,_=>-1};
+        int mark=Slot switch {5 or 37=>43,17=>26,29=>8,33=>31,_=>-1};
         if(mark>=0){
-            float tilt=Slot is 5 or 37 or 69?D.Y*.27f:angle;
+            float tilt=Slot is 5 or 37?D.Y*.27f:angle;
             Seal(mark,h,Slot is 5 or 37?64:54,47,tilt,.88f,true);
         }
         Pin(h,mark>=0?.61f:.93f,angle,dye);
@@ -148,64 +148,6 @@ public sealed partial class WakeTrace
                 }
                 break;
             }
-            case 45: {
-                int across=beat==2?3:0;
-                for(int j=-across;j<=across;j++){
-                    float w=Sat((Frame-.54f*Abs(j))/(flight+2));
-                    var advance=At(w*reach,j*31*w);
-                    Thread(At(Sat((Frame-2.6f-Abs(j)*.54f)/(flight+2))*reach,j*31*w),advance,16,4);
-                    if(w>.34f||j==0)Seal(j==0?24:19,advance,34,38,.17f*Sin(U*Tau+j*.8f),.9f,true);
-                    if(j==0||j%2==0)Pin(advance+up*16,.46f,angle+j*.11f);
-                }
-                if(beat!=2)for(int j=1;j<=3;j++) {
-                    float w=Sat((Frame-j*4f)/(flight+2));
-                    var lamp=At(reach*w,Sin(w*Tau)*j*11);
-                    Thread(L(Origin,Focus,Sat(w-.13f)),lamp,13,1);
-                    if(w>0&&w<.97f)Seal(19,lamp,28,35,Sin(w*Tau)*.3f,.84f,true);
-                    Pin(lamp,.52f,angle);
-                }
-                break;
-            }
-            case 61: {
-                if(Verse==0) {
-                    for(int j=-1;j<=1;j++){
-                        float w=Frame/16f;
-                        var p=At(reach*w,Sin(w*PI)*j*61);
-                        Thread(At(reach*(w-.10f),Sin((w-.10f)*PI)*j*61),p,16,1);
-                        Seal(17,p-D*17,76,51,angle+j*.48f,.83f,true);
-                        Pin(p,.58f,angle+j*.48f);
-                    }
-                } else {
-                    float w=(Frame-16)/27f;
-                    var baseAt=Focus+up*(157*Ease(w))+right*(27*Sin(Tau*w));
-                    Flower(baseAt,17+49*w,6,w*PI,16,1);
-                    Seal(35,baseAt,48+99*w,48+99*w,w*PI,.88f,true);
-                    Pin(baseAt,.79f,w*3,0,25);
-                }
-                break;
-            }
-            case 65: {
-                float w=Sat(Frame/flight);
-                var hinge=At(reach*.5f,Sin(PI*w)*turn*47);
-                var tip=At(reach*w);
-                Thread(Origin,hinge,w>.44f?12:-2,0);
-                Thread(hinge,tip,w>.44f?16:-2,1);
-                if(w<=.44f)Thread(Origin,tip,15,1);
-                Cameo(9,hinge,54,54,angle+PI*w,.9f);
-                if(w>.44f)Band(8,hinge,tip,24,.77f);
-                Pin(hinge,.61f,angle+PI*w);Pin(tip,.74f,angle);
-                if(f>0) {
-                    float a=angle+turn*(beat==2?PI*.5f:.45f)*Ease(f*2);
-                    Vector2 end=Focus+Ray(a)*(178*Sin(f*PI*.72f));
-                    Thread(Focus,end,18,3);Band(8,Focus,end,33,.88f);Pin(end,.62f,a);
-                    for(int j=1;j<=5;j++) {
-                        var p=L(Focus,end,j/6f);
-                        Thread(p,p+Side(Ray(a))*(j==3?19:10),-2,1);
-                    }
-                }
-                break;
-            }
-            case 69: Lift();break;
             case 77: {
                 if(Verse==0){
                     float w=Frame/16f;

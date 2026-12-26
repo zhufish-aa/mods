@@ -39,8 +39,9 @@ $('favicon').href=$('brand').src='data:image/png;base64,'+catalog.logo;
 const sets={w:catalog.weapons,b:catalog.bosses};
 const entries=new Map([...sets.w,...sets.b].map(row=>[row.clip,row]));
 const editions=[
-  ['本次重制',['w5','w77','w51','w54','w59']],
-  ['上期重制',['w79','w50','w43','w75','w35']],
+  ['本次重制',['w66','w70','w62','w46','w25']],
+  ['上期重制',['w5','w77','w51','w54','w59']],
+  ['往期重制',['w79','w50','w43','w75','w35']],
   ['往期重制',['w67','w27','w37','w53','b14']]
 ];
 for(const clip of editions.flatMap(([,clips])=>clips)){
@@ -270,7 +271,8 @@ document.querySelectorAll('dialog').forEach(d=>{
 $('effects').onclick=()=>{
   suspendFilm();
   const frame=el('iframe');frame.name=current.effect;frame.title='Effekseer 特效播放器';
-  fxURL=asset('effects','effects.html?v='+catalog.fxVersion,'text/html;charset=utf-8');
+  const view=location.protocol!=='file:'&&current.player||'effects.html';
+  fxURL=asset('effects',view+'?v='+catalog.fxVersion,'text/html;charset=utf-8');
   frame.src=fxURL+'#'+current.effect;$('frame').replaceChildren(frame);$('laboratory').showModal();
 };
 $('laboratory').onclose=()=>{

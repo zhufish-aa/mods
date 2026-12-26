@@ -38,20 +38,23 @@ public sealed partial class WakeTrace : WakeFigure
         turn=((beat==1)^(((int)Projectile.ai[1]&8192)!=0))?-1:1;
         // A moving shooter releases the second round from their new position.
         // Freeze that point for the remainder of the flight and sync it once.
-        if (Slot is 49 or 74 && frame == Spec.Repeat + 1) {
+        if ((Slot is 49 or 74 && frame == Spec.Repeat + 1) ||
+            (Slot == 45 && frame == 4) || (Slot == 69 && !reprise && frame == 12)) {
             Projectile.Center = owner.MountedCenter;
             if (Projectile.owner == Main.myPlayer) Projectile.netUpdate = true;
         }
         anchor=Projectile.Center;
         bool fixedEcho=(Slot is 28 or 44)&&frame>Spec.Repeat;
-        Vector2 from=(Slot%4==0&&!fixedEcho)||(reprise&&Slot is 34 or 62)?owner.MountedCenter:anchor;
+        bool inHand=(Slot==45 && frame<=4)||(Slot==69 && !reprise && frame<=12);
+        Vector2 from=inHand||(Slot%4==0&&!fixedEcho)||(reprise&&Slot is 34 or 62)?owner.MountedCenter:anchor;
         Prepare(frame,from,Projectile.velocity);
         angle=D.ToRotation();
         Focus=At(reach);
         Opacity=.08f+.92f*VFXEasing.EaseInOutQuint((Spec.Duration+1-frame)/6f);
         // Older sustained casts fade behind a fresh release; do not cut their remaining contacts.
         if(Spec.Duration>Spec.Interval+6)Opacity*=1-.20f*Ease((Frame-Spec.Interval+2)/9f);
-        if(IsSurge(Slot))SurgeAttack();
+        if(IsJet(Slot))JetAttack();
+        else if(IsSurge(Slot))SurgeAttack();
         else if(Recast(Slot))UndertowAttack();
         else if(IsFluxSlot(Slot))FluxScore(owner);
         else if(reprise)Refrain();
@@ -80,6 +83,7 @@ public sealed partial class WakeTrace : WakeFigure
     }
     protected override bool DrawCustomVFX(Vector2 camera,float ink,bool quiet)
     {
+        if(jet?.IsAlive()==true||jetAux?.IsAlive()==true)return true;
         if(surge?.IsAlive()==true||overture?.IsAlive()==true||undertow?.IsAlive()==true)return true;
         if(IsFluxSlot(Slot)&&fluxReady)return true;
         if(Slot==44){
@@ -103,6 +107,8 @@ public sealed partial class WakeTrace : WakeFigure
         overture?.Stop();
         undertow?.Stop();
         spent?.Stop();
+        jet?.Stop();
+        jetAux?.Stop();
         surge?.Stop();
         releaseFlash?.Stop();
         if(IsFluxSlot(Slot)){StopFluxEffects();return;}
@@ -197,25 +203,6 @@ public sealed partial class WakeTrace : WakeFigure
                     Pin(point,.58f,angle+s*.65f);
                 }
                 Pin(At(r),1.06f,angle);break;
-            }
-            case 24: { // The three detents are marked in brass before the wheel passes them.
-                float rack=35+beat*20+54*Ease(U*5)+55*Ease((U-.30f)*6)+
-                           (beat==2?111:51)*Ease((U-.58f)*8)-75*Ease((U-.84f)*7);
-                Thread(At(12),At(rack),16);
-                for(int j=0;j<6;j++) {
-                    float a=angle+Tau*j/6+t*2.4f;
-                    Thread(At(rack)+Ray(a)*11,At(rack)+Ray(a)*35,9,j%2);
-                }
-                Band(2,At(11),At(rack-11),35,.83f);
-                for(int j=0;j<3;j++){
-                    float stop=35+beat*20+(j==0?54:j==1?109:beat==2?220:160);
-                    if(stop>rack+32)Thread(At(stop,-9),At(stop,9),-2,4);
-                    else if(stop<rack-24)Thread(At(stop,-13),At(stop,13),8,4);
-                }
-                Cameo(1,At(rack),86,86,angle+3*t,.98f);
-                Seal(7,At(rack),47,47,angle-3*t,.83f,true);
-                Ring(At(rack),22,14);Pin(At(rack),.91f,angle+3*t,1,24);
-                break;
             }
             case 28: { // Plant an inert seed at the first foothold. It only sprouts after the release.
                 float f=Verse==0?Ease(Frame/10f):Ease((Frame-13)/12f);

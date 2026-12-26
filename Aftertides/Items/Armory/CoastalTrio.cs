@@ -14,9 +14,7 @@ public sealed partial class WakeTrace
     static readonly Spectrum Sol=new(new(33,17,39),new(255,113,57),new(255,246,188)),
         Luna=new(new(21,20,55),new(99,223,238),new(235,255,255)),
         Silk=new(new(35,14,41),new(253,113,134),new(255,250,203)),
-        Chiffon=new(new(18,29,51),new(120,237,232),new(234,255,243)),
-        Amber=new(new(23,21,56),new(255,163,61),new(255,255,212)),
-        Breaker=new(new(10,25,49),new(73,197,215),new(219,255,255));
+        Chiffon=new(new(18,29,51),new(120,237,232),new(234,255,243));
 
     const int ThreadLength=19;
     sealed class WarpLoom
@@ -24,7 +22,7 @@ public sealed partial class WakeTrace
         internal readonly Vector2[] Needle=new Vector2[ThreadLength*4];
         internal Span<Vector2> Row(int n)=>Needle.AsSpan(n*ThreadLength,ThreadLength);
         internal float Step,Pressure,Fade;
-        internal Vector2 Cloud,Beam;
+        internal Vector2 Cloud;
         internal int Age;
     }
     WarpLoom hem;
@@ -57,12 +55,11 @@ public sealed partial class WakeTrace
             else DrawGlaze(Frame<=FlightTicks,Veil);
             return false;
         }
-        if(Slot is not (56 or 69 or 72))return base.PreDraw(ref lightColor);
+        if(Slot is not (56 or 72))return base.PreDraw(ref lightColor);
         if(hem==null||Frame<1)return false;
         switch(Slot){
             case 72:PrintFish();break;
             case 56:PrintWaltz();break;
-            case 69:PrintLamp();break;
         }
         return false;
     }
@@ -251,136 +248,6 @@ public sealed partial class WakeTrace
                     Frame<7?6:3,3.5f,26,10,.11f);
                 if(!Glass.Quiet&&Frame<8)TideFX.Spray(SaltKey+4+arm,tip,kick*3,Sigil.SharpSpark,other,5,3,16,11,.09f);
             }
-        }
-    }
-
-    // Wind the beacon from a hanging spark or build it from the waterline.
-    // A moving origin of light and contact at the foot distinguish the sweep
-    // from the shallow two-way ripple, including when colour is switched off.
-    void Lift()
-    {
-        int catchAt=reprise?6:4+Math.Clamp((int)Round(reach/52f),5,12);
-        int age=Frame-catchAt;
-        StartHem(age,reprise?6:4,(Frame-27)/8f);
-        hem.Pressure=V.EaseInCubic(Frame/(reprise?6f:4f));
-        float p=reprise?Window(age,0,23):Window(age,0,31-catchAt);
-        float g=.33f*p+.67f*Ease(p);
-        var x=Vector2.UnitX;var y=Vector2.UnitY;
-        Span<Vector2> main=hem.Row(0);
-        hem.Step=g;
-        float width=Frame<=31?1f:0f;
-        if(reprise){
-            float arc=turn*(.5f-g);
-            float theta=.23f*Sin(g*PI*1.7f)*turn;
-            var lamp=Focus-y*(169+15*Cos(PI*g))+x*Sin(theta)*91;
-            var toe=Focus+x*(470*arc)+y*(106-21*Cos(g*Tau));
-            float drop=V.EaseOutExpo((Frame-5)/6f);
-            toe=L(lamp,toe,drop);
-            for(int i=0;i<ThreadLength;i++){
-                float v=(float)i/(ThreadLength-1);
-                main[i]=L(toe,lamp,v)+x*(turn*drop*16*Sin(v*PI)*Sin(g*PI));
-            }
-            hem.Cloud=lamp;hem.Beam=toe;
-            if(age>=0)Lay(main,28*width,4);
-            float shore=26+33*Sin(p*PI);
-            Span<Vector2> mark=hem.Row(1);
-            for(int i=0;i<ThreadLength;i++){
-                float a=1-2f*i/(ThreadLength-1);
-                mark[i]=toe+x*(a*shore)+y*(a*a*7);
-            }
-            if(age>=1)Lay(mark,16*width,1);
-            Pin(toe,.65f,theta,4);
-        }else if(age<0){
-            float u=Window(Frame,3,catchAt);
-            for(int i=0;i<ThreadLength;i++){
-                float a=Sat(u-i*2.5f/((catchAt-3)*(ThreadLength-1f)));
-                float s=.59f*a+.41f*Ease(a);
-                main[i]=L(Origin,Focus,s)-y*(Min(reach*.095f,52)*Sin(s*PI));
-            }
-            hem.Beam=main[0];hem.Cloud=Origin;
-            Lay(main,Frame>=4?20:0,4);
-            Pin(main[0],.55f,angle,4);
-        }else{
-            // The connecting segment on arrival closes the final high-speed
-            // step even when the cursor is at maximum range.
-            if(age==0){
-                float a=1-1.7f/(catchAt-3),s=.59f*a+.41f*Ease(a);
-                Thread(L(Origin,Focus,s)-y*(Min(reach*.095f,52)*Sin(s*PI)),Focus,19,4);
-            }
-            float h=19+108*V.EaseOutExpo(p*1.36f);
-            var tip=Focus-y*h;
-            hem.Cloud=tip;hem.Beam=Focus;
-            for(int i=0;i<ThreadLength;i++)main[i]=L(tip,Focus,i/(ThreadLength-1f));
-            Lay(main,19*width,4);
-            for(int arm=0;arm<2;arm++){
-                Span<Vector2> sea=hem.Row(arm+1);
-                float wave=(10+192*g)*(arm==0?-1:1);
-                for(int i=0;i<ThreadLength;i++){
-                    float a=1f-i/(ThreadLength-1f);
-                    sea[i]=Focus+x*(a*wave)-y*((4+12*p)*a*a*(.6f+.4f*Cos(Tau*a)));
-                }
-                Lay(sea,23*width,1);
-            }
-            Pin(tip,.62f,0,4);
-        }
-    }
-
-    void PrintLamp()
-    {
-        Vector2 cam=Main.screenPosition;
-        Vector2 lamp=hem.Cloud-cam,toe=hem.Beam-cam;
-        int age=hem.Age;
-        float pressure=hem.Pressure,g=hem.Step;
-        float flow=Frame*.047f,ink=Veil*(.25f+.75f*pressure);
-        float fade=hem.Fade;
-        Span<Vector2> line=stackalloc Vector2[ThreadLength];
-        Screen(line,hem.Row(0),cam);
-        if(reprise){
-            float theta=.23f*Sin(g*PI*1.7f)*turn;
-            float open=V.EaseOutExpo((age+1)*.18f);
-            float draw=ink*(.43f+.57f*open);
-            var lift=Vector2.UnitY;
-            if(age>=0){
-                TideFX.Trail(line,42*open,Amber,draw,-flow*2.9f,fade*.65f,true);
-                TideFX.Trail(line,15*open,Amber,draw*.76f,-flow*4,fade*.74f);
-                TideFX.Stamp(Sigil.Crest,toe,new Vector2(92,34)*open,theta,Breaker,ink,-flow,fade*.8f,flipX:turn<0);
-                Screen(line,hem.Row(1),cam);
-                TideFX.Trail(line,17,Breaker,draw,-flow,fade*.74f);
-                TideFX.Spray(SaltKey+4,toe,new Vector2(3*turn,-2),Sigil.SharpSpark,Amber,4,4,20,8,.12f);
-            }
-            TideFX.Stamp(Sigil.Tourmaline,lamp,new Vector2(122,88)*(.56f+.44f*pressure),
-                theta,Amber,ink,flow*.5f,fade*.65f);
-            if(age<0)for(int i=-1;i<=1;i+=2){
-                Vector2 seed=lamp+Vector2.UnitX*(i*56*(1-pressure))-lift*(8+13*pressure);
-                TideFX.Stamp(Sigil.SharpSpark,seed,new Vector2(32,8),i*.47f,Amber,ink,flow);
-            }
-            if(age<=2)TideFX.Flash(lamp,53,Amber,age,ink);
-        }else if(age<0){
-            TideFX.Trail(line,17,Amber,ink,flow);
-            TideFX.Stamp(Sigil.Tourmaline,toe,new Vector2(48,41)*(.33f+.67f*pressure),
-                angle+PI*.5f,Amber,ink,flow);
-            if(Frame<=6)TideFX.Flash(lamp,49,Amber,Frame-4,ink);
-            if(Frame>=4)TideFX.Spray(SaltKey,toe,-D*1.6f,Sigil.SharpSpark,Amber,4,1.8f,13,9,-.06f);
-        }else{
-            float h=Vector2.Distance(lamp,toe),open=V.EaseOutBack((age+1)/9f);
-            float foams=V.EaseOutExpo((age+1)/8f);
-            TideFX.Trail(line,16,Amber,.64f*ink,-flow,fade*.6f);
-            TideFX.Stamp(Sigil.Farol,(lamp+toe)*.5f-Vector2.UnitY*4,
-                new Vector2(109*open,1.1f*h),0,Amber,ink,flow*.3f,fade*.71f);
-            TideFX.Stamp(Sigil.SharpSpark,lamp,new Vector2(76,19)*open,.04f*Sin(flow*5),
-                Amber,.79f*ink,flow,fade);
-            for(int side=0;side<2;side++){
-                int dir=side==0?-1:1;
-                Screen(line,hem.Row(side+1),cam);
-                var roll=line[0];
-                TideFX.Trail(line,19*foams,Breaker,ink,flow,fade*.5f);
-                TideFX.Stamp(Sigil.Billow,roll+new Vector2(-dir*9,-8)*open,
-                    new Vector2(55,43)*open,dir*.22f,Breaker,ink,-flow,fade,flipX:side==0);
-                if(age<=19)TideFX.Spray(SaltKey+2+side,roll,new Vector2(dir*(1.3f+g),-2.5f),
-                    Sigil.Foam,Breaker,4,3.6f,17,11,.21f);
-            }
-            if(age<=2)TideFX.Flash(toe,62,Amber,age,ink);
-            if(age<=11)TideFX.Spray(SaltKey+4,lamp,-Vector2.UnitY*2.5f,Sigil.SharpSpark,Amber,4,3,24,10,-.11f);
         }
     }
 }

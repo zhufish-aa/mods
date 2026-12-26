@@ -249,11 +249,11 @@ Mods: {
 			}
 
 			GiltEscapement: {
-				DisplayName: Loose Escapement
+				DisplayName: Thunderlance
 				Tooltip:
 					'''
-					A three-step escapement overtravels on its third cast
-					Right-click / Uncoil: A coiled gear springs open in all directions
+					Thrust with a charged spear. Every third thrust releases forked lightning
+					Right-click / Upstroke: Sweep lightning up from below
 					+24% damage on every third primary cast
 					'''
 			}
@@ -375,10 +375,10 @@ Mods: {
 			}
 
 			PilgrimLine: {
-				DisplayName: Lamp Procession
+				DisplayName: Crimson Quills
 				Tooltip:
 					'''
-					A procession advances. Every third one spreads abreast
+					Throw two crossing knives. Every third throw sends five knives diving from above
 					+24% damage on every third primary cast · Uses no ammo
 					'''
 			}
@@ -481,10 +481,10 @@ Mods: {
 			}
 
 			PlumeSpool: {
-				DisplayName: Rising Pollen
+				DisplayName: Eventide Mortar
 				Tooltip:
 					'''
-					Pollen gathers into a flower that swims up from its landing
+					Lob a dark core that implodes at the cursor and tears a rift
 					Uses no ammo
 					'''
 			}
@@ -499,11 +499,11 @@ Mods: {
 			}
 
 			Draftsman: {
-				DisplayName: Ruler of Winds
+				DisplayName: Galechaser
 				Tooltip:
 					'''
-					Unfold a ruler. Bend the wind at right angles every third cast
-					Right-click / Compass: Use the cursor as a pivot and scribe a full circle
+					Fire a piercing wind bolt. Every third bolt sheds two flanking blades
+					Right-click / Updraft: Raise a whirlwind at the cursor
 					+24% damage on every third primary cast · Uses no ammo
 					'''
 			}
@@ -528,11 +528,11 @@ Mods: {
 			}
 
 			EmberLift: {
-				DisplayName: Ember Lift
+				DisplayName: Heliobore
 				Tooltip:
 					'''
-					Cast an ember. A beacon rises at its landing and two waves rush out
-					Right-click / Shore Watch: Suspend an ember above the cursor and sweep a beam sideways
+					Burn through targets with a sustained jet of molten plasma
+					Right-click / Sundown: Call down a solar blast at the cursor
 					Uses no ammo
 					'''
 			}
