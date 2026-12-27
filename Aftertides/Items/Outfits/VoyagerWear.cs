@@ -40,10 +40,10 @@ public abstract class VoyagerWear : ModItem
             0 => ItemRarityID.Green, 1 => ItemRarityID.LightPurple, 2 => ItemRarityID.Red, _ => ItemRarityID.Purple
         };
         var defense = Style switch {
-            Needlework.Shorebell => (hat: 3, coat: 6, boots: 4),
-            Needlework.Rimepost  => (hat: 8, coat: 14, boots: 10),
-            Needlework.Glasshour => (hat: 13, coat: 23, boots: 16),
-            _ => (hat: 18, coat: 28, boots: 20)
+            Needlework.Shorebell => (hat: 5, coat: 8, boots: 5),
+            Needlework.Rimepost  => (hat: 12, coat: 20, boots: 14),
+            Needlework.Glasshour => (hat: 20, coat: 32, boots: 22),
+            _ => (hat: 25, coat: 40, boots: 27)
         };
         Item.defense = Piece switch {
             PatternPiece.Hat => defense.hat, PatternPiece.Coat => defense.coat, _ => defense.boots
@@ -124,14 +124,19 @@ public abstract class VoyagerBoots : VoyagerWear
 public sealed class ShorebellHat : VoyagerHat
 {
     internal override Needlework Style => Needlework.Shorebell;
-    public override void UpdateEquip(Player p) => p.fishingSkill += 5;
+    public override void UpdateEquip(Player p)
+    {
+        p.fishingSkill += 5;
+        p.GetDamage(DamageClass.Generic) += .04f;
+        p.maxMinions += 1;
+    }
 }
 
 [AutoloadEquip(EquipType.Body)]
 public sealed class ShorebellCoat : VoyagerCoat
 {
     internal override Needlework Style => Needlework.Shorebell;
-    public override void UpdateEquip(Player p) => p.GetDamage(DamageClass.Generic) += .05f;
+    public override void UpdateEquip(Player p) => p.GetDamage(DamageClass.Generic) += .06f;
 }
 
 [AutoloadEquip(EquipType.Legs)]
@@ -147,8 +152,8 @@ public sealed class RimepostHelm : VoyagerHat
     internal override Needlework Style => Needlework.Rimepost;
     public override void UpdateEquip(Player p)
     {
-        p.statManaMax2 += 20;
-        p.GetDamage(DamageClass.Generic) += .05f;
+        p.statManaMax2 += 40;
+        p.GetDamage(DamageClass.Generic) += .08f;
     }
 }
 
@@ -158,8 +163,8 @@ public sealed class RimepostJacket : VoyagerCoat
     internal override Needlework Style => Needlework.Rimepost;
     public override void UpdateEquip(Player p)
     {
-        p.maxMinions++;
-        p.GetDamage(DamageClass.Generic) += .07f;
+        p.maxMinions += 2;
+        p.GetDamage(DamageClass.Generic) += .10f;
     }
 }
 
@@ -169,7 +174,7 @@ public sealed class RimepostSpurs : VoyagerBoots
     internal override Needlework Style => Needlework.Rimepost;
     public override void UpdateEquip(Player p)
     {
-        p.moveSpeed += .09f;
+        p.moveSpeed += .10f;
         p.iceSkate = true;
     }
 }
@@ -180,8 +185,8 @@ public sealed class GlasshourVeil : VoyagerHat
     internal override Needlework Style => Needlework.Glasshour;
     public override void UpdateEquip(Player p)
     {
-        p.statManaMax2 += 40;
-        p.GetDamage(DamageClass.Generic) += .08f;
+        p.statManaMax2 += 60;
+        p.GetDamage(DamageClass.Generic) += .14f;
     }
 }
 
@@ -191,8 +196,8 @@ public sealed class GlasshourHabit : VoyagerCoat
     internal override Needlework Style => Needlework.Glasshour;
     public override void UpdateEquip(Player p)
     {
-        p.maxMinions += 2;
-        p.GetDamage(DamageClass.Generic) += .10f;
+        p.maxMinions += 3;
+        p.GetDamage(DamageClass.Generic) += .16f;
     }
 }
 
@@ -202,7 +207,7 @@ public sealed class GlasshourSlippers : VoyagerBoots
     internal override Needlework Style => Needlework.Glasshour;
     public override void UpdateEquip(Player p)
     {
-        p.moveSpeed += .11f;
+        p.moveSpeed += .14f;
         p.lavaMax += 180;
     }
 }
@@ -213,8 +218,8 @@ public sealed class LastLetterCrown : VoyagerHat
     internal override Needlework Style => Needlework.LastLetter;
     public override void UpdateEquip(Player p)
     {
-        p.statManaMax2 += 60;
-        p.GetDamage(DamageClass.Generic) += .10f;
+        p.statManaMax2 += 80;
+        p.GetDamage(DamageClass.Generic) += .20f;
     }
 }
 
@@ -224,8 +229,8 @@ public sealed class LastLetterMantle : VoyagerCoat
     internal override Needlework Style => Needlework.LastLetter;
     public override void UpdateEquip(Player p)
     {
-        p.maxMinions += 3;
-        p.GetDamage(DamageClass.Generic) += .12f;
+        p.maxMinions += 4;
+        p.GetDamage(DamageClass.Generic) += .24f;
     }
 }
 
@@ -235,7 +240,7 @@ public sealed class LastLetterSabatons : VoyagerBoots
     internal override Needlework Style => Needlework.LastLetter;
     public override void UpdateEquip(Player p)
     {
-        p.moveSpeed += .14f;
+        p.moveSpeed += .18f;
         p.noFallDmg = true;
     }
 }

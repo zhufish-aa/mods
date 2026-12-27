@@ -1,10 +1,10 @@
 Items: {
 	WhaleClaspHelm: {
 		DisplayName: Finclasp Helm
-		Tooltip: 14% increased melee speed
+		Tooltip: 16% increased melee speed
 		SetBonus:
 			'''
-			20 defense and 12% increased melee damage
+			22 defense and 28% increased melee damage
 			Land a melee hit within 11 tiles and retreat 3 tiles from it in 1.5 seconds
 			Gain 10% damage reduction and 18% melee speed for 1 second
 			On foot or in flight. Ties in 0.15 seconds. Ready again 2.5 seconds after closing
@@ -13,10 +13,10 @@ Items: {
 
 	WhaleWakeVisor: {
 		DisplayName: Shuttlefin Visor
-		Tooltip: 12% increased ranged critical strike chance
+		Tooltip: 15% increased ranged critical strike chance
 		SetBonus:
 			'''
-			6 defense and 14% increased ranged damage
+			8 defense and 30% increased ranged damage
 			Within 2 seconds of a ranged hit, move 4 tiles across and 1 up or down. Finish airborne
 			Gain 30% ranged speed for 1.25 seconds. Reverse course next time
 			On foot or in flight. Ties in 0.15 seconds. Ready again 2.5 seconds after closing
@@ -25,10 +25,10 @@ Items: {
 
 	WhaleListeningHood: {
 		DisplayName: Listening Hood
-		Tooltip: Increases maximum mana by 90
+		Tooltip: Increases maximum mana by 100
 		SetBonus:
 			'''
-			16% increased magic damage
+			32% increased magic damage
 			Land a magic hit in the air, drop at least 1 tile and land safely within 3 seconds
 			Restore 22 mana and gain 20% cast speed for 1 second. Taking damage before the knot closes spills the ink
 			On foot or in flight. Ties in 0.15 seconds. Ready again 2.5 seconds after closing
@@ -37,10 +37,10 @@ Items: {
 
 	WhaleChoirCirclet: {
 		DisplayName: Whalesong Circlet
-		Tooltip: Increases your max number of minions by 5
+		Tooltip: Increases your max number of minions by 6
 		SetBonus:
 			'''
-			19% increased summon damage
+			34% increased summon damage
 			Move 3 tiles toward a minion hit within 2 seconds. Get a reply hit in the next second
 			Minions deal 17% more damage for 1.25 seconds after the reply
 			On foot or in flight. Ties in 0.15 seconds. Ready again 2.5 seconds after closing
@@ -51,7 +51,7 @@ Items: {
 		DisplayName: Undertow Mantle
 		Tooltip:
 			'''
-			13% increased damage
+			26% increased damage
 			Fits all four headdresses and the Undertow Treads
 			'''
 	}
@@ -60,7 +60,7 @@ Items: {
 		DisplayName: Undertow Treads
 		Tooltip:
 			'''
-			14% increased movement speed
+			16% increased movement speed
 			Fit all four headdresses and the Undertow Mantle
 			'''
 	}

@@ -74,9 +74,10 @@ public sealed class Cadence:ModItem
         Item.value=Item.sellPrice(gold:2);
     }
     public override void UpdateAccessory(Player p,bool hideVisual){
-        int n=p.GetModPlayer<Navigator>().Charge;
+        var nav=p.GetModPlayer<Navigator>();
+        int n=nav.Charge;
         p.statDefense+=n;p.moveSpeed+=.025f*n;p.jumpSpeedBoost+=.19f*n;
-        if(n==5)p.lifeRegen+=4;
+        if(n>=nav.Need)p.lifeRegen+=4;
     }
     public override void AddRecipes()=>CreateRecipe().AddIngredient<HarmonicShard>(5)
         .AddIngredient<SaltAzurite>(10).AddIngredient(ItemID.Feather,3).AddTile(TileID.Anvils).Register();

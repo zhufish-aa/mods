@@ -708,7 +708,7 @@ Mods: {
 
 			ShorebellHat: {
 				DisplayName: Shorebell Straw Hat
-				Tooltip: +5 fishing power
+				Tooltip: 4% increased damage, +1 minion slot and +5 fishing power
 				SetBonus:
 					'''
 					Shellsong: Swim and soak for half a second to reveal treasure
@@ -718,7 +718,7 @@ Mods: {
 
 			ShorebellCoat: {
 				DisplayName: Shorebell Oilskin
-				Tooltip: 5% increased damage
+				Tooltip: 6% increased damage
 			}
 
 			ShorebellWaders: {
@@ -728,7 +728,7 @@ Mods: {
 
 			RimepostHelm: {
 				DisplayName: Rimepost Antler Helm
-				Tooltip: 5% increased damage and +20 maximum mana
+				Tooltip: 8% increased damage and +40 maximum mana
 				SetBonus:
 					'''
 					Windlass: Gain a short extra jump
@@ -739,17 +739,17 @@ Mods: {
 
 			RimepostJacket: {
 				DisplayName: Rimepost Flight Jacket
-				Tooltip: 7% increased damage and +1 minion slot
+				Tooltip: 10% increased damage and +2 minion slots
 			}
 
 			RimepostSpurs: {
 				DisplayName: Rimepost Ice Spurs
-				Tooltip: 9% increased movement speed and better traction on ice
+				Tooltip: 10% increased movement speed and better traction on ice
 			}
 
 			GlasshourVeil: {
 				DisplayName: Glasshour Eclipse Veil
-				Tooltip: 8% increased damage and +40 maximum mana
+				Tooltip: 14% increased damage and +60 maximum mana
 				SetBonus:
 					'''
 					Backstitch: Stand still for half a second to set an hourglass
@@ -760,17 +760,17 @@ Mods: {
 
 			GlasshourHabit: {
 				DisplayName: Glasshour Brocade
-				Tooltip: 10% increased damage and +2 minion slots
+				Tooltip: 16% increased damage and +3 minion slots
 			}
 
 			GlasshourSlippers: {
 				DisplayName: Glasshour Ember Slippers
-				Tooltip: 11% increased movement speed and 3 more seconds of lava immunity
+				Tooltip: 14% increased movement speed and 3 more seconds of lava immunity
 			}
 
 			LastLetterCrown: {
 				DisplayName: Last Letter Lotus Crown
-				Tooltip: 10% increased damage and +60 maximum mana
+				Tooltip: 20% increased damage and +80 maximum mana
 				SetBonus:
 					'''
 					Signpost: Select the Tide Atlas and stand still
@@ -781,12 +781,12 @@ Mods: {
 
 			LastLetterMantle: {
 				DisplayName: Last Letter Solar Mantle
-				Tooltip: 12% increased damage and +3 minion slots
+				Tooltip: 24% increased damage and +4 minion slots
 			}
 
 			LastLetterSabatons: {
 				DisplayName: Last Letter Beacon Boots
-				Tooltip: 14% increased movement speed and immunity to fall damage
+				Tooltip: 18% increased movement speed and immunity to fall damage
 			}
 
 			SoundingSilk: {
@@ -1029,7 +1029,7 @@ Mods: {
 				DisplayName: Breakwater Pincer Helm
 				Tooltip:
 					'''
-					+3% melee attack speed
+					+4% melee attack speed
 					Melee · Breakwater
 					'''
 				SetName: Breakwater
@@ -1046,7 +1046,7 @@ Mods: {
 				DisplayName: Breakwater Carapace
 				Tooltip:
 					'''
-					+5% melee damage
+					+8% melee damage
 					Melee · Breakwater
 					'''
 			}
@@ -1064,7 +1064,7 @@ Mods: {
 				DisplayName: Skipper Skew Cap
 				Tooltip:
 					'''
-					+2% ranged critical chance
+					+3% ranged critical chance
 					Ranged · Skipper
 					'''
 				SetName: Skipper
@@ -1081,7 +1081,7 @@ Mods: {
 				DisplayName: Skipper Skipping Jacket
 				Tooltip:
 					'''
-					+6% ranged damage
+					+9% ranged damage
 					Ranged · Skipper
 					'''
 			}
@@ -1116,7 +1116,7 @@ Mods: {
 				DisplayName: Bell Listener Echo Robe
 				Tooltip:
 					'''
-					+6% magic damage
+					+9% magic damage
 					Magic · Bell Listener
 					'''
 			}
@@ -1151,7 +1151,7 @@ Mods: {
 				DisplayName: Tidepool Nurse Carrier Smock
 				Tooltip:
 					'''
-					+5% summon damage
+					+8% summon damage
 					Summon · Tidepool Nurse
 					'''
 			}
@@ -1169,7 +1169,7 @@ Mods: {
 				DisplayName: Vigil Brazier Helm
 				Tooltip:
 					'''
-					+4% melee attack speed
+					+5% melee attack speed
 					Melee · Vigil
 					'''
 				SetName: Vigil
@@ -1186,7 +1186,7 @@ Mods: {
 				DisplayName: Vigil Spikelet Mail
 				Tooltip:
 					'''
-					+7% melee damage
+					+9% melee damage
 					Melee · Vigil
 					'''
 			}
@@ -1204,7 +1204,7 @@ Mods: {
 				DisplayName: Mist Pilot Lamp Hood
 				Tooltip:
 					'''
-					+3% ranged critical chance
+					+4% ranged critical chance
 					Ranged · Mist Pilot
 					'''
 				SetName: Mist Pilot
@@ -1221,7 +1221,7 @@ Mods: {
 				DisplayName: Mist Pilot Boat Cape
 				Tooltip:
 					'''
-					+8% ranged damage
+					+10% ranged damage
 					Ranged · Mist Pilot
 					'''
 			}
@@ -1239,7 +1239,7 @@ Mods: {
 				DisplayName: Wickbinder Paper Crown
 				Tooltip:
 					'''
-					+20 maximum mana
+					+30 maximum mana
 					Magic · Wickbinder
 					'''
 				SetName: Wickbinder
@@ -1256,7 +1256,7 @@ Mods: {
 				DisplayName: Wickbinder Dew Gown
 				Tooltip:
 					'''
-					+9% magic damage
+					+10% magic damage
 					Magic · Wickbinder
 					'''
 			}
@@ -1291,7 +1291,7 @@ Mods: {
 				DisplayName: Reed Piper Down Coat
 				Tooltip:
 					'''
-					+8% summon damage
+					+9% summon damage
 					Summon · Reed Piper
 					'''
 			}
@@ -1309,7 +1309,7 @@ Mods: {
 				DisplayName: Torn Sail Wing Helm
 				Tooltip:
 					'''
-					+4% melee attack speed
+					+5% melee attack speed
 					Melee · Torn Sail
 					'''
 				SetName: Torn Sail
@@ -1326,7 +1326,7 @@ Mods: {
 				DisplayName: Torn Sail Squall Mail
 				Tooltip:
 					'''
-					+7% melee damage
+					+9% melee damage
 					Melee · Torn Sail
 					'''
 			}
@@ -1335,7 +1335,7 @@ Mods: {
 				DisplayName: Torn Sail Trim Boots
 				Tooltip:
 					'''
-					+7% movement speed
+					+8% movement speed
 					Melee · Torn Sail
 					'''
 			}
@@ -1344,7 +1344,7 @@ Mods: {
 				DisplayName: Crosswind Plume
 				Tooltip:
 					'''
-					+3% ranged critical chance
+					+4% ranged critical chance
 					Ranged · Crosswind
 					'''
 				SetName: Crosswind
@@ -1361,7 +1361,7 @@ Mods: {
 				DisplayName: Crosswind Cloud Vest
 				Tooltip:
 					'''
-					+8% ranged damage
+					+10% ranged damage
 					Ranged · Crosswind
 					'''
 			}
@@ -1370,7 +1370,7 @@ Mods: {
 				DisplayName: Crosswind Rudder Shoes
 				Tooltip:
 					'''
-					+7% movement speed
+					+8% movement speed
 					Ranged · Crosswind
 					'''
 			}
@@ -1396,7 +1396,7 @@ Mods: {
 				DisplayName: Cloud Cutter Gale Robe
 				Tooltip:
 					'''
-					+9% magic damage
+					+10% magic damage
 					Magic · Cloud Cutter
 					'''
 			}
@@ -1405,7 +1405,7 @@ Mods: {
 				DisplayName: Cloud Cutter Slipstream Shoes
 				Tooltip:
 					'''
-					+7% movement speed
+					+8% movement speed
 					Magic · Cloud Cutter
 					'''
 			}
@@ -1431,7 +1431,7 @@ Mods: {
 				DisplayName: Kite Nest Cord Coat
 				Tooltip:
 					'''
-					+8% summon damage
+					+9% summon damage
 					Summon · Kite Nest
 					'''
 			}
@@ -1440,7 +1440,7 @@ Mods: {
 				DisplayName: Kite Nest Tether Boots
 				Tooltip:
 					'''
-					+7% movement speed
+					+8% movement speed
 					Summon · Kite Nest
 					'''
 			}
@@ -1449,7 +1449,7 @@ Mods: {
 				DisplayName: Gold Repairer Gilt Helm
 				Tooltip:
 					'''
-					+5% melee attack speed
+					+6% melee attack speed
 					Melee · Gold Repairer
 					'''
 				SetName: Gold Repairer
@@ -1466,7 +1466,7 @@ Mods: {
 				DisplayName: Gold Repairer Celadon Mail
 				Tooltip:
 					'''
-					+9% melee damage
+					+13% melee damage
 					Melee · Gold Repairer
 					'''
 			}
@@ -1475,7 +1475,7 @@ Mods: {
 				DisplayName: Gold Repairer Rivet Boots
 				Tooltip:
 					'''
-					+6% movement speed
+					+7% movement speed
 					Melee · Gold Repairer
 					'''
 			}
@@ -1484,7 +1484,7 @@ Mods: {
 				DisplayName: Chalk Kiln Chipped Cap
 				Tooltip:
 					'''
-					+4% ranged critical chance
+					+5% ranged critical chance
 					Ranged · Chalk Kiln
 					'''
 				SetName: Chalk Kiln
@@ -1501,7 +1501,7 @@ Mods: {
 				DisplayName: Chalk Kiln Glaze Coat
 				Tooltip:
 					'''
-					+10% ranged damage
+					+14% ranged damage
 					Ranged · Chalk Kiln
 					'''
 			}
@@ -1510,7 +1510,7 @@ Mods: {
 				DisplayName: Chalk Kiln Saggar Shoes
 				Tooltip:
 					'''
-					+6% movement speed
+					+7% movement speed
 					Ranged · Chalk Kiln
 					'''
 			}
@@ -1519,7 +1519,7 @@ Mods: {
 				DisplayName: Filament Moth Crown
 				Tooltip:
 					'''
-					+30 maximum mana
+					+40 maximum mana
 					Magic · Filament
 					'''
 				SetName: Filament
@@ -1536,7 +1536,7 @@ Mods: {
 				DisplayName: Filament Filigree Robe
 				Tooltip:
 					'''
-					+11% magic damage
+					+15% magic damage
 					Magic · Filament
 					'''
 			}
@@ -1545,7 +1545,7 @@ Mods: {
 				DisplayName: Filament Shuttle Shoes
 				Tooltip:
 					'''
-					+6% movement speed
+					+7% movement speed
 					Magic · Filament
 					'''
 			}
@@ -1571,7 +1571,7 @@ Mods: {
 				DisplayName: Glazed Doll Stage Costume
 				Tooltip:
 					'''
-					+9% summon damage
+					+14% summon damage
 					Summon · Glazed Doll
 					'''
 			}
@@ -1580,7 +1580,7 @@ Mods: {
 				DisplayName: Glazed Doll Beaded Clogs
 				Tooltip:
 					'''
-					+6% movement speed
+					+7% movement speed
 					Summon · Glazed Doll
 					'''
 			}
@@ -1589,7 +1589,7 @@ Mods: {
 				DisplayName: Magma Guard Coiled Helm
 				Tooltip:
 					'''
-					+6% melee attack speed
+					+8% melee attack speed
 					Melee · Magma Guard
 					'''
 				SetName: Magma Guard
@@ -1606,7 +1606,7 @@ Mods: {
 				DisplayName: Magma Guard Molted Plate
 				Tooltip:
 					'''
-					+11% melee damage
+					+15% melee damage
 					Melee · Magma Guard
 					'''
 			}
@@ -1615,7 +1615,7 @@ Mods: {
 				DisplayName: Magma Guard Iron Greaves
 				Tooltip:
 					'''
-					+7% movement speed
+					+8% movement speed
 					Melee · Magma Guard
 					'''
 			}
@@ -1624,7 +1624,7 @@ Mods: {
 				DisplayName: Lava Scout Caldera Cap
 				Tooltip:
 					'''
-					+5% ranged critical chance
+					+6% ranged critical chance
 					Ranged · Lava Scout
 					'''
 				SetName: Lava Scout
@@ -1641,7 +1641,7 @@ Mods: {
 				DisplayName: Lava Scout Cinder Coat
 				Tooltip:
 					'''
-					+12% ranged damage
+					+16% ranged damage
 					Ranged · Lava Scout
 					'''
 			}
@@ -1650,7 +1650,7 @@ Mods: {
 				DisplayName: Lava Scout Black Sand Boots
 				Tooltip:
 					'''
-					+7% movement speed
+					+8% movement speed
 					Ranged · Lava Scout
 					'''
 			}
@@ -1676,7 +1676,7 @@ Mods: {
 				DisplayName: Earthbreath Fumarole Robe
 				Tooltip:
 					'''
-					+13% magic damage
+					+17% magic damage
 					Magic · Earthbreath
 					'''
 			}
@@ -1685,7 +1685,7 @@ Mods: {
 				DisplayName: Earthbreath Warmstone Shoes
 				Tooltip:
 					'''
-					+7% movement speed
+					+8% movement speed
 					Magic · Earthbreath
 					'''
 			}
@@ -1711,7 +1711,7 @@ Mods: {
 				DisplayName: Hearthbearer Sulfur Bloom Coat
 				Tooltip:
 					'''
-					+12% summon damage
+					+16% summon damage
 					Summon · Hearthbearer
 					'''
 			}
@@ -1720,7 +1720,7 @@ Mods: {
 				DisplayName: Hearthbearer Ash Shoes
 				Tooltip:
 					'''
-					+7% movement speed
+					+8% movement speed
 					Summon · Hearthbearer
 					'''
 			}
@@ -1729,7 +1729,7 @@ Mods: {
 				DisplayName: Glacier Crier Forked Helm
 				Tooltip:
 					'''
-					+8% melee attack speed
+					+10% melee attack speed
 					Melee · Glacier Crier
 					'''
 				SetName: Glacier Crier
@@ -1746,7 +1746,7 @@ Mods: {
 				DisplayName: Glacier Crier Frozen Plate
 				Tooltip:
 					'''
-					+13% melee damage
+					+19% melee damage
 					Melee · Glacier Crier
 					'''
 			}
@@ -1755,7 +1755,7 @@ Mods: {
 				DisplayName: Glacier Crier Tundra Boots
 				Tooltip:
 					'''
-					+8% movement speed
+					+12% movement speed
 					Melee · Glacier Crier
 					'''
 			}
@@ -1764,7 +1764,7 @@ Mods: {
 				DisplayName: Snow Courier Snow Cap
 				Tooltip:
 					'''
-					+6% ranged critical chance
+					+8% ranged critical chance
 					Ranged · Snow Courier
 					'''
 				SetName: Snow Courier
@@ -1781,7 +1781,7 @@ Mods: {
 				DisplayName: Snow Courier Winter Jacket
 				Tooltip:
 					'''
-					+14% ranged damage
+					+20% ranged damage
 					Ranged · Snow Courier
 					'''
 			}
@@ -1790,7 +1790,7 @@ Mods: {
 				DisplayName: Snow Courier Dispatch Shoes
 				Tooltip:
 					'''
-					+8% movement speed
+					+12% movement speed
 					Ranged · Snow Courier
 					'''
 			}
@@ -1799,7 +1799,7 @@ Mods: {
 				DisplayName: Frost Scribe Crystal Crown
 				Tooltip:
 					'''
-					+40 maximum mana
+					+50 maximum mana
 					Magic · Frost Scribe
 					'''
 				SetName: Frost Scribe
@@ -1816,7 +1816,7 @@ Mods: {
 				DisplayName: Frost Scribe Frost Robe
 				Tooltip:
 					'''
-					+16% magic damage
+					+21% magic damage
 					Magic · Frost Scribe
 					'''
 			}
@@ -1825,7 +1825,7 @@ Mods: {
 				DisplayName: Frost Scribe Candle Shoes
 				Tooltip:
 					'''
-					+8% movement speed
+					+12% movement speed
 					Magic · Frost Scribe
 					'''
 			}
@@ -1834,7 +1834,7 @@ Mods: {
 				DisplayName: Hibernal Fawn Hood
 				Tooltip:
 					'''
-					+2 minion slots
+					+3 minion slots
 					Summon · Hibernal
 					'''
 				SetName: Hibernal
@@ -1851,7 +1851,7 @@ Mods: {
 				DisplayName: Hibernal Snow Fleece
 				Tooltip:
 					'''
-					+16% summon damage
+					+20% summon damage
 					Summon · Hibernal
 					'''
 			}
@@ -1860,7 +1860,7 @@ Mods: {
 				DisplayName: Hibernal Soft Hooves
 				Tooltip:
 					'''
-					+8% movement speed
+					+12% movement speed
 					Summon · Hibernal
 					'''
 			}
@@ -1869,7 +1869,7 @@ Mods: {
 				DisplayName: Balance Wheel Ratchet Helm
 				Tooltip:
 					'''
-					+10% melee attack speed
+					+12% melee attack speed
 					Melee · Balance Wheel
 					'''
 				SetName: Balance Wheel
@@ -1886,7 +1886,7 @@ Mods: {
 				DisplayName: Balance Wheel Cog Mail
 				Tooltip:
 					'''
-					+16% melee damage
+					+21% melee damage
 					Melee · Balance Wheel
 					'''
 			}
@@ -1895,7 +1895,7 @@ Mods: {
 				DisplayName: Balance Wheel Spring Boots
 				Tooltip:
 					'''
-					+8% movement speed
+					+9% movement speed
 					Melee · Balance Wheel
 					'''
 			}
@@ -1904,7 +1904,7 @@ Mods: {
 				DisplayName: Brazen Pilot Lens Cap
 				Tooltip:
 					'''
-					+7% ranged critical chance
+					+10% ranged critical chance
 					Ranged · Brazen Pilot
 					'''
 				SetName: Brazen Pilot
@@ -1921,7 +1921,7 @@ Mods: {
 				DisplayName: Brazen Pilot Chart Jacket
 				Tooltip:
 					'''
-					+17% ranged damage
+					+22% ranged damage
 					Ranged · Brazen Pilot
 					'''
 			}
@@ -1930,7 +1930,7 @@ Mods: {
 				DisplayName: Brazen Pilot Lead Boots
 				Tooltip:
 					'''
-					+8% movement speed
+					+9% movement speed
 					Ranged · Brazen Pilot
 					'''
 			}
@@ -1939,7 +1939,7 @@ Mods: {
 				DisplayName: Orbit Smith Orrery
 				Tooltip:
 					'''
-					+50 maximum mana
+					+60 maximum mana
 					Magic · Orbit Smith
 					'''
 				SetName: Orbit Smith
@@ -1956,7 +1956,7 @@ Mods: {
 				DisplayName: Orbit Smith Spring Robe
 				Tooltip:
 					'''
-					+19% magic damage
+					+23% magic damage
 					Magic · Orbit Smith
 					'''
 			}
@@ -1965,7 +1965,7 @@ Mods: {
 				DisplayName: Orbit Smith Star Shoes
 				Tooltip:
 					'''
-					+8% movement speed
+					+9% movement speed
 					Magic · Orbit Smith
 					'''
 			}
@@ -1991,7 +1991,7 @@ Mods: {
 				DisplayName: Dockmaster Winch Jacket
 				Tooltip:
 					'''
-					+19% summon damage
+					+22% summon damage
 					Summon · Dockmaster
 					'''
 			}
@@ -2000,7 +2000,7 @@ Mods: {
 				DisplayName: Dockmaster Dock Boots
 				Tooltip:
 					'''
-					+8% movement speed
+					+9% movement speed
 					Summon · Dockmaster
 					'''
 			}
@@ -2026,7 +2026,7 @@ Mods: {
 				DisplayName: Heartwood Bark Armor
 				Tooltip:
 					'''
-					+16% melee damage
+					+20% melee damage
 					Melee · Heartwood
 					'''
 			}
@@ -2035,7 +2035,7 @@ Mods: {
 				DisplayName: Heartwood Hard Greaves
 				Tooltip:
 					'''
-					+10% movement speed
+					+9% movement speed
 					Melee · Heartwood
 					'''
 			}
@@ -2044,7 +2044,7 @@ Mods: {
 				DisplayName: Winged Seed Leaf Cap
 				Tooltip:
 					'''
-					+7% ranged critical chance
+					+8% ranged critical chance
 					Ranged · Winged Seed
 					'''
 				SetName: Winged Seed
@@ -2061,7 +2061,7 @@ Mods: {
 				DisplayName: Winged Seed Vein Jacket
 				Tooltip:
 					'''
-					+17% ranged damage
+					+21% ranged damage
 					Ranged · Winged Seed
 					'''
 			}
@@ -2070,7 +2070,7 @@ Mods: {
 				DisplayName: Winged Seed Seed Shoes
 				Tooltip:
 					'''
-					+10% movement speed
+					+9% movement speed
 					Ranged · Winged Seed
 					'''
 			}
@@ -2096,7 +2096,7 @@ Mods: {
 				DisplayName: Root Reader Heartwood Robe
 				Tooltip:
 					'''
-					+19% magic damage
+					+22% magic damage
 					Magic · Root Reader
 					'''
 			}
@@ -2105,7 +2105,7 @@ Mods: {
 				DisplayName: Root Reader Root Shoes
 				Tooltip:
 					'''
-					+10% movement speed
+					+9% movement speed
 					Magic · Root Reader
 					'''
 			}
@@ -2131,7 +2131,7 @@ Mods: {
 				DisplayName: Epiphyte Vine Coat
 				Tooltip:
 					'''
-					+19% summon damage
+					+21% summon damage
 					Summon · Epiphyte
 					'''
 			}
@@ -2140,7 +2140,7 @@ Mods: {
 				DisplayName: Epiphyte Petal Clogs
 				Tooltip:
 					'''
-					+10% movement speed
+					+9% movement speed
 					Summon · Epiphyte
 					'''
 			}
@@ -2149,7 +2149,7 @@ Mods: {
 				DisplayName: Sun Gate Sun Horn
 				Tooltip:
 					'''
-					+11% melee attack speed
+					+14% melee attack speed
 					Melee · Sun Gate
 					'''
 				SetName: Sun Gate
@@ -2166,7 +2166,7 @@ Mods: {
 				DisplayName: Sun Gate Eclipse Plate
 				Tooltip:
 					'''
-					+19% melee damage
+					+28% melee damage
 					Melee · Sun Gate
 					'''
 			}
@@ -2175,7 +2175,7 @@ Mods: {
 				DisplayName: Sun Gate Umber Boots
 				Tooltip:
 					'''
-					+10% movement speed
+					+11% movement speed
 					Melee · Sun Gate
 					'''
 			}
@@ -2184,7 +2184,7 @@ Mods: {
 				DisplayName: Shadow Chaser Umbra Cap
 				Tooltip:
 					'''
-					+8% ranged critical chance
+					+12% ranged critical chance
 					Ranged · Shadow Chaser
 					'''
 				SetName: Shadow Chaser
@@ -2201,7 +2201,7 @@ Mods: {
 				DisplayName: Shadow Chaser Elytron Jacket
 				Tooltip:
 					'''
-					+20% ranged damage
+					+29% ranged damage
 					Ranged · Shadow Chaser
 					'''
 			}
@@ -2210,7 +2210,7 @@ Mods: {
 				DisplayName: Shadow Chaser Glass Shoes
 				Tooltip:
 					'''
-					+10% movement speed
+					+11% movement speed
 					Ranged · Shadow Chaser
 					'''
 			}
@@ -2219,7 +2219,7 @@ Mods: {
 				DisplayName: Prominence Corona
 				Tooltip:
 					'''
-					+60 maximum mana
+					+80 maximum mana
 					Magic · Prominence
 					'''
 				SetName: Prominence
@@ -2236,7 +2236,7 @@ Mods: {
 				DisplayName: Prominence Black Noon Robe
 				Tooltip:
 					'''
-					+22% magic damage
+					+31% magic damage
 					Magic · Prominence
 					'''
 			}
@@ -2245,7 +2245,7 @@ Mods: {
 				DisplayName: Prominence Sunbird Shoes
 				Tooltip:
 					'''
-					+10% movement speed
+					+11% movement speed
 					Magic · Prominence
 					'''
 			}
@@ -2254,7 +2254,7 @@ Mods: {
 				DisplayName: Sunbearer Beetle Crown
 				Tooltip:
 					'''
-					+3 minion slots
+					+4 minion slots
 					Summon · Sunbearer
 					'''
 				SetName: Sunbearer
@@ -2271,7 +2271,7 @@ Mods: {
 				DisplayName: Sunbearer Sunspot Coat
 				Tooltip:
 					'''
-					+23% summon damage
+					+30% summon damage
 					Summon · Sunbearer
 					'''
 			}
@@ -2280,7 +2280,7 @@ Mods: {
 				DisplayName: Sunbearer Dawn Boots
 				Tooltip:
 					'''
-					+10% movement speed
+					+11% movement speed
 					Summon · Sunbearer
 					'''
 			}
@@ -2306,7 +2306,7 @@ Mods: {
 				DisplayName: Citadel Rampart Plate
 				Tooltip:
 					'''
-					+21% melee damage
+					+27% melee damage
 					Melee · Citadel
 					'''
 			}
@@ -2315,7 +2315,7 @@ Mods: {
 				DisplayName: Citadel Chain Boots
 				Tooltip:
 					'''
-					+11% movement speed
+					+13% movement speed
 					Melee · Citadel
 					'''
 			}
@@ -2324,7 +2324,7 @@ Mods: {
 				DisplayName: Sky Post Mail Cap
 				Tooltip:
 					'''
-					+9% ranged critical chance
+					+10% ranged critical chance
 					Ranged · Sky Post
 					'''
 				SetName: Sky Post
@@ -2341,7 +2341,7 @@ Mods: {
 				DisplayName: Sky Post Envelope Jacket
 				Tooltip:
 					'''
-					+22% ranged damage
+					+28% ranged damage
 					Ranged · Sky Post
 					'''
 			}
@@ -2350,7 +2350,7 @@ Mods: {
 				DisplayName: Sky Post Parcel Boots
 				Tooltip:
 					'''
-					+11% movement speed
+					+13% movement speed
 					Ranged · Sky Post
 					'''
 			}
@@ -2359,7 +2359,7 @@ Mods: {
 				DisplayName: Cloudtenant Window Crest
 				Tooltip:
 					'''
-					+60 maximum mana
+					+80 maximum mana
 					Magic · Cloudtenant
 					'''
 				SetName: Cloudtenant
@@ -2376,7 +2376,7 @@ Mods: {
 				DisplayName: Cloudtenant Whalesong Robe
 				Tooltip:
 					'''
-					+24% magic damage
+					+30% magic damage
 					Magic · Cloudtenant
 					'''
 			}
@@ -2385,7 +2385,7 @@ Mods: {
 				DisplayName: Cloudtenant Mist Shoes
 				Tooltip:
 					'''
-					+11% movement speed
+					+13% movement speed
 					Magic · Cloudtenant
 					'''
 			}
@@ -2394,7 +2394,7 @@ Mods: {
 				DisplayName: Dream Carrier Fluke Crown
 				Tooltip:
 					'''
-					+4 minion slots
+					+5 minion slots
 					Summon · Dream Carrier
 					'''
 				SetName: Dream Carrier
@@ -2411,7 +2411,7 @@ Mods: {
 				DisplayName: Dream Carrier Cradle Coat
 				Tooltip:
 					'''
-					+25% summon damage
+					+29% summon damage
 					Summon · Dream Carrier
 					'''
 			}
@@ -2420,7 +2420,7 @@ Mods: {
 				DisplayName: Dream Carrier Cloud Clogs
 				Tooltip:
 					'''
-					+11% movement speed
+					+13% movement speed
 					Summon · Dream Carrier
 					'''
 			}
@@ -2429,7 +2429,7 @@ Mods: {
 				DisplayName: Well Warden Curb Helm
 				Tooltip:
 					'''
-					+13% melee attack speed
+					+16% melee attack speed
 					Melee · Well Warden
 					'''
 				SetName: Well Warden
@@ -2446,7 +2446,7 @@ Mods: {
 				DisplayName: Well Warden Pupil Plate
 				Tooltip:
 					'''
-					+23% melee damage
+					+41% melee damage
 					Melee · Well Warden
 					'''
 			}
@@ -2455,7 +2455,7 @@ Mods: {
 				DisplayName: Well Warden Stone Boots
 				Tooltip:
 					'''
-					+11% movement speed
+					+13% movement speed
 					Melee · Well Warden
 					'''
 			}
@@ -2464,7 +2464,7 @@ Mods: {
 				DisplayName: Double Iris Lunar Lens
 				Tooltip:
 					'''
-					+10% ranged critical chance
+					+14% ranged critical chance
 					Ranged · Double Iris
 					'''
 				SetName: Double Iris
@@ -2481,7 +2481,7 @@ Mods: {
 				DisplayName: Double Iris Gaze Jacket
 				Tooltip:
 					'''
-					+24% ranged damage
+					+43% ranged damage
 					Ranged · Double Iris
 					'''
 			}
@@ -2490,7 +2490,7 @@ Mods: {
 				DisplayName: Double Iris Shadow Shoes
 				Tooltip:
 					'''
-					+11% movement speed
+					+13% movement speed
 					Ranged · Double Iris
 					'''
 			}
@@ -2499,7 +2499,7 @@ Mods: {
 				DisplayName: Kaleidoscope Prism Crown
 				Tooltip:
 					'''
-					+80 maximum mana
+					+100 maximum mana
 					Magic · Kaleidoscope
 					'''
 				SetName: Kaleidoscope
@@ -2516,7 +2516,7 @@ Mods: {
 				DisplayName: Kaleidoscope Focus Robe
 				Tooltip:
 					'''
-					+27% magic damage
+					+45% magic damage
 					Magic · Kaleidoscope
 					'''
 			}
@@ -2525,7 +2525,7 @@ Mods: {
 				DisplayName: Kaleidoscope Moon Shoes
 				Tooltip:
 					'''
-					+11% movement speed
+					+13% movement speed
 					Magic · Kaleidoscope
 					'''
 			}
@@ -2534,7 +2534,7 @@ Mods: {
 				DisplayName: Mirror Moth Eyespot Crown
 				Tooltip:
 					'''
-					+4 minion slots
+					+5 minion slots
 					Summon · Mirror Moth
 					'''
 				SetName: Mirror Moth
@@ -2551,7 +2551,7 @@ Mods: {
 				DisplayName: Mirror Moth Mirror Coat
 				Tooltip:
 					'''
-					+30% summon damage
+					+45% summon damage
 					Summon · Mirror Moth
 					'''
 			}
@@ -2560,7 +2560,7 @@ Mods: {
 				DisplayName: Mirror Moth Scale Boots
 				Tooltip:
 					'''
-					+11% movement speed
+					+13% movement speed
 					Summon · Mirror Moth
 					'''
 			}
@@ -2569,7 +2569,7 @@ Mods: {
 				DisplayName: Votive Taper Helm
 				Tooltip:
 					'''
-					+13% melee attack speed
+					+14% melee attack speed
 					Melee · Votive
 					'''
 				SetName: Votive
@@ -2586,7 +2586,7 @@ Mods: {
 				DisplayName: Votive Chancel Mail
 				Tooltip:
 					'''
-					+24% melee damage
+					+38% melee damage
 					Melee · Votive
 					'''
 			}
@@ -2595,7 +2595,7 @@ Mods: {
 				DisplayName: Votive Lamp Boots
 				Tooltip:
 					'''
-					+11% movement speed
+					+13% movement speed
 					Melee · Votive
 					'''
 			}
@@ -2604,7 +2604,7 @@ Mods: {
 				DisplayName: Pilgrim Wax Cap
 				Tooltip:
 					'''
-					+11% ranged critical chance
+					+12% ranged critical chance
 					Ranged · Pilgrim
 					'''
 				SetName: Pilgrim
@@ -2621,7 +2621,7 @@ Mods: {
 				DisplayName: Pilgrim Wayfarer Coat
 				Tooltip:
 					'''
-					+25% ranged damage
+					+40% ranged damage
 					Ranged · Pilgrim
 					'''
 			}
@@ -2630,7 +2630,7 @@ Mods: {
 				DisplayName: Pilgrim Dusk Shoes
 				Tooltip:
 					'''
-					+11% movement speed
+					+13% movement speed
 					Ranged · Pilgrim
 					'''
 			}
@@ -2639,7 +2639,7 @@ Mods: {
 				DisplayName: Cold Vespers Prayer Crown
 				Tooltip:
 					'''
-					+80 maximum mana
+					+90 maximum mana
 					Magic · Cold Vespers
 					'''
 				SetName: Cold Vespers
@@ -2656,7 +2656,7 @@ Mods: {
 				DisplayName: Cold Vespers Vesper Robe
 				Tooltip:
 					'''
-					+28% magic damage
+					+42% magic damage
 					Magic · Cold Vespers
 					'''
 			}
@@ -2665,7 +2665,7 @@ Mods: {
 				DisplayName: Cold Vespers Incense Shoes
 				Tooltip:
 					'''
-					+11% movement speed
+					+13% movement speed
 					Magic · Cold Vespers
 					'''
 			}
@@ -2691,7 +2691,7 @@ Mods: {
 				DisplayName: Soul Tender Vigil Coat
 				Tooltip:
 					'''
-					+31% summon damage
+					+42% summon damage
 					Summon · Soul Tender
 					'''
 			}
@@ -2700,7 +2700,7 @@ Mods: {
 				DisplayName: Soul Tender Prayer Boots
 				Tooltip:
 					'''
-					+11% movement speed
+					+13% movement speed
 					Summon · Soul Tender
 					'''
 			}
@@ -2709,7 +2709,7 @@ Mods: {
 				DisplayName: Late Arrival Glass Helm
 				Tooltip:
 					'''
-					+13% melee attack speed
+					+17% melee attack speed
 					Melee · Late Arrival
 					'''
 				SetName: Late Arrival
@@ -2726,7 +2726,7 @@ Mods: {
 				DisplayName: Late Arrival Reverse Plate
 				Tooltip:
 					'''
-					+24% melee damage
+					+40% melee damage
 					Melee · Late Arrival
 					'''
 			}
@@ -2735,7 +2735,7 @@ Mods: {
 				DisplayName: Late Arrival Pendulum Boots
 				Tooltip:
 					'''
-					+13% movement speed
+					+16% movement speed
 					Melee · Late Arrival
 					'''
 			}
@@ -2744,7 +2744,7 @@ Mods: {
 				DisplayName: Sandglass Dial Cap
 				Tooltip:
 					'''
-					+11% ranged critical chance
+					+14% ranged critical chance
 					Ranged · Sandglass
 					'''
 				SetName: Sandglass
@@ -2761,7 +2761,7 @@ Mods: {
 				DisplayName: Sandglass Sand Coat
 				Tooltip:
 					'''
-					+25% ranged damage
+					+42% ranged damage
 					Ranged · Sandglass
 					'''
 			}
@@ -2770,7 +2770,7 @@ Mods: {
 				DisplayName: Sandglass Retrace Shoes
 				Tooltip:
 					'''
-					+13% movement speed
+					+16% movement speed
 					Ranged · Sandglass
 					'''
 			}
@@ -2779,7 +2779,7 @@ Mods: {
 				DisplayName: Rewind Twin Vials
 				Tooltip:
 					'''
-					+80 maximum mana
+					+90 maximum mana
 					Magic · Rewind
 					'''
 				SetName: Rewind
@@ -2796,7 +2796,7 @@ Mods: {
 				DisplayName: Rewind Second Robe
 				Tooltip:
 					'''
-					+28% magic damage
+					+44% magic damage
 					Magic · Rewind
 					'''
 			}
@@ -2805,7 +2805,7 @@ Mods: {
 				DisplayName: Rewind Notched Shoes
 				Tooltip:
 					'''
-					+13% movement speed
+					+16% movement speed
 					Magic · Rewind
 					'''
 			}
@@ -2831,7 +2831,7 @@ Mods: {
 				DisplayName: Yesterday Scroll Coat
 				Tooltip:
 					'''
-					+31% summon damage
+					+44% summon damage
 					Summon · Yesterday
 					'''
 			}
@@ -2840,7 +2840,7 @@ Mods: {
 				DisplayName: Yesterday Trace Boots
 				Tooltip:
 					'''
-					+13% movement speed
+					+16% movement speed
 					Summon · Yesterday
 					'''
 			}
@@ -2849,7 +2849,7 @@ Mods: {
 				DisplayName: Belfry Chime Helm
 				Tooltip:
 					'''
-					+14% melee attack speed
+					+18% melee attack speed
 					Melee · Belfry
 					'''
 				SetName: Belfry
@@ -2866,7 +2866,7 @@ Mods: {
 				DisplayName: Belfry Reed Mail
 				Tooltip:
 					'''
-					+25% melee damage
+					+52% melee damage
 					Melee · Belfry
 					'''
 			}
@@ -2875,7 +2875,7 @@ Mods: {
 				DisplayName: Belfry Downbeat Boots
 				Tooltip:
 					'''
-					+12% movement speed
+					+17% movement speed
 					Melee · Belfry
 					'''
 			}
@@ -2884,7 +2884,7 @@ Mods: {
 				DisplayName: First Chair Stand Cap
 				Tooltip:
 					'''
-					+11% ranged critical chance
+					+15% ranged critical chance
 					Ranged · First Chair
 					'''
 				SetName: First Chair
@@ -2901,7 +2901,7 @@ Mods: {
 				DisplayName: First Chair Concert Jacket
 				Tooltip:
 					'''
-					+26% ranged damage
+					+54% ranged damage
 					Ranged · First Chair
 					'''
 			}
@@ -2910,7 +2910,7 @@ Mods: {
 				DisplayName: First Chair Pulse Shoes
 				Tooltip:
 					'''
-					+12% movement speed
+					+17% movement speed
 					Ranged · First Chair
 					'''
 			}
@@ -2919,7 +2919,7 @@ Mods: {
 				DisplayName: Rest Weaver Stop Crown
 				Tooltip:
 					'''
-					+90 maximum mana
+					+100 maximum mana
 					Magic · Rest Weaver
 					'''
 				SetName: Rest Weaver
@@ -2936,7 +2936,7 @@ Mods: {
 				DisplayName: Rest Weaver Bellows Robe
 				Tooltip:
 					'''
-					+29% magic damage
+					+56% magic damage
 					Magic · Rest Weaver
 					'''
 			}
@@ -2945,7 +2945,7 @@ Mods: {
 				DisplayName: Rest Weaver Scale Shoes
 				Tooltip:
 					'''
-					+12% movement speed
+					+17% movement speed
 					Magic · Rest Weaver
 					'''
 			}
@@ -2954,7 +2954,7 @@ Mods: {
 				DisplayName: Octet Pipe Crown
 				Tooltip:
 					'''
-					+5 minion slots
+					+6 minion slots
 					Summon · Octet
 					'''
 				SetName: Octet
@@ -2971,7 +2971,7 @@ Mods: {
 				DisplayName: Octet Conductor Coat
 				Tooltip:
 					'''
-					+32% summon damage
+					+56% summon damage
 					Summon · Octet
 					'''
 			}
@@ -2980,7 +2980,7 @@ Mods: {
 				DisplayName: Octet Chord Boots
 				Tooltip:
 					'''
-					+12% movement speed
+					+17% movement speed
 					Summon · Octet
 					'''
 			}
@@ -2989,7 +2989,7 @@ Mods: {
 				DisplayName: Vermilion Guard Rose Helm
 				Tooltip:
 					'''
-					+14% melee attack speed
+					+17% melee attack speed
 					Melee · Vermilion Guard
 					'''
 				SetName: Vermilion Guard
@@ -3006,7 +3006,7 @@ Mods: {
 				DisplayName: Vermilion Guard Court Mail
 				Tooltip:
 					'''
-					+26% melee damage
+					+53% melee damage
 					Melee · Vermilion Guard
 					'''
 			}
@@ -3015,7 +3015,7 @@ Mods: {
 				DisplayName: Vermilion Guard Parade Boots
 				Tooltip:
 					'''
-					+12% movement speed
+					+15% movement speed
 					Melee · Vermilion Guard
 					'''
 			}
@@ -3024,7 +3024,7 @@ Mods: {
 				DisplayName: Masque Ball Mask
 				Tooltip:
 					'''
-					+12% ranged critical chance
+					+16% ranged critical chance
 					Ranged · Masque
 					'''
 				SetName: Masque
@@ -3041,7 +3041,7 @@ Mods: {
 				DisplayName: Masque Satin Jacket
 				Tooltip:
 					'''
-					+27% ranged damage
+					+55% ranged damage
 					Ranged · Masque
 					'''
 			}
@@ -3050,7 +3050,7 @@ Mods: {
 				DisplayName: Masque Velvet Shoes
 				Tooltip:
 					'''
-					+12% movement speed
+					+15% movement speed
 					Ranged · Masque
 					'''
 			}
@@ -3059,7 +3059,7 @@ Mods: {
 				DisplayName: Coral Dancer Reef Crown
 				Tooltip:
 					'''
-					+90 maximum mana
+					+110 maximum mana
 					Magic · Coral Dancer
 					'''
 				SetName: Coral Dancer
@@ -3076,7 +3076,7 @@ Mods: {
 				DisplayName: Coral Dancer Spiral Gown
 				Tooltip:
 					'''
-					+30% magic damage
+					+57% magic damage
 					Magic · Coral Dancer
 					'''
 			}
@@ -3085,7 +3085,7 @@ Mods: {
 				DisplayName: Coral Dancer Dance Shoes
 				Tooltip:
 					'''
-					+12% movement speed
+					+15% movement speed
 					Magic · Coral Dancer
 					'''
 			}
@@ -3094,7 +3094,7 @@ Mods: {
 				DisplayName: Last Guest Fan Crest
 				Tooltip:
 					'''
-					+5 minion slots
+					+6 minion slots
 					Summon · Last Guest
 					'''
 				SetName: Last Guest
@@ -3111,7 +3111,7 @@ Mods: {
 				DisplayName: Last Guest Evening Coat
 				Tooltip:
 					'''
-					+33% summon damage
+					+57% summon damage
 					Summon · Last Guest
 					'''
 			}
@@ -3120,7 +3120,7 @@ Mods: {
 				DisplayName: Last Guest Pearl Clogs
 				Tooltip:
 					'''
-					+12% movement speed
+					+15% movement speed
 					Summon · Last Guest
 					'''
 			}
@@ -3129,7 +3129,7 @@ Mods: {
 				DisplayName: Night Bloom Calyx Helm
 				Tooltip:
 					'''
-					+15% melee attack speed
+					+18% melee attack speed
 					Melee · Night Bloom
 					'''
 				SetName: Night Bloom
@@ -3146,7 +3146,7 @@ Mods: {
 				DisplayName: Night Bloom Crystal Mail
 				Tooltip:
 					'''
-					+27% melee damage
+					+64% melee damage
 					Melee · Night Bloom
 					'''
 			}
@@ -3155,7 +3155,7 @@ Mods: {
 				DisplayName: Night Bloom Seed Boots
 				Tooltip:
 					'''
-					+13% movement speed
+					+18% movement speed
 					Melee · Night Bloom
 					'''
 			}
@@ -3164,7 +3164,7 @@ Mods: {
 				DisplayName: Star Picker Dew Cap
 				Tooltip:
 					'''
-					+12% ranged critical chance
+					+16% ranged critical chance
 					Ranged · Star Picker
 					'''
 				SetName: Star Picker
@@ -3181,7 +3181,7 @@ Mods: {
 				DisplayName: Star Picker Pollen Jacket
 				Tooltip:
 					'''
-					+28% ranged damage
+					+66% ranged damage
 					Ranged · Star Picker
 					'''
 			}
@@ -3190,7 +3190,7 @@ Mods: {
 				DisplayName: Star Picker Stamen Shoes
 				Tooltip:
 					'''
-					+13% movement speed
+					+18% movement speed
 					Ranged · Star Picker
 					'''
 			}
@@ -3199,7 +3199,7 @@ Mods: {
 				DisplayName: Uprain Stamen Crown
 				Tooltip:
 					'''
-					+100 maximum mana
+					+130 maximum mana
 					Magic · Uprain
 					'''
 				SetName: Uprain
@@ -3216,7 +3216,7 @@ Mods: {
 				DisplayName: Uprain Blossom Robe
 				Tooltip:
 					'''
-					+31% magic damage
+					+68% magic damage
 					Magic · Uprain
 					'''
 			}
@@ -3225,7 +3225,7 @@ Mods: {
 				DisplayName: Uprain Bud Shoes
 				Tooltip:
 					'''
-					+13% movement speed
+					+18% movement speed
 					Magic · Uprain
 					'''
 			}
@@ -3234,7 +3234,7 @@ Mods: {
 				DisplayName: Firefly Pupa Crest
 				Tooltip:
 					'''
-					+5 minion slots
+					+7 minion slots
 					Summon · Firefly
 					'''
 				SetName: Firefly
@@ -3251,7 +3251,7 @@ Mods: {
 				DisplayName: Firefly Lantern Coat
 				Tooltip:
 					'''
-					+34% summon damage
+					+68% summon damage
 					Summon · Firefly
 					'''
 			}
@@ -3260,7 +3260,7 @@ Mods: {
 				DisplayName: Firefly Dew Boots
 				Tooltip:
 					'''
-					+13% movement speed
+					+18% movement speed
 					Summon · Firefly
 					'''
 			}
@@ -3269,7 +3269,7 @@ Mods: {
 				DisplayName: True Pole Cardinal Helm
 				Tooltip:
 					'''
-					+15% melee attack speed
+					+21% melee attack speed
 					Melee · True Pole
 					'''
 				SetName: True Pole
@@ -3286,7 +3286,7 @@ Mods: {
 				DisplayName: True Pole Gyro Mail
 				Tooltip:
 					'''
-					+28% melee damage
+					+66% melee damage
 					Melee · True Pole
 					'''
 			}
@@ -3295,7 +3295,7 @@ Mods: {
 				DisplayName: True Pole Bearing Boots
 				Tooltip:
 					'''
-					+14% movement speed
+					+20% movement speed
 					Melee · True Pole
 					'''
 			}
@@ -3304,7 +3304,7 @@ Mods: {
 				DisplayName: Northwatch Compass Cap
 				Tooltip:
 					'''
-					+12% ranged critical chance
+					+19% ranged critical chance
 					Ranged · Northwatch
 					'''
 				SetName: Northwatch
@@ -3321,7 +3321,7 @@ Mods: {
 				DisplayName: Northwatch Survey Jacket
 				Tooltip:
 					'''
-					+29% ranged damage
+					+68% ranged damage
 					Ranged · Northwatch
 					'''
 			}
@@ -3330,7 +3330,7 @@ Mods: {
 				DisplayName: Northwatch Chart Shoes
 				Tooltip:
 					'''
-					+14% movement speed
+					+20% movement speed
 					Ranged · Northwatch
 					'''
 			}
@@ -3339,7 +3339,7 @@ Mods: {
 				DisplayName: Uncharted Needle Crown
 				Tooltip:
 					'''
-					+100 maximum mana
+					+120 maximum mana
 					Magic · Uncharted
 					'''
 				SetName: Uncharted
@@ -3356,7 +3356,7 @@ Mods: {
 				DisplayName: Uncharted Windmap Robe
 				Tooltip:
 					'''
-					+32% magic damage
+					+70% magic damage
 					Magic · Uncharted
 					'''
 			}
@@ -3365,7 +3365,7 @@ Mods: {
 				DisplayName: Uncharted Buoy Shoes
 				Tooltip:
 					'''
-					+14% movement speed
+					+20% movement speed
 					Magic · Uncharted
 					'''
 			}
@@ -3374,7 +3374,7 @@ Mods: {
 				DisplayName: Guide Tern Tern Crown
 				Tooltip:
 					'''
-					+5 minion slots
+					+6 minion slots
 					Summon · Guide Tern
 					'''
 				SetName: Guide Tern
@@ -3391,7 +3391,7 @@ Mods: {
 				DisplayName: Guide Tern Signal Coat
 				Tooltip:
 					'''
-					+35% summon damage
+					+70% summon damage
 					Summon · Guide Tern
 					'''
 			}
@@ -3400,7 +3400,7 @@ Mods: {
 				DisplayName: Guide Tern Polar Boots
 				Tooltip:
 					'''
-					+14% movement speed
+					+20% movement speed
 					Summon · Guide Tern
 					'''
 			}
@@ -3409,7 +3409,7 @@ Mods: {
 				DisplayName: Pallbearer Rib Helm
 				Tooltip:
 					'''
-					+15% melee attack speed
+					+18% melee attack speed
 					Melee · Pallbearer
 					'''
 				SetName: Pallbearer
@@ -3426,7 +3426,7 @@ Mods: {
 				DisplayName: Pallbearer Spine Armor
 				Tooltip:
 					'''
-					+28% melee damage
+					+63% melee damage
 					Melee · Pallbearer
 					'''
 			}
@@ -3435,7 +3435,7 @@ Mods: {
 				DisplayName: Pallbearer Joint Boots
 				Tooltip:
 					'''
-					+12% movement speed
+					+16% movement speed
 					Melee · Pallbearer
 					'''
 			}
@@ -3444,7 +3444,7 @@ Mods: {
 				DisplayName: Lightkeeper Beam Cap
 				Tooltip:
 					'''
-					+12% ranged critical chance
+					+16% ranged critical chance
 					Ranged · Lightkeeper
 					'''
 				SetName: Lightkeeper
@@ -3461,7 +3461,7 @@ Mods: {
 				DisplayName: Lightkeeper Watch Jacket
 				Tooltip:
 					'''
-					+29% ranged damage
+					+65% ranged damage
 					Ranged · Lightkeeper
 					'''
 			}
@@ -3470,7 +3470,7 @@ Mods: {
 				DisplayName: Lightkeeper Signal Shoes
 				Tooltip:
 					'''
-					+12% movement speed
+					+16% movement speed
 					Ranged · Lightkeeper
 					'''
 			}
@@ -3479,7 +3479,7 @@ Mods: {
 				DisplayName: Landfall Elegy Flame Crown
 				Tooltip:
 					'''
-					+100 maximum mana
+					+110 maximum mana
 					Magic · Landfall Elegy
 					'''
 				SetName: Landfall Elegy
@@ -3496,7 +3496,7 @@ Mods: {
 				DisplayName: Landfall Elegy Mourning Robe
 				Tooltip:
 					'''
-					+32% magic damage
+					+67% magic damage
 					Magic · Landfall Elegy
 					'''
 			}
@@ -3505,7 +3505,7 @@ Mods: {
 				DisplayName: Landfall Elegy Cinder Shoes
 				Tooltip:
 					'''
-					+12% movement speed
+					+16% movement speed
 					Magic · Landfall Elegy
 					'''
 			}
@@ -3514,7 +3514,7 @@ Mods: {
 				DisplayName: Nameless Lamp Tower
 				Tooltip:
 					'''
-					+5 minion slots
+					+6 minion slots
 					Summon · Nameless
 					'''
 				SetName: Nameless
@@ -3531,7 +3531,7 @@ Mods: {
 				DisplayName: Nameless Solace Coat
 				Tooltip:
 					'''
-					+35% summon damage
+					+67% summon damage
 					Summon · Nameless
 					'''
 			}
@@ -3540,7 +3540,7 @@ Mods: {
 				DisplayName: Nameless Guide Boots
 				Tooltip:
 					'''
-					+12% movement speed
+					+16% movement speed
 					Summon · Nameless
 					'''
 			}
@@ -3549,7 +3549,7 @@ Mods: {
 				DisplayName: Twin Tide Twin Helm
 				Tooltip:
 					'''
-					+16% melee attack speed
+					+22% melee attack speed
 					Melee · Twin Tide
 					'''
 				SetName: Twin Tide
@@ -3566,7 +3566,7 @@ Mods: {
 				DisplayName: Twin Tide Conjunction Plate
 				Tooltip:
 					'''
-					+29% melee damage
+					+78% melee damage
 					Melee · Twin Tide
 					'''
 			}
@@ -3575,7 +3575,7 @@ Mods: {
 				DisplayName: Twin Tide Current Boots
 				Tooltip:
 					'''
-					+14% movement speed
+					+21% movement speed
 					Melee · Twin Tide
 					'''
 			}
@@ -3584,7 +3584,7 @@ Mods: {
 				DisplayName: New Moon Fin Cap
 				Tooltip:
 					'''
-					+13% ranged critical chance
+					+20% ranged critical chance
 					Ranged · New Moon
 					'''
 				SetName: New Moon
@@ -3601,7 +3601,7 @@ Mods: {
 				DisplayName: New Moon Meridian Jacket
 				Tooltip:
 					'''
-					+30% ranged damage
+					+80% ranged damage
 					Ranged · New Moon
 					'''
 			}
@@ -3610,7 +3610,7 @@ Mods: {
 				DisplayName: New Moon Twilight Shoes
 				Tooltip:
 					'''
-					+14% movement speed
+					+21% movement speed
 					Ranged · New Moon
 					'''
 			}
@@ -3619,7 +3619,7 @@ Mods: {
 				DisplayName: Equinox Pisces Crown
 				Tooltip:
 					'''
-					+100 maximum mana
+					+130 maximum mana
 					Magic · Equinox
 					'''
 				SetName: Equinox
@@ -3636,7 +3636,7 @@ Mods: {
 				DisplayName: Equinox Spring Robe
 				Tooltip:
 					'''
-					+33% magic damage
+					+82% magic damage
 					Magic · Equinox
 					'''
 			}
@@ -3645,7 +3645,7 @@ Mods: {
 				DisplayName: Equinox Autumn Shoes
 				Tooltip:
 					'''
-					+14% movement speed
+					+21% movement speed
 					Magic · Equinox
 					'''
 			}
@@ -3654,7 +3654,7 @@ Mods: {
 				DisplayName: Homeward River Crown
 				Tooltip:
 					'''
-					+6 minion slots
+					+7 minion slots
 					Summon · Homeward
 					'''
 				SetName: Homeward
@@ -3671,7 +3671,7 @@ Mods: {
 				DisplayName: Homeward Estuary Coat
 				Tooltip:
 					'''
-					+36% summon damage
+					+82% summon damage
 					Summon · Homeward
 					'''
 			}
@@ -3680,7 +3680,7 @@ Mods: {
 				DisplayName: Homeward Upstream Boots
 				Tooltip:
 					'''
-					+14% movement speed
+					+21% movement speed
 					Summon · Homeward
 					'''
 			}
@@ -3689,7 +3689,7 @@ Mods: {
 				DisplayName: Heart of the Sea Sea Wings
 				Tooltip:
 					'''
-					+16% melee attack speed
+					+22% melee attack speed
 					Melee · Heart of the Sea
 					'''
 				SetName: Heart of the Sea
@@ -3706,7 +3706,7 @@ Mods: {
 				DisplayName: Heart of the Sea Current Armor
 				Tooltip:
 					'''
-					+30% melee damage
+					+77% melee damage
 					Melee · Heart of the Sea
 					'''
 			}
@@ -3715,7 +3715,7 @@ Mods: {
 				DisplayName: Heart of the Sea Depth Boots
 				Tooltip:
 					'''
-					+15% movement speed
+					+21% movement speed
 					Melee · Heart of the Sea
 					'''
 			}
@@ -3724,7 +3724,7 @@ Mods: {
 				DisplayName: Ocean Letter Goose Cap
 				Tooltip:
 					'''
-					+14% ranged critical chance
+					+20% ranged critical chance
 					Ranged · Ocean Letter
 					'''
 				SetName: Ocean Letter
@@ -3741,7 +3741,7 @@ Mods: {
 				DisplayName: Ocean Letter Letter Coat
 				Tooltip:
 					'''
-					+31% ranged damage
+					+79% ranged damage
 					Ranged · Ocean Letter
 					'''
 			}
@@ -3750,7 +3750,7 @@ Mods: {
 				DisplayName: Ocean Letter Voyage Shoes
 				Tooltip:
 					'''
-					+15% movement speed
+					+21% movement speed
 					Ranged · Ocean Letter
 					'''
 			}
@@ -3759,7 +3759,7 @@ Mods: {
 				DisplayName: River Weaver Spring Crown
 				Tooltip:
 					'''
-					+100 maximum mana
+					+140 maximum mana
 					Magic · River Weaver
 					'''
 				SetName: River Weaver
@@ -3776,7 +3776,7 @@ Mods: {
 				DisplayName: River Weaver River Robe
 				Tooltip:
 					'''
-					+34% magic damage
+					+81% magic damage
 					Magic · River Weaver
 					'''
 			}
@@ -3785,7 +3785,7 @@ Mods: {
 				DisplayName: River Weaver Starlit Shoes
 				Tooltip:
 					'''
-					+15% movement speed
+					+21% movement speed
 					Magic · River Weaver
 					'''
 			}
@@ -3794,7 +3794,7 @@ Mods: {
 				DisplayName: Where Rivers End Sail Crown
 				Tooltip:
 					'''
-					+6 minion slots
+					+8 minion slots
 					Summon · Where Rivers End
 					'''
 				SetName: Where Rivers End
@@ -3811,7 +3811,7 @@ Mods: {
 				DisplayName: Where Rivers End Heartsea Coat
 				Tooltip:
 					'''
-					+37% summon damage
+					+81% summon damage
 					Summon · Where Rivers End
 					'''
 			}
@@ -3820,7 +3820,7 @@ Mods: {
 				DisplayName: Where Rivers End Foam Boots
 				Tooltip:
 					'''
-					+15% movement speed
+					+21% movement speed
 					Summon · Where Rivers End
 					'''
 			}
@@ -5502,7 +5502,7 @@ Mods: {
 
 			Cadence: {
 				DisplayName: Cadence Pin
-				Tooltip: Per stored note: +1 defense, +2.5% speed and increased jump. At 5 notes, regenerate 2 life per second.
+				Tooltip: Per stored note: +1 defense, +2.5% speed and increased jump. When full, regenerate 2 life per second.
 			}
 
 			LoftKey: {

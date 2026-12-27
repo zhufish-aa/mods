@@ -90,7 +90,7 @@ public sealed partial class TideHud
         bool back=Over(31,211,110,39);
         Button(31,211,110,39,Mist,S("< 返回","< BACK"),true,back,.71f);
         if(back&&click){outfitting=false;if(fromBoss)fromBoss=passage=false;SoundEngine.PlaySound(SoundID.MenuTick);return;}
-        Txt(Atlas.Data[i].Name+S(" · 职业图纸"," · PATTERNS"),156,218,.85f,Sea,0,343);
+        Txt(Atlas.Data[i].Name+" · "+Wardrobe.TierLabel(i),156,218,.82f,Sea,0,343);
         string stamp=Lang.GetItemNameValue(Heritage.Seal(i));
         PatternIcon(Heritage.Seal(i),532,231,36);
         Txt(stamp,558,219,.80f,Bone,0,235);

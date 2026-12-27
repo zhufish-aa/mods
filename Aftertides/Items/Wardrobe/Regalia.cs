@@ -34,6 +34,22 @@ public static partial class Wardrobe
         0 => TileID.Anvils, 1 => TileID.MythrilAnvil, _ => TileID.LunarCraftingStation
     };
 
+    internal static int Tier(int boss) => boss switch {
+        <= 2 => 1, <= 4 => 2, <= 7 => 3, <= 9 => 4,
+        <= 12 => 5, <= 14 => 6, <= 17 => 7, _ => 8
+    };
+
+    internal static string TierLabel(int boss) => Tier(boss) switch {
+        1 => Atlas.L("T1 · 初潮档", "T1 · First Tide"),
+        2 => Atlas.L("T2 · 肉前顶档", "T2 · Late Pre-HM"),
+        3 => Atlas.L("T3 · 肉后初档", "T3 · Early HM"),
+        4 => Atlas.L("T4 · 肉后顶档", "T4 · Late HM"),
+        5 => Atlas.L("T5 · 月后初档", "T5 · Post-Moon I"),
+        6 => Atlas.L("T6 · 月后中档", "T6 · Post-Moon II"),
+        7 => Atlas.L("T7 · 终章前档", "T7 · Endgame I"),
+        _ => Atlas.L("T8 · 归海终档", "T8 · Capstone")
+    };
+
     internal readonly record struct Cut(string Head, int Helm, int Chest, int Shoes,
         int Focus, int Power, int Pace);
 }

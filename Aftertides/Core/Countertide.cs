@@ -55,6 +55,8 @@ public sealed partial class Aftertides
 public sealed partial class Navigator:ModPlayer
 {
     internal const int Full=5;
+    internal bool Resonant=>Solo>=0&&Solo<Main.maxNPCs&&Main.npc[Solo].active&&Main.npc[Solo].ModNPC is TideLord lord&&lord.Homeground;
+    internal int Need=>Resonant?4:Full;
     const int Wait=270;
     internal int Solo=-1,Charge,Rest,Glint;
     int gather,sendLock;
@@ -77,8 +79,8 @@ public sealed partial class Navigator:ModPlayer
     }
     void Chime(int amount){
         Glint=22;
-        Soundboard.Chime(Player.Center,amount);
-        Flourish.Gather(Player.Center,amount);
+        Soundboard.Chime(Player.Center,amount>=Need?Full:amount);
+        Flourish.Gather(Player.Center,amount,Need);
     }
     internal void ResetBar(bool signal=true)
     {
@@ -115,7 +117,9 @@ public sealed partial class Navigator:ModPlayer
             if(!client)ResetBar();
             Solo=leader;
         }
-        if(client||leader<0||Charge==Full||Rest>0)return;
+        int need=Need;
+        if(Charge>need)Charge=need;
+        if(client||leader<0||Charge>=need||Rest>0)return;
         if(gather>0){--gather;return;}
         if(Player.immune)return;
         foreach(var h in Main.ActiveProjectiles){
@@ -132,7 +136,7 @@ public sealed partial class Navigator:ModPlayer
     }
     public override void ProcessTriggers(TriggersSet triggersSet)
     {
-        if(!Aftertides.Resonance.JustPressed||Charge<Full||Solo<0||Rest>0||sendLock>0||Player.dead)return;
+        if(!Aftertides.Resonance.JustPressed||Charge<Need||Solo<0||Rest>0||sendLock>0||Player.dead)return;
         if(Main.netMode==NetmodeID.MultiplayerClient){
             sendLock=18;
             var packet=Mod.GetPacket();packet.Write(Aftertides.Tune);packet.Send();
@@ -144,7 +148,7 @@ public sealed partial class Navigator:ModPlayer
     }
     internal bool Answer()
     {
-        if(Main.netMode==NetmodeID.MultiplayerClient||Solo<0||Nearby()!=Solo||Charge<Full||Rest>0)return false;
+        if(Main.netMode==NetmodeID.MultiplayerClient||Solo<0||Nearby()!=Solo||Charge<Need||Rest>0)return false;
         TideLord conductor=(TideLord)Main.npc[Solo].ModNPC;
         int i=conductor.Index;
         Charge=0;Rest=Wait;Glint=gather=0;Array.Clear(heard);

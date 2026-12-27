@@ -32,7 +32,7 @@ public sealed class Flourish:ModSystem
         if(Glass.Quiet&&size<1.1f)return;
         Add(p,c,0,19,size);
     }
-    internal static void Gather(Vector2 p,int amount)=>Add(p,amount==5?honey:clear,1,24,.74f+amount*.07f,true);
+    internal static void Gather(Vector2 p,int amount,int need=Navigator.Full)=>Add(p,amount>=need?honey:clear,1,24,.74f+amount*.07f,true);
     internal static void ReplyAt(Vector2 p,int i){
         if(Main.dedServ)return;
         Add(p,Atlas.Data[i].Pearl,2,42,1,true);
@@ -70,15 +70,17 @@ public sealed class Flourish:ModSystem
             if(d.Length==0)continue;
             DrawWave(b,d.P-Main.screenPosition,d.Color,d.Kind,d.Age/(float)d.Length,d.Seed,d.Scale);
         }
-        if(hud)DrawNotes(b,p.Center-Main.screenPosition+new Vector2(0,p.height*.5f+14),listener.Charge,listener.Rest,listener.Glint,Main.GlobalTimeWrappedHourly);
+        if(hud)DrawNotes(b,p.Center-Main.screenPosition+new Vector2(0,p.height*.5f+14),listener.Charge,listener.Rest,listener.Glint,Main.GlobalTimeWrappedHourly,listener.Need);
         b.End();
     }
-    internal static void DrawNotes(SpriteBatch b,Vector2 p,int n,int rest,int glint,float time)
+    internal static void DrawNotes(SpriteBatch b,Vector2 p,int n,int rest,int glint,float time,int need=Navigator.Full)
     {
         float v=rest>0?.24f:.81f;
-        bool ready=n==Navigator.Full;
-        for(int i=0;i<5;i++){
-            Vector2 x=p+new Vector2((i-2)*9,3-Abs(i-2)*1.7f);
+        int slots=Math.Clamp(need,1,Navigator.Full);
+        float half=(slots-1)*.5f;
+        bool ready=n>=slots;
+        for(int i=0;i<slots;i++){
+            Vector2 x=p+new Vector2((i-half)*9,3-Abs(i-half)*1.7f);
             bool active=i<n;
             float k=ready?.5f+.5f*Cos(i*.73f+time*5):0;
             Color c=active?(ready?honey:clear):new Color(120,153,166);

@@ -179,6 +179,12 @@ internal static partial class Atlas
             packet.Write(Aftertides.CallBoss);packet.Write((byte)i);packet.Send();
         } else TryCall(player,i);
     }
+    public static bool OnHomeground(int i, Vector2 pos)
+    {
+        if ((uint)i >= Count) return false;
+        if (Othersea.Active) return true;
+        return Landfall.Site(i, out var site) && Vector2.DistanceSquared(pos, site) <= 1200f * 1200f;
+    }
     internal static bool TryCall(Player player,int i)
     {
         if (Main.netMode==NetmodeID.MultiplayerClient||(uint)i>=Count||!player.active||player.dead||player.ghost||Crossing.Running||Busy()||Gate(i)!="") return false;
@@ -188,6 +194,13 @@ internal static partial class Atlas
         int id=NPC.NewNPC(player.GetSource_ItemUse(player.inventory[Math.Max(0,player.FindItem(ModContent.ItemType<TideAtlas>()))]),
             (int)at.X,(int)at.Y,Enemy(i),1,0f,0f,0f,0f,player.whoAmI);
         if(id<0||id>=Main.maxNPCs)return false;
+        if(Main.npc[id].ModNPC is TideLord lord && OnHomeground(i,player.Center)){
+            lord.Homeground=true;
+            string note=L("「实地共鸣」：主场回潮仅需 4 枚音符，胜利额外掉落 +2 航印与 +1 纺轴。",
+                          "Landmark Resonance: Countertide charges in 4 notes; victory grants +2 Seals and +1 Spool.");
+            if(Main.netMode==NetmodeID.Server)ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral(note),Data[i].Pearl);
+            else Main.NewText(note,Data[i].Pearl);
+        }
         Main.npc[id].netUpdate=true;
         if(Main.netMode==NetmodeID.Server)NetMessage.SendData(MessageID.SyncNPC,-1,-1,null,id);
         return true;

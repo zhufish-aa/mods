@@ -155,8 +155,9 @@ public sealed partial class TideHud:ModSystem
             Txt((idx+1).ToString("00"),x+9,105,.68f,active?Bone:Mist);
             Stamp(Ink.Art("Chart/"+f.Key),x+82,132,63,unlocked||active?1:.52f);
             if(!done&&idx is 8 or 13 or 18){
-                var route=Atlas.Alternate(idx)?Sea:Mist;
-                Patch(Station,216,260,20,20,x+131,106,Atlas.Alternate(idx)?Color.White:route*.84f);
+                bool openCut=Atlas.Alternate(idx), teased=Voyage.Cleared(idx-3);
+                var route=openCut?Color.White:teased?Bone:Mist*.84f;
+                Patch(Station,216,260,20,20,x+131,106,route);
                 if(hover)Main.instance.MouseText(Atlas.Course(idx));
             }
             if(done)Patch(Station,192,260,20,20,x+132,106,Color.White);
@@ -178,7 +179,11 @@ public sealed partial class TideHud:ModSystem
         if(!RootLink(click))
         {
             string key=Aftertides.Bound;
-            Txt(Atlas.L($"擦过五枚音符后，按 [{key}] 清除身边弹幕。光束与花种除外。",$"Graze 5 notes. [{key}] clears nearby shots, not beams or seeds."),640,546,.69f,Mist,.5f,459);
+            bool home=Atlas.OnHomeground(selected,Main.LocalPlayer.Center);
+            string cue=home
+                ? Atlas.L($"实地共鸣就绪：擦 4 枚音符按 [{key}] 回潮 · 胜出额外 +2 航印 +1 纺轴",$"Landmark Resonance ready: 4 notes for [{key}] Countertide · +2 Seals, +1 Spool")
+                : Atlas.L($"擦过 5 枚音符按 [{key}] 清除身边弹幕（实地/子世界仅需 4 枚并赠额外掉落）。",$"Graze 5 notes for [{key}] Countertide (4 notes + bonus loot at landmark/Othersea).");
+            Txt(cue,640,546,.69f,home?Bone:Mist,.5f,459);
         }
         else if(passage)return true;
         Rule(389,219,330,true);

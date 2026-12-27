@@ -79,8 +79,20 @@ public abstract partial class TideLord
 {
     int elapsed;
     internal bool InDuet;
+    internal bool Homeground;
     public override void OnKill(){
         ReefLedger.WriteVictory(Index,elapsed,InDuet);
+        if(Homeground&&Main.netMode!=NetmodeID.MultiplayerClient){
+            int seal=Heritage.Seal(Index), spool=global::Aftertides.Soundings.Spool(Index/5);
+            string spoolName=global::Aftertides.Soundings.SpoolName(Index/5);
+            Item.NewItem(NPC.GetSource_Loot(),NPC.getRect(),seal,2);
+            Item.NewItem(NPC.GetSource_Loot(),NPC.getRect(),spool,1);
+            string bonus=Atlas.L($"实地共鸣犒赏：额外获得 {Lang.GetItemNameValue(seal)} ×2、{spoolName} ×1",
+                                 $"Landmark Resonance bonus: +2 {Lang.GetItemNameValue(seal)}, +1 {spoolName}");
+            var tint=Atlas.Data[Index].Pearl;
+            if(Main.netMode==NetmodeID.Server)ChatHelper.BroadcastChatMessage(NetworkText.FromLiteral(bonus),tint);
+            else Main.NewText(bonus,tint);
+        }
         if(!Voyage.Cleared(Index)&&Main.netMode!=NetmodeID.MultiplayerClient)Crossing.Arrival(Index,NPC.Center);
         Voyage.Record(Index);
     }

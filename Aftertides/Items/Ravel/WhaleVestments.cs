@@ -47,18 +47,18 @@ public abstract class WhaleHabits : ModItem
     public override void SetDefaults(){
         Item.width=Item.height=32;
         Item.maxStack=1; Item.value=Item.sellPrice(gold:1,silver:36);Item.rare=ItemRarityID.Red;
-        Item.defense=Pattern switch{0=>21,1=>16,2=>11,3=>7,4=>21,5=>16,_=>0};
+        Item.defense=Pattern switch{0=>24,1=>18,2=>12,3=>6,4=>24,5=>20,_=>0};
         Item.accessory=Pattern>=6;
     }
     public override void AddRecipes()=>WhaleStudio.Recipe(CreateRecipe(),2);
     public override void UpdateEquip(Player p){
         switch(Pattern){
-            case 0:p.GetAttackSpeed(DamageClass.Melee)+=.14f;break;
-            case 1:p.GetCritChance(DamageClass.Ranged)+=12;break;
-            case 2:p.statManaMax2+=90;break;
-            case 3:p.maxMinions+=5;break;
-            case 4:p.GetDamage(DamageClass.Generic)+=.13f;break;
-            case 5:p.moveSpeed+=.14f;break;
+            case 0:p.GetAttackSpeed(DamageClass.Melee)+=.16f;break;
+            case 1:p.GetCritChance(DamageClass.Ranged)+=15;break;
+            case 2:p.statManaMax2+=100;break;
+            case 3:p.maxMinions+=6;break;
+            case 4:p.GetDamage(DamageClass.Generic)+=.26f;break;
+            case 5:p.moveSpeed+=.16f;break;
         }
     }
     public override bool IsArmorSet(Item head, Item body, Item legs)=>
@@ -66,9 +66,9 @@ public abstract class WhaleHabits : ModItem
     public override void UpdateArmorSet(Player player){
         player.setBonus=RavelDress.Label(Pattern);
         player.GetModPlayer<SaltKnots>().Worn=Pattern;
-        int edge=Pattern switch{0=>20,1=>6,_=>0};
+        int edge=Pattern switch{0=>22,1=>8,_=>0};
         player.statDefense+=edge;
-        player.GetDamage(Wardrobe.Kind(Pattern))+=.01f*(Pattern switch{0=>12,1=>14,2=>16,_=>19});
+        player.GetDamage(Wardrobe.Kind(Pattern))+=.01f*(Pattern switch{0=>28,1=>30,2=>32,_=>34});
     }
     public override void UpdateAccessory(Player player,bool hideVisual){
         if(Pattern>=6)player.GetModPlayer<SaltKnots>().String(Pattern-6,hideVisual);

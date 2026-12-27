@@ -165,7 +165,7 @@ public sealed partial class SkyRelay
         if (!Alive(p)) return;
         var h = p.GetModPlayer<SkyCrew>();
         var nav = p.GetModPlayer<Navigator>();
-        bool primed = h.Style >= 0 && nav.Solo >= 0 && nav.Charge >= Navigator.Full && nav.Rest == 0;
+        bool primed = h.Style >= 0 && nav.Solo >= 0 && nav.Charge >= nav.Need && nav.Rest == 0;
         if (h.Flight <= 0 && !primed) return;
         var b = Main.spriteBatch;
         b.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, null, null, null, Main.GameViewMatrix.TransformationMatrix);
