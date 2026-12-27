@@ -157,11 +157,16 @@ def weapon_players(fx, rows):
                 continue
             if pack == 'Crest':
                 path = key.split('/',1)[1]
-                if path.startswith('Material/') and not material:
+                if path.startswith('Material/') and path.encode('utf-16-le') not in sources:
                     continue
                 if path.startswith('Texture/') and path.encode('utf-16-le') not in sources:
                     if not material or Path(key).name not in ('Glaze.png','Bias.png'):
                         continue
+            if pack == 'Impact':
+                if key.endswith('/Depth.efkmat') and 'Spring' not in names:
+                    continue
+                if 'Spring' in names and (key.startswith('Impact/Texture/') or key.endswith('/Rill.efkmat')):
+                    continue
             if pack == 'Swell':
                 owner = {'Lamp.png':'Honeyspark','Vanes.png':'Honeyspark','Knuckle.png':'Pilejack',
                          'Engine.png':'Pilejack','Silk.png':'Medusa','Hood.png':'Medusa'}
@@ -208,7 +213,9 @@ def weapon_players(fx, rows):
         dest = players/(row['clip']+'.html')
         if 'sequence' in weapon:
             row.update(sequence=weapon['sequence']['name'], fps=60, sound=True)
-        if 'sequence' in weapon:
+        if pack == 'Impact' and 'Spring' in names:
+            row['fps'] = 60
+        if 'sequence' in weapon or row.get('fps') == 60:
             dest.write_bytes(header+encoded+footer)
         else:
             dest.write_bytes(classic+encoded+simple)
