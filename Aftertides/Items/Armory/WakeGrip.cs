@@ -93,7 +93,7 @@ public sealed partial class WakeTrace
 
 // The projectile can outlive a cast and overlap a new one (e.g. the map).
 // Always use the youngest active attack, even if the engine recycles a lower ID.
-public sealed class WakeGrip : ModPlayer
+public sealed partial class WakeGrip : ModPlayer
 {
     int slot = -1, age, animation;
     ulong sampled;
@@ -102,14 +102,15 @@ public sealed class WakeGrip : ModPlayer
     float length;
     const Player.CompositeArmStretchAmount Full = Player.CompositeArmStretchAmount.Full;
 
-    internal static bool Reforged(int slot) => SwellSlots.Has(slot) || ShoalSlots.Has(slot) || BreakwaterSlots.Has(slot) || FlareSlots.Has(slot) || TempestSlots.Has(slot) || slot == 67 || WakeTrace.IsBreaker(slot) || WakeTrace.IsRush(slot) || WakeTrace.IsImpact(slot) || WakeTrace.IsJet(slot) || WakeTrace.IsSurge(slot) || WakeTrace.Recast(slot) || slot is 5 or 8 or 12 or 14 or 21 or 30 or 33 or 36 or 52;
-    internal static string Art(int slot) => "Armory/" + (Reforged(slot) ? "Weapons/" : "") + (slot==80?BreakwaterSlots.Blade.Key:slot==82?BreakwaterSlots.Staff.Key:SwellSlots.Gift(slot) || ShoalSlots.Has(slot) || BreakwaterSlots.Gift(slot) || FlareSlots.Gift(slot) || TempestSlots.Has(slot) ? Atlas.Rewards[slot/4].Key : slot == 54 ? "Organ" : slot == 64 ? "NorthStar" : WakeBook.Arts[slot].Key);
+    internal static bool Reforged(int slot) => Crest.Has(slot) || SwellSlots.Has(slot) || ShoalSlots.Has(slot) || BreakwaterSlots.Has(slot) || FlareSlots.Has(slot) || TempestSlots.Has(slot) || slot == 67 || WakeTrace.IsBreaker(slot) || WakeTrace.IsRush(slot) || WakeTrace.IsImpact(slot) || WakeTrace.IsJet(slot) || WakeTrace.IsSurge(slot) || WakeTrace.Recast(slot) || slot is 5 or 8 or 12 or 14 or 21 or 30 or 33 or 36 or 52;
+    internal static string Art(int slot) => "Armory/" + (Reforged(slot) ? "Weapons/" : "") + (slot==81?"WhalebinderBow":slot==83?"WhalebinderHarp":slot==80?BreakwaterSlots.Blade.Key:slot==82?BreakwaterSlots.Staff.Key:SwellSlots.Gift(slot) || ShoalSlots.Has(slot) || BreakwaterSlots.Gift(slot) || FlareSlots.Gift(slot) || TempestSlots.Has(slot) ? Atlas.Rewards[slot/4].Key : slot == 54 ? "Organ" : slot == 64 ? "NorthStar" : WakeBook.Arts[slot].Key);
     internal static bool Matches(Item item, int key) => item.ModItem switch {
         WakeArt a => a.Slot == key, WhalebinderBlade => key==80, WhalebinderBook => key==82,
+        WhalebinderBow => key==81, WhalebinderHarp => key==83,
         Gift g when SwellSlots.Gift(key) || ShoalSlots.Has(key) || BreakwaterSlots.Gift(key) || FlareSlots.Gift(key) || TempestSlots.Has(key) => g.Index == key/4, Organ => key == 54, NorthStar => key == 64, _ => false
     };
     bool thrown;
-    bool Performing => SwellSlots.Has(slot) || ShoalSlots.Has(slot) || BreakwaterSlots.Has(slot) || FlareSlots.Has(slot) || TempestSlots.Has(slot) || slot is 40 or 67 || WakeTrace.IsBreaker(slot);
+    bool Performing => Crest.Has(slot) || SwellSlots.Has(slot) || ShoalSlots.Has(slot) || BreakwaterSlots.Has(slot) || FlareSlots.Has(slot) || TempestSlots.Has(slot) || slot is 40 or 67 || WakeTrace.IsBreaker(slot);
 
     internal void Sample(int key, int frame, Vector2 axis, float size, Vector3 posture, bool airborne = false)
     {
@@ -141,7 +142,7 @@ public sealed class WakeGrip : ModPlayer
     void SetArm()
     {
         Player.SetCompositeArmFront(true, Full, Elbow);
-        if (slot is 48 or 73 or 9 or 57 or 29 or 41 or 80 or 25 or 32 or 40 or 56 or 64 or 72)
+        if (slot is 17 or 81 or 83 or 48 or 73 or 9 or 57 or 29 or 41 or 80 or 25 or 32 or 40 or 56 or 64 or 72)
             Player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.ThreeQuarters,
                 Elbow + .24f * Player.direction * Player.gravDir);
     }
@@ -208,6 +209,13 @@ public sealed class WakeGrip : ModPlayer
             (tip * ToolScale * Player.GetAdjustedItemScale(Player.HeldItem));
     }
 
+    internal Vector2 CrestHand()
+    {
+        var s = Stance;
+        Vector2 centre = Player.MountedCenter;
+        return centre + (Hand(true) - centre).RotatedBy(s.Z) + new Vector2(s.X,s.Y);
+    }
+
     DrawData DrawWeapon(bool composite)
     {
         var p = Player;
@@ -228,6 +236,16 @@ public sealed class WakeGrip : ModPlayer
             rotation = .10f * p.direction * Sin(age*.36f);
             size = .44f;
             flip = p.direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            itemScale = 1;
+        } else if (Crest.Has(slot)) {
+            socket = new Vector2(128,128);
+            Vector2 aim = AimPoint - hand;
+            rotation = aim.ToRotation();
+            size = thrown ? 0 : slot switch {
+                1 => .35f, 11 => .39f, 51 => .42f, 59 => .47f, 71 => .409f,
+                3 or 19 or 23 or 35 or 43 or 75 => .47f,
+                81 => .83f, 83 => .47f, _ => aim.Length() / 94
+            };
             itemScale = 1;
         } else if (SwellSlots.Has(slot) || ShoalSlots.Has(slot) || BreakwaterSlots.Has(slot)) {
             socket = new Vector2(128,128);
@@ -309,7 +327,7 @@ public sealed class WakeGrip : ModPlayer
 public sealed class WakeHeldItem : GlobalItem
 {
     public override bool AppliesToEntity(Item entity, bool lateInstantiation) =>
-        entity.ModItem is LampBook or KiteFan or Rose or SeedStar or TidalSoul or BellHorn or WellBow or WhalebinderBlade or WhalebinderBook or Organ or NorthStar or FrostLyre or Orchid or SunArc or SkyHorn or SaintBell or CogRail or Ceramic or Beacon || entity.ModItem is WakeArt art && (art.Slot % 4 != 3 || art.Slot is 55 or 67);
+        entity.ModItem is WhalebinderBow or WhalebinderHarp or LampBook or KiteFan or Rose or SeedStar or TidalSoul or BellHorn or WellBow or WhalebinderBlade or WhalebinderBook or Organ or NorthStar or FrostLyre or Orchid or SunArc or SkyHorn or SaintBell or CogRail or Ceramic or Beacon || entity.ModItem is WakeArt art && (art.Slot % 4 != 3 || Crest.Pet(art.Slot) || art.Slot is 55 or 67);
 
     public override void PreModifyItemDraw(Item item, ref PlayerDrawSet drawInfo, ref DrawData drawData,
         ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)

@@ -161,20 +161,20 @@ kbd {border:1px solid #31414d;border-radius:4px;font:12px sans-serif;color:#bdcb
       <div class="stageInfo">
         <span id="project"></span>
         <div class="backgrounds" id="colors" aria-label="画布背景"></div>
-          <select id="zoom" aria-label="镜头缩放"><option value="0">适配画面</option><option value="1">原始 1×</option><option value="2">放大 2×</option><option value="3">放大 3×</option><option value="4">放大 4×</option></select>
+          <select id="zoom" disabled aria-label="镜头缩放"><option value="0">适配画面</option><option value="1">原始 1×</option><option value="2">放大 2×</option><option value="3">放大 3×</option><option value="4">放大 4×</option></select>
       </div>
       <div class="controls">
-        <div class="row track"><input id="seek" type="range" min="0" max="22" value="0" aria-label="当前帧"><output id="time"></output></div>
+        <div class="row track"><input id="seek" disabled type="range" min="0" max="22" value="0" aria-label="当前帧"><output id="time"></output></div>
         <div class="row playback">
           <div class="row">
-            <button id="restart" aria-label="从头播放" title="从头播放"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 2 8"/></svg></button>
-            <button id="prev" aria-label="上一帧" title="上一帧"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7z"/></svg></button>
-            <button id="play" aria-label="播放"><svg viewBox="0 0 24 24"><path id="playicon" d="M6 4v16l14-8z"/></svg></button>
-            <button id="next" aria-label="下一帧" title="下一帧"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z"/></svg></button>
+            <button id="restart" disabled aria-label="从头播放" title="从头播放"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 2 8"/></svg></button>
+            <button id="prev" disabled aria-label="上一帧" title="上一帧"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7z"/></svg></button>
+            <button id="play" disabled aria-label="播放"><svg viewBox="0 0 24 24"><path id="playicon" d="M6 4v16l14-8z"/></svg></button>
+            <button id="next" disabled aria-label="下一帧" title="下一帧"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z"/></svg></button>
           </div>
           <div class="row">
-            <button id="loop" aria-pressed="true" aria-label="循环播放" title="循环播放"><svg viewBox="0 0 24 24"><path d="m16 2 4 4-4 4M20 6H8a5 5 0 0 0-5 5m5 11-4-4 4-4M4 18h12a5 5 0 0 0 5-5"/></svg></button>
-            <select id="speed" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+            <button id="loop" disabled aria-pressed="true" aria-label="循环播放" title="循环播放"><svg viewBox="0 0 24 24"><path d="m16 2 4 4-4 4M20 6H8a5 5 0 0 0-5 5m5 11-4-4 4-4M4 18h12a5 5 0 0 0 5-5"/></svg></button>
+            <select id="speed" disabled aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
           </div>
         </div>
       </div>

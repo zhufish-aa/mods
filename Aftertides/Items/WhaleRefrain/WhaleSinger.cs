@@ -14,7 +14,7 @@ namespace Aftertides;
 
 public sealed class WhaleSingerBond : ModBuff
 {
-    public override string Texture=>WhaleStudio.Art+"SingerBond";
+    public override string Texture=>"Aftertides/Assets/"+WakeGrip.Art(83)+"Pact";
     public override void SetStaticDefaults(){Main.buffNoTimeDisplay[Type]=true;Main.buffNoSave[Type]=true;}
     public override void Update(Player p,ref int idx)
     {
@@ -24,7 +24,7 @@ public sealed class WhaleSingerBond : ModBuff
     }
 }
 
-public sealed class WhaleSinger : ModProjectile
+public sealed partial class WhaleSinger : ModProjectile
 {
     public override string Texture=>WhaleStudio.Art+"SingerBond";
     Projectile P=>Projectile;
@@ -86,9 +86,7 @@ public sealed class WhaleSinger : ModProjectile
             if(Whalebinder.Touch(box,Swim(Age-k/9f),Mode==2?27:22))return true;
         return false;
     }
-    public override void OnHitNPC(NPC target,NPC.HitInfo hit,int damageDone)=>
-        WhaleMarks.Add(Vector2.Clamp(P.Center,target.position,target.position+target.Size),
-            Towards(P.velocity,Vector2.UnitX),WhaleMarks.Cause.Chip,P.identity*97+target.whoAmI);
+    public override void OnHitNPC(NPC target,NPC.HitInfo hit,int damageDone)=>CrestBreach(target);
     public override void ModifyHitNPC(NPC target,ref NPC.HitModifiers mods)
     {
         if(Mode==2)mods.SourceDamage*=Age<Turn?1.36f:1.57f;
@@ -176,9 +174,10 @@ public sealed class WhaleSinger : ModProjectile
             P.velocity=Vector2.Lerp(Vector2.Clamp(P.velocity,new(-21),new(21)),aim,.34f);
             P.Center+=P.velocity;
         }
+        CrestSong(owner);
         if(!Main.dedServ && Live)Lighting.AddLight(P.Center,.10f,.27f,.25f);
     }
-    public override bool PreDraw(ref Color lightColor){Paint(Main.spriteBatch,Main.screenPosition);return false;}
+    public override bool PreDraw(ref Color lightColor){if(!crestBody.Live)Paint(Main.spriteBatch,Main.screenPosition);return false;}
     // Rendering only. Eight whales converging on a single knot must not
     // paint eight identical spouts and sixteen white attack cores on it.
     // Keep all actual bodies and all paths. Select a single on-beat crest

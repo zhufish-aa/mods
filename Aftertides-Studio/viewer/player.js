@@ -317,6 +317,10 @@ function render(next) {
 window.viewer = {ready:init(), catalog, fit, load, render, settings, canvas, get frame(){return frame;}};
 
 function wire() {
+    // <replay>
+    const {load,render} = viewer;
+    let filmTick;
+    // </replay>
     const $ = id => document.getElementById(id);
     const fullWidth = canvas.width;
     let busy = true, playing = false, loop = true, last = 0, carry = 0, animation;
@@ -328,9 +332,22 @@ function wire() {
         document.querySelectorAll('button,select,input').forEach(el => el.disabled = value);
     }
     function draw(n) {
+        // <replay>
+        if (current.track && filmTick!==undefined) {
+            n=Math.min(filmTick,current.frames-1);
+            filmTick=undefined;
+        }
+        // </replay>
         render(n);
         $('seek').value = n;
         $('seek').style.setProperty('--played', (n/(current.frames-1)*100)+'%');
+        // <replay>
+        if (current.track) {
+            // Match the MP4 counter. The timeline and renderer stay zero based.
+            $('time').innerHTML = '<b>'+(n+1)+'</b> / '+current.frames+' 帧';
+            return;
+        }
+        // </replay>
         $('time').innerHTML = '<b>'+String(n).padStart(2,'0')+'</b> / '+(current.frames-1)+' 帧';
     }
     // Use a smaller buffer only during playback on small screens. Restore
@@ -430,6 +447,9 @@ function wire() {
     $('restart').onclick=()=>{draw(0);play(true);};
     $('loop').onclick=()=>{loop=!loop; pressed($('loop'),loop);};
     const seek=n=>{play(false);draw(Math.min(Math.max(n,0),current.frames-1));};
+    // <replay>
+    viewer.cue=(n,resume=false)=>{ if(!busy){seek(n); if(resume)play(true);} };
+    // </replay>
     $('prev').onclick=()=>seek(frame-1);
     $('next').onclick=()=>seek(frame+1);
     $('seek').oninput=e=>seek(+e.target.value);
@@ -451,6 +471,23 @@ function wire() {
     });
     canvas.addEventListener('webglcontextlost',()=>error(Error('WebGL 上下文已丢失，请刷新页面。')));
     document.body.classList.toggle('embedded',window.parent!==window);
+    // <replay>
+    const [shot,query]=location.hash.slice(1).split('?');
+    if (query && byName(shot)?.track) {
+        const prefs=new URLSearchParams(query);
+        const rate=Number(prefs.get('rate'));
+        const tick=Number(prefs.get('tick'));
+        if (prefs.has('tick') && Number.isSafeInteger(tick) && tick>=0) filmTick=tick;
+        const rates=[.25,.5,.75,1,1.5,2];
+        $('speed').replaceChildren(...rates.map(v=>new Option(v+'×',String(v))));
+        $('speed').value=String(rates.includes(rate)?rate:1);
+        select(shot);
+        return;
+    }
+    // </replay>
     select(byName(location.hash.slice(1))?.name || byName(window.name)?.name || catalog[0].name);
 }
+// <replay>
+/*REPLAY*/
+// </replay>
 if(!capture) wire();

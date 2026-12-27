@@ -48,10 +48,12 @@ public sealed partial class Studio:ModSystem{
         T.spriteBatch=batch=new SpriteBatch(g);
         T.GameViewMatrix=new Terraria.Graphics.SpriteViewMatrix(g);
         T.screenWidth=W;T.screenHeight=H;T.gameMenu=false;
+        if(CombatLog)return;
         maps=(Dictionary<string,Texture2D>)TypeOf("Ink").GetField("cache",All).GetValue(null);
         foreach(string path in Directory.EnumerateFiles(assets,"*.png",SearchOption.AllDirectories)){
             string name=Path.GetRelativePath(assets,path)[..^4];
-            if(!new[]{"Boss/","FX/","VFX/","Armory/","Ossuary/","SandGlass/","Spray/","Gear/","Whalebinder/","WhaleRefrain/","Instruments/","Regency/","Weather/","Ravel/","Surge/","Counterpoint/","UI/","Breakwater/","Chart/","Wardrobe/","Cloudbank/"}.Any(name.StartsWith))continue;
+            if(!(name=="ReefSky" && daylight) && !(name=="Islets/Stone1" && wallTest)
+                && !new[]{"Boss/","FX/","VFX/","Armory/","Ossuary/","SandGlass/","Spray/","Gear/","Whalebinder/","WhaleRefrain/","Instruments/","Regency/","Weather/","Ravel/","Surge/","Counterpoint/","UI/","Breakwater/","Chart/","Wardrobe/","Cloudbank/"}.Any(name.StartsWith))continue;
             using var stream=File.OpenRead(path);
             var t=Texture2D.FromStream(g,stream);
             var pixels=new Color[t.Width*t.Height];t.GetData(pixels);

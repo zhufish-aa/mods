@@ -40,8 +40,8 @@ async function render({trace,width,height,stride}){
                 const handle=ctx.play(programs.get(name),0,0,0);
                 if(!handle)throw Error('Failed to spawn '+name);
                 handle.setRandomSeed(seed);
-                actors.set(id,{handle,layer,priority,id});
-                fresh.push({handle,start});
+                actors.set(id,{handle,layer,priority,id,speed:1});
+                fresh.push({id,handle,start});
                 continue;
             }
             const h=actors.get(id)?.handle;
@@ -50,6 +50,7 @@ async function render({trace,width,height,stride}){
                 case 'position':h.setLocation(p[0]/trace.units,p[1]/trace.units,0);break;
                 case 'rotation':h.setRotation(0,0,p[0]);break;
                 case 'scale':h.setScale(...p);break;
+                case 'speed':actors.get(id).speed=p[0];h.setSpeed(p[0]);break;
                 case 'color':h.setAllColor(...p);break;
                 case 'root':h.stopRoot();break;
                 case 'stop':h.stop();actors.delete(id);break;
@@ -62,7 +63,7 @@ async function render({trace,width,height,stride}){
             handle.setSpeed(0);
         }
         ctx.update(1);
-        for(const {handle} of fresh)handle.setSpeed(1);
+        for(const {id,handle} of fresh)if(actors.has(id))handle.setSpeed(actors.get(id).speed);
         for(const [id,a] of actors)if(!a.handle.exists)actors.delete(id);
         const elapsed=tick-(trace.leadIn||0);
         if(elapsed<0||elapsed%stride)continue;
@@ -103,11 +104,23 @@ async function render({trace,width,height,stride}){
 async function main(){
     const files=process.argv.length>2?process.argv.slice(2).map(k=>k+'.json'):
         fs.readdirSync(dir).filter(k=>/^[wb]\d+\.json$/.test(k)).sort();
+    // A/B reviews use the same game frames and event stream. Only the
+    // compiled Effekseer pack changes. Never publish one of these passes.
+    const pass=process.env.STUDIO_PASS;
+    if(pass && (!['bare','body','full'].includes(pass) || process.env.STUDIO_MODE!=='detail'))
+        throw Error('STUDIO_PASS requires detail mode and a bare, body or full Crest pack');
     const original=path.join(root,'viewer/Aftertides.html');
-    const html=fs.readFileSync(fs.existsSync(original)?original:path.join(root,'public/effects.html'),'utf8')
+    let source=fs.existsSync(original)?original:path.join(root,'public/effects.html');
+    if(pass){
+        source=path.join(root,'build','Crest-'+pass+'.html');
+        execFileSync('python3',[path.join(root,'viewer/build.py'),'--out',source,
+            '--crest-pass',path.resolve(root,'../Output/Crest-'+pass+'.efkpack')]);
+    }
+    const html=fs.readFileSync(source,'utf8')
         .replace('antialias:true','antialias:false');
     let base,encoder,received;
     const server=http.createServer((req,res)=>{
+        if(req.url==='/favicon.ico'){res.writeHead(204);res.end();return;}
         if(req.url==='/?render'){
             res.setHeader('Content-Type','text/html; charset=utf-8');res.end(html);return;
         }
@@ -136,7 +149,9 @@ async function main(){
         for(const file of files){
             if(!/^[wb]\d+\.json$/.test(file))throw Error('Bad trace filename');
             const key=path.basename(file,'.json'),trace=JSON.parse(fs.readFileSync(path.join(dir,file)));
-            const stride=process.env.STUDIO_MODE==='detail'?1:2;
+            const detail=process.env.STUDIO_MODE==='detail';
+            const crest=trace.frames.some(list=>list.some(c=>c[1]==='play'&&c[2].startsWith('Crest/')));
+            const stride=(detail||crest)?1:2;
             const expected=Math.ceil((trace.frames.length-(trace.leadIn||0))/stride);
             base=path.join(dir,key+'.rgba');received=0;
             if(fs.statSync(base).size!==expected*size)throw Error('Frame count mismatch '+key);
@@ -151,7 +166,7 @@ async function main(){
             const audio=sound?['-i',wav,'-c:a','aac','-b:a','128k']:['-an'];
             encoder=spawn('ffmpeg',['-y','-v','error','-f','rawvideo','-pix_fmt','rgba','-s',width+'x'+height,
                 '-r',String(60/stride),'-i','pipe:0',...audio,'-vf','vflip','-c:v','libx264','-threads','2','-preset','veryfast',
-                '-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',temp],{stdio:['pipe','ignore','inherit']});
+                '-crf',crest?'13':'17','-pix_fmt','yuv420p','-movflags','+faststart',temp],{stdio:['pipe','ignore','inherit']});
             const closed=once(encoder,'close');
             const stats=await page.evaluate(render,{trace,width,height,stride});
             encoder.stdin.end();
@@ -159,8 +174,8 @@ async function main(){
             console.log(key,received,JSON.stringify(stats));
             if(code!==0||received!==expected||stats.changed<3||stats.peak<50)
                 throw Error('No usable effect frames '+key);
-            // Detail takes stay out of the 30 fps gallery and its frame counter.
-            fs.renameSync(temp,stride===1?path.join(dir,key+'-60.mp4'):path.join(root,'public/media',key+'.mp4'));
+            // Dedicated review takes never overwrite the gallery.
+            fs.renameSync(temp,detail?path.join(dir,key+'-60.mp4'):path.join(root,'public/media',key+'.mp4'));
             await page.close();
         }
     }finally{

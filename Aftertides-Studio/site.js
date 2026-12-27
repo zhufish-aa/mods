@@ -41,8 +41,11 @@ $('favicon').href=$('brand').src='data:image/png;base64,'+catalog.logo;
 const sets={w:catalog.weapons,b:catalog.bosses};
 const entries=new Map([...sets.w,...sets.b].map(row=>[row.clip,row]));
 const editions=[
-  ['本次重制',['w49','w74','w8','w28','w40']],
-  ['上期重制',['w7','w10','w58','w64','w80']],
+  ['本次 1/3',['w11','w2','w18','w82','w84']],
+  ['本次 2/3',['w4','w12','w20','w24','w36']],
+  ['本次 3/3',['w44','w52','w60','w72','w76']],
+  ['上期重制',['w49','w74','w8','w28','w40']],
+  ['往期重制',['w7','w10','w58','w64','w80']],
   ['往期重制',['w81','w1','w83','w30','w42']],
   ['往期重制',['w73','w26','w71','w16','w56']],
   ['往期重制',['w33','w48','w32','w39','w23']],
@@ -63,7 +66,10 @@ for(const clip of editions.flatMap(([,clips])=>clips)){
   $('reworks').append(b);
 }
 const schools=['近战','远程','魔法','召唤'];
-const filters={w:['全部',...schools],b:['全部','主线','支线']};
+const filters={w:['全部',...schools,'本次'],b:['全部','主线','支线']};
+// The shared link plays all three short lists in the same order as the reel.
+const crestRows=editions.flatMap(([,clips])=>clips).map(key=>entries.get(key)).filter(row=>row.sequence);
+function crestOnly(){return tab==='w' && filters.w[activeFilter]==='本次';}
 const mobile=matchMedia('(max-width:900px)');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pad=n=>String(n).padStart(2,'0');
@@ -86,14 +92,20 @@ function reveal(){
 }
 function matches(row){
   const term=$('query').value.trim().toLowerCase().replace(/^#/,'');
-  if(activeFilter && kindOf(row)!==filters[tab][activeFilter]) return false;
+  if(activeFilter && (crestOnly() ? !row.sequence : kindOf(row)!==filters[tab][activeFilter])) return false;
   if(/^\d+$/.test(term)) return row.id===Number(term);
   if(/^[wb]\d+$/.test(term)) return row.clip===term[0]+Number(term.slice(1));
   const boss=tab==='w'?sets.b[row.group-1].name:'';
   return [row.name,row.en,row.key,boss,...(row.aliases||[])].some(s=>s.toLowerCase().includes(term));
 }
 function refresh(reset=false){
-  results=sets[tab].filter(matches);
+  results=(crestOnly()?crestRows:sets[tab]).filter(matches);
+  if(location.protocol==='http:' || location.protocol==='https:'){
+    const link=new URL(location.href);
+    if(crestOnly()) link.searchParams.set('set','crest');
+    else if(link.searchParams.get('set')==='crest') link.searchParams.delete('set');
+    if(link.href!==location.href) history.replaceState(null,'',link);
+  }
   $('count').textContent=results.length+' / '+sets[tab].length;
   $('shelfTitle').textContent=tab==='w'?'武器图鉴':'Boss 图鉴';
   $('filters').replaceChildren(...filters[tab].map((name,i)=>{
@@ -174,10 +186,11 @@ function asset(id,path,mime){
   const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(tag.textContent):Uint8Array.from(atob(tag.textContent),c=>c.charCodeAt(0));
   return URL.createObjectURL(new Blob([bytes],{type:mime}));
 }
-function show(row){
+function show(row,collection=false){
   const change=tab!==row.clip[0];
   tab=row.clip[0];
   if(change||!matches(row)){$('query').value='';activeFilter=0;}
+  if(collection)activeFilter=filters.w.indexOf('本次');
   current=last[tab]=row;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
   drawer(false);
@@ -215,7 +228,7 @@ function loadVideo(resume,time=0){
 // Release the source and detach the element before opening another surface.
 function suspendFilm(){
   if(suspended)return;
-  suspended={url,time:video.currentTime,playing:!video.paused&&!video.ended};
+  suspended={url,time:video.currentTime,duration:video.duration,playing:!video.paused&&!video.ended};
   cancelAnimationFrame(animation);
   video.pause();
   video.removeAttribute('src');
@@ -253,8 +266,8 @@ function updateTime(){
   $('seek').style.setProperty('--value',Number($('seek').value)*100+'%');
   $('time').textContent=fmt(now);
   $('duration').textContent=fmt(total);
-  const count=Math.round(total*30);
-  $('frameCount').textContent=Math.min(count,Math.floor(now*30+.001)+1)+' / '+count+' 帧';
+  const fps=current?.fps||30, count=Math.round(total*fps);
+  $('frameCount').textContent=Math.min(count,Math.floor(now*fps+.001)+1)+' / '+count+' 帧';
   if(now>0)$('centerPlay').hidden=true;
 }
 function progress(){
@@ -277,8 +290,9 @@ $('loop').onclick=()=>{video.loop=!video.loop;$('loop').setAttribute('aria-press
 function step(dir){
   if(!video.duration)return;
   video.pause();
-  const n=Math.max(0,Math.min(Math.round(video.duration*30)-1,Math.floor(video.currentTime*30+.001)+dir));
-  video.currentTime=(n+.01)/30;
+  const fps=current.fps||30;
+  const n=Math.max(0,Math.min(Math.round(video.duration*fps)-1,Math.floor(video.currentTime*fps+.001)+dir));
+  video.currentTime=(n+.01)/fps;
 }
 $('back').onclick=()=>step(-1);
 $('forward').onclick=()=>step(1);
@@ -298,11 +312,34 @@ document.querySelectorAll('dialog').forEach(d=>{
 });
 $('effects').onclick=()=>{
   suspendFilm();
-  const frame=el('iframe');frame.name=current.effect;frame.title='Effekseer 特效播放器';
+  const frame=el('iframe');frame.name=current.sequence||current.effect;frame.title='Effekseer 特效播放器';
   const view=location.protocol!=='file:'&&current.player||'effects.html';
   fxURL=asset('effects',view+'?v='+catalog.fxVersion,'text/html;charset=utf-8');
-  frame.src=fxURL+'#'+current.effect;$('frame').replaceChildren(frame);$('laboratory').showModal();
+  let anchor=frame.name;
+  // A fragment works for both Pages and the offline Blob URL. Never put
+  // the frame number in the asset URL or fetch the bundle per seek.
+  if(current.sequence){
+    const state=new URLSearchParams({rate:Number($('speed').value)});
+    if(!suspended.playing)state.set('tick',Math.floor(suspended.time*current.fps+.001));
+    anchor+='?'+state;
+  }
+  frame.src=fxURL+'#'+anchor;$('frame').replaceChildren(frame);$('laboratory').showModal();
 };
+// Explicit comparison is different from dismissing, which always restores
+// the original film position. The parent never accepts a URL from the child.
+window.addEventListener('message',event=>{
+  const pane=$('frame').querySelector('iframe'), jump=event.data;
+  if(!pane || !suspended || event.source!==pane.contentWindow || event.origin!==location.origin ||
+      !$('laboratory').open || !current.sequence || url!==suspended.url ||
+      jump?.type!=='aftertides-frame' || jump.shot!==current.sequence)return;
+  if(!Number.isInteger(jump.tick) || jump.tick<0 || !Number.isFinite(suspended.duration) ||
+      jump.tick>=Math.round(suspended.duration*current.fps))return;
+  const rate=Array.from($('speed').options).find(o=>Number(o.value)===jump.rate);
+  if(rate){$('speed').value=rate.value;$('rate').textContent=jump.rate+'×';}
+  suspended.playing=false;
+  suspended.time=(jump.tick+.01)/current.fps;
+  $('laboratory').close();
+});
 $('laboratory').onclose=()=>{
   $('frame').replaceChildren();
   if(fxURL?.startsWith('blob:'))URL.revokeObjectURL(fxURL);
@@ -317,6 +354,10 @@ document.addEventListener('keydown',e=>{
     ArrowDown:()=>move(1),r:$('restart').onclick,f:$('full').onclick,'/':()=>{drawer(true);$('query').focus();}}[e.key];
   if(action){e.preventDefault();action();}
 });
-function route(){show(entries.get(location.hash.slice(1))||entries.get(editions[0][1][0]));}
+function route(){
+  const row=entries.get(location.hash.slice(1))||entries.get(editions[0][1][0]);
+  const collection=row.sequence && new URLSearchParams(location.search).get('set')==='crest';
+  show(row,collection);
+}
 window.addEventListener('hashchange',route);
 route();

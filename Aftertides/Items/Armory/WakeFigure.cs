@@ -13,7 +13,7 @@ namespace Aftertides;
 // the very same edges. Negative width denotes a decorative strand and can never hurt an NPC.
 public abstract partial class WakeFigure : ModProjectile
 {
-    struct Ribbon { internal Vector2 A,B; internal float Width; internal int Dye; }
+    struct Ribbon { internal Vector2 A,B; internal float Width; internal int Dye; internal bool TipFirst; }
     struct Knot { internal Vector2 At; internal float Angle,Scale; internal int Dye; }
     struct Plaque { internal int Id;internal Vector2 At,Scale;internal float Angle,Fade;internal bool Face; }
     // A sparse index keeps the 16 rigid shapes static and stores five extra drawings for each
@@ -76,11 +76,11 @@ public abstract partial class WakeFigure : ModProjectile
         }
         Verse=v;
     }
-    protected void Thread(Vector2 a,Vector2 b,float width=13,int dye=0)
+    protected void Thread(Vector2 a,Vector2 b,float width=13,int dye=0,bool tipFirst=false)
     {
         if(count>=ribbons.Length||width==0)return;
         if((a-b).LengthSquared()<.01f)b.X+=.15f;
-        ribbons[count++]=new Ribbon{A=a,B=b,Width=width,Dye=dye};
+        ribbons[count++]=new Ribbon{A=a,B=b,Width=width,Dye=dye,TipFirst=tipFirst};
         if(width<=0)return;
         ++lit;
         Vector2 pad=new(width);
@@ -222,7 +222,7 @@ public abstract partial class WakeFigure : ModProjectile
         // the opposite end of a broad fan and is not necessarily where this NPC was touched.
         float best=float.MaxValue;
         float tilt=D.ToRotation();
-        bool followEdge=SwellSlots.Has(Slot) || ShoalSlots.Has(Slot) || BreakwaterSlots.Has(Slot) || (Slot&1)==0 || FlareSlots.Has(Slot) || Slot is 31 or 47 or 49 or 53 or 67 || WakeTrace.IsJet(Slot) || WakeTrace.IsImpact(Slot) || WakeTrace.IsRush(Slot); // follow the actual striking segment
+        bool followEdge=Crest.Has(Slot) || SwellSlots.Has(Slot) || ShoalSlots.Has(Slot) || BreakwaterSlots.Has(Slot) || (Slot&1)==0 || FlareSlots.Has(Slot) || Slot is 31 or 47 or 49 or 53 or 67 || WakeTrace.IsJet(Slot) || WakeTrace.IsImpact(Slot) || WakeTrace.IsRush(Slot); // follow the actual striking segment
         var box=target.Hitbox;
         Vector2 corner=new(box.X,box.Y),size=new(box.Width,box.Height);
         for(int j=0;j<count;j++){
@@ -237,8 +237,16 @@ public abstract partial class WakeFigure : ModProjectile
                 float along=0;
                 // A minion has a single swept edge. Keep the tip even if the
                 // enemy's contact box differs from its normal hitbox after a hit.
-                if(!AnimatedPet && !Collision.CheckAABBvLineCollision(corner,size,r.A,r.B,r.Width,ref along))continue;
+                if(!AnimatedPet && !Collision.CheckAABBvLineCollision(corner,size,r.A,r.B,r.Width,ref along)){
+                    // WakeFriend.Colliding also accepts a round end cap
+                    // entering an NPC. Mirror that test for the spark only.
+                    if(!Crest.Pet(Slot) || !(Lead.Lip(r.A,r.Width,corner,corner+size) ||
+                                             Lead.Lip(r.B,r.Width,corner,corner+size)))continue;
+                }
                 tilt=d.LengthSquared()>5?d.ToRotation():D.ToRotation();
+                // Only Sweep enumerates from the tip. Roll, the hot wake
+                // and the rabbit's foot strike already point away from the source.
+                if(r.TipFirst && Crest.Pet(Slot) && d.LengthSquared()>.01f)tilt=(-d).ToRotation();
             }
             if(Slot==27 && !AnimatedPet){
                 if(!SounderStruck(corner,size,r.A,r.B,r.Width))continue;
@@ -248,6 +256,7 @@ public abstract partial class WakeFigure : ModProjectile
             best=dist;
             impact=AnimatedPet?at:Vector2.Clamp(at,target.position,target.position+target.Size);
         }
+        if(Crest.Has(Slot)){CrestContact(impact,tilt);return;}
         if(WakeTrace.IsFluxSlot(Slot)){OnFluxContact(target,impact);return;}
         if(SwellSlots.Has(Slot)){SwellContact(impact,tilt);return;}
         if(ShoalSlots.Has(Slot)){ShoalContact(impact,tilt);return;}

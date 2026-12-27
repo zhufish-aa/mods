@@ -48,13 +48,17 @@ public sealed partial class WakeFriend
     public override bool? Colliding(Rectangle hitbox,Rectangle target)=>
         concert?.Claimed==true?concert.Touch(target):(base.Colliding(hitbox,target)==true||FamiliarLip(target));
     public override void OnHitNPC(NPC n,NPC.HitInfo hit,int amount){
-        if(concert?.Claimed==true)concert.Impact(n,hit);
+        if(concert?.Claimed==true){
+            concert.Impact(n,hit);
+            if(Crest.Pet(Slot))CrestCommandContact(n);
+        }
         else base.OnHitNPC(n,hit,amount);
     }
     public override void ModifyHitNPC(NPC target,ref NPC.HitModifiers modifiers){
         if(concert?.Claimed==true)modifiers.SourceDamage*=concert.Weight;
     }
     public override bool PreDraw(ref Color lightColor){
+        if(crestBody.Live)return false;
         using var aperture=new TideFX.Courtesy(true);
         if(concert?.Claimed!=true){
             if(Slot==39&&rainLive){PaintRain();return false;}

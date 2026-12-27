@@ -114,10 +114,10 @@ public sealed class WhalebinderBook : BreakwaterItem
 
 public sealed class WhalebinderBow : WhaleRefrainItem
 {
-    public override string Texture=>WhaleStudio.Art+"Bow";
+    public override string Texture=>"Aftertides/Assets/"+WakeGrip.Art(81);
     public override void SetDefaults()
     {
-        Spec<WhaleArrow>(DamageClass.Ranged,386,21,0,2.6f,ItemUseStyleID.Shoot,WhaleStudio.Nock);
+        Spec<WhaleArrow>(DamageClass.Ranged,386,21,0,2.6f,ItemUseStyleID.Shoot,null);
         Item.useAmmo=AmmoID.Arrow;Item.shootSpeed=16;
     }
     public override Vector2? HoldoutOffset()=>new Vector2(-4,0);
@@ -140,7 +140,7 @@ public sealed class WhalebinderBow : WhaleRefrainItem
 
 public sealed class WhalebinderHarp : WhaleRefrainItem
 {
-    public override string Texture=>WhaleStudio.Art+"Harp";
+    public override string Texture=>"Aftertides/Assets/"+WakeGrip.Art(83);
     public override void SetStaticDefaults()
     {
         base.SetStaticDefaults();
@@ -185,13 +185,11 @@ public sealed class WhalebinderHarp : WhaleRefrainItem
             foreach(var q in Main.ActiveProjectiles)
                 if(q.owner==p.whoAmI && q.ModProjectile is WhaleSinger singer && singer.Ready)
                     singer.Conduct(point,seat++);
-            if(seat>0 && !Main.dedServ)SoundEngine.PlaySound(WhaleStudio.Lead,at);
             return false;
         }
         p.AddBuff(Item.buffType,4);
         int shot=Projectile.NewProjectile(src,point,Vector2.Zero,ModContent.ProjectileType<WhaleSinger>(),damage,kb,p.whoAmI);
         if((uint)shot<Main.maxProjectiles)Main.projectile[shot].originalDamage=Item.damage;
-        if(!Main.dedServ)SoundEngine.PlaySound(WhaleStudio.Name,at);
         return false;
     }
 }

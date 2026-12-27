@@ -164,5 +164,5 @@ public sealed partial class WakeFriend
     }
     protected override bool DrawCustomVFX(Vector2 camera,float ink,bool quiet) =>
         Slot == 67 && bird?.IsAlive() == true || AnimatedPet && familiar?.IsAlive() == true;
-    public override void OnKill(int timeLeft) { bird?.Stop(); familiar?.Stop(); }
+    public override void OnKill(int timeLeft) { bird?.Stop(); familiar?.Stop(); if(Crest.Pet(Slot))CrestRelease(); }
 }

@@ -25,6 +25,7 @@ public sealed class EffekseerSystem : ModSystem
         EffectManager.RegisterPack(Mod,"Assets/Effekseer/Breakwater.efkpack","Breakwater",100,1350);
         EffectManager.RegisterPack(Mod,"Assets/Effekseer/Swell.efkpack","Swell",100,1350);
         EffectManager.RegisterPack(Mod,"Assets/Effekseer/Shoal.efkpack","Shoal",100,1350);
+        EffectManager.RegisterPack(Mod,"Assets/Effekseer/Crest.efkpack","Crest",100,1350);
         foreach(string optional in new[]{"Flurry","Stardust","SilkWake","Wake"})
             EffectManager.Configure("Flux/"+optional,1200,true);
         On_Main.DoDraw_DrawNPCsOverTiles+=NPCs;
@@ -75,6 +76,7 @@ public sealed class EffekseerSystem : ModSystem
                key.StartsWith("Breakwater/",System.StringComparison.Ordinal) ||
                key.StartsWith("Swell/",System.StringComparison.Ordinal) ||
                key.StartsWith("Shoal/",System.StringComparison.Ordinal) ||
+               key.StartsWith("Crest/",System.StringComparison.Ordinal) ||
                key.StartsWith("Impact/",System.StringComparison.Ordinal) ||
                key.StartsWith("Jet/",System.StringComparison.Ordinal) ||
                key.StartsWith("Surge/",System.StringComparison.Ordinal))EffectManager.Preload(key);

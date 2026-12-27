@@ -7,6 +7,8 @@ using Aftertides;
 using T=Terraria.Main;
 namespace CloudStage;
 public sealed partial class Studio {
+    readonly bool daylight=Environment.GetEnvironmentVariable("STUDIO_CASE")=="day";
+    readonly bool wallTest=Environment.GetEnvironmentVariable("STUDIO_CASE")=="wall";
     void Draw(NPC n,bool boss,int family,int tick,Matrix transform,Item item,int id,NPC far){
         var random=T.rand;
         try{
@@ -15,8 +17,20 @@ public sealed partial class Studio {
             var screen=T.screenPosition;
             void Begin()=>batch.Begin(SpriteSortMode.Deferred,BlendState.AlphaBlend,SamplerState.PointClamp,null,null,null,transform);
             Begin();
-            TideWindow.Paint(batch,T.screenWidth,T.screenHeight,screen,Math.Min(19,family-1),0,tick/60f+3,1,0);
-            batch.Draw(maps["FX/Pixel"],new Rectangle(0,0,T.screenWidth,T.screenHeight),new Color(2,5,14)*(boss?.25f:.48f));
+            if(daylight && !boss && CrestLane(id)){
+                TideWindow.Clouds(batch,T.screenWidth,T.screenHeight,screen,tick/60f+3,1,true);
+            }else{
+                TideWindow.Paint(batch,T.screenWidth,T.screenHeight,screen,Math.Min(19,family-1),0,tick/60f+3,1,0);
+                batch.Draw(maps["FX/Pixel"],new Rectangle(0,0,T.screenWidth,T.screenHeight),new Color(2,5,14)*(boss?.25f:.48f));
+            }
+            // The offscreen stage has no vanilla terrain renderer. Display
+            // the actual occupied cells used by the lamp obstruction test.
+            if(wallTest && !boss && id==72 && tick>=6) {
+                int col=(int)n.Center.X/16+2;
+                for(int y=91;y<=99;y++) if(T.tile[col,y].HasTile)
+                    batch.Draw(maps["Islets/Stone1"],new Vector2(col*16,y*16)-screen,
+                        new Rectangle(18*(1+y%3),18,16,16),Color.White);
+            }
             if(boss)Call("CounterpointInk","Paint",batch,screen,T.screenWidth,T.screenHeight);
             batch.End();
             Call("TidalRenderer","Back",g,transform,screen);
@@ -32,15 +46,16 @@ public sealed partial class Studio {
             string outfit=boss?"Guard":((id-1)%4) switch{0=>"Guard",1=>"Lookout",2=>"Mage",_=>"Keeper"};
             string suit=family==21?"Skywhale":Terraria.ModLoader.ModContent.GetModNPC(Boss(family)).Name;
             string kit="Wardrobe/Atelier"+suit+outfit;
-            void Layer(string part,int col=0,int row=0)=>batch.Draw(maps[kit+part],at-new Vector2(20,30),new Rectangle(col*40,row*56,40,56),Color.White);
+            var facing = !boss && CrestLane(id) && player.direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            void Layer(string part,int col=0,int row=0)=>batch.Draw(maps[kit+part],at-new Vector2(20,30),new Rectangle(col*40,row*56,40,56),Color.White,0,Vector2.Zero,1,facing,0);
             Layer("Boots_Legs");
-            Vector3 stance = !boss && id is 49 or 74 or 8 or 28 or 40 or 7 or 10 or 58 or 64 or 80 or 81 or 1 or 83 or 30 or 42 or 73 or 26 or 71 or 16 or 56 or 33 or 48 or 32 or 39 or 23 or 41 or 45 or 55 or 57 or 65 or 68 && player.itemAnimation > 0
+            Vector3 stance = !boss && (CrestLane(id) || id is 49 or 74 or 8 or 28 or 40 or 7 or 10 or 58 or 64 or 80 or 81 or 1 or 83 or 30 or 42 or 73 or 26 or 71 or 16 or 56 or 33 or 48 or 32 or 39 or 23 or 41 or 45 or 55 or 57 or 65 or 68) && player.itemAnimation > 0
                 ? (Vector3)Call("ParticleTrace","CutStance",player) : Vector3.Zero;
             var shift = new Vector2(stance.X,stance.Y);
             if (stance != Vector3.Zero) {
                 void Upper(string part,float offset,float tilt) => batch.Draw(maps[kit+part],
                     at+shift+new Vector2(offset,0),new Rectangle(0,0,40,56),Color.White,tilt,
-                    new Vector2(20,30),1,SpriteEffects.None,0);
+                    new Vector2(20,30),1,facing,0);
                 Upper("Coat_Body",0,stance.Z);
                 Upper("Helm_Head",stance.Z*6,stance.Z*.38f);
             } else {
@@ -50,7 +65,7 @@ public sealed partial class Studio {
                 if(Call("ParticleTrace","WeaponPose",player) is DrawData pose) {
                     // The isolated suit has no animated arm layer. Connect its
                     // shoulder to the same hand position as the client renderer.
-                    var shoulder=at+shift+new Vector2(1,-4).RotatedBy(stance.Z);
+                    var shoulder=at+shift+new Vector2(facing==SpriteEffects.None?1:-1,-4).RotatedBy(stance.Z);
                     Vector2 grip=pose.position;
                     if(!float.IsFinite(grip.X+grip.Y+pose.rotation) ||
                         Vector2.Distance(shoulder,grip)>36)throw new Exception($"Invalid hand position {id}: {grip-at}");

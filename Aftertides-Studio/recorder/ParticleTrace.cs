@@ -86,6 +86,10 @@ internal sealed class ParticleTrace {
         if(alive) commands.Add(new object[]{id,"scale",scale.X,scale.Y,scale.Z});
         return this;
     }
+    internal ParticleTrace SetSpeed(float speed) {
+        if(alive) commands.Add(new object[]{id,"speed",speed});
+        return this;
+    }
     internal ParticleTrace SetColor(Color color) {
         if(alive) commands.Add(new object[]{id,"color",color.R,color.G,color.B,color.A});
         return this;

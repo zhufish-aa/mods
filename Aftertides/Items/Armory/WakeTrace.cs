@@ -66,7 +66,8 @@ public sealed partial class WakeTrace : WakeFigure
             case 1:LongPhrase();break;
             case 2:Spells(owner);break;
         }
-        if(Slot!=73&&!ShoalSlots.Has(Slot)&&!IsFluxSlot(Slot)&&!IsBreaker(Slot)&&!TempestSlots.Has(Slot)&&!FlareSlots.Has(Slot)&&!BreakwaterSlots.Has(Slot))PoseWeapon(owner);
+        if(Crest.Cast(Slot))CrestCast(owner);
+        else if(Slot!=73&&!ShoalSlots.Has(Slot)&&!IsFluxSlot(Slot)&&!IsBreaker(Slot)&&!TempestSlots.Has(Slot)&&!FlareSlots.Has(Slot)&&!BreakwaterSlots.Has(Slot))PoseWeapon(owner);
         if(IsOverture(Slot))PlayOverture();
         Finish();
     }
@@ -90,6 +91,7 @@ public sealed partial class WakeTrace : WakeFigure
     protected override void OnFluxContact(NPC target,Vector2 at) => OnFluxHit(target,at);
     protected override bool DrawCustomVFX(Vector2 camera,float ink,bool quiet)
     {
+        if(Crest.Cast(Slot)&&crestDrawn)return true;
         if(spent?.IsAlive()==true && IsRush(Slot))return true;
         if(jet?.IsAlive()==true||jetAux?.IsAlive()==true)return true;
         if(surge?.IsAlive()==true||overture?.IsAlive()==true||undertow?.IsAlive()==true)return true;
@@ -98,6 +100,7 @@ public sealed partial class WakeTrace : WakeFigure
     }
     public override void OnKill(int timeLeft)
     {
+        if(Crest.Cast(Slot))CrestEnd();
         overture?.Stop();
         undertow?.Stop();
         spent?.Stop();

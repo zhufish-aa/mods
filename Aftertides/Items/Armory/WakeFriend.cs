@@ -52,7 +52,7 @@ public sealed partial class WakeFriend : WakeFigure
             if(Projectile.owner==Main.myPlayer)Projectile.netUpdate=true;
         }
         rainLive=watchLive=schoolLive=false;
-        if(ConductStep(p)){CutChorus();return;}
+        if(ConductStep(p)){CutChorus();if(Crest.Pet(Slot))CrestFriend(p,null,true);return;}
         int tick=(int)Projectile.ai[2];
         if(tick>=216000||tick<0)tick=0;
         int id=(int)Projectile.ai[1]-1;
@@ -88,6 +88,7 @@ public sealed partial class WakeFriend : WakeFigure
             if(Slot==67)Falcon(p,null,tick);
             if(AnimatedPet)Hunt(p,null,tick);
             flip=p.direction<0;
+            if(Crest.Pet(Slot))CrestFriend(p,null,false);
             Finish();
             return;
         }
@@ -102,6 +103,7 @@ public sealed partial class WakeFriend : WakeFigure
         flip=Abs(Projectile.velocity.X)>4?Projectile.velocity.X<0:Projectile.Center.X>Focus.X;
         if(Slot==27&&schoolLive&&rallied)flip=Hand>0;
         if(Slot==51&&schoolLive&&Frame>=23&&Frame<=38)flip=!flip;
+        if(Crest.Pet(Slot))CrestFriend(p,target,false);
         Finish();
     }
     protected override void DrawBody(SpriteBatch batch,float alpha)

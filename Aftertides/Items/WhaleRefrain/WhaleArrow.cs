@@ -11,7 +11,7 @@ using static System.MathF;
 
 namespace Aftertides;
 
-public sealed class WhaleArrow : WhaleInk
+public sealed partial class WhaleArrow : WhaleInk
 {
     public override string Texture=>"Aftertides/Assets/WhaleRefrain/Pinion";
     protected override DamageClass School=>DamageClass.Ranged;
@@ -26,7 +26,7 @@ public sealed class WhaleArrow : WhaleInk
     protected override Vector2 Sightline=>Home && Age>=31?Finish:Start;
     // The launch point is stationary. During the outward flight, a line
     // points to the moving hand. At the fluke-turn the hand is sampled once.
-    Vector2 Sample(float age)
+    Vector2 Sample(float age, int? lane = null)
     {
         if(!Home)
         {
@@ -35,7 +35,7 @@ public sealed class WhaleArrow : WhaleInk
             float x=Span*f*t;
             float u=Unit(x/Max(1,Span));
             float wing=Min(119,Span*.30f)*Sin(PI*u)*(1+.17f*Sin(2*PI*u));
-            float y=Voice*(wing-25*Sin(Unit((x-Span)/117)*PI)) + 8*Sin(Tau*u);
+            float y=(lane ?? Voice)*(wing-25*Sin(Unit((x-Span)/117)*PI)) + 8*Sin(Tau*u);
             return Start+Axis*x+Normal*y;
         }
         if(age<=30)
@@ -59,10 +59,9 @@ public sealed class WhaleArrow : WhaleInk
         if(Home && Age==31)
         {
             Array.Clear(P.localNPCImmunity);
-            Sound(WhaleStudio.Home,Beak);
         }
-        if(Age==Open && Voice!=0)Sound(WhaleVoices.Weft,Start,Voice<0?.25f:Home?0:.58f);
         P.Center=Sample(Age);
+        CrestArrow();
     }
     protected override bool Cross(Rectangle box)
     {
@@ -74,6 +73,7 @@ public sealed class WhaleArrow : WhaleInk
         mods.SourceDamage*=Home?(Age>30?2.16f:1.10f):Voice==0?.84f:.49f;
     public override void Paint(SpriteBatch batch,Vector2 camera)
     {
+        if(crestDrawn)return;
         float t=Age/60f;
         if(Age<Open && !Home && Age<Open-4)return;
         float prep=EaseInCubic(Age/(float)Open),fade=EaseInCubic((Age-Land)/10f);

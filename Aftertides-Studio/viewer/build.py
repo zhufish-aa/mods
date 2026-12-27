@@ -9,6 +9,10 @@ import struct
 from urllib.request import urlopen
 from zipfile import ZipFile
 import zlib
+if __package__:
+    from .crest import CREST, sequence
+else:
+    from crest import CREST, sequence
 
 HERE = Path(__file__).resolve().parent
 RUNTIME = HERE/'runtime'
@@ -17,6 +21,7 @@ WEBGL = 'https://github.com/effekseer/Effekseer/releases/download/1808/Effekseer
 LICENSE = 'https://raw.githubusercontent.com/effekseer/EffekseerForWebGL/accb827e32e60d3986fe9924237ebe81d98b55f0/LICENSE'
 # Display order, inventory icon and the effect names used by LavaFang.cs and WakeFlux.cs.
 WEAPONS = [
+    *((title, 'Armory/Weapons/'+key, spec) for title,key,_,spec in CREST.values()),
     ('断刻长刀','Armory/Weapons/SandGlass','Hammerfall 重劈与剑气 Drawsteel 上挑 Passado 突刺 Riftwave 离刃 Resolve 蓄力 Poise 蓄满 Snapcut 拔刀 Chronocut 交错斩 Tinsel 刀锋命中'),
     ('霆轨双铳','Armory/Weapons/TwinTide','Arcbolt 击发与贯穿 Railshot 雷矢 Ionspall 电弧击穿'),
     ('琥萤杖','Armory/Weapons/MarshWisp','Honeyspark 抛洒琥珀 Firefly 振翅 Cinderpop 花粉燃起'),
@@ -139,27 +144,39 @@ def frame_count(data):
 def b64(data):
     return base64.b64encode(data).decode('ascii')
 
-def build(assets, out):
+def build(assets, out, *, crest_pass=None):
     runtime = verified('webgl.zip', WEBGL, 'cf52e634f7db0c46d925561341170b0c44cfb33b3299c852ee72018e18fce57e')
     license_text = verified('LICENSE', LICENSE, '9686573243a6e4732edef9e39ac1356371dc7f4a17d995bea32777e36463cb29').decode()
     with ZipFile(BytesIO(runtime)) as z:
         js = z.read('effekseer.min.js').decode()
         wasm = b64(zlib.compress(z.read('effekseer.wasm')))
     files, projects, weapons = {}, {}, []
-    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush'), ('Breakers','Breakers'), ('Tempest','Tempest'), ('Flare','Flare'), ('Breakwater','Breakwater'), ('Shoal','Shoal'), ('Swell','Swell')]:
-        with ZipFile(assets/'Effekseer'/f'{name}.efkpack') as z:
+    for pack, name in [('Fang','LavaFang'), ('Flux','Flux'), ('Overture','Overture'), ('Undertow','Undertow'), ('Surge','Surge'), ('Jet','Jet'), ('Impact','Impact'), ('Rush','Rush'), ('Breakers','Breakers'), ('Tempest','Tempest'), ('Flare','Flare'), ('Breakwater','Breakwater'), ('Shoal','Shoal'), ('Swell','Swell'), ('Crest','Crest')]:
+        if crest_pass and pack != 'Crest':
+            continue
+        with ZipFile(crest_pass or assets/'Effekseer'/f'{name}.efkpack') as z:
             for path in z.namelist():
                 data = z.read(path)
                 key = f'{pack}/{path}'
                 files[key] = b64(zlib.compress(data, 5))
                 if path.endswith('.efkefc'):
+                    if path[:-7] in projects:
+                        raise ValueError(f'Ambiguous project name: {path}')
                     projects[path[:-7]] = dict(key=key, frames=frame_count(data), pack=pack)
-    for weapon, icon, spec in WEAPONS:
+    # A controlled comparison renders just this pack on the original
+    # combat tracks. It must not replace the normal offline gallery.
+    groups = ([(title, 'Armory/Weapons/'+key, spec) for title,key,_,spec in CREST.values()]
+              if crest_pass else WEAPONS)
+    for weapon, icon, spec in groups:
         effects = []
         fields = iter(spec.split())
         for name, title in zip(fields, fields):
             effects.append(dict(name=name, title=title, **projects.pop(name)))
-        weapons.append(dict(name=weapon, icon=b64((assets/(icon+'.png')).read_bytes()), effects=effects))
+        entry = dict(name=weapon, icon=b64((assets/(icon+'.png')).read_bytes()), effects=effects)
+        if effects[0]['pack'] == 'Crest':
+            number, = [i for i,(_,key,_,_) in CREST.items() if key == Path(icon).name]
+            entry['sequence'] = sequence(number)
+        weapons.append(entry)
     if projects:
         raise ValueError(f'Add these new projects to WEAPONS: {list(projects)}')
     # Share byte-identical textures, shaders and meshes across the offline packs.
@@ -172,7 +189,9 @@ def build(assets, out):
             unique[value] = key
     payload = json.dumps(dict(weapons=weapons, files=files, aliases=aliases, wasm=wasm), ensure_ascii=False, separators=(',',':')).replace('<','\\u003c')
     page = (HERE/'viewer.html').read_text(encoding='utf8')
-    for key, value in [('LICENSE',license_text),('RUNTIME',js),('PLAYER',(HERE/'player.js').read_text(encoding='utf8')),('DATA',payload)]:
+    player = (HERE/'player.js').read_text(encoding='utf8')
+    player = player.replace('/*REPLAY*/', (HERE/'replay.js').read_text(encoding='utf8').strip())
+    for key, value in [('LICENSE',license_text),('RUNTIME',js),('PLAYER',player),('DATA',payload)]:
         page = page.replace('/*'+key+'*/', value)
     out.write_text(page, encoding='utf8')
     effects = [e for w in weapons for e in w['effects']]
@@ -183,5 +202,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=HERE.parent.parent)
     parser.add_argument('--out', type=Path, default=HERE/'Aftertides.html')
+    parser.add_argument('--crest-pass', type=Path, help='Complete Crest pack for a motion or material take')
     args = parser.parse_args()
-    build(args.repo/'Aftertides'/'Assets', args.out)
+    if args.crest_pass and args.out.resolve() == HERE/'Aftertides.html':
+        parser.error('Use --out for a separate comparison page')
+    build(args.repo/'Aftertides'/'Assets', args.out, crest_pass=args.crest_pass)

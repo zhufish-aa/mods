@@ -70,7 +70,7 @@ public sealed partial class WakeFriend
         for(int j=0;j<s.Count;j++){
             float t=u*(1-j/(float)(s.Count-1));
             s.Spine[j]=Bow(from,through,tip,t);
-            if(j>0&&hot)Thread(s.Spine[j-1],s.Spine[j],d*(1-j*.019f),lane);
+            if(j>0&&hot)Thread(s.Spine[j-1],s.Spine[j],d*(1-j*.019f),lane,tipFirst:true);
         }
     }
     // Delay is in the present verse. End refers to the last registration tick;

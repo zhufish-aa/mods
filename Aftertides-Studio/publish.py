@@ -4,12 +4,15 @@ import base64
 import hashlib
 import json
 import re
+import zlib
 from pathlib import Path
+from viewer.crest import CREST
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / 'public'
 BUILD = ROOT / 'build'
-EFFECTS = {49:'Hammerfall',74:'Arcbolt',8:'Honeyspark',28:'Pilejack',40:'Medusa',
+EFFECTS = {i: row[3].split()[0] for i, row in CREST.items()}
+EFFECTS.update({49:'Hammerfall',74:'Arcbolt',8:'Honeyspark',28:'Pilejack',40:'Medusa',
            7:'Twinfall',10:'Longspur',58:'Redline',64:'Needlewing',80:'Porpoise',
            81:'Headsman',1:'Castoff',83:'Geyser',30:'Arbalest',42:'Longdraw',
            17:'LavaFang', 6:'Briar', 9:'Copper', 13:'Mallet', 15:'Pearl',
@@ -22,7 +25,7 @@ EFFECTS = {49:'Hammerfall',74:'Arcbolt',8:'Honeyspark',28:'Pilejack',40:'Medusa'
            41:'Unsheathe',29:'Tomahawk',47:'Discharge',78:'Battery',14:'Whiteout',
            45:'Brimstone',68:'Stooping',57:'Reaping',65:'Daystar',55:'Starfall',
            33:'Caldera',48:'Revenant',32:'Sidewinder',39:'Maelstrom',23:'Serac',
-           73:'Drawtide',26:'Howitzer',71:'Helios',16:'Pounce',56:'Disrupt'}
+           73:'Drawtide',26:'Howitzer',71:'Helios',16:'Pounce',56:'Disrupt'})
 
 # Old saves keep the same item IDs. Keep their former display names searchable.
 ALIASES = {
@@ -125,20 +128,40 @@ def weapon_players(fx, rows):
         fx.write_bytes(header+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').encode()+footer)
     for target,key in data.get('aliases',{}).items():
         files[target] = files[key]
+    # The command sequencer only belongs to pages with captured casts.
+    # Keep the old compact single-project player unchanged for other packs.
+    simple = re.sub(rb'(?ms)^[ ]*// <replay>.*?// </replay>\n', b'', footer)
+    # Lock controls until the embedded data and the first render are ready.
+    # Preserve existing single-project players byte for byte.
+    classic = re.sub(rb'(id="(?:play|prev|next|restart|loop|zoom|seek|speed)") disabled ', rb'\1 ', header)
     players = PUBLIC/'players'
     players.mkdir(exist_ok=True)
     for weapon in data['weapons']:
         pack = weapon['effects'][0]['pack']
-        if pack not in ('Jet','Impact','Rush','Breakers','Tempest','Flare','Breakwater','Shoal','Swell'):
+        if pack not in ('Jet','Impact','Rush','Breakers','Tempest','Flare','Breakwater','Shoal','Swell','Crest'):
             continue
         names = {e['name'] for e in weapon['effects']}
         row, = [r for r in rows if r.get('effect') in names]
         # These packs’ models use Model/<project>_<layer>.efkmodel. Material and
         # brush maps are shared, the steel knife texture only goes with w46.
         selected = {}
+        if pack == 'Crest':
+            # Effekseer serializes runtime paths as UTF-16LE. Include the
+            # graph's two external inputs even on builds where they appear
+            # only in the material file. Never ship the whole creature atlas.
+            sources = b''.join(zlib.decompress(base64.b64decode(files[e['key']]))
+                               for e in weapon['effects'])
+            material = 'Material/Rill.efkmat'.encode('utf-16-le') in sources
         for key, value in files.items():
             if not key.startswith(pack+'/'):
                 continue
+            if pack == 'Crest':
+                path = key.split('/',1)[1]
+                if path.startswith('Material/') and not material:
+                    continue
+                if path.startswith('Texture/') and path.encode('utf-16-le') not in sources:
+                    if not material or Path(key).name not in ('Glaze.png','Bias.png'):
+                        continue
             if pack == 'Swell':
                 owner = {'Lamp.png':'Honeyspark','Vanes.png':'Honeyspark','Knuckle.png':'Pilejack',
                          'Engine.png':'Pilejack','Silk.png':'Medusa','Hood.png':'Medusa'}
@@ -183,7 +206,12 @@ def weapon_players(fx, rows):
         payload = dict(weapons=[weapon],files=selected,wasm=data['wasm'])
         encoded = json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').encode()
         dest = players/(row['clip']+'.html')
-        dest.write_bytes(header+encoded+footer)
+        if 'sequence' in weapon:
+            row.update(sequence=weapon['sequence']['name'], fps=60, sound=True)
+        if 'sequence' in weapon:
+            dest.write_bytes(header+encoded+footer)
+        else:
+            dest.write_bytes(classic+encoded+simple)
         row['player'] = dest.relative_to(PUBLIC).as_posix()
         if pack in ('Impact','Rush','Breakers','Tempest','Flare','Breakwater','Shoal','Swell'):row['sound']=True
 
