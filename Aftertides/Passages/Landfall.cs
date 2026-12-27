@@ -115,7 +115,7 @@ public sealed class Landfall:ModSystem
     }
     internal static string Direction(Player player,Vector2 at){
         var v=(at-player.Center)/16;
-        if(Here(at,player.Center))return L("已靠岸 · 打开图志启航","Docked · open the Atlas");
+        if(Here(at,player.Center))return L("已靠岸","Docked");
         int x=(int)MathF.Round(MathF.Abs(v.X)), y=(int)MathF.Round(MathF.Abs(v.Y));
         string a=x==0?"":(v.X<0?L("西","W "):L("东","E "))+x;
         string b=y==0?"":(v.Y<0?L("上","Up "):L("下","Down "))+y;

@@ -173,8 +173,7 @@ internal static partial class OtherseaArt
     }
     // The two halves of each plate share their horizon, camera offsets and
     // crop, so the lamp peels away the ruins without sliding the landscape.
-    static void Panorama(SpriteBatch b,int m,bool live,float alpha){
-        (string file,int row)=m switch{
+    internal static (string file,int row) Scenery(int m)=>m switch{
             Forest=>("Coasts",0),Ocean=>("Coasts",1),Rock=>("Grotto",0),Ember=>("Depths",1),
             Hallow=>("Twilight",0),Shroom=>("Grotto",1),Rot=>("Thorns",0),Blood=>("Thorns",1),
             Fort=>("Crypts",0),Temple=>("Crypts",1),Reflection.Cloud=>("Heights",0),Wood=>("Heights",1),
@@ -184,6 +183,8 @@ internal static partial class OtherseaArt
             Below+Rot=>("Blight",0),Below+Blood=>("Blight",1),
             _=>throw new ArgumentOutOfRangeException(nameof(m))
         };
+    static void Panorama(SpriteBatch b,int m,bool live,float alpha){
+        var (file,row)=Scenery(m);
         var plate=Ink.Art("Othersea/"+file);
         int w=plate.Width/2,h=plate.Height/2;
         var cam=Main.screenPosition;

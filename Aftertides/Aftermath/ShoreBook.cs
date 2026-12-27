@@ -99,7 +99,7 @@ public sealed partial class ShoreBook : ModSystem
         if(Done(i)&&!Shift){
             h.Wear(Pinned(i)?-1:i);
             if(!Atlas.Busy())Soundboard.Chime(h.Player.Center,h.Worn<0?1:4);
-            Main.NewText(h.Worn<0?Atlas.L("拾遗已收进书中。","The leaf is back in the book."):Equipped(i), Atlas.Data[i].Pearl);
+            Main.NewText(h.Worn<0?Atlas.L("拾遗已收起","Note stowed"):Equipped(i), Atlas.Data[i].Pearl);
             return;
         }
         if(!Ready(h.Player)){
@@ -292,7 +292,7 @@ public sealed partial class ShoreHand : ModPlayer
         if(result==ShoreBeat.Open)Soundboard.Chime(Player.Center,2);
         else if(result==ShoreBeat.Win)Soundboard.Chime(Player.Center,5);
         else if(result==ShoreBeat.Refused)Main.NewText(ShoreBook.PauseText,Color.SandyBrown);
-        else if(result==ShoreBeat.Discarded)Main.NewText(Atlas.L("图志已收起，拾遗可重新出发。","Atlas put away. Start the walk again any time."),Color.SandyBrown);
+        else if(result==ShoreBeat.Discarded)Main.NewText(Atlas.L("拾遗已中止","Errand ended"),Color.SandyBrown);
         else if(result==ShoreBeat.Note)Soundboard.Chime(Player.Center,1+Record.Key(Record.Count-1)*2);
         else if(result is ShoreBeat.Step or ShoreBeat.Mark or ShoreBeat.Turn or ShoreBeat.Recall)
             Soundboard.Chime(Player.Center,1+Math.Clamp(Stage,0,4));
@@ -336,5 +336,5 @@ public sealed partial class ShoreHand : ModPlayer
 
 public sealed partial class TideHud
 {
-    internal static bool ShoreCovered=>open;
+    internal static bool ShoreCovered=>open||OtherseaUI.Open;
 }

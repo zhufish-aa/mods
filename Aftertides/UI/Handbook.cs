@@ -95,11 +95,7 @@ public sealed partial class TideHud
     {
         int page = Bookmark();
         bool hot = Over(535, 322, 156, 35);
-        string label = Voyage.Cleared(page) ? S("航程手记  >", "LOGBOOK  >") : S("新手上路  >", "FIRST SAIL  >");
-        Button(535, 322, 156, 35, Bone, label, true, hot, .71f);
-        if (hot) Main.instance.MouseText(Voyage.Cleared(page)
-            ? Atlas.Data[page].Name + S(" · 拾遗、远征、换装与下一站", " · Errands, voyages, outfits and what comes next")
-            : S("第一次出海？先认识图志和四处海岸。", "Meet the Atlas and the four coasts."));
+        Button(535, 322, 156, 35, Bone, S("航程手记  >", "LOGBOOK  >"), true, hot, .75f);
         if (!click || !hot) return false;
         ReadNotes(page); TickPage(); return true;
     }
@@ -138,7 +134,7 @@ public sealed partial class TideHud
         bool back = Over(31, 210, 102, 38);
         Button(31, 210, 102, 38, Mist, S("< 图鉴", "< BOSS"), true, back, .74f);
         if (back && click) { GoToTide(i); return; }
-        Txt(learned ? S("航程手记", "LOGBOOK") + $"   /   {i + 1:00}" : S("写在第一次出海前", "YOUR FIRST SAIL"),
+        Txt(learned ? S("航程手记", "LOGBOOK") + $"   /   {i + 1:00}" : S("初航", "FIRST SAIL"),
             147, 216, .91f, tint, 0, 184);
         if(i is 13 or 14&&Voyage.Cleared(13)){
             bool toWhale=Over(338,210,139,38);
@@ -197,9 +193,9 @@ public sealed partial class TideHud
             : Soundings.SpoolName(i / 5) + "  ×4–5";
         Txt(mission, 43, 418, .72f, White, 0, 193);
         Txt(field ? Landfall.Place(i) + "   >" : S("查看海图   >", "World chart   >"), 266, 393, .80f, Bone, 0, 200);
-        Txt(!field ? S("此站缺席，可在本地出发", "Port missing. Sail locally.") :
+        Txt(!field ? S("本世界未设站", "No port in this world") :
             HasKeepsake(i) ? FieldNote(i) :
-            stamped ? S("已盖印，可搭船重访", "Stamped · return by ferry") : S("顺风另得航印 ×1，可改制", "Fair: +1 seal and refits"),
+            stamped ? S("渡船已解锁", "Ferry unlocked") : S("顺风另得航印 ×1，可改制", "Fair: +1 seal and refits"),
             266, 418, .72f, White, 0, 201);
         if (local || chart)
         {
@@ -207,7 +203,7 @@ public sealed partial class TideHud
                 : !field ? S("本世界没有可用码头。就地远征照常给章材和帆级。", "No usable berth. Local routes still pay materials and medals.")
                 : S("到站再启航。顺风另得 1 枚航印，逆风另得 2 枚。盖印后可改制，也能从出生点搭船。", "Sail at the port for one extra seal in fair weather or two in a gale.\nStamp it to unlock refits and the ferry from spawn.");
             if(field&&HasKeepsake(i))
-                why+="\n"+(local ? S("想把选择留在本世界？从右侧码头出发。", "Start at the port on the right to keep your choice.") : FieldStory(i));
+                why+="\n"+(local ? S("实地归航才会保存选择。", "Only port departures save your choice.") : FieldStory(i));
             Tooltip((local||!field ? LocalCourse(i,route.Notes) : route.Notes) + "\n" + why);
             if (click) { PassageFromNotes(i, chart); return; }
         }
@@ -260,15 +256,15 @@ public sealed partial class TideHud
 
     static void FirstSail(bool click)
     {
-        Txt(S("先去找那口会走路的钟", "Find the walking bell"), 32, 262, 1f, Bone, 0, 445);
-        Couple(S("把图志放进快捷栏，找一段能跑能跳的空地。点右边的潮主，再点「唤醒潮主」。",
-            "Keep the Atlas in your hotbar. Find space to run and jump. Pick the guardian on the right, then Call the Tide."), 33, 300, 440, .81f, White);
-        Couple(S("听第二响再跳。擦过五枚音符后，按 [" + Aftertides.Bound + "] 回潮，清掉身边的普通弹幕。",
-            "Jump on the second chime. Graze five notes, then press [" + Aftertides.Bound + "] to clear nearby ordinary shots."), 33, 364, 440, .81f, Sea);
-        Couple(S("打完再打开图志。手记里有岸边的小事、四种职业的图纸，还有能留着以后再走的航线。",
-            "Open the Atlas after victory for a shore errand, patterns for four schools and an optional passage."), 33, 430, 440, .81f, White);
-        Txt(!NPC.downedBoss1?S("首战不用先打克苏鲁之眼，图志也不会消耗。","No Eye required for fight 01. The Atlas is reusable."):
-            S("失败也能重来，图志不会消耗。","Retry freely. The Atlas is never consumed."),33,515,.80f,Mist,0,440);
+        VolumeArt(0,33,264,442,119,.78f);
+        Mount(Plate.Rim,31,262,446,123);
+        Stamp(Ink.Art("Boss/"+Atlas.Data[0].Key+"_Head_Boss"),94,322,80);
+        Txt(Atlas.Data[0].Name,154,308,1.07f,White,0,310);
+        Txt(S("第二声钟响时起跳。", "Jump on the second toll."),33,402,.9f,Bone,0,442);
+        Rule(33,443,440);
+        Txt(S("回潮", "Countertide")+"    ["+Aftertides.Bound+"]",33,459,.87f,Sea,0,439);
+        Couple(S("擦过 5 枚音符，实地共鸣时只需 4 枚。清除附近弹幕，光束与花种除外。",
+            "Graze 5 notes, or 4 with resonance. Clear nearby shots except beams and seeds."),33,498,439,.78f,White);
         Decide(0, click);
     }
 }

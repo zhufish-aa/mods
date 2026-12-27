@@ -107,7 +107,7 @@ Mods: {
 
 			UndertoneJar: {
 				DisplayName: Wellspring
-				Tooltip: Unleash a pressurized geyser at the cursor
+				Tooltip: Drive a jet of pressurized water upward at the cursor
 			}
 
 			SaltPorter: {
@@ -462,7 +462,7 @@ Mods: {
 				DisplayName: Banquet Peacock
 				Tooltip:
 					'''
-					A peacock fans out and folds its train back through the mark
+					The peacock jabs, then drives a second thrust through its target
 					Uses 1 minion slot. Right-click to mark a target
 					'''
 			}
@@ -794,7 +794,6 @@ Mods: {
 				Tooltip:
 					'''
 					Complete a volume 1 passage or collect the corresponding post
-					See the four schools on the Passage page in your Tide Atlas
 					'''
 			}
 
@@ -803,7 +802,6 @@ Mods: {
 				Tooltip:
 					'''
 					Complete a volume 2 passage or collect the corresponding post
-					See the four schools on the Passage page in your Tide Atlas
 					'''
 			}
 
@@ -812,7 +810,6 @@ Mods: {
 				Tooltip:
 					'''
 					Complete a volume 3 passage or collect the corresponding post
-					See the four schools on the Passage page in your Tide Atlas
 					'''
 			}
 
@@ -821,7 +818,6 @@ Mods: {
 				Tooltip:
 					'''
 					Complete a volume 4 passage or collect the corresponding post
-					See the four schools on the Passage page in your Tide Atlas
 					'''
 			}
 
@@ -4960,9 +4956,9 @@ Mods: {
 				DisplayName: Tide Atlas
 				Tooltip:
 					'''
-					Inspect rewards and call a Tide Lord. Select a cleared song to replay it
-					Graze 5 notes to charge Countertide (V by default)
-					Reusable, not consumed
+					Summons Tide Lords. First victories unlock their music
+					Countertide takes 5 notes, or 4 with Landmark Resonance (default V)
+					Reusable
 					'''
 			}
 
@@ -5627,7 +5623,7 @@ Mods: {
 
 			CourtPeacockPact: {
 				DisplayName: Banquet Peacock
-				Description: A peacock fans out and folds its train back through the mark
+				Description: The peacock jabs, then drives a second thrust through its target
 			}
 
 			LongitudeTernPact: {

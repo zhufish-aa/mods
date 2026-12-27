@@ -22,6 +22,19 @@ public sealed class InnerLantern : ModItem
     }
     public override void AddRecipes()=>CreateRecipe().AddIngredient(ItemID.Glass,6).AddIngredient(ItemID.Torch,3)
         .AddIngredient(ItemID.FallenStar).AddTile(TileID.WorkBenches).AddCondition(Condition.DownedMoonLord).Register();
+    public override void ModifyTooltips(System.Collections.Generic.List<TooltipLine> lines){
+        void Tip(string name,string text)=>lines.Add(new TooltipLine(Mod,name,text));
+        if(!Othersea.Available){Tip("Library",L("需启用 Subworld Library","Requires Subworld Library"));return;}
+        if(!Othersea.Active){
+            Tip("Cross",L("左键穿越至现实，海岸右键前往彼岸群岛","Use to cross to the mainland. Right-click at a coast to sail."));
+            return;
+        }
+        string key=Othersea.Bind(Othersea.Touch),book=Othersea.Bind(Othersea.Journal);
+        Tip("Inspect",L($"[左键 / {key}] 调查    [上 + {key}] 收放提灯    [{book}] "+(Reflection.Here?"地志":"航海簿"),
+            $"[Use / {key}] Inspect    [Up + {key}] Toggle light    [{book}] "+(Reflection.Here?"Habitats":"Logbook")));
+        Tip("Return",L("按住下再左键返航","Down + use to return")+(Othersea.Tier>=2?L("    右键收放灯柱","    Right-click to toggle a beacon"):""));
+        if(!Reflection.Here)Tip("Sail",L("按住跳跃乘风","Hold jump to sail"));
+    }
     public override bool AltFunctionUse(Player player)=>Othersea.Active||NPC.downedMoonlord;
     public override bool? UseItem(Player p){
         if(Main.dedServ||p.whoAmI!=Main.myPlayer)return true;
@@ -122,13 +135,11 @@ public sealed class Lightkeeper : ModPlayer
     public override void ProcessTriggers(TriggersSet triggers){
         if(Main.dedServ||Main.drawingPlayerChat||Main.editSign||Main.editChest||Main.gameMenu||Player.dead)return;
         if(!Othersea.Active)return;
+        if(TideHud.Reading||SkyRelay.LedgerVisible)return;
         if(Othersea.Journal.JustPressed&&!Main.playerInventory&&!Main.mapFullscreen)OtherseaUI.Toggle();
         if(OtherseaUI.Open||Main.playerInventory||Main.mapFullscreen)return;
         if(!Othersea.Touch.JustPressed)return;
-        if(!Othersea.HasLamp(Player)){
-            Main.NewText(Atlas.L("没有提灯。打开航海簿可返航。","Missing your lantern? Return through the logbook."),Othersea.Gold);
-            return;
-        }
+        if(!Othersea.HasLamp(Player))return;
         Othersea.Request(Player.controlUp?ReachOrder.Shade:Player.controlDown?ReachOrder.Moor:ReachOrder.Inspect);
     }
     public override void PreUpdate(){
@@ -157,8 +168,7 @@ public sealed class Lightkeeper : ModPlayer
         if(!Othersea.Active){
             if(!NPC.downedMoonlord||seen||Atlas.Busy()||++intro<90)return;
             seen=true;OtherseaArt.Revelation=420;
-            Main.NewText(L("封印破碎了。你一直生活在里世界，外面才是破败的现实。","The seal broke. Your home lies inside the refuge. Beyond it lies a ruined reality."),Othersea.Gold);
-            Main.NewText(L("工作台可补做里世提灯。左键就地穿越封印，在海岸右键远航。","Recraft the lantern at a work bench. Use anywhere to cross or right-click at the coast to sail."),Othersea.Hue(0));
+            if(!Othersea.HasLamp(Player))Main.NewText(L("工作台可制作里世提灯。","Craft the lantern at a work bench."),Othersea.Hue(0));
             if(!Othersea.Available)Main.NewText(L("跨界需要启用 Subworld Library。","Enable Subworld Library to travel."),Othersea.Gold);
             return;
         }

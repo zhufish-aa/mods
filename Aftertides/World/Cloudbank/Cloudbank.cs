@@ -136,7 +136,7 @@ public sealed partial class Cloudbank : ModSystem
         berths[k] = default; revision++;
         Sync();
     }
-    static bool InCity(Vector2 center)
+    internal static bool InCity(Vector2 center)
     {
         int x = (int)(center.X / 16), y = (int)(center.Y / 16);
         if (Natural != default && x >= Natural.X - 10 && x < Natural.X + CloudbankPlan.Width + 10 &&

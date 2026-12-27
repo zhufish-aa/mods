@@ -167,6 +167,7 @@ public sealed partial class Othersea : ModSystem
             Carve(a,stone);
         }
         TwoShores.Write();
+        HarbourWorld.StarPools();
         progress.Set(.72f);
         for(int x=44;x<Width-44;x++){
             for(int y=44;y<Height-42;y++){

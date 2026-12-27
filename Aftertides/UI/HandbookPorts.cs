@@ -84,12 +84,12 @@ public sealed partial class TideHud
             2 when !Main.hardMode => S("困难模式开启后，沿逆瀑送鲤换鳞。", "Hardmode: carry fry up the falls for scales."),
             2 when Cloudbank.Restored => S("送雨回渡口，双鳞锻一把抓钩。", "Carry rain home. Forge a hook with both scales."),
             2 => S("从西帆渡出发，护送幼鲤攀逆瀑。", "From Sail Quay carry fry up the falls."),
-            _ when Strand.CanMake(stop) => S("滩灯已能制作，带一盏回家。", "This lantern is ready to craft."),
+            _ when Strand.CanMake(stop) => S("滩灯配方已解锁", "Lantern recipe unlocked"),
             _ when !Strand.BothLandings(stop) => S("遗址缺损，改走就地远征也能制灯。", "Damaged site. Sail locally for a lantern."),
             _ => S("两侧高台各有星火，点亮后回中央。", "Light both ledges, then return to the middle.")
         };
         Txt(hook, 568, 497, .74f, White, 0, 293);
-        Txt(S("岸上支线   >   四地任选", "Shore guide   >   All four coasts"), 568, 523, .70f, hot ? White : Bone, 0, 293);
+        Txt(S("岸上支线    >", "Shore guide    >"), 568, 523, .70f, hot ? White : Bone, 0, 293);
         if (hot && click) VisitDistrict(i);
     }
     static void VisitDistrict(int i)
@@ -182,7 +182,7 @@ public sealed partial class TideHud
             Rule(31, 417, 292);
             Stamp(Ink.Art("Soundings/GillwheelKit"), 54, 454, 41);
             Txt(S("昼行先入水，夜行先换息。", "Water first by day, air at night."), 80, 440, .77f, White, 0, 234);
-            Couple(S("接鱼后即使日夜交替，也沿出发时的路线送完。", "Even if day turns to night, finish the route you started."),
+            Couple(S("路线以接鱼时为准。", "The route locks in at pickup."),
                 35, 488, 285, .75f, Mist);
         }
         if (area == 1)
@@ -202,7 +202,7 @@ public sealed partial class TideHud
         bool watching = shorePin == i || shorePin >= 0 && Landfall.Region(shorePin) == area && (area == 0 || area == 2);
         bool onboard = Crossing.Running || ShoreBook.Current >= 0;
         bool canFollow = watching || available && !onboard;
-        string title = watching ? S("收起支线指针", "Hide guide") :
+        string title = watching ? S("取消追踪", "Untrack") :
             onboard ? S("先结束远征或拾遗", "Finish your errand or voyage") :
             available ? S("追踪  ·  ", "Track  ·  ") + pin.Name : S("本站尚未就绪", "No target here");
         Button(357, 505, 200, 45, Mist, S("实地海图  >", "World chart  >"), true, map, .78f);
@@ -210,8 +210,7 @@ public sealed partial class TideHud
         if (map && click) { PassageFromNotes(i, true); return; }
         if (point)
         {
-            if (available && !onboard) Tooltip(pin.Name + "\n" + Travel(p, pin) + "\n" +
-                S("支线指针会替换原有追踪，不会传送。", "Replaces your compass. No teleport."));
+            if (available && !onboard) Tooltip(Travel(p, pin));
             else if (!onboard) Tooltip(sheet.More);
             if (click && canFollow)
             {

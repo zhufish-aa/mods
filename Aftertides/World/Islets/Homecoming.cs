@@ -46,13 +46,13 @@ public sealed partial class SkyRelay
         string flag = h.Style < 0 ? L("先选一种引航", "Choose a guide first") : Aftertides.Bound + " · " + Pennant(h.Style);
         if (tied) flag += L("    上升时", "    Rising: ") + Aftertides.Bound + " · " + Pennant(h.Style ^ 1);
         string help = !Homeflight.Knotted ?
-            L("四户都安顿好了。到柜台前跑跳接燕，系好双旗。", "Walk and jump on this deck to unlock the double pennant.") :
+            L("柜台前接燕，解锁双旗。", "Walk and jump on this deck to unlock the double pennant.") :
             !ready ? L("同卷两路都走过，方可把两种引航系在一起。", "Learn both routes in a chapter to tie their guides together.") :
-            tied ? L("已系双旗。只有上升途中施放回潮才换用另一招。", "Only rising changes your answer. The usual guide works otherwise.") :
-            L("系上双旗，起跳上升时回潮可用本卷另一招。", "Tie both flags to switch guides when answering on the rise.");
+            tied ? L("上升时切换引航", "Alternate guide while rising") :
+            L("双旗下，上升时切换引航。", "Tie both flags to switch guides when answering on the rise.");
         if (noteTime > 0 && message == SkyMove.Denied) help = Feedback(message, 0);
         Label(flag, 22, 376, 388, .91f, Wake);
-        Label(help, 22, 403, 388, .82f, Fog);
+        if(!tied||noteTime>0&&message==SkyMove.Denied)Label(help, 22, 403, 388, .82f, Fog);
         if (Button(Homeflight.Knotted ? L("重走归航", "Walk again") : L("引燕归航", "Walk home"),
             421, 380, 121, 39, click, Parchment, true, !Homeflight.Knotted))
         {

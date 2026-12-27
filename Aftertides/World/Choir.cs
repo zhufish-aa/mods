@@ -187,6 +187,7 @@ public abstract class Chorister:ModNPC
                     var who=Main.player[near];
                     ReefWorld.Inscribe(Voice);
                     Item.NewItem(NPC.GetSource_Loot(),who.Hitbox,ModContent.ItemType<HarmonicShard>(),Main.rand.Next(1,3));
+                    Item.NewItem(NPC.GetSource_Loot(),who.Hitbox,ModContent.ItemType<CloudDown>(),Main.rand.Next(2,5));
                     Item.NewItem(NPC.GetSource_Loot(),who.Hitbox,Atlas.Material(Voice),Main.rand.Next(2,5));
                     NPC.netUpdate=true;
                 }

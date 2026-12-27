@@ -20,6 +20,7 @@ public sealed partial class Aftertides : Mod
     {
         if(reader.BaseStream.Length<=reader.BaseStream.Position)return;
         int opcode=reader.ReadByte();
+        if(HarbourWorld.Receive(reader,opcode,whoAmI))return;
         if(Othersea.Receive(reader,opcode,whoAmI))return;
         if(WhalebinderWorld.Receive(reader,opcode,whoAmI))return;
         if(Crossing.Receive(reader,opcode,whoAmI))return;

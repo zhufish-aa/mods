@@ -86,7 +86,9 @@ internal static partial class Reflection
                     int code=t.HasUnactuatedTile?lut[t.TileType]:0;
                     if(shore&&code==Dunes&&y<Main.worldSurface+110)code=Ocean;
                     if(code==Forest&&y>Main.rockLayer+18)code=Rock;
-                    col[y]=(byte)code;
+                    // A water sample occupies an empty cell, never a solid material id.
+                    col[y]=code==0&&t.LiquidAmount>0&&t.LiquidType==LiquidID.Water?
+                        (byte)(128+(t.LiquidAmount>>1)):(byte)code;
                     // The panorama takes the place of natural cave backing.
                     // Keep the built walls of the player's old settlements.
                     walls[y]=t.WallType<WallID.Count&&Main.wallHouse[t.WallType]?t.WallType:(ushort)0;
@@ -118,6 +120,10 @@ internal static partial class Reflection
             r.BaseStream.ReadExactly(MemoryMarshal.AsBytes(walls.AsSpan()));
             if(x<42||x>=W-42)continue;
             for(int y=42;y<H-42;y++){
+                if(rock[x*H+y]>=128){
+                    Tile water=Main.tile[x,y];water.LiquidType=LiquidID.Water;
+                    water.LiquidAmount=(byte)((rock[x*H+y]-128)*2+1);rock[x*H+y]=0;
+                }
                 if(rock[x*H+y]!=0)solids++;
                 if(walls[y]!=0)Main.tile[x,y].WallType=walls[y];
             }
@@ -140,6 +146,7 @@ internal static partial class Reflection
             if(x%100==0)progress.Set(.59+.37*x/W);
         }
         Strata.SeedVeins(type,Main.ActiveWorldFileData.Seed);
+        HarbourWorld.OldGold();
         progress.Set(1);
     }
     internal static void Clear(){

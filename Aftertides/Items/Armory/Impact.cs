@@ -20,6 +20,15 @@ public sealed partial class WakeTrace
             radius = pose.Y;
             return;
         }
+        if (Slot == 2) {
+            // Grip and emitter use the same lift, snap and recovery.
+            float draw = Ease(age / 4f);
+            float drive = Ease((age - 4) / 2f);
+            float settle = Ease((age - 8) / 9f);
+            axis = Ray(angle + Facing * (-.46f * draw + .57f * drive - .11f * settle));
+            radius = 68;
+            return;
+        }
         float kick = Slot == 37 ? .23f : Slot == 62 ? .49f : .32f;
         float recoil = Ease(age / 2.5f) * (1 - Ease((age-3) / 10f));
         axis = Ray(angle - Facing * kick * recoil);

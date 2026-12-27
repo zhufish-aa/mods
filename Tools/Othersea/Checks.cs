@@ -21,6 +21,10 @@ namespace OtherseaCheck;
 public sealed partial class Studio
 {
     bool running;
+    // This stage draws its own sky and terrain, without a combat trace.
+    static bool CombatLog => false;
+    static bool daylight => false;
+    static bool wallTest => false;
     static void Require(bool ok,string s){
         if(!ok)throw new Exception(s);
         Log("PASS "+s);
@@ -37,6 +41,10 @@ public sealed partial class Studio
     static Vector2 Latch(int i)=>(Vector2)Call("Othersea","Lock",i);
     static bool Opened(int i)=>(bool)Call("Othersea","Claimed",i);
     static bool Lit(int i)=>(bool)Call("Othersea","IsLit",i);
+    static object MapKey(string key)=>Enum.Parse(TypeOf("ChartPoint"),key);
+    static Point Landing(string key)=>(Point)Call("HarbourWorld","Site",MapKey(key));
+    static bool WasOpened(string key)=>(bool)Call("HarbourWorld","Claimed",MapKey(key));
+    static string Fishery(Point at)=>Call("Fisheries","At",at.X,at.Y).ToString();
     partial void Run(){
         if(running)return;
         running=true;
@@ -61,6 +69,17 @@ public sealed partial class Studio
         Invoke("LoadWorld");
         Require((bool)Property("Active")&&T.maxTilesX==4200&&T.maxTilesY==1800&&T.tile[2100,694].HasTile,"world generation, solid harbour");
         Require(NPC.downedMoonlord&&Voyage.Cleared(12),"inherited Moon Lord and voyage");
+        foreach(string label in new[]{"StarWest","StarEast","StarHarbour"}){
+            var place=Landing(label);int count=0;
+            if(place!=default)for(int x=place.X-17;x<=place.X+17;x++){
+                int y=place.Y;
+                while(y<place.Y+25 && T.tile[x,y].LiquidType==LiquidID.Water && T.tile[x,y].LiquidAmount>0 &&
+                    !WorldGen.SolidTile(x,y)){ count++;y++; }
+            }
+            Require(place!=default&&count>=300&&Fishery(place)=="Reach",label+" star pool "+place+" water="+count);
+        }
+        Require(Landing("StarWest").X<Landing("StarHarbour").X&&Landing("StarHarbour").X<Landing("StarEast").X,
+            "port, western and eastern fisheries agree with their map labels");
         var ports=(Array)Get("Ports");
         int bottles=((Array)Get("Islets")).Length;
         Require(bottles>18&&bottles<64,bottles+" bottle sites");
@@ -203,6 +222,7 @@ public sealed partial class Studio
             pristine[a,b]=tile.HasTile?id+1:0;
             if(empty||quarry&&(id is TileID.SnowBlock or TileID.IceBlock or TileID.BreakableIce||a>=2020&&a<2026))
                 tile.ClearTile();
+            if(empty||scenario=="dry")tile.LiquidAmount=0;
             reference[a,b]=tile.HasUnactuatedTile&&T.tileSolid[id]&&!T.tileSolidTop[id]&&!T.tileContainer[id];
         }
         int bg=WorldGen.jungleBG,snow=WorldGen.snowBG,desert=WorldGen.desertBG;
@@ -221,9 +241,39 @@ public sealed partial class Studio
         Require((bool)Property("Active")&&(bool)TypeOf("Reflection").GetField("Here",All).GetValue(null)
             &&T.maxTilesX==width&&T.maxTilesY==height,"full-size mirror "+size);
         Require(WorldGen.jungleBG==bg&&WorldGen.snowBG==snow&&WorldGen.desertBG==desert,"native biome background styles");
-        int changed=0,restored=0,different=0;
+        int goldID=ModContent.TileType<OldGoldLock>();
+        int changed=0,restored=0,different=0,furniture=0;
+        var coffers=new[]{"GoldOne","GoldTwo","GoldThree","GoldFour"}.Select(Landing).ToArray();
+        Require(Landing("StarWest")==default,"no leaked star-fishery addresses");
+        if(string.IsNullOrEmpty(legacy)){
+            Point pool=Landing("Ruins");
+            int PoolSize(Point at){
+                if(at==default)return 0;
+                bool Water(int u,int v)=>WorldGen.InWorld(u,v,42)&&!T.tile[u,v].HasTile&&
+                    T.tile[u,v].LiquidAmount>0&&T.tile[u,v].LiquidType==LiquidID.Water;
+                int x=at.X, amount=0;
+                while(Water(x-1,at.Y))x--;
+                for(;Water(x,at.Y);x++)
+                    for(int y=at.Y;Water(x,y);y++)amount++;
+                return amount;
+            }
+            int capacity=PoolSize(pool);
+            Require(capacity>=300&&Fishery(pool)=="Reflection","usable mirror pool "+pool+" cells="+capacity);
+            Require(coffers.All(c=>c!=default)&&coffers.Distinct().Count()==4,"four distinct mainland gold coffers");
+            foreach(var at in coffers)
+                Require((bool)Call("HarbourWorld","Present",Call("HarbourWorld","Find",at),goldID) &&
+                    !Collision.SolidCollision(at.ToWorldCoordinates(0,0),48,32),"non-blocking 3x2 coffer "+at);
+        }
         for(int a=42;a<T.maxTilesX-42;a++)for(int b=42;b<T.maxTilesY-42;b++){
             var tile=T.tile[a,b];
+            // Only the 24 explicitly registered furniture cells may occupy
+            // empty space. Never excuse a replaced solid, collision or platform.
+            if(tile.HasTile && tile.TileType==goldID){
+                if(T.tileSolid[goldID]||T.tileSolidTop[goldID]||(!empty&&reference[a,b])||
+                    !coffers.Any(q=>a>=q.X&&a<q.X+3&&b>=q.Y&&b<q.Y+2))
+                    throw new Exception($"Illegal coffer {a},{b}");
+                furniture++;continue;
+            }
             bool old=tile.HasTile&&(tile.TileFrameX&15)!=0;
             if(old!=reference[a,b])different++;
             if(old!=tile.HasUnactuatedTile||old!=(tile.HasTile&&(tile.TileFrameY&15)!=0))changed++;
@@ -248,6 +298,7 @@ public sealed partial class Studio
             Require(errors==0,"old save upgrade idempotent across a second load");
             return;
         }
+        Require(furniture==24,"24 furniture cells on open ground");
         int recovery=(int)TypeOf("Reflection").GetField("Recovered",All).GetValue(null);
         Require((empty?restored>1000000&&(recovery&1)!=0:different==0&&(recovery&1)==0)&&changed==0,
             "source solids "+restored+", edits "+different+", mismatched collisions "+changed+", recovery "+recovery);
@@ -332,10 +383,26 @@ public sealed partial class Studio
         for(int k=0;k<80;k++)keeper.PreUpdate();
         Require((bool)Call("Othersea","Shining",p)&&(int)Call("Othersea","Range",p)>420&&p.HeldItem.pick>0,
             "lamp in bag, pick equipped, light reaches full size");
+        int reach=(int)Call("Othersea","Range",p);
+        p.AddBuff(ModContent.BuffType<ClearSong>(),1200);
+        Require(Math.Abs(reach*1.2f-(int)Call("Othersea","Range",p))<1,"lantern bonus in mirror world");
+        p.ClearBuff(ModContent.BuffType<ClearSong>());
+        var firstChest=coffers[0];
+        int Crates()=>T.item.Where(q=>q!=null&&q.active&&q.ModItem is MirrorCrate).Sum(q=>q.stack);
+        void OpenChest()=>Call("HarbourWorld","Open",p,MapKey("GoldOne"));
+        int beforeChest=Crates();
+        p.Center=firstChest.ToWorldCoordinates(193,16);OpenChest();
+        Require(!WasOpened("GoldOne"),"coffer reach enforced");
+        p.Center=firstChest.ToWorldCoordinates(24,16); Terrain();
+        OpenChest();Inspect(p,3);Terrain();OpenChest();
+        Require(WasOpened("GoldOne")&&Crates()==beforeChest+1&&Fishery(firstChest)=="Reflection",
+            "single shared coffer claim in both states");
         int mirror=ModContent.TileType<MirrorStone>();
         void Dig(bool live,bool ore){
             if((bool)Call("Othersea","Shining",p)!=live)Inspect(p,3);
             p.Center=sites[3].ToVector2()*16+new Vector2(8,-21);
+            // Switching the lamp at the gold coffer restarts its 78-tick focus.
+            if(live)for(int t=0;t<80;t++)keeper.PreUpdate();
             Terrain();
             var spot=sites[3];
             for(int b=spot.Y+1;b<spot.Y+17;b++)for(int a=spot.X-18;a<=spot.X+18;a++){
@@ -370,6 +437,11 @@ public sealed partial class Studio
         Invoke("LoadWorld");
         Require(mined.All(q=>!T.tile[q.X,q.Y].HasTile)&&sites.SequenceEqual(recorded)&&(bool)Call("Reflection","Lit",2),
             "both faces remain mined, signs and lit sites preserved after save/reload");
+        Point afterPool=Landing("Ruins");
+        Require(afterPool!=default&&T.tile[afterPool.X,afterPool.Y].LiquidAmount>0&&Fishery(afterPool)=="Reflection",
+            "ruins fishery survives save and reload");
+        Require(WasOpened("GoldOne")&&!WasOpened("GoldTwo")&&coffers[0]==Landing("GoldOne"),
+            "coffers and claims preserved after save/reload");
         Require(recovery==(int)TypeOf("Reflection").GetField("Recovered",All).GetValue(null),"preserved recovery across reload");
         Require(WorldGen.jungleBG==bg&&WorldGen.snowBG==snow&&WorldGen.desertBG==desert,"saved native styles");
         // Only after the last save. The camera fixture never reaches disk.

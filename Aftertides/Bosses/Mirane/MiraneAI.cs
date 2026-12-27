@@ -103,7 +103,8 @@ public abstract partial class TideLord
 
     public override void ModifyIncomingHit(ref NPC.HitModifiers modifiers)
     {
-        if (Index == 19 && miraneExhausted)
+        if (HasStorm) modifiers.FinalDamage *= Storm.Exposure;
+        else if (Index == 19 && miraneExhausted)
             modifiers.FinalDamage *= 1.35f;
         else if (Index == 18 && syzygyRested)
             modifiers.FinalDamage *= 1.25f;
@@ -111,6 +112,7 @@ public abstract partial class TideLord
 
     public override bool CheckDead()
     {
+        if (HasStorm) { Storm.Cancel(); return true; }
         if (Index == 14) return RubyCourtCheckDead();
         if (Index == 15) return NoctilucaCheckDead();
         if (Index == 16) return MeridianCheckDead();

@@ -31,12 +31,14 @@ internal static class CuePocket
             if(npc.ModNPC is not TideLord lord||npc.IsABestiaryIconDummy||npc.Opacity<.015f||
                 (uint)lord.Index>=Atlas.Count||npc.life<=0)continue;
             if(!live){field.Clear(width,height);live=true;witness=lord;}
+            if (lord.HasStorm) { lord.Storm.Protect(camera); continue; }
             Surge.PinCues(lord,camera);
             if(lord.Index==12)lord.PinSwim(camera);
         }
         if(!live)return;
         foreach(var p in Main.ActiveProjectiles){
-            if(p.ModProjectile is Echo echo)echo.PinCue(camera);
+            if (p.ModProjectile is StormHazard energy) energy.Protect(camera);
+            else if(p.ModProjectile is Echo echo)echo.PinCue(camera);
             else if(p.ModProjectile is CantataNote ch)ch.Protect(camera);
         }
         if(field.Blank)live=false;

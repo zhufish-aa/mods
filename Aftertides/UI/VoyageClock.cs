@@ -266,8 +266,8 @@ public sealed partial class TideHud
         Color c = CallTone(card.Call);
         if (!near)
         {
-            action = Crossing.Center.X < p.Center.X ? S("掉队了，向左回航", "Off course! Return left") :
-                S("掉队了，向右回航", "Off course! Return right");
+            action = Crossing.Center.X < p.Center.X ? S("向左回航", "Return left") :
+                S("向右回航", "Return right");
             c = Ember;
         }
         Txt(action, 225, 40, .89f, c*a, .5f, 258);
@@ -279,9 +279,9 @@ public sealed partial class TideHud
         float warning = PulseAt(loss, 142);
         if (warning > 0)
         {
-            string reason = rank == 2 ? S("金帆未达，仍可拿银帆", "Gold missed. Silver still in reach.") :
-                Crossing.Errors > 1 ? S("仍可拿铜帆，材料照常结算", "Bronze and materials still in reach.") :
-                S("银帆时限已过，仍可拿铜帆", "Silver time passed. Bronze in reach.");
+            string reason = rank == 2 ? S("金帆失效", "Gold missed") :
+                Crossing.Errors > 1 ? S("失误超限", "Miss limit exceeded") :
+                S("银帆超时", "Silver time expired");
             Txt(reason, 224, 95, .74f, Cameo*EaseGlass(warning*4), .5f, 322);
         }
         else if (rank > 1 && Crossing.Errors == (Crossing.Storm ? 2 : 1) && PulseAt(stung, 126) > 0)
@@ -303,7 +303,7 @@ public sealed partial class TideHud
 
     static string VoyageFooter(int i,int tier)
     {
-        if(tier<=0)return S("重开图志，再次启航","Reopen the Atlas to try again");
+        if(tier<=0)return "";
         if(HasKeepsake(i))
         {
             // The trip has ended: live Offshore and the selection counters
@@ -312,38 +312,34 @@ public sealed partial class TideHud
             return i==7?S("试栽结束，实地树林未变","Trial complete. Grove unchanged"):
                 S("试寄结束，港口留信未变","Trial complete. Letter unchanged");
         }
-        return tier==3?S("金帆   ·   和鸣碎片 ×1","Gold   ·   Harmonic shard ×1"):
-            S("图志里可查下一程","See your Atlas for the next leg");
+        return tier==3?S("和鸣碎片 ×1","Harmonic shard ×1"):"";
     }
 
     static void LandedPlate(int w, int h)
     {
         if ((uint)Crossing.LastReturn >= Atlas.Count || Crossing.AnchorNotice <= 0 || Main.mapFullscreen) return;
         int i = Crossing.LastReturn, tier = Crossing.LastTier;
-        float a = EaseGlass(Crossing.AnchorNotice/45f);
-        PlaceClock(w, h, true);
-        var chart = Ink.Art("Passages/ShipLog");
-        Case(chart, a);
-        Crossing.Sign(Batch, i, V(DialX,DialY), z*.84f, 0, a);
-        if (tier < 0)
-        {
-            Stamp(Ink.Art("Gear/TideAtlas"), ClockX, 49, 41, a);
-            Txt(Atlas.Data[i].Name, 95, 19, .85f, Cameo*a, 0, 163);
-            Txt(S("战后手记","Logbook"), 355, 19, .76f, Jade*a, 1, 92);
-            Txt(S("打开潮汐图志，挑选下一程", "Open the Atlas to choose your course"), 225, 40, .85f, White*a, .5f, 258);
-            Txt(S("拾遗   ·   远征   ·   职业图纸", "Errands   ·   Passage   ·   Patterns"), 225, 64, .63f, Mist*a, .5f, 220);
+        // Keep the logbook bookmark alive after the short notification fades.
+        int age=(tier<0?535:445)-Crossing.AnchorNotice;
+        int duration=tier<0?134:tier==0?100:232;
+        if(age>=duration)return;
+        float a=EaseGlass((duration-age)/35f)*EaseGlass((age+1)/12f);
+        PlaceClock(w,h,true);
+        if(tier<=0){
+            Batch.Draw(Ink.Art("UI/ShoreEcho"),R(63,0,322,48),Color.White*a);
+            Stamp(Ink.Art(tier<0?"Gear/TideAtlas":"Chart/"+Atlas.Data[i].Key),93,23,29,a);
+            Txt(tier<0?Atlas.Data[i].Name:Soundings.At(i).Title,117,12,.81f,White*a,0,160);
+            Txt(tier<0?S("已记录","Logged"):S("收帆","Returned"),362,13,.74f,Cameo*a,1,81);
+            return;
         }
-        else
-        {
-            Timepiece(chart, Crossing.LastTime/60, tier, a, false);
-            Txt(Soundings.At(i).Title, 95, 19, .84f, Cameo*a, 0, 161);
-            Txt(tier > 0 ? S("归航","Home") : S("收帆","Returned"), 355, 19, .77f, Jade*a, 1, 91);
-            string reward=tier>0?Soundings.SpoolName(i/5)+"  ×"+Crossing.LastReward:
-                S("没有损失道具，随时可以重来","Nothing lost. Retry anytime.");
-            bool home=tier>0&&HasKeepsake(i);
-            if(home&&tier==3)reward+=S(" · 和鸣碎片 ×1"," · Shard ×1");
-            Txt(reward,225,40,.89f,White*a,.5f,258);
-            Txt(VoyageFooter(i,tier),225,64,home?.70f:.64f,(home?Cameo:Mist)*a,.5f,home?254:220);
-        }
+        Case(Ink.Art("Passages/ShipLog"),a);
+        Crossing.Sign(Batch,i,V(DialX,DialY),z*.84f,0,a);
+        Timepiece(Ink.Art("Passages/ShipLog"),Crossing.LastTime/60,tier,a,false);
+        string reward=Soundings.SpoolName(i/5)+"  ×"+Crossing.LastReward;
+        if(HasKeepsake(i)&&tier==3)reward+=S(" · 和鸣碎片 ×1"," · Shard ×1");
+        string note=VoyageFooter(i,tier);
+        Txt(Soundings.At(i).Title,225,note==""?25:15,.84f,Cameo*a,.5f,252);
+        Txt(reward,225,note==""?51:39,.89f,White*a,.5f,258);
+        if(note!="")Txt(note,225,64,.70f,Jade*a,.5f,254);
     }
 }

@@ -19,7 +19,7 @@ public sealed class LeadHint:GlobalItem
             35=>Atlas.L("右键标敌，让日轮迎向来敌。顺轮推远，逆轮回弹追击，松开方向键则坠落","Mark to meet a rushing foe. Move with the roll to push on, against it to rebound, or let go to drop."),
             43=>Atlas.L("右键标敌后划动准星，改变侧镜出射方向；停在旧点则沿原路折回","Mark, then flick the cursor to tilt the mirror. Leave it to reflect straight back."),
             51=>Atlas.L("右键标敌，0.7 秒内离原位两格再折回一格内，狐能抢回一次长掠","Mark, step two tiles out and return to within one tile of your print for a long pounce."),
-            59=>Atlas.L("右键标敌，开屏时将准星移至落点十二格外可收羽为远刺，不移则近拢","Mark, then pull the cursor twelve tiles clear of the fan for a long needle. Otherwise it folds close."),
+            59=>Atlas.L("右键标敌，首击时将准星移至目标十二格外，第二击改为远刺","Mark a target. Aim twelve tiles away during the first strike to extend the second thrust."),
             71=>Atlas.L("右键标敌，左右移准星引灯。灯光遇墙停，在第一处触壁点回扫","Mark and steer the beam sideways. It stops at terrain and sweeps back from its first contact."),
             75=>Atlas.L("右键标敌，白鱼离岸后再标另一敌人可分流，随即推开准星三格可拐一次；守原岸则合旋","Mark another foe as dawn departs to split the tide. Immediately aim three tiles beyond to bend once. Keep one mark for an eddy."),
             _=>null

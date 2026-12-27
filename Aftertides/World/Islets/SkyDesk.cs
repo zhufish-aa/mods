@@ -246,7 +246,7 @@ public sealed partial class SkyRelay
         if (h.Mission >= 0) { DrawPlay(h, click); return; }
         Place(696, 438, false);
         var color = IsletPost.Tint(chapter);
-        Sheet(696, 438, color);
+        TideHud.Binding(Batch,Box(0,0,696,438),scale);
         Impression(TideHud.Enamel.Swallow,36,25,34);
         if (Homeflight.Knotted && Next() == 4) HomeBoat(Batch, U(348, 24), scale * .45f, Clock);
         Label(Caption, 63, 14, 252, 1.1f, Parchment);
@@ -307,14 +307,12 @@ public sealed partial class SkyRelay
 
         if (Next() == 4) { DrawReturnFooter(h, click); return; }
         string foot = !Ready(chapter) ? LockText(chapter) : Choice(chapter) >= 0 ?
-            Dwelling(Choice(chapter)) + " · " + IsletPost.NameOf(Home(chapter)) +
-                L("   点已走过的插画重读结局。", "   Select a finished picture to reread its ending.") :
-            L("首次走通的分支在此安家，决定下段支援。另一路仍可重走，解锁引航。",
+            Dwelling(Choice(chapter)) + " · " + IsletPost.NameOf(Home(chapter)) :
+            L("首条航线决定下一卷的支援，两种引航均可解锁。",
               "The first ending settles here and helps next chapter. Both guides can be learned.");
         if (noteTime > 0 && message == SkyMove.Denied) foot = Feedback(message, 0);
         Label(foot, 22, 378, 650, .85f, Ready(chapter) ? Fog : Rust);
-        Label(Aftertides.Bound + " · " + Pennant(h.Style) + L("   仅接可答音符，光束与花种照常躲避。", "   Ordinary notes only. Dodge beams and seeds as usual."),
-            22, 404, 650, .88f, h.Style >= 0 ? Wake : Parchment);
+        if(h.Style>=0)Label("["+Aftertides.Bound+"]  "+Pennant(h.Style),22,404,650,.88f,Wake);
     }
 
     static void DrawEnding(int r, bool click)
@@ -327,7 +325,7 @@ public sealed partial class SkyRelay
         Label(Dwelling(r) + " · " + home, 348, 254, 620, 1.06f, tint, .5f);
         Wrap(Ending(r), 56, 289, 584, .95f, Newsprint, 23);
         Label(Pennant(r) + " · " + Practise(r), 56, 347, 584, .85f, Parchment);
-        if (Button(L("收好航海札记", "Keep this entry"), 229, 384, 238, 36, click, tint, true, true))
+        if (Button(L("返回", "Back"), 229, 384, 238, 36, click, tint, true, true))
         {
             finale = -1; noteTime = 0;
         }

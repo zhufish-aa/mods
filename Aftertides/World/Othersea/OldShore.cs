@@ -59,7 +59,10 @@ internal static partial class OtherseaArt
 
     internal static void BeforeTiles(On_Main.orig_DoDraw_WallsTilesNPCs orig,Main game){
         if(Main.gameMenu||Main.dedServ||Main.myPlayer>=Main.maxPlayers){orig(game);return;}
-        if(!Active)Fracture(Main.spriteBatch,Main.LocalPlayer);
+        if(!Active){
+            Fracture(Main.spriteBatch,Main.LocalPlayer);
+            HarbourWorld.Backdrop(Main.spriteBatch,Main.LocalPlayer);
+        }
         else{
             // tML enters this hook with the background batch open. Restore
             // exactly that state before engine walls, solids, NPCs and players.

@@ -45,8 +45,8 @@ public sealed partial class ShoreHand
             ShoreBeat.Dry=>L("先在地面站稳。","Find firm footing."),
             ShoreBeat.Face=>L("转过身来。","Turn around."),
             ShoreBeat.Lost=>L("离圆环太久。这一圈重绕。","Thread lost. Start this lap again."),
-            ShoreBeat.Early=>L("再等一小会儿。","Not quite yet."),
-            ShoreBeat.Late=>L("这次晚了，原定点还在。","Too late. Retry from your mark."),
+            ShoreBeat.Early=>L("冷却中","Not quite yet."),
+            ShoreBeat.Late=>L("时机已过，定点保留。","Too late. Retry from your mark."),
             ShoreBeat.Hot=>L("太烫，再带它走几步。","Walk a little further to cool it."),
             ShoreBeat.Cold=>L("余温不够，靠近熔炉取火。","Find a furnace to warm it again."),
             ShoreBeat.Brake=>L("速度太快，先刹车。","Brake a little more."),
@@ -71,9 +71,9 @@ internal sealed partial class ShoreWalk
     internal string Detail(in ShoreView v)
     {
         if(Step==0)return Page switch {
-            6=>L("不用自备车。在矿车轨道上乘车即可。","A basic minecart on placed track works."),
+            6=>L("需要矿车轨道","A basic minecart on placed track works."),
             8=>L("白天和夜晚都能拍。","Works by day or by night."),
-            13=>L("音符会逐个亮起，不开声音也能看谱。","The call is visible even without sound."),
+            13=>L("按亮起的顺序演奏。","The call is visible even without sound."),
             19=>L($"已收回信 {ShoreBook.Letters}/6。实地码头也算。",$"{ShoreBook.Letters}/6 letters. Ports also count."),
             _=>L("重来：手记中按住 Shift 再选拾遗。","Shift-click the log entry to restart.")
         };
@@ -105,12 +105,12 @@ internal sealed partial class ShoreWalk
                 if(Step==2)return !v.Backed?L("墙要在你身后。","Stand against a background wall."):
                     !LampSpan(v.Near)?L("高低差不超 5 格。","Up to 5 tiles of height difference."):
                     v.Glare!=0?L("移开障碍或换个落点。","Clear the path or pick another spot."):
-                    L("这里合适。","This spot works.");
+                    L("可安放","Ready");
                 if(Step==3)return InShade(v)?L("别动，叶片要展开了。","Hold still. The leaves are unfurling."):
                     L("让光停在你的身上。","Stop the light with your body.");
                 return L("留出两格，别碰到那盏小灯。","Stay two tiles clear of the nest.");
             case 16:return Step<2?L("换个方向测距，交角会更明显。","Change direction for a clearer crossing."):
-                L("无需挖掘。靠近交点两格内。","No digging. Get within two tiles.");
+                L("距交点两格内。","No digging. Get within two tiles.");
             case 17:return Step>1?L("人物横移一格，灯束移动两格。","1 tile moved turns the beam by 2."):L("灯要架在火把正上方。","Set the lamp above the torch.");
             case 18:
                 if(Bits<4){
@@ -252,7 +252,7 @@ public sealed partial class TideHud
             }
             var view=h.View();
             int stage=Math.Min(w.Step+1,w.Stations);
-            Txt(S($"第 {stage} / {w.Stations} 步",$"STEP {stage}/{w.Stations}"),21,12,.68f,Mist,0,96);
+            Txt(S($"{stage} / {w.Stations}",$"STEP {stage}/{w.Stations}"),21,12,.68f,Mist,0,96);
             Txt(w.Measure(view),237,12,.82f,Bone,1,127);
             bool action=!(w.Page is 2 or 6 or 14 && w.Step==1 || w.Page==14&&w.Step==2 ||
                           w.Page==15&&w.Step==3 || w.Page==13&&w.Step==1);

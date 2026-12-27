@@ -18,9 +18,20 @@ public abstract partial class TideLord
     internal int ChoirAge => choir.Age;
     internal Counterphrase Phrase => choir;
 
-    public override void SendExtraAI(BinaryWriter w){choir.WriteTo(w);if(Index==19)WriteMirane(w);if(Index==18)WriteSyzygy(w);if(Index==17)WriteOssuary(w);if(Index==16)WriteMeridian(w);if(Index==15)WriteNoctiluca(w);if(Index==14)WriteRubyCourt(w);w.Write(curtainSide);if(Index is >=5 and <=9)WriteHighScore(w);if(Index is >=10 and <=12)WriteCanticle(w);if(Index==13)WriteMasque(w);w.Write(Homeground);}
+    public override void SendExtraAI(BinaryWriter w){
+        if (HasStorm) { Storm.Send(w); w.Write(Homeground); return; }
+        choir.WriteTo(w);if(Index==19)WriteMirane(w);if(Index==18)WriteSyzygy(w);if(Index==17)WriteOssuary(w);if(Index==16)WriteMeridian(w);if(Index==15)WriteNoctiluca(w);if(Index==14)WriteRubyCourt(w);w.Write(curtainSide);if(Index is >=5 and <=9)WriteHighScore(w);if(Index is >=10 and <=12)WriteCanticle(w);if(Index==13)WriteMasque(w);w.Write(Homeground);}
     public override void ReceiveExtraAI(BinaryReader r)
     {
+        if (HasStorm) {
+            if (Authority) return;
+            Storm.Receive(r);
+            contact = dash = Tick > 0 && Storm.Touch;
+            NPC.spriteDirection = Storm.Face;
+            NPC.rotation = Storm.Lean * Storm.Face;
+            Homeground = r.ReadBoolean();
+            return;
+        }
         Counterphrase incoming = Counterphrase.ReadFrom(r);
         if(Index==19)ReadMirane(r);if(Index==18)ReadSyzygy(r);if(Index==17)ReadOssuary(r);if(Index==16)ReadMeridian(r);if(Index==15)ReadNoctiluca(r);if(Index==14)ReadRubyCourt(r);NoteSide(r.ReadSByte());
         if(Index is >=5 and <=9)ReadHighScore(r);if(Index is >=10 and <=12)ReadCanticle(r);if(Index==13)ReadMasque(r);

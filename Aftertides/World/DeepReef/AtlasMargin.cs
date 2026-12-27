@@ -19,7 +19,9 @@ public sealed class AtlasMargin : GlobalItem
     {
         if(Main.gameMenu || Main.myPlayer>=Main.maxPlayers || item.ModItem is not TideAtlas ||
             Main.LocalPlayer is not {active:true,dead:false,ghost:false} reader)return;
+        if(Othersea.Active)return;
         var (key,caption,detail,color)=DeepReef.Margin(reader);
+        if(key=="Busy")return;
         tooltips.Add(new TooltipLine(Mod,"Downsea"+key,caption){OverrideColor=color});
         if(!string.IsNullOrEmpty(detail))
             tooltips.Add(new TooltipLine(Mod,"Downsea"+key+"Detail",detail){OverrideColor=new Color(195,217,224)});
@@ -63,7 +65,7 @@ public sealed partial class DeepReef
         if(zone==1 && Main.hardMode && !Upwelling)
             return ("Spring",L("倒悬海 · 跳离岸藤，潜到大蚌的珍珠旁",
                               "Inverted Sea · Leave the vine and dive to the pearl"),
-                L("看到提示就松开方向键和跳跃，随泉水上浮",
+                L("珍珠旁松开方向键和跳跃",
                   "At the signal, let go of movement and Jump"),Mint);
         if(zone==1)
             return ("Sea",L("倒悬海 · 蓝花下有空气，沿干岸也能往下走",

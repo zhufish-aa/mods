@@ -29,6 +29,7 @@ public abstract partial class TideLord: ModNPC
     {
         Main.npcFrameCount[Type]=Index==18 ? 20:16;
         NPCID.Sets.MPAllowedEnemies[Type]=true;
+        if (HasStorm) NPCID.Sets.NoMultiplayerSmoothingByType[Type]=true;
         NPCID.Sets.BossBestiaryPriority.Add(Type);
         NPCID.Sets.TrailCacheLength[Type]=9;
         NPCID.Sets.TrailingMode[Type]=0;
@@ -92,6 +93,7 @@ public abstract partial class TideLord: ModNPC
     }
     public override void HitEffect(NPC.HitInfo hit)
     {
+        if (HasStorm) { Storm.Wound(hit); return; }
         if(!SurgeFragments.Observe)return;
         if(NPC.life<=0)
         {
@@ -219,6 +221,7 @@ public abstract partial class TideLord: ModNPC
     public override bool CanHitPlayer(Player p,ref int cooldownSlot)
     {
         if(!contact||Tick<=0||escaping!=0)return false;
+        if (HasStorm) return Storm.Collides(p.Center,p.Size*.5f);
         if((Index is 16 or 18 or 19)&&dash){
             float at=0;
             if(Collision.CheckAABBvLineCollision(p.position,p.Size,C-NPC.velocity,C,Keel*2,ref at))return true;
@@ -228,6 +231,7 @@ public abstract partial class TideLord: ModNPC
     }
     public override void OnHitPlayer(Player target,Player.HurtInfo hurtInfo)
     {
+        if (HasStorm) { Storm.Contact(target,hurtInfo); return; }
         if(SurgeFragments.Watches(target.whoAmI))
             SurgeFragments.Spawn(target.Center,NPC.velocity,Index,SurgeFragments.Hit,NPC.whoAmI);
     }
@@ -239,9 +243,10 @@ public abstract partial class TideLord: ModNPC
         if(Index==14&&rubyDeath>=0){RubyCourtDeathTick();return;}
         if(Index==19&&miraneDeath>=0){MiraneDeathTick();return;}
         if(Index==18&&syzygyDeath>=0){SyzygyDeathTick();return;}
-        if(!NPC.HasValidTarget||Tick%60==0) NPC.TargetClosest(false);
+        if (!NPC.HasValidTarget || (!HasStorm && Tick%60==0) || (HasStorm && Authority && (Tick <= 0 || Delta.LengthSquared()>2450f*2450f))) NPC.TargetClosest(false);
         if(!NPC.HasValidTarget || Delta.LengthSquared()>3800f*3800f)
         {
+            if (HasStorm && escaping == 0) { Storm.Cancel(); NPC.ai[0] = 0; if (Authority) NPC.netUpdate=true; }
             ChoirReset();
             if(Index==17&&escaping==0)ClearOssuaryProjectiles();
             if(Index==16&&escaping==0)ClearMeridianProjectiles();
@@ -259,6 +264,7 @@ public abstract partial class TideLord: ModNPC
         Bill=default;
         note*=.926f;
         halo*=.954f;
+        if (HasStorm) { ConductStorm(); return; }
         if(Index==19){MiraneAI();return;}
         if(Index==18){SyzygyAI();return;}
         if(Index==17){OssuaryAI();return;}
@@ -318,6 +324,7 @@ public abstract partial class TideLord: ModNPC
 
     public override bool PreDraw(SpriteBatch batch, Vector2 screenPos, Color drawColor)
     {
+        if (HasStorm && !NPC.IsABestiaryIconDummy) { Storm.Draw(batch,screenPos,drawColor); return false; }
         if(Index==17&&!NPC.IsABestiaryIconDummy){DrawOssuary(batch,screenPos);return false;}
         var tex=Ink.Art("Boss/"+D.Key);
         int count=Main.npcFrameCount[Type];

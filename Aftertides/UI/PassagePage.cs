@@ -38,7 +38,13 @@ public sealed partial class TideHud
     static void Button(int x,int y,int w,int h,Color tint,string label,bool available,bool hot,float size=.91f)
     {
         KeyFace(x,y,w,h,tint,available,hot);
-        Txt(label,x+w/2f,y+h/2f-13*size,size,available?White:Mist,.5f,w-22);
+        bool back=label.StartsWith("< ",StringComparison.Ordinal);
+        bool next=label.EndsWith(" >",StringComparison.Ordinal);
+        if(next||back){
+            Chevron(back?x+16:x+w-16,y+h/2,back,hot);
+            label=back?label[1..].TrimStart():label[..^1].TrimEnd();
+        }
+        Txt(label,x+w/2f+(back?7:next?-7:0),y+h/2f-13*size,size,available?White:Mist,.5f,w-(next||back?38:20));
     }
     static void CallButtons(bool click,string reason)
     {
@@ -48,7 +54,7 @@ public sealed partial class TideHud
         string action=available?(Voyage.Cleared(selected)?S("再 战","REMATCH"):S("唤 醒 潮 主","CALL THE TIDE")):reason;
         Button(415,484,236,55,tint,action,available,hot,1.01f);
         var alt=Atlas.Course(selected);
-        if(hot&&(!available||alt!=""))Main.instance.MouseText(alt==""?reason:available?alt:reason+"\n"+alt);
+        if(hot&&alt!="")Main.instance.MouseText(alt);
         KeyFace(664,484,201,55,Sea,true,explore);
         Crossing.Sign(Batch,selected,V(692,510),z*.70f);
         Txt(S("远 征","PASSAGE"),773,490,.86f,explore?White:Sea,.5f,134);
@@ -147,7 +153,6 @@ public sealed partial class TideHud
         if(outfitting){int prior=school;OutfitPage(click);if(prior!=school)choseSchool=true;return;}
         if(worldChart){WorldPage(click);return;}
         bool sailing=Crossing.Running,owner=sailing&&Crossing.Captain==Main.myPlayer;
-        string map=S($"远征航线   {Crossing.Completed}/20",$"PASSAGES   {Crossing.Completed}/20");
         bool world=Over(30,210,234,40);
         Button(30,210,234,40,Sea,S("< 实地海图","< WORLD CHART"),true,world,.8f);
         if(world&&click){worldChart=true;SoundEngine.PlaySound(SoundID.MenuTick);return;}
@@ -155,24 +160,28 @@ public sealed partial class TideHud
         int prev=selected;
         Map(click);if(selected!=prev)return;
         Txt(Soundings.Trophy(stars),32,395,.8f,stars>0?Bone:Mist,0,96);
-        Txt(S($"归航 {Crossing.Total(selected)}  ·  最快 {Crossing.Fastest(selected)}",
+        if(stars>0)Txt(S($"归航 {Crossing.Total(selected)}  ·  最快 {Crossing.Fastest(selected)}",
               $"x{Crossing.Total(selected)}  ·  BEST {Crossing.Fastest(selected)}"),393,395,.74f,Mist,1,250);
         string filed=selected==19?FiledLetter():"";
         Para(filed!=""?filed:stars>0?route.Ending:route.Story,32,425,359,.78f,White,22);
         Rule(31,478,364);
         bool choice=HasKeepsake(selected)&&Landfall.Site(selected,out _);
-        var post=choice?FieldNote(selected)+"   >":IsletPost.Hint(Main.LocalPlayer);
-        Txt(post,32,487,.76f,Sea,0,360);
-        if(Over(30,483,365,30))
-        {
-            Tooltip(choice?FieldStory(selected):post);
-            if(choice&&click){worldChart=true;TickPage();return;}
+        if(choice){
+            Txt(FieldNote(selected),35,495,.78f,Sea,0,323);
+            bool detail=Over(30,483,365,49);
+            Chevron(376,506,false,detail);
+            if(detail){
+                Tooltip(FieldStory(selected));
+                if(click){worldChart=true;TickPage();return;}
+            }
+        }else{
+            Insignia(Batch,Enamel.Letter,V(53,511),31*z);
+            Txt(S($"邮戳   {IsletPost.Stamps}/8",$"Post   {IsletPost.Stamps}/8"),79,500,.78f,White,0,110);
+            Insignia(Batch,Enamel.Swallow,V(217,511),31*z);
+            Txt(S($"引航   {SkyRelay.Next()}/4",$"Guides   {SkyRelay.Next()}/4"),242,500,.78f,White,0,149);
+            if(Over(30,483,162,51))Tooltip(IsletPost.Hint(Main.LocalPlayer));
+            if(Over(197,483,198,51))Tooltip(SkyRelay.Hint(Main.LocalPlayer));
         }
-        string relayClue=SkyRelay.Hint(Main.LocalPlayer);
-        if(choice)relayClue=S("就地航线只领航奖，不改港口。点上方去实地。","Local rewards only. Open the chart above to change the port.");
-        else if(string.IsNullOrEmpty(relayClue))relayClue=S("在高空找邮驿。白天、夜晚各有一封来信。","Sky post: a new song by day and by night.");
-        Txt(relayClue,32,516,.72f,Mist,0,359);
-        if(Over(30,514,365,24))Main.instance.MouseText(relayClue);
         Rule(405,218,330,true);
         Txt(Crossing.Banner(selected)+"   /   "+(tempest?S("逆风","Gale"):S("顺风","Fair")),424,217,.74f,Sea,0,234);
         Txt(CourseSize(selected)+"   ·   "+(route.Seconds*(tempest?44:60)/60)+S(" 秒","s"),868,217,.74f,Mist,1,196);
@@ -185,8 +194,8 @@ public sealed partial class TideHud
         Rule(424,346,445);
         // The four schools share a material from this chapter, but not a guaranteed prize.
         Stamp(ChapterThread(chapter),445,370,37);
-        Txt(S($"归航   {mat} ×{(tempest?"7–8":"4–5")}  ·  指向装备查看配方",
-              $"Reward   {mat} ×{(tempest?"7–8":"4–5")}  ·  Hover for recipes"),471,357,.78f,Sea,0,397);
+        Txt(S($"归航   {mat} ×{(tempest?"7–8":"4–5")}",
+              $"Reward   {mat} ×{(tempest?"7–8":"4–5")}"),471,357,.78f,Sea,0,397);
         for(int j=0;j<4;j++){
             int x=423+j*113;
             bool hover=Over(x,387,106,76);
@@ -211,12 +220,11 @@ public sealed partial class TideHud
         Button(546,478,106,55,tempest?Bone:Sea,tempest?S("逆风","GALE"):S("顺风","FAIR"),stars>0&&!sailing,mode);
         Button(663,478,207,55,owner?Bone:tint,label,valid||owner,launch);
         if(mode)Main.instance.MouseText(stars==0?S("先完成本航线一次。","Finish this passage first."):S("逆风航程较短，失误两次以内得金帆与和鸣碎片。","Gale: less time. At most two misses for gold and a Harmonic Shard."));
-        if(launch&&!sailing&&learned)Tooltip(LocalCourse(selected,S("在身边展开航线，不改地形。在本页可随时收帆。","Deploys here, without changing the terrain. Return here to withdraw.")));
-        if(chapter==0)Txt(S("航线不消耗道具，也不会锁住下一场首领战的进度。","No cost. Optional passages never gate the next guardian."),646,540,.68f,Mist,.5f,445);
-        else{
+        if(launch&&!sailing&&learned&&choice)Tooltip(FieldStory(selected));
+        if(chapter>0){
             int fork=chapter*5+3;
             var sea=Atlas.Alternate(fork);
-            Txt(Atlas.SoundingName(fork)+(sea?S("  ·  通航","  ·  OPEN"):S("  ·  指向此处查看绕行路线","  ·  Hover for a shortcut")),646,540,.74f,sea?Sea:Bone,.5f,445);
+            Txt(Atlas.SoundingName(fork)+(sea?S("  ·  通航","  ·  OPEN"):S("  ·  绕行","  ·  Shortcut")),646,540,.74f,sea?Sea:Bone,.5f,445);
             if(Over(421,535,449,32))Main.instance.MouseText(Atlas.Course(fork));
         }
         if(!click)return;

@@ -14,7 +14,7 @@ namespace Aftertides;
 
 public sealed partial class TideHud
 {
-    internal static bool QuietSurvey => !open && !closing && !tracking && !habitat && !SkyRelay.LedgerVisible;
+    internal static bool QuietSurvey => !open && !closing && !tracking && !OtherseaUI.Open && !SkyRelay.LedgerVisible;
 }
 
 public sealed class RootSigns : ModMapLayer
@@ -117,7 +117,7 @@ public sealed partial class DeepReef
             if (!LiveSpring()) return default;
             if (Upwelling) return new("BreathMark",L("泉眼已开 · 在发亮的长藤旁按住跳跃","Spring awake · Hold jump by a lit vine"),Mint,4);
             if (!Main.hardMode) return new("BellMark",L("大蚌还在闭息 · 进入困难模式后再来","The shell is quiet. Return in Hardmode"),Mint,5);
-            if (hand.Rising || hand.Held>0) return new("BreathMark",L("保持松手，随水流上浮","Stay still and rise with the current"),Mint,6);
+            if (hand.Rising || hand.Held>0) return new("BreathMark",L("随水流上浮","Stay still and rise with the current"),Mint,6);
             if (p.pulley || !p.wet)
                 return new("BreathMark",L("先离开岸藤，再潜到大蚌的珍珠旁","Leave the vine, then dive to the pearl"),Mint,8);
             if (p.mount.Active || p.grapCount>0 || p.controlHook || p.controlMount)
@@ -132,9 +132,9 @@ public sealed partial class DeepReef
             if (Chorus) return default;
             if (!NPC.downedMoonlord)
             {
-                if (!Main.hardMode) return new("SongMark",L("记住鲸首 · 困难模式先去涌泉岸","Remember the skull. Visit the spring in Hardmode"),Pearl,9);
-                if (!Upwelling) return new("BreathMark",L("鲸骨还在沉睡 · 先去涌泉岸唤醒逆流","While the whale sleeps, wake the rising spring"),Mint,9);
-                return new("SongMark",L("鲸骨沉睡 · 击败月亮领主后再来","The bones sleep until the Moon Lord falls"),Pearl,9);
+                if (!Main.hardMode) return new("SongMark",L("困难模式解锁涌泉岸","Remember the skull. Visit the spring in Hardmode"),Pearl,9);
+                if (!Upwelling) return new("BreathMark",L("涌泉岸的逆流尚未唤醒","While the whale sleeps, wake the rising spring"),Mint,9);
+                return new("SongMark",L("需击败月亮领主","The bones sleep until the Moon Lord falls"),Pearl,9);
             }
             if (!Upwelling) return new("BreathMark",L("先去倒悬海的泉岸，唤醒逆流","Wake the rising spring in the Inverted Sea first"),Mint,10);
             if (hand.Notes>=3) return default;
@@ -150,7 +150,7 @@ public sealed partial class DeepReef
             return p.pulley ?
                 new("BreathMark",L("松开藤绳，按住跳跃借流上行","Let go of the vine. Hold jump to rise"),Mint,14) :
                 p.wings>0 && p.wingTime>0 ? default :
-                new("BreathMark",L("沿发亮的长藤按住跳跃，就能乘流上行","Hold jump beside a lit vine to rise"),Mint,19);
+                new("BreathMark",L("亮藤旁按住跳跃上升","Hold jump beside a lit vine to rise"),Mint,19);
         if (hand.Wind && p.velocity.Y>WhaleRider.WindFallSpeed)
             return new("WindMark",L("再按一次跳跃，展开风种","Tap jump again to unfold the seed"),Reed,15);
         if (hand.CanPick && !p.wet)
@@ -252,7 +252,7 @@ public sealed partial class DeepReef
         // Camera coordinates are converted to logical UI pixels at the call site.
         // The usable window (including margins) must use the same units.
         float ui=Math.Max(.1f,Main.UIScale);
-        int viewW=(int)(Main.screenWidth/ui),viewH=(int)(Main.screenHeight/ui);
+        int viewW=Main.screenWidth,viewH=Main.screenHeight;
         float size=FontAssets.MouseText.Value.MeasureString(cue.Text).X;
         float scale=Math.Min(.91f,Math.Max(1,viewW-94)/Math.Max(size,1));
         int width=(int)MathF.Ceiling(size*scale)+58;

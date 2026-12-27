@@ -99,41 +99,42 @@ public sealed partial class TideHud
             if(nextPort<0)nextPort=first;
             bool cur=region==Landfall.Region(i),hot=Over(x,y,120,32);
             TabFace(x,y,120,32,cur,hot);
-            Txt(Landfall.Area(first)+"  "+seen[region]+"/"+known[region],x+60,y+7,.65f,cur?Bone:White,.5f,112);
+            string count=known[region]==0?"":$"  {seen[region]}/{known[region]}";
+            Txt(Landfall.Area(first)+count,x+60,y+7,.65f,cur?Bone:White,.5f,112);
             if(hot){
-                Main.instance.MouseText(S("切换地点：","Cycle port: ")+Landfall.Place(nextPort));
+                Main.instance.MouseText(Landfall.Place(nextPort));
                 if(click){selected=nextPort;chapter=nextPort/5;tempest=false;SoundEngine.PlaySound(SoundID.MenuTick);return;}
             }
         }
         Txt(S("西","W"),L+8,T+H-26,.77f,Mist);
         Txt(S("东","E"),L+W-8,T+H-26,.77f,Mist,1);
-        string key=S("星 你    ·    旗 出生点    ·    航标 实地目的地","You · Flag: spawn · Crest: destination");
-        string travel=field&&!here&&!stamped?i switch{
-            1=>S("沿山肩架绳，分段搭平台落脚补给。","Use hillside ropes with platform rest stops."),
-            2=>S("带木材和绳，沿高处搭平台过谷。","Bring wood and rope. Bridge the valleys."),
-            _ when mouth=>S("带绳和平台。断坡分段下，进井后跟绳走。","Pack rope and platforms. Descend in stages, then follow the well rope."),
-            _ => key
-        }:key;
-        Txt(travel,L+W/2,T+H-26,.69f,White,.5f,W-69);
-        if(Over(L+32,T+H-30,W-64,27))Tooltip(key+"\n"+S("多站重叠时，重复点击对应地区可逐站选择。","For overlapping landmarks, click the region repeatedly to cycle."));
-
-        var target=field?(mouth?KarstWorld.Direction(actor):Landfall.Direction(actor,goal)):S("本世界未找到此站。可选下方就地航线。","Port not present here. Use the local route.");
-        Txt(target,L,468,.78f,here?Bone:Sea,0,W-1);
-        bool marker=Over(31,501,154,46),ferry=Over(197,501,159,46),practice=Over(367,501,170,46);
+        Patch(Station,296,260,18,18,L+125,T+H-25,Color.White);
+        Txt(S("当前位置","You"),L+151,T+H-26,.69f,White,0,83);
+        Patch(Station,320,260,18,20,L+245,T+H-27,Color.White);
+        Txt(S("出生点","Spawn"),L+273,T+H-26,.69f,White,0,85);
+        if(field)Txt(mouth?KarstWorld.Direction(actor):Landfall.Direction(actor,goal),L,468,.78f,here?Bone:Sea,0,W-1);
+        bool stop=Crossing.Running&&Crossing.Captain==Main.myPlayer;
+        bool ok=stop||!Crossing.Running&&voyage&&!Atlas.Busy();
+        bool trackAction=field&&!here&&!stop&&ok;
+        string trackLabel=traced?S("取消追踪","UNTRACK"):S("追踪","TRACK");
+        int ferryX=trackAction?31:197;
+        bool showPin=!trackAction&&(field||traced);
+        bool marker=showPin&&Over(31,501,154,46);
+        bool ferry=field&&Over(ferryX,501,356-ferryX,46);
+        bool local=field||!ok||stop;
+        int localX=field?367:traced?197:31;
+        bool practice=local&&Over(localX,501,537-localX,46);
         bool taxi=field&&stamped&&!here&&Landfall.CanFerry(actor,i);
         bool obstructed=taxi&&Main.netMode!=NetmodeID.MultiplayerClient&&!Landfall.SafeLanding(actor,goal);
         if(obstructed)taxi=false;
-        Button(31,501,154,46,Sea,traced?S("取消指引","UNPIN"):S("标记航向","TRACK"),field||traced,marker,.79f);
-        Button(197,501,159,46,Bone,S("搭乘渡船","FERRY"),taxi,ferry,.79f);
-        Button(367,501,170,46,Mist,S("就地航线","LOCAL ROUTE"),true,practice,.79f);
-        if(marker)Main.instance.MouseText(S("在小地图和屏幕标记实地位置。首次须亲自抵达。","Mark the port on the map and HUD. Reach it yourself on the first trip."));
-        if(ferry)Tooltip(!field?S("本世界没有可用码头。","This port has no usable berth here."):
-            !stamped?S("在此完成实地远征后可乘船重访。","Complete the passage here to unlock return trips."):
-            here?S("已经到站。","You are already here."):
-            obstructed?S("落脚处被挡，请先清理码头。","Clear the landing before sailing."):
-            !Landfall.Berth(actor)?S("请到出生点或任一已盖印的站点上船。","Board at spawn or any stamped port."):
-            taxi?S("立刻乘船到这处码头。","Sail to this berth now."):Landfall.CannotSail);
-        if(practice)Tooltip(LocalCourse(i,S("原地展开任务，同样获得材料与勋章，但不会盖实地航印。","Play here. Earn materials and medals but no landmark stamp.")));
+        if(showPin)Button(31,501,154,46,Sea,trackLabel,true,marker,.8f);
+        if(field)Button(ferryX,501,356-ferryX,46,Bone,S("渡船","FERRY"),taxi,ferry,.8f);
+        if(local)Button(localX,501,537-localX,46,Mist,S("就地航线","LOCAL ROUTE"),true,practice,.79f);
+        if(ferry&&!taxi)Tooltip(!stamped?S("实地归航后解锁渡船","Finish this passage at the port to unlock the ferry"):
+            here?S("已靠岸","Docked"):
+            obstructed?S("码头落脚处受阻","Landing obstructed"):
+            !Landfall.Berth(actor)?S("从出生点或已盖印的码头登船","Board at spawn or a stamped port"):Landfall.CannotSail);
+        if(practice)Tooltip(LocalCourse(i,S("就地归航可得章材与帆级，不盖印。","Local routes award materials and medals only.")));
         Rule(552,216,330,true);
         Txt(Landfall.Area(i),571,217,.77f,Sea,0,194);
         Txt(!field?S("未设站","NO PORT"):stamped?S("已盖印","STAMPED"):S("待探访","UNSTAMPED"),869,217,.70f,stamped?Bone:Mist,1,101);
@@ -148,23 +149,21 @@ public sealed partial class TideHud
             Soundings.SpoolName(i/5)+"  ×"+(tempest?"7–8":"4–5");
         Txt(cargo,620,392,.76f,Bone,0,250);
         bool choice=field&&HasKeepsake(i);
-        Txt(!field?S("就地仍有材料，不盖实地印","Local materials, no stamp"):choice?FieldNote(i):S("实地归航后可凭印改制武器","Field victory lets you refit weapons"),
+        Txt(!field?S("就地远征","Local route"):choice?FieldNote(i):S("实地归航后可凭印改制武器","Field victory lets you refit weapons"),
             620,414,.67f,choice?Sea:Mist,0,250);
         if(Over(568,386,301,55))
         {
             string benefit=S("实地盖印后，1 枚本页航印和 2 份矿材可改制武器。",
                 "Stamp this port to refit a weapon for 1 matching seal and 2 ore.");
-            Tooltip(!field?LocalCourse(i,S("点左下方「就地航线」获取本章材料和勋章。","Choose Local route for chapter materials and medals.")):
+            Tooltip(!field?LocalCourse(i,S("就地归航可得章材与帆级，不盖印。","Local routes award materials and medals only.")):
                 choice?FieldStory(i)+"\n"+benefit:benefit);
         }
         bool gear=Over(571,445,142,41),mode=Over(723,445,146,41),action=Over(571,496,298,51);
-        bool stop=Crossing.Running&&Crossing.Captain==Main.myPlayer;
-        bool ok=stop||!Crossing.Running&&voyage&&field&&!Atlas.Busy();
         bool switchMode=Crossing.Stars(i)>0&&!Crossing.Running;
         Button(571,445,142,41,Bone,S("职业图纸","OUTFITS"),true,gear,.78f);
         Button(723,445,146,41,Sea,tempest?S("逆风","GALE"):S("顺风","FAIR"),switchMode,mode,.78f);
         string next=stop?S("收帆","WITHDRAW"):Crossing.Running?S("正在远征","UNDERWAY"):!voyage?S("先击败此潮主","CLEAR THIS BOSS"):
-            Atlas.Busy()?S("战斗中","IN BATTLE"):!field?S("未发现此站","NO PORT HERE"):here?S("从本站出发","SET SAIL HERE"):S("追踪目的地","SHOW THE WAY");
+            Atlas.Busy()?S("战斗中","IN BATTLE"):here?S("本站启航","SET SAIL HERE"):trackAction?trackLabel:S("就地航线  >","LOCAL ROUTE  >");
         Button(571,496,298,51,c,next,ok,action,.91f);
         if(mode)Tooltip(!switchMode?S("先完成一次顺风远征。","Finish one fair passage first."):
             field?S("逆风航时更短，额外获得一枚航印。","Gale: less time, one more seal."):
@@ -174,14 +173,14 @@ public sealed partial class TideHud
         else if(mode&&switchMode)tempest=!tempest;
         else if(practice)worldChart=false;
         else if(ferry&&taxi){Close();Landfall.Request(actor,i);return;}
-        else if(marker&&(traced||field)){
+        else if(marker||action&&trackAction){
             Landfall.Track(actor,i);tracking=false;
             if(!traced){Close();return;}
         }else if(action&&ok){
+            if(!stop&&!here){worldChart=false;TickPage();return;}
             Close();
             if(stop)Crossing.Withdraw(actor);
-            else if(here)Crossing.Request(actor,i,tempest,true);
-            else{Landfall.Tracked=i;tracking=false;Crossing.AnchorNotice=0;}
+            else Crossing.Request(actor,i,tempest,true);
             return;
         }else return;
         SoundEngine.PlaySound(SoundID.MenuTick);

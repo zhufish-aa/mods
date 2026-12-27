@@ -13,15 +13,7 @@ Items: {
     }
     InnerLantern: {
         DisplayName: Lantern of the Inner Sea
-        Tooltip:
-            '''
-            After Moon Lord, use to enter the ruined real world or right-click at a coast to sail (requires Subworld Library)
-            Keep it in your pack. Stand still with a pickaxe or the lantern to spread the light
-            Solid ground stays put. Mining the visible material leaves a hole in both states.
-            Up + interact to lower or raise it. Other lamps keep shining
-            Use to inspect, right-click to plant or retrieve a post, down + use to go home
-            Also works with the Othersea interaction and logbook keys
-            '''
+        Tooltip: Lights the way in your pack. Stand still with a pick or lantern to widen the light.
     }
     WindowGlass: {
         DisplayName: Salvaged Sea Glass

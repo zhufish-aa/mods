@@ -104,10 +104,9 @@ public sealed partial class Cloudbank
             if (!Glass.Quiet) Ink.Burst(h.Player.Center, Tint(k), 9, 2.2f);
         }
         string line = note switch {
-            SetSail => h.Returning ? L("东衡坊装好了雨。先上问星台，找到第四颗星。", "The east scales hold rain. Find the fourth star on Star Terrace.")
-                : L("把幼鲤送往东衡坊。逆瀑中按住上升，按下穿过木台。", "Take the fry east. Hold Up in the currents; Down drops through landings."),
-            Continue => Page(k) + "  " + L("下一站：", "Next: ") + Title(h.Dock),
-            Depart => L("这一程已停。回任一已开放的渡口可重来。", "Run ended. Start again at an open terminal."),
+            SetSail => h.Returning ? L("问星台多了一颗星。","An extra star shines over Star Terrace.") : "",
+            Continue => Page(k),
+            Depart => L("已停航", "Run ended"),
             Dawn => (Natural == default ? "" : L("井壁西鱼醒了。", "The west mural stirs. ")) +
                 L("收下日鳞与八枚雨晶。右键东衡坊送雨。", "Sun scale and 8 rain spar. Right-click the east scales to bring the rain home."),
             Dusk => (Natural == default ? "" : L("再看井壁，鱼成双了。", "There are fry in the murals now. ")) +
@@ -250,7 +249,7 @@ public sealed partial class Cloudbank
         Vector2 At(float x,float y)=>origin+new Vector2(x,y)*zoom;
         bool near=Vector2.DistanceSquared(Pier(Berth(k)),p.Center)<=338*338;
         string town=(h.Returning?L("送雨","Rain"):L("送鲤","Fry"))+"  ·  "+Bearing(k,p);
-        string hint=near?Instruction(h):L("逆瀑中按上攀升，按下穿台","Hold Up in a current; Down to drop through.");
+        string hint=near?Instruction(h):"";
         if(near&&k==1&&!h.Player.mount.Active)
         {
             var pos=p.Center-Pier(Berth(k));
@@ -266,8 +265,8 @@ public sealed partial class Cloudbank
         var slot=new Rectangle((int)origin.X,(int)origin.Y,(int)MathF.Round(518*zoom),(int)MathF.Round(80*zoom));
         TideHud.Surface(b,slot,zoom,TideHud.Plate.Tide,Color.White);
         TideHud.Insignia(b,h.Returning?TideHud.Enamel.Rain:TideHud.Enamel.Fry,At(43,40),57*zoom);
-        Line(town,24,343,.92f,Tint(k));
-        Line(hint,55,417,.86f,Color.White);
+        Line(town,near?24:40,343,.92f,Tint(k));
+        if(near)Line(hint,55,417,.86f,Color.White);
         // Each direction travels exactly four legs. Current pier, prior
         // deliveries and future piers are different physical marks.
         int leg=h.Returning?3-k:k-1;
@@ -275,7 +274,7 @@ public sealed partial class Cloudbank
         {
             int u=j<leg?342:j==leg?242:358;
             Color shade=j<leg?new Color(255,218,143):j==leg?Color.White:new Color(94,132,152);
-            b.Draw(TideHud.Station,At(443+j*17,24),new Rectangle(u,260,10,10),shade,0,
+            b.Draw(TideHud.Station,At(443+j*17,near?24:40),new Rectangle(u,260,10,10),shade,0,
                 new Vector2(5),zoom*(j==leg?1.32f:1f),SpriteEffects.None,0);
         }
     }

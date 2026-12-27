@@ -137,9 +137,9 @@ public sealed partial class TideHud
         (plan.Trophy || plan.Course.Missing!=default);
     static string KitStatus(FitPlan plan,int i)
     {
-        if(plan.Count==5)return S("五件已齐，查看装备效果","All five owned. Check their effects.");
-        if(OpenBagFirst(plan,i))return S("先右键打开背包里的宝藏袋","Right-click the treasure bag first");
-        if(!plan.Standard)return S("配方有变，请查看图纸","Check current recipes in Patterns");
+        if(plan.Count==5)return S("套装齐备","Set complete");
+        if(OpenBagFirst(plan,i))return S("宝藏袋未开启","Unopened treasure bag");
+        if(!plan.Standard)return S("配方已变更","Recipe changed");
         if(plan.Course.Missing!=default)return S("还差 ","Need ")+Summary(plan.Course.Missing,i);
         if(plan.Course.MakeSeals>0)return S($"材料齐，先到工作台换 {plan.Course.MakeSeals} 枚印",
             $"Ready: make {plan.Course.MakeSeals} seal(s) at a bench");
@@ -150,12 +150,12 @@ public sealed partial class TideHud
     static string KitHint(FitPlan plan,int i)
     {
         string tip=Wardrobe.Perk(i,school)+"\n";
-        if(!plan.Standard)return tip+S("图纸有变，请按图纸核对配方。","Check the individual patterns for changed recipes.");
+        if(!plan.Standard)return tip+S("配方已变更","Recipe changed");
         var cost=plan.Course;
         if(plan.Count<5)
         {
             tip+=S("补齐五件：","To finish this kit: ")+Summary(cost.Bill,i)+"\n";
-            if(plan.Trophy)tip+=S("主手是潮主必掉品，不用在砧边制作。","The weapon is a guaranteed boss prize, not crafted.")+"\n";
+            if(plan.Trophy)tip+=S("主手由潮主必掉。","Guaranteed weapon drop.")+"\n";
             if(cost.MakeSeals>0)
             {
                 int rate=ReadLedger(i,school).Press.Bill.Thread;
@@ -163,7 +163,7 @@ public sealed partial class TideHud
                     $"At a workbench, turn {rate*cost.MakeSeals} {Soundings.SpoolName(i/5)} into {cost.MakeSeals} seal(s). Included above.")+"\n";
             }
             if(cost.Refit)tip+=S("实地已盖印，主手按改制图纸计算。","Port stamped: the total uses the refit recipe.")+"\n";
-            if(OpenBagFirst(plan,i))tip+=S("先右键开宝藏袋，再回来核对材料。","Open the treasure bag, then check these totals again.")+"\n";
+            if(OpenBagFirst(plan,i))tip+=S("未计入宝藏袋内的材料。","Bag contents excluded.")+"\n";
             else if(cost.Missing.Seals>0)tip+=S("实地顺风再得 1 枚本页航印。完成本页拾遗后也能用章材在工作台补印。","Sail at this port for an extra seal. This errand unlocks seal-making at the workbench.")+"\n";
             if(cost.Missing.Thread>0)tip+=S("同卷任意顺风航线都给 4–5 份章材。","Any fair voyage in this chapter pays 4–5 materials.")+"\n";
         }

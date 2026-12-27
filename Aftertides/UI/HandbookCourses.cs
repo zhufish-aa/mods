@@ -66,7 +66,7 @@ public sealed partial class TideHud
                 Lang.GetItemNameValue(jewel) + "  >", 694, 216, .74f, focus ? White : Sea, 0, 171);
             if (focus)
             {
-                Tooltip(JewelBook.Hint(f.Entry, school) + "\n" + S("查看这件首饰的图纸和连携条件。", "Open the jewel's pattern and link conditions."));
+                Tooltip(JewelBook.Hint(f.Entry, school));
                 if (click)
                 {
                     Turn(f.Entry); readPart = 4; passage = outfitting = fromBoss = true; worldChart = false;
@@ -77,11 +77,8 @@ public sealed partial class TideHud
         else
         {
             string rubric = f.Entry < 0 ? S("归航以后", "EPILOGUE") : f.Bypass ? S("正线与绕行", "TWO ROUTES") : S("下一程", "UP NEXT");
-            string detail = f.Entry < 0 ? S("仍可补完旧线", "Revisit old routes") :
-                f.Bypass ? S("没打的那位可以回头补", "You can return for the other prize") :
-                S("点击查看，不会开战", "Preview, no summon");
             Txt(rubric, 509, 216, .94f, Bone, 0, 150);
-            Txt(detail, 875, 218, .73f, Mist, 1, 212);
+
         }
         if (Pitch(f.First, f, 257, click) || Pitch(f.Other, f, 360, click)) return;
         DrawDistrict(i, click);
@@ -166,7 +163,7 @@ public sealed partial class TideHud
             case BearingKind.Encore:
                 gale = Crossing.Stars(i) > 0;
                 title = Soundings.At(i).Title;
-                body = gale ? S("逆风归航，至多失误两次拿金帆。", "Gale: at most two misses for gold.") : S("留在原地，也能完成这条航线。", "This passage can be sailed anywhere.");
+                body = gale ? S("逆风归航，至多失误两次拿金帆。", "Gale: at most two misses for gold.") : S("就地远征", "Local passage");
                 status = S($"归航 {Crossing.Completed}/20   ·   金帆 {Crossing.Gold}/20", $"Sailed {Crossing.Completed}/20   ·   Gold {Crossing.Gold}/20");
                 tip = Soundings.At(i).Notes;
                 break;
@@ -179,9 +176,9 @@ public sealed partial class TideHud
                 break;
             case BearingKind.Album:
                 title = Atlas.Data[i].Song;
-                body = S("点此回到图鉴，试听这位潮主的乐章。", "Return to the portrait to play its music.");
+                body = S("乐章已收录", "Score recorded");
                 status = S("潮主、拾遗、和鸣、金帆均已集齐", "All bosses, notes, duets and gold complete");
-                tip = body;
+                tip = "";
                 icon = "Gear/HarmonicShard";
                 break;
             default:
@@ -202,7 +199,7 @@ public sealed partial class TideHud
         Txt(status, 568, y + 34, .72f, hue, 0, 295);
         Txt(body, 522, y + 64, .74f, Mist, 0, 340);
         if (!hot) return false;
-        Tooltip(tip);
+        if (tip.Length > 0) Tooltip(tip);
         if (!click) return false;
         switch (option.Kind)
         {

@@ -26,9 +26,9 @@ public sealed partial class TideHud
         Txt(p.HasItem(whistle)?S("已携带","In pack"):S("可重复使用","Reusable"),468,263,.72f,Bone,1,138);
         Txt(Lang.GetItemNameValue(ink)+" ×6  ·  "+Lang.GetItemNameValue(crystal)+" ×3",94,289,.69f,Sea,0,365);
         Txt(S("秘银或山铜砧","Mythril / Orichalcum Anvil")+(DeepReef.Present?"":S("  ·  或用飞翔之魂 ×3 替代共鸣片","  ·  Shards or 3 Souls of Flight")),94,312,.66f,Mist,0,365);
-        if(call)Tooltip(S("月亮领主与沉管乐团已退场，吹响绳哨。\n支线胜负不锁主航线，远离其他潮主再启航。","Use the whistle after the Moon Lord and the Orchestra.\nLeave other encounters first. This branch is optional."));
-        Txt(S("追着蛇头读弯道，鳞片张开时切断它的回身。","Watch the head turn. Strike the lifted scale to open a route."),32,345,.74f,White,0,443);
-        Txt(S("同一座砧  ·  主手 8 鳞，冠、甲、靴、饰各 2 鳞。","Same anvil: weapon costs 8 scales, each other piece 2."),32,373,.72f,Mist,0,443);
+        if(call)Tooltip(S("击败月亮领主和沉管乐团后，在战斗外吹响绳哨。","Use out of combat after defeating the Moon Lord and the Orchestra."));
+        Txt(S("蛇头转弯时，攻击张开的鳞片。","Watch the head turn. Strike the lifted scale to open a route."),32,345,.74f,White,0,443);
+        Txt(S("秘银或山铜砧    ","Mythril or Orichalcum anvil    ")+Lang.GetItemNameValue(scale)+" ×"+p.CountItem(scale,9999),32,373,.72f,Mist,0,443);
         for(int j=0;j<4;j++){
             int x=31+j*113;bool hot=Over(x,407,106,36);
             if(hot&&click){school=j;choseSchool=true;TickPage();}

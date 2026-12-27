@@ -101,7 +101,7 @@ internal static partial class WakeBook
     {
         var a=new WakeSpec[80];
         a[1]=new WakeSpec("SkipperTile", 26, 24, 0, 34, -1, "月片沿弧线连跳，落点溅起水花", "A skipping moon splashes down at each bounce");
-        a[2]=new WakeSpec("UndertoneJar", 35, 29, 3, 33, -1, "在瞄准处引爆水压，激起一股翻涌的喷泉", "Unleash a pressurized geyser at the cursor");
+        a[2]=new WakeSpec("UndertoneJar", 35, 29, 3, 33, -1, "在瞄准处引爆水压，向上贯穿敌人", "Drive a jet of pressurized water upward at the cursor");
         a[3]=new WakeSpec("SaltPorter", 16, 28, 6, 42, -1, "小蟹侧身冲过目标，带着钟声折返", "A little crab scuttles across its target and back");
         a[4]=new WakeSpec("ReedCurtain", 40, 25, 0, 22, -1, "挥刀带起疾风，第三刀向前甩出一道飞行风刃", "Slash twice, then launch a flying wind blade with the third cut");
         a[5]=new WakeSpec("WickPost", 32, 18, 0, 22, -1, "浅弧射出青芽箭矢，命中敌人后绽开嫩叶荆棘", "Loose a swift shallow-arc briar arrow that bursts into leaves on hit");
@@ -144,7 +144,7 @@ internal static partial class WakeBook
         a[55]=new WakeSpec("BellowsEel", 250, 26, 13, 43, 17, "召唤雷鳗，从猎物下方和上方先后放电", "Summon a moray that discharges lightning from below and above its prey");
         a[56]=new WakeSpec("CourtyardWaltz", 760, 19, 0, 19, -1, "挑斩、回劈，第三击旋身扫出三道上扬的刃风", "Hook upward, slash back, then spin to unleash three rising cuts");
         a[58]=new WakeSpec("GlassCorsage", 660, 21, 9, 46, 18, "在指向处聚起烈火，随后引落陨火，向两侧卷起热浪", "Gather fire at the cursor and call down a meteor that sends heat surging to both sides");
-        a[59]=new WakeSpec("CourtPeacock", 280, 28, 13, 43, 17, "孔雀在目标身后开屏，再将翎羽合回中央", "A peacock fans out and folds its train back through the mark");
+        a[59]=new WakeSpec("CourtPeacock", 280, 28, 13, 43, 17, "孔雀先点刺，再向前贯刺", "The peacock jabs, then drives a second thrust through its target");
         a[60]=new WakeSpec("NectarMoth", 840, 20, 0, 22, -1, "先直拳，再上勾，第三拳蓄力轰出冲击波", "Jab, hook, then drive a heavy shockwave through the target");
         a[61]=new WakeSpec("PlumeSpool", 520, 16, 0, 43, 16, "抛射暗核，在落点向内坍缩，随后撕开一道裂隙", "Lob a dark core that implodes at the cursor and tears a rift");
         a[62]=new WakeSpec("MidnightRain", 680, 23, 9, 49, 15, "从三个方向依次降下魔剑，贯穿瞄准处", "Call down three spectral swords from different angles");

@@ -220,7 +220,9 @@ public sealed partial class SkyCrew
         {
             foreach (var shot in Main.ActiveProjectiles)
             {
-                if (shot.ModProjectile is not Echo note || !note.Answerable(npc.whoAmI)) continue;
+                if (shot.ModProjectile is StormHazard energy) {
+                    if (!energy.Answerable(npc.whoAmI)) continue;
+                } else if (shot.ModProjectile is not Echo note || !note.Answerable(npc.whoAmI)) continue;
                 if (Song == 2 && shot.velocity.X * Face >= 0) continue;
                 if (!arc.Catches(shot.Center)) continue;
                 Pilot.InDuet = true;

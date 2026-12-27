@@ -61,7 +61,8 @@ public sealed partial class Navigator:ModPlayer
     internal int Solo=-1,Charge,Rest,Glint;
     int gather,sendLock;
     // Only keep five references per listener; each projectile receives a distinct ModProjectile instance.
-    static bool Listens(Projectile h,int owner)=>h.ModProjectile is Echo e?e.Answerable(owner):
+    static bool Listens(Projectile h,int owner)=>h.ModProjectile is StormHazard foam ? foam.Answerable(owner) :
+        h.ModProjectile is Echo e?e.Answerable(owner):
         h.ModProjectile is CantataNote k&&(int)h.ai[0]==owner&&k.Clearable&&k.Live&&h.hostile&&h.damage>0;
     ModProjectile[] heard;
     public override void Initialize()=>heard=new ModProjectile[Full];
@@ -122,11 +123,13 @@ public sealed partial class Navigator:ModPlayer
         if(client||leader<0||Charge>=need||Rest>0)return;
         if(gather>0){--gather;return;}
         if(Player.immune)return;
+        float reach=HarbourPlayer.Reach(Player);
         foreach(var h in Main.ActiveProjectiles){
             if(!Listens(h,leader))continue;
             var e=h.ModProjectile;
             var d=h.Center-Player.Center;
-            if(d.LengthSquared() is <1156f or >4096f||Vector2.Dot(d,h.velocity-Player.velocity)<=0)continue;
+            float gap=d.LengthSquared();
+            if(gap<1156f||gap>reach*reach||Vector2.Dot(d,h.velocity-Player.velocity)<=0)continue;
             if(Player.Hitbox.Intersects(h.Hitbox)||Array.IndexOf(heard,e)>=0)continue;
             heard[Charge++]=e;
             gather=23;

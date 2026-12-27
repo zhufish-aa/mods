@@ -117,7 +117,8 @@ public abstract partial class WakeFigure
     void CrestContact(Vector2 point, float tilt)
     {
         if (this is WakeTrace trace) tilt = trace.CrestDirection(tilt);
-        Crest.Touch(Projectile, ref crestNext, Slot, point, tilt, this is WakeTrace { CrestAccent: true });
+        Crest.Touch(Projectile, ref crestNext, Slot, point, tilt,
+            this is WakeTrace { CrestAccent: true } || Slot == 59 && Verse == 1);
     }
 }
 

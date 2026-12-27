@@ -13,6 +13,7 @@ internal static partial class Surge
     // the ordinary NPC PreDraw; both use the very same actor, pose and camera.
     internal static void Backdrop(TideLord lord,Vector2 camera)
     {
+        if (lord.HasStorm) return;
         var npc=lord.NPC;
         if(npc==null||!npc.active||npc.IsABestiaryIconDummy||npc.Opacity<.015f)return;
         if(lord.Index==14){if(!lord.RubyCourtGone)lord.RubyCourtBackdrop(camera);return;}

@@ -84,8 +84,7 @@ public sealed partial class TideHud
         Txt(FirstTide()+"   >",640,546,.72f,hot?White:Bone,.5f,451);
         if(hot)
         {
-            Tooltip(FieldStory(7)+"\n"+S($"擦过五枚音符后按 [{Aftertides.Bound}]。光束与花种除外。点此查看 08 码头。",
-                $"Graze 5, then press [{Aftertides.Bound}]. Beams and seeds stay. Click for port 08."));
+            Tooltip(FieldStory(7));
             if(click){PassageFromNotes(7,true);viewingGrove=true;}
         }
         return true;

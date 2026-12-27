@@ -120,7 +120,10 @@ public sealed partial class TideHud
                 }
             }
         }
-        Txt(S("点图标查配方 · 青点在背包，勾记已穿戴","Select a pattern · Dot: packed · Tick: equipped"),31,542,.68f,Mist,0,444);
+        Patch(Station,242,260,10,10,158,547,Color.White);
+        Txt(S("背包","In pack"),178,541,.70f,Mist,0,110);
+        Patch(Station,192,260,20,20,296,542,Color.White);
+        Txt(S("已装备","Equipped"),322,541,.70f,Mist,0,122);
         Rule(497,258,294,true);
         var spec=Portfolio(i,school,readPart);
         if(!HasPattern(spec))return;
@@ -132,19 +135,26 @@ public sealed partial class TideHud
         Txt(Lang.GetItemNameValue(spec),590,284,.94f,Bone,0,280);
         string tip=ClassNotes(i,school,readPart);
         Legend(tip);
-        if(Over(510,255,362,168))Main.instance.MouseText(tip);
+        if(textScale<.68f&&Over(510,255,362,168))Tooltip(tip);
         Rule(515,430,355);
         bool free=readPart==0&&!WakeBook.Valid(4*i+school);
-        Txt(free?S("直接掉落","DROP"):ForgeName(chapter),515,441,.76f,Sea,0,350);
-        Txt(Ingredients(spec),515,467,.74f,Bone,0,355);
-        string how=readPart==0&&!free?Landfall.Has(i)?S("实地已盖印，也可用航印 ×1 和矿材 ×2 改制。","Refit: 1 seal and 2 ore at the same forge."):
-            S("实地归航后也能凭 1 枚航印和 2 份矿材改制。","Chart this port for a recipe using 1 seal and 2 ore."):
-            S("击败潮主得 4 枚航印，够做一套防具和首饰。实地远征再得 1–2 枚。","4 seals per kill: one suit and jewel. Its port pays another 1–2.");
-        Para(how,515,503,351,.70f,Mist,19);
-        if(Over(510,429,364,117))
-        {
-            string foot=ShoreBook.Done(i)?"\n"+ShoreBook.Reward(i):"";
-            Tooltip(Ingredients(spec)+"\n"+how+foot);
+        if(free){
+            Stamp(Ink.Art("Chart/"+Atlas.Data[i].Key),540,481,46);
+            Txt(Atlas.Data[i].Name,579,452,.89f,Bone,0,284);
+            Txt(S("必定掉落","Guaranteed drop"),579,485,.78f,Sea,0,284);
+            return;
+        }
+        Txt(ForgeName(chapter),515,441,.76f,Sea,0,350);
+        string recipe=Ingredients(spec);
+        Txt(recipe,515,467,.74f,Bone,0,355);
+        string how=readPart==0?Landfall.Has(i)?S("改制    航印 ×1  +  矿材 ×2","Refit    1 seal + 2 ore"):
+            S("实地盖印后可改制主手。","Stamp this port to unlock refits."):
+            S("航印    潮主 ×4    实地远征 ×1–2","Seals    Boss ×4    Field passage ×1–2");
+        Txt(how,515,506,.74f,Mist,0,355);
+        if(Over(510,429,364,117)){
+            string detail=FontAssets.MouseText.Value.MeasureString(recipe).X*.74f>355?recipe:"";
+            if(ShoreBook.Done(i))detail+=(detail.Length>0?"\n":"")+ShoreBook.Reward(i);
+            if(detail!="")Tooltip(detail);
         }
     }
 }

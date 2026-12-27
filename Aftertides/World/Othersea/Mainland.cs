@@ -147,6 +147,24 @@ internal static partial class Reflection
                 else if(v<0)land[index+v]=0;
             }
         }
+        // A spring next to the wooden ruins in a *newly raised* mainland.
+        // Its banks are part of this initial relief, shared by both phases.
+        // Ordinary surveys and saved worlds never enter this generator.
+        int spring=home+88, level=roof[spring]+1;
+        for(int u=-26;u<=26;u++){
+            int x=spring+u, index=x*H+level;
+            int lip=Abs(u)<21?14-(int)(11*Pow(Abs(u)/21d,2.4)+1.2*Sin(u*.57)):-1;
+            for(int v=Min(-9,roof[x]-level-1);v<=Max(lip+5,18);v++){
+                if(v<lip)land[index+v]=0;
+                else land[index+v]=(byte)(v-lip>1?Rock:Forest);
+            }
+            if(Abs(u)>=21)continue;
+            for(int v=0;v<lip;v++){
+                var water=Main.tile[x,level+v];
+                water.LiquidType=Terraria.ID.LiquidID.Water;
+                water.LiquidAmount=255;
+            }
+        }
         Main.spawnTileX=W/2;Main.spawnTileY=46;
     }
 }

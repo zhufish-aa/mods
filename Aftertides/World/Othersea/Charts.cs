@@ -110,9 +110,9 @@ public sealed partial class Othersea
         return id;
     }
     internal static string DirectionText(Vector2 delta) {
-        if(delta.LengthSquared()<64*64)return L("就在身边","Here");
+        if(delta.LengthSquared()<64*64)return L("附近","Nearby");
         int k=((int)MathF.Round(delta.ToRotation()/MathHelper.PiOver4)+8)%8;
-        return L(bearings[k],bearings[k+8]);
+        return L(bearings[k],bearings[k+8])+"  "+(int)(delta.Length()/16)+L(" 格"," tiles");
     }
     static readonly string[] bearings={"东","东南","南","西南","西","西北","北","东北","E","SE","S","SW","W","NW","N","NE"};
 }

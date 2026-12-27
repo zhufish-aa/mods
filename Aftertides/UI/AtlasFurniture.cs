@@ -18,6 +18,24 @@ public sealed partial class TideHud
     }
     internal static Texture2D Station => Ink.Art("UI/Stations");
 
+    // GameInterfaceLayer already gives us the scaled screen and pointer.
+    // The journals share one binding, but never share live input state.
+    internal const int PageWidth=906, PageHeight=578;
+    internal static float PageScale(float width,float height)
+        => Math.Min(1.12f,Math.Min((width-36)/(PageWidth+16),(height-28)/(PageHeight+16)));
+
+    internal static void Binding(SpriteBatch batch, Rectangle page, float scale)
+    {
+        var shadow=page;
+        shadow.Offset((int)(5*scale),(int)(7*scale));
+        batch.Draw(Ink.Art("FX/Pixel"),new Rectangle(0,0,Main.screenWidth,Main.screenHeight),new Color(3,8,21)*.46f);
+        Surface(batch,shadow,scale,Plate.Underlay,Color.Black*.6f);
+        batch.Draw(Ink.Art("FX/Chart"),page,Color.White);
+        int trim=(int)MathF.Round(8*scale);
+        page.Inflate(trim,trim);
+        batch.Draw(Ink.Art("UI/Binding"),page,Color.White);
+    }
+
     static void Mount(Plate plate,int x,int y,int width,int height,float alpha=1f)
         => Mount(plate,x,y,width,height,Color.White*alpha);
 
@@ -119,14 +137,32 @@ public sealed partial class TideHud
         if(!current&&hot)Mount(Plate.Glaze,x,y,width,height,Sea*.61f);
     }
 
+    // Atlas6 is a 2 x 2 sheet, one landscape per volume. Keep the
+    // horizon in frame when cropping a tall portrait or a wide tab.
+    static void VolumeArt(int volume,int x,int y,int w,int h,float strength)
+    {
+        var tex=Ink.Art("Atlas6");
+        int cw=tex.Width/2,ch=tex.Height/2;
+        int sw=Math.Min(cw-4,(ch-4)*w/h),sh=Math.Min(ch-4,(cw-4)*h/w);
+        int left=cw*(volume%2)+(cw-sw)*(volume==0||volume==2?1:3)/4;
+        var src=new Rectangle(left,ch*(volume/2)+(ch-sh)*2/3,sw,sh);
+        Batch.Draw(tex,R(x,y,w,h),src,Color.White*strength);
+    }
+
+    static void Chevron(int x,int y,bool back,bool hot)
+    {
+        Batch.Draw(Station,V(x,y),new Rectangle(back?416:398,260,12,16),Color.White*(hot?1f:.75f),
+            0,new Vector2(6,8),z*.81f,SpriteEffects.None,0);
+    }
+
     static void Orrery(Vector2 centre,float time)
     {
         var dial=Ink.Art("UI/Orrery");
         if(Glass.Quiet)time=0;
         Batch.Draw(dial,centre,new Rectangle(320,0,320,320),Color.White*.8f,-time*.062f,
-            new Vector2(160),z*.947f,SpriteEffects.None,0);
+            new Vector2(160),z*.828f,SpriteEffects.None,0);
         Batch.Draw(dial,centre,new Rectangle(0,0,320,320),Color.White*.88f,time*.034f,
-            new Vector2(160),z*.947f,SpriteEffects.None,0);
+            new Vector2(160),z*.828f,SpriteEffects.None,0);
     }
     static void CameoAt(Vector2 centre,float scale)
     {

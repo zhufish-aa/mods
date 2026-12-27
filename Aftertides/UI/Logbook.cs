@@ -33,15 +33,15 @@ public sealed partial class TideHud
         Stamp(Ink.Art("Gear/HarmonicShard"),288,292,35);
         Stamp(Ink.Art("Gear/Cadence"),351,292,36);
         Rule(30,320,354);
-        Para(Atlas.L("靠近天空中发亮的礁石。老世界里，也可将至少 62 块本书中的矿石紧凑地放在一起，唤来歌者。",
-            "Seek luminous reefs in the sky. On older worlds, gather 62 or more of our ore tiles in one cluster to attract the singers."),32,332,348,.79f,White,22);
-        Para(Atlas.L("跟住光环，直到歌声圆满。共鸣片可以做成首饰和记录首领旋律的八音盒。",
+        Para(Atlas.L("天空的浮礁栖息着歌者。聚集至少 62 块礁矿也能引来歌者。",
+            "Singers inhabit floating reefs. A cluster of 62 reef ores also attracts them."),32,332,348,.79f,White,22);
+        Para(Atlas.L("在光环里听完一曲。共鸣片可制作首饰和八音盒。",
             "Stay in the halo to complete a song. Use shards to make a charm or a music box."),32,421,348,.77f,Mist,22);
         bool cursor=found&&Over(30,501,354,45);
         var accent=found?tracking?Bone:Sea:Mist;
         KeyFace(30,501,354,45,accent,found,cursor);
-        string action=!found?Atlas.L("本世界没有浮礁坐标","No natural reef charted"):
-            tracking?Atlas.L("停止追踪","Stop tracking"):Atlas.L("追踪最近的浮礁","Track nearest reef");
+        string action=!found?Atlas.L("未发现浮礁","No reef charted"):
+            tracking?Atlas.L("取消追踪","Untrack"):Atlas.L("追踪最近的浮礁","Track nearest reef");
         Txt(action,207,511,.91f,accent,.5f,320);
         if(click&&cursor){
             tracking=!tracking;SoundEngine.PlaySound(SoundID.MenuTick);

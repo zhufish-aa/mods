@@ -16,7 +16,7 @@ save=$harbour/build/save
 d=$harbour/src/OtherseaCheck
 mkdir -p "$save"/{Mods,Worlds,Players,EmptyWorkshop,ModConfigs} "$d"
 cp "$library" "$save/Mods/SubworldLibrary.tmod"
-cp "$game" "$save/Mods/Aftertides.tmod"
+ln "$game" "$save/Mods/Aftertides.tmod" 2>/dev/null || cp "$game" "$save/Mods/Aftertides.tmod"
 cp "$base/fixture"/Driftglass07.{wld,twld} "$save/Worlds/"
 echo '{"PreloadSubservers":false}' >"$save/ModConfigs/SubworldLibrary_Config.json"
 echo '["SubworldLibrary","Aftertides","OtherseaCheck"]' >"$save/Mods/enabled.json"

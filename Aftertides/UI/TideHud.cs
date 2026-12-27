@@ -23,7 +23,7 @@ public sealed partial class TideHud:ModSystem
     public override void ClearWorld(){open=habitat=tracking=false;announced=-1;flight=identity=-1;timer=0;closing=false;Songbook.Pause();ResetHandbook();}
     internal static void Open()
     {
-        if(open)return;
+        if(open||OtherseaUI.Open||SkyRelay.LedgerVisible)return;
         selected=Atlas.Next();chapter=selected/5;held=true;open=true;closing=false;habitat=false;ReadLetter();
     }
     internal static void Announce(int index){
@@ -91,7 +91,7 @@ public sealed partial class TideHud:ModSystem
         if(!open){
             // A narrow walking caption or a desk puzzle owns the top edge.
             // Preserve the user's waypoint but do not stack two navigators.
-            if(SkyRelay.LedgerVisible)return true;
+            if(SkyRelay.LedgerVisible||OtherseaUI.Open)return true;
             if(Main.myPlayer<Main.maxPlayers)
             {
                 var visit=Main.LocalPlayer.GetModPlayer<HomeGuide>();
@@ -108,33 +108,32 @@ public sealed partial class TideHud:ModSystem
         bool click=Main.mouseLeft && !held;
         held=Main.mouseLeft;
         Main.LocalPlayer.mouseInterface=true;
-        z=Math.Min(1.12f,Math.Min((screenW-24f)/906f,(screenH-34f)/578f));
-        z=Math.Max(.42f,z);
+        z=PageScale(screenW,screenH);
         ox=(screenW-(int)(906*z))/2;oy=(screenH-(int)(578*z))/2;
         if(click&&!Over(0,0,906,578)){Close();return true;}
         if(notebook>=0&&!ashore&&!passage)Turn(notebook);
         var spec=Atlas.Data[selected];var cargo=Atlas.Rewards[selected];
         var tint=spec.Pearl;
         float time=Main.GlobalTimeWrappedHourly;
-        Mount(Plate.Underlay,5,6,906,578,Color.Black*.52f);
-        Batch.Draw(Ink.Art("FX/Chart"),R(0,0,906,578),Color.White);
-        Batch.Draw(Ink.Art("UI/Binding"),R(-8,-8,922,594),Color.White);
+        Binding(Batch,R(0,0,PageWidth,PageHeight),z);
         bool coast=Over(27,18,220,58);
         if(habitat||coast)TabFace(26,18,219,59,habitat,coast);
         Stamp(Ink.Art("Gear/HarmonicShard"),52,46,37);
         Txt(Atlas.L("悬潮礁","DRIFT REEF"),78,19,1.01f,habitat||coast?Sea:Bone,0,156);
-        Txt(Atlas.L("航图","CHART")+"   /   "+Voyage.Progress.ToString("00")+"  ·  20",78,49,.72f,Mist);
+        Txt(Atlas.L("潮主","Guardians")+"    "+Voyage.Progress+" / "+Atlas.Count,78,47,.72f,Mist,0,160);
         if(coast&&click){habitat=!habitat;ashore=outfitting=fromBoss=worldChart=passage=tempest=false;SoundEngine.PlaySound(SoundID.MenuTick);return true;}
         for(int i=0;i<4;i++){
             int x=267+i*142;
             bool hover=Over(x,20,134,55);
             bool here=!habitat&&i==chapter;
-            if(here||hover)TabFace(x,20,134,56,here,hover);
-            Txt("0"+(i+1),x+67,20,.69f,here?Bone:Mist,.5f);
-            Txt(Atlas.Volume(i),x+67,42,.88f,here?White:Mist,.5f,128);
+            TabFace(x,20,134,56,here,hover);
+            VolumeArt(i,x+3,22,128,51,here?.83f:hover?.70f:.36f);
+            if(here||hover)Mount(Plate.Rim,x,20,134,56,here?1f:.65f);
+            Txt("0"+(i+1),x+67,20,.68f,here?Bone:Mist,.5f);
+            Txt(Atlas.Volume(i),x+67,41,.86f,here||hover?White:Mist,.5f,122);
             if(here){
-                Patch(Station,440,260,10,10,x+38,27,Color.White);
-                Patch(Station,456,260,10,10,x+84,27,Color.White);
+                Patch(Station,440,260,10,10,x+38,26,Color.White);
+                Patch(Station,456,260,10,10,x+84,26,Color.White);
             }
             if(hover&&click){PutAway();habitat=false;tempest=false;selected=i*5;chapter=i; SoundEngine.PlaySound(SoundID.MenuTick);return true;}
         }
@@ -150,8 +149,10 @@ public sealed partial class TideHud:ModSystem
             bool done=Voyage.Cleared(idx), unlocked=Atlas.Gate(idx)=="";
             if(active||hover){
                 Mount(active?Plate.Tide:Plate.Tab,x,101,164,87);
-                Mount(Plate.Glaze,x,101,164,87,(active?f.Crest:f.Pearl)*(active?.76f:.35f));
+                Mount(Plate.Glaze,x,101,164,87,(active?f.Crest:f.Pearl)*(active?.58f:.28f));
+                if(active)Mount(Plate.Rim,x,101,164,87);
             }
+            if(active||hover||done)Ink.Haze(Batch,V(x+82,134),f.Pearl,active?.32f:.15f,51*z);
             Txt((idx+1).ToString("00"),x+9,105,.68f,active?Bone:Mist);
             Stamp(Ink.Art("Chart/"+f.Key),x+82,132,63,unlocked||active?1:.52f);
             if(!done&&idx is 8 or 13 or 18){
@@ -168,26 +169,24 @@ public sealed partial class TideHud:ModSystem
         if(ashore){DrawFieldGuide(click);return true;}
         if(passage){DrawPassage(click);return true;}
         if(notebook>=0){DrawHandbook(click);return true;}
-        Vector2 centre=V(211,363);
+        VolumeArt(chapter,32,217,341,274,.63f);
+        Mount(Plate.Rim,30,215,345,278);
+        Vector2 centre=V(202,354);
         Ink.Haze(Batch,centre,spec.Crest,.45f,170*z);
         Orrery(centre,time);
         var art=Ink.Art("Boss/"+spec.Key);
         int row=(int)(time*12)%(selected==18?20:16);
-        Batch.Draw(art,centre,new Rectangle(0,row*art.Width,art.Width,art.Width),Color.White,0,new Vector2(art.Width/2f),z*290/art.Width,SpriteEffects.None,0);
+        Batch.Draw(art,centre,new Rectangle(0,row*art.Width,art.Width,art.Width),Color.White,0,new Vector2(art.Width/2f),z*266/art.Width,SpriteEffects.None,0);
         bool learned=Voyage.Cleared(selected);
         Audition(click,learned,tint);
-        if(!RootLink(click))
-        {
-            string key=Aftertides.Bound;
-            bool home=Atlas.OnHomeground(selected,Main.LocalPlayer.Center);
-            string cue=home
-                ? Atlas.L($"实地共鸣就绪：擦 4 枚音符按 [{key}] 回潮 · 胜出额外 +2 航印 +1 纺轴",$"Landmark Resonance ready: 4 notes for [{key}] Countertide · +2 Seals, +1 Spool")
-                : Atlas.L($"擦过 5 枚音符按 [{key}] 清除身边弹幕（实地/子世界仅需 4 枚并赠额外掉落）。",$"Graze 5 notes for [{key}] Countertide (4 notes + bonus loot at landmark/Othersea).");
-            Txt(cue,640,546,.69f,home?Bone:Mist,.5f,459);
+        if(RootLink(click)){
+            if(passage)return true;
+        }else if(Atlas.OnHomeground(selected,Main.LocalPlayer.Center)){
+            Txt(S("实地共鸣    回潮 4 音符    航印 +2    纺轴 +1",
+                "Resonance    4 notes    +2 Seals    +1 Spool"),640,546,.72f,Bone,.5f,451);
         }
-        else if(passage)return true;
         Rule(389,219,330,true);
-        Txt(Atlas.Stage(chapter)+"     /     "+(Voyage.Cleared(selected)?Atlas.L("已记录","CHARTED"):Atlas.L("未记录","UNSEEN")),
+        Txt(Atlas.Stage(chapter)+"     /     "+(Voyage.Cleared(selected)?Atlas.L("已击败","CLEARED"):Atlas.L("未击败","UNCLEARED")),
             415,218,.73f,Sea);
         if(!learned&&selected is 8 or 13 or 18){
             bool via=Atlas.Alternate(selected);
@@ -197,7 +196,7 @@ public sealed partial class TideHud:ModSystem
         if(learned){
             bool duet=ReefLedger.InTune(selected);
             string badge=duet?Atlas.L("和鸣","DUET"):Atlas.L("独奏","SOLO");
-            string record=Atlas.L($"胜 {ReefLedger.Wins(selected)}    {badge}    最快 {ReefLedger.Clock(selected)}",
+            string record=ReefLedger.Wins(selected)==0?badge:Atlas.L($"胜 {ReefLedger.Wins(selected)}    {badge}    最快 {ReefLedger.Clock(selected)}",
                                   $"x{ReefLedger.Wins(selected)}    {badge}    BEST {ReefLedger.Clock(selected)}");
             Txt(record,868,218,.73f,duet?Bone:Mist,1,224);
             if(Over(633,210,236,33))
@@ -206,17 +205,18 @@ public sealed partial class TideHud:ModSystem
         }
         Txt(spec.Name,414,242,1.28f,White,0,450);
         Para(spec.Lore,415,284,449,.80f,Mist,22);
-        Txt(Atlas.L("避险要诀","NAVIGATION"),415,333,.74f,Bone,0,113);
+        Txt(Atlas.L("招式","MOVES"),415,331,.80f,Bone,0,110);
         if(JournalButton(click))return true;
         bool designs=Over(701,322,167,35);
-        Button(701,322,167,35,Sea,S("职业图纸  >","PATTERNS  >"),true,designs,.65f);
+        Button(701,322,167,35,Sea,S("职业图纸  >","PATTERNS  >"),true,designs,.75f);
         if(designs&&click){outfitting=passage=fromBoss=true;worldChart=false;readPart=0;SoundEngine.PlaySound(SoundID.MenuTick);return true;}
         Para(spec.Hint,415,360,450,.82f,White,23);
         Rule(414,413,454);
         for(int j=0;j<2;j++){
             int x=417+j*229;
-            Stamp(Ink.Art("Gear/"+(j==0?cargo.Key:cargo.RelicKey)),x+19,448,40);
-            Txt(j==0?cargo.Name:cargo.Relic,x+44,434,.83f,Bone,0,176);
+            Mount(Plate.Slot,x-2,426,44,44);
+            Stamp(Ink.Art("Gear/"+(j==0?cargo.Key:cargo.RelicKey)),x+20,448,36);
+            Txt(j==0?cargo.Name:cargo.Relic,x+50,436,.83f,Bone,0,166);
             if(Over(x,417,224,59)) {
                 string txt=j==0?cargo.Tip:cargo.Perk;
                 Main.instance.MouseText(txt);

@@ -107,12 +107,15 @@ public sealed partial class Othersea
     }
     internal static bool HasLamp(Player p)=>p.active&&!p.dead&&!p.ghost&&p.HasItem(ModContent.ItemType<InnerLantern>());
     internal static bool Shining(Player p)=>HasLamp(p)&&!p.GetModPlayer<Lightkeeper>().Lowered;
-    internal static int Range(Player p)=>Radius+(int)MathHelper.SmoothStep(0,346,p.GetModPlayer<Lightkeeper>().Focus/78f);
+    internal static int Range(Player p){
+        int reach=Radius+(int)MathHelper.SmoothStep(0,346,p.GetModPlayer<Lightkeeper>().Focus/78f);
+        return p.HasBuff<ClearSong>() ? reach*6/5 : reach;
+    }
     internal static Vector2 Flame(Player p)=>p.MountedCenter+(p.HeldItem.pick>0?
         new Vector2(-21*p.direction,-10*p.gravDir):new Vector2(24*p.direction,-26*p.gravDir));
     // The same light function supplies combat, hidden platforms and exploration.
     internal static bool Bright(Vector2 target){
-        foreach(var p in Main.ActivePlayers)if(Vector2.DistanceSquared(target,p.Center)<616*616&&Shining(p)){
+        foreach(var p in Main.ActivePlayers)if(Vector2.DistanceSquared(target,p.Center)<724*724&&Shining(p)){
             float radius=Range(p);if(Vector2.DistanceSquared(target,Flame(p))<radius*radius)return true;
         }
         foreach(var post in Posts)if(post!=default&&Vector2.DistanceSquared(target,post)<174*174)return true;

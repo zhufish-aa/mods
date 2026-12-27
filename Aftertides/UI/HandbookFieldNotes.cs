@@ -13,8 +13,8 @@ public sealed partial class TideHud
             S("鱼篓接鱼，先踩水再转风轮，最后送到灯盏。", "Start at the creel. Soak, spin the wheel, then reach the lamp.");
         string kit = S("工作台：8 石块和 4 沙块制 12 贝灰岩。\n三台各用 8 贝灰岩、6 木材，另备：\n鱼篓 6 蛛网；风轮 4 黏土；灯盏 3 玻璃和 1 火把。\n留一池清水，在池边摆好三件家具。",
             "Workbench: 8 stone + 4 sand yield 12 shell marl.\nEach station uses 8 marl + 6 wood and one extra:\ncreel: 6 cobwebs; wheel: 4 clay; lamp: 3 glass + 1 torch.\nPlace all three near clean water.");
-        string note = made ? S("没有天然井也能自己建。指向这里，查看工作台的三张图纸。", "Build your own pond. Hover here for all three workbench plans.") :
-            S("井口在海岸，下绳遇横廊就换绳。指向这里看鱼池图纸。", "Change ropes at the well gallery. Hover for pond plans.");
+        string note = made ? S("自建鱼池    鱼篓、风轮、灯盏", "Pond    Creel, wheel, lamp") :
+            S("海岸井口，横廊换绳。", "Change ropes at the coastal well gallery.");
         string pay = S("工作台：息珠 ×4、玻璃 ×6、丝绸 ×2 制洄游鳃。能游泳，入水后移速 +12%，还能看见宝藏。",
             "Workbench: 4 pearls, 6 glass, 2 silk make gills. Swim, spot treasure and move 12% faster in water.");
         return new(LabelFor(0, night ? 1 : 0), KarstWorld.Next(p),
@@ -44,11 +44,10 @@ public sealed partial class TideHud
             S("下一卷先击败", "Next: defeat ") + Atlas.Data[next * 5].Name + "。";
         string more = kit + "\n" + S("右键正中的信封可重听，不会重置进度。", "Right-click centre letter to replay without losing progress.") +
             "\n" + Atlas.Course(13) + "\n" + desk + route;
-        if (!missing) more += "\n" + S("去高空可沿山肩分段架绳，中途搭平台落脚补给。", "Rope up the slopes in stages. Stop on platforms to resupply.");
         if (known) more = IsletPost.Letter(tune) + "\n" + more;
         return new(IsletPost.AddressName(tune), cue, lesson,
             missing ? kit : desk + (Atlas.Zh ? "" : " ") + route,
-            (missing ? mail : known ? IsletPost.Letter(tune) : mail) + S("  指向看详情", "  Hover for details"), more);
+            !missing && known ? IsletPost.Letter(tune) : mail, more);
     }
     static string RiverKit(int k)
     {
@@ -71,25 +70,25 @@ public sealed partial class TideHud
         bool missing = Cloudbank.Berth(k) == default;
         string primary = k switch {
             0 when run.Dock == 0 => S("右键西帆渡交雨，领月鳞与十二枚雨晶。", "Right-click to deliver rain. Collect a Moon Scale and 12 Rain Spar."),
-            0 when run.Dock > 0 && !run.Returning => S("已经装船，别再点起点，否则会停航。逆瀑里按住上，按下穿过木台。", "Don't click the start again: it stops the run. Hold Up in the current, Down to drop."),
+            0 when run.Dock > 0 && !run.Returning => S("送鲤途中。再次右键西帆渡会停航。", "Right-clicking Sail Quay again ends the run."),
             0 => S("右键西帆渡装船，护送幼鲤。逆瀑里按住上，按下穿过木台。", "Right-click Sail Quay for fry. Hold Up in the current, Down to drop through platforms."),
             1 => S("先下坐骑。右踏板蓄水、左踏板泄水；水压落入亮带，回中间站稳。", "Dismount. Right pedal fills, left drains. When pressure enters the band, stand in the middle."),
             2 => back ? S("从横梁迎住落下的雨珠，跟着第二道亮线换边。", "Intercept falling rain and change sides as the next line lights up.") :
-                S("在水井两侧追上浮的鱼卵，迎过去就算接到，不用挥动工具。", "Meet the rising eggs on either side of the well. Touch them; no tool needed."),
+                S("在井的两侧接住上浮的鱼卵。", "Catch rising eggs on both sides of the well."),
             3 => back ? S("归途多一颗星。先找金色那一颗，逐颗碰亮。", "An extra star on the return trip. Touch the gold ones in order.") :
-                S("只碰亮起的金星，等下一颗亮了再动。走错顺序不算。", "Touch the gold star. Move on when the next one lights up."),
+                S("依次碰亮金星。", "Touch the gold star. Move on when the next one lights up."),
             _ when run.Dock == 4 => S("右键东衡坊交鲤，领日鳞与八枚雨晶。再点一次便可送雨返程。", "Right-click for a Sun Scale and 8 Rain Spar. Click again to carry rain home."),
-            _ when run.Dock is >= 0 and < 4 && back => S("雨已装船，别再点起点，否则会停航。从问星台开始走回头路。", "Don't click the start again: it stops the run. Return via Star Terrace."),
+            _ when run.Dock is >= 0 and < 4 && back => S("经问星台返航。再次右键东衡坊会停航。", "Return via Star Terrace. Right-clicking the east scales again ends the run."),
             _ => Cloudbank.Restored ? S("右键东衡坊送雨，沿原路反向走，最后把雨交在西帆渡。", "Right-click for rain. Visit the stops in reverse, ending at Sail Quay.") :
                 S("先从西帆渡送鲤到这里，才能装雨回去。", "Carry fry here from Sail Quay before taking rain back.")
         };
         string gap = S("五台两两间隔 44 至 350 格，左右各留 20 格空地；右键逐一接通。", "Space all pairs 44–350 tiles apart. Keep 20 tiles clear on each side. Right-click each to link.");
-        string gain = S("在砧边用日鳞、月鳞、雨晶 ×12、链条 ×8 做逆瀑抓钩攀河鲤。往返后还剩 8 颗雨晶。", "Anvil: both scales + 12 Rain Spar + 8 chain make an upcurrent hook. A round trip leaves 8 spar.");
+        string gain = S("在砧边用日鳞、月鳞、雨晶 ×12、链条 ×8 做逆瀑抓钩攀河鲤。", "Anvil: both scales + 12 Rain Spar + 8 chain make an upcurrent hook.");
         string cue = firstMissing >= 0 ? S("尚缺：", "Missing: ") + Cloudbank.Title(firstMissing) :
             !Main.hardMode ? S("等困难模式开河，五处机关都要连通", "Hardmode and all five linked piers required") :
             S("下一站：", "Next: ") + Cloudbank.Title(active) + (run.Dock >= 0 ? "  ·  " + Cloudbank.Action(active, Cloudbank.Berth(active)) : "");
         return new(Cloudbank.Title(k), cue, missing ? RiverKit(k) : primary,
-            missing ? gap : gain, missing ? gain : RiverKit(k) + S("  ·  指向看间距", "  ·  Hover for spacing"),
+            missing ? gap : gain, missing ? gain : RiverKit(k),
             gain + "\n" + RiverKit(k) + "\n" + gap);
     }
     static PageNote Lanterns(int k)
@@ -97,18 +96,18 @@ public sealed partial class TideHud
         int i = Strand.RouteAt(k), flags = Strand.Marks(k);
         bool ready = Strand.CanMake(k), whole = Strand.BothLandings(k);
         var left = Strand.Offset(k, 0); var right = Strand.Offset(k, 1);
-        string kit = S("工作台：石块 ×8、玻璃 ×3、火把 ×1，做一盏能带回家的滩灯。", "Workbench: 8 stone, 3 glass, a torch. Take a strand lantern home.");
+        string kit = S("工作台：石块 ×8、玻璃 ×3、火把 ×1，制作滩灯。", "Workbench: 8 stone, 3 glass, a torch. Take a strand lantern home.");
         string step = whole && !ready ? S("在高台松开绳索，让双脚落地。左右不分先后，也可分头去点。两边都亮后，回中间站稳。",
             "Release the rope and land on both lookouts, in either order or with a friend. Light the middle last.") :
             ready ? kit : S("遗址缺损。先击败", "Ruins damaged. Defeat ") + Atlas.Data[i].Name +
                 S("，再完成同页的「就地远征」，也能解锁滩灯配方。", ", then finish that page's local passage to unlock the lantern.");
         string offset = S($"从中央算：左 {Math.Abs(left.X)} 格上 {Math.Abs(left.Y)} 格，右 {right.X} 格上 {Math.Abs(right.Y)} 格。",
             $"From the centre: {Math.Abs(left.X)} left and {Math.Abs(left.Y)} up; {right.X} right and {Math.Abs(right.Y)} up.");
-        string detail = flags == 7 ? Strand.Line(k) : S("站稳后，星火会为全船人点亮。远征途中暂不记点灯。", "Lights are shared. Footfalls do not count during a passage.");
+        string detail = flags == 7 ? Strand.Line(k) : S("全队共享进度，远征中暂停。", "Lights are shared. Footfalls do not count during a passage.");
         string tip = flags == 7 ? S("题字已显现。", "The inscription appears.") :
             ready ? S("已凭远征解锁滩灯", "Lantern unlocked on passage") :
             !whole ? S("改走第 ", "Use passage ") + $"{i+1:00}  ·  " + Soundings.At(i).Title : Strand.Status(k);
-        return new(Strand.NameFor(i), tip, step, !ready ? kit : detail, !whole || flags == 7 ? ready ? S("其余滩灯与收藏进度，点左侧查看。", "Select another court on the left.") :
-            S("下方点「实地海图」，再选就地远征。", "Open World Chart below, then choose the local route.") : offset, tip + "\n" + detail);
+        string note=whole?offset:ready?Strand.Status(k):detail;
+        return new(Strand.NameFor(i),tip,step,ready?detail:kit,note,tip+"\n"+detail);
     }
 }

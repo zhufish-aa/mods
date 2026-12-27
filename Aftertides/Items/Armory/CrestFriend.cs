@@ -161,7 +161,9 @@ public sealed partial class WakeFriend
             };
         } else if (Slot is 59 or 71 && note > 0) {
             if (Abs(ConductTo.X - Actor.X) > 2) side = Sign(ConductTo.X - Actor.X);
-        } else if (Abs(motion.X) > 2) side = Sign(motion.X);
+        } else if (Abs(motion.X) > 2 && !(Slot == 59 && tick is >= 35 and <= 38)) {
+            side = Sign(motion.X);
+        }
         bool turn = crestFacing != 0 && crestFacing != side;
         crestFacing = side;
         float speed = Sat(motion.Length() / 24);
@@ -179,26 +181,30 @@ public sealed partial class WakeFriend
         bool pair = Slot == 75 && ordered;
         if (pair) clock = age % 24;
         string body = active && !pair ? CrestActor : CrestIdle;
+        if (Slot == 59 && ordered) {
+            // The two right-click actions last longer than a normal pair.
+            // Keep facing the target when drawing back for the second blow.
+            bool drop = tick is >= 13 and <= 28;
+            bool thrust = tick is >= 35 and <= 53;
+            body = drop || thrust ? CrestActor : CrestIdle;
+            clock = drop ? tick - 13 : thrust ? tick - 18 : age % 24;
+        }
         crestBody.Pose(p, body, clock, Actor, crestBank, side * size.X, size.Y, depth: 6);
 
         if (note <= 0) {
-            // Fold the physical feathers back to the moving elbow in the
-            // quiet gap. No damage or new aiming samples after schoolRest.
+            // A short pressure remnant only on the centreline. The side
+            // checks still account for off-centre contacts, never extra shots.
             if (Slot == 59 && !ordered && active && lightOn && schoolLive &&
                 schoolBeat - schoolRest is >= 1 and <= 4) {
                 int close = schoolBeat - schoolRest;
-                // The first hit leaves the fan open. Its springs recoil during
-                // the five quiet ticks before the closing strike. After the
-                // second swing the quills really do return to the shoulder.
-                string state = Verse == 0 ? "Bendback" : "Furl";
-                CrestFibre(ref crestNear, 0, state, close - 1, 1, close);
-                CrestFibre(ref crestFar, 1, state, close - 1, .73f, close);
-                CrestFibre(ref crestThird, 2, state, close - 1, .78f, close);
+                CrestFibre(ref crestNear, 0, Verse == 0 ? "Bendback" : "Furl", close - 1, 1, close);
             }
             return;
         }
-        if (crestClock == 0 && mix.CrestVoice(Slot, p.identity, false))
-            Crest.Sound(CrestCue, Actor, (ordered ? .38f : Seat == 0 ? .29f : .19f) * (.6f + .4f * CrestPresence));
+        int release = Slot == 59 && ordered && note == 1 ? 5 : 0;
+        if (crestClock == release && mix.CrestVoice(Slot, p.identity, false))
+            Crest.Sound(Slot == 59 && note == 2 ? "Drivepin" : CrestCue, Actor,
+                (ordered ? .38f : Seat == 0 ? .29f : .19f) * (.6f + .4f * CrestPresence));
         if (ordered) CrestOrder(crestClock, note);
         else CrestHunt(crestClock);
         ++crestClock;
@@ -228,11 +234,12 @@ public sealed partial class WakeFriend
             b += elbow - a;
             a = elbow;
         }
-        // The upper feather flexes through zero camber. Flipping the whole
-        // feather on that tick also flips the asymmetric markings on its tip.
-        if (Slot == 59) bow = -Hand;
-        // Several identical fans or prisms can converge on the same target.
-        // Keep both collision endpoints. Slim and dim only their repeats.
+        if (Slot == 59) {
+            // Set the socket just below the beak. Keep the other end
+            // pinned to the actual live tip through turns and target swaps.
+            a -= Vector2.UnitY * 3;
+            bow = Hand;
+        }
         width *= Sqrt(CrestPresence);
         fx.Span(Projectile, name, t, a, b, bow < 0 ? -width : width, CrestPresence);
     }
@@ -268,9 +275,7 @@ public sealed partial class WakeFriend
             return;
         }
         if (Slot == 59) {
-            CrestFibre(ref crestNear, 0, "Eyelet", t, 1);
-            CrestFibre(ref crestFar, 1, "Pennon", Verse == 0 ? t : t + 12, .73f);
-            CrestFibre(ref crestThird, 2, "Eyelet", t, .78f);
+            CrestFibre(ref crestNear, 0, Verse == 0 ? "Eyelet" : "Pennon", t, 1);
             return;
         }
         if (Slot == 23) {
@@ -333,8 +338,21 @@ public sealed partial class WakeFriend
             return;
         }
         if (Slot == 59) {
-            float width = note == 2 && ConductRoute == 1 ? .88f : 1.45f;
-            crestNear.Pose(p, "Heartpin", t, b, axis.ToRotation(), width, width, Sqrt(CrestPresence));
+            if (note == 1) {
+                // Show the descending stroke inside the wide hit volume.
+                // Keep the real height and keep its axis within one radius
+                // of the sample. The end caps never draw an orbiting tail.
+                float strength = Sat((t - 3) / 3f) * Sat((18 - t) / 4f);
+                if (strength <= 0) { crestNear.Clear(); return; }
+                b.X += Math.Clamp(Actor.X + 133 * crestFacing - b.X, -24, 24);
+                float length = Math.Clamp((b.Y - a.Y) / 15f, .58f, 1.65f);
+                crestNear.Pose(p, "Heartpin", t, b, PI * .5f, length, .87f * strength,
+                    strength * Sqrt(CrestPresence));
+                return;
+            }
+            float weight = ConductRoute == 1 ? 1.14f : 1.32f;
+            float reach = Math.Clamp((b - a).Length() / 17f, .56f, 1.44f);
+            crestNear.Pose(p, "Heartpin", t, b, axis.ToRotation(), reach, weight, Sqrt(CrestPresence));
             return;
         }
         if (Slot == 23 && note == 2 && t == 0) {

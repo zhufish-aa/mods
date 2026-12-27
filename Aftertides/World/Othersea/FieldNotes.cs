@@ -55,7 +55,7 @@ public sealed class FieldNotes : ModPlayer
         };
         Vector2 d=goal-Player.Center;
         Hint=Lang.GetNPCNameValue(guide.type)+"   ·   "+target+
-            (found?"   "+DirectionText(d)+"  "+(int)(d.Length()/16)+L(" 格"," tiles"):"");
+            (found?"   "+DirectionText(d):"");
     }
     internal int Count=>System.Numerics.BitOperations.PopCount((uint)seen);
     internal bool Knows(int i)=>(seen&(1<<i))!=0;
@@ -91,77 +91,84 @@ internal static partial class OtherseaUI
 {
     static bool field;
     static int animal;
-    static string GuideTitle=>L("灯下图鉴","Field guide")+"  "+Main.LocalPlayer.GetModPlayer<FieldNotes>().Count+"/"+Book.Length;
+    static string GuideTitle=>L("图鉴","Guide")+"  "+Main.LocalPlayer.GetModPlayer<FieldNotes>().Count+"/"+Book.Length;
     static string AnimalName(int i)=>Lang.GetNPCNameValue(Id((Species)i));
     internal static void Discover(int i){
         animal=i;
         if(Main.LocalPlayer.GetModPlayer<FieldNotes>().Count==Book.Length){
-            toast=GuideTitle+L("　·　故乡与群岛的生物都已照见","   ·   All mainland and island wildlife observed");
+            toast=GuideTitle;
             remaining=200;return;
         }
         if(remaining>0)return;
-        toast=L("灯下初见　·　","First sighting   ·   ")+AnimalName(i)+"      "+GuideTitle;
+        toast=AnimalName(i)+"    "+GuideTitle;
         remaining=138;
     }
     static void Guide(SpriteBatch b,float w,float h,Player p){
-        p.mouseInterface=true;
         var notes=p.GetModPlayer<FieldNotes>();
-        float s=Math.Min(1.17f,Math.Min((w-28)/776,(h-28)/480));
-        Vector2 origin=new((w-776*s)*.5f,(h-480*s)*.5f);
-        Rectangle Box(int x,int y,int width,int height)=>new((int)(origin.X+x*s),(int)(origin.Y+y*s),(int)(s*width),(int)(s*height));
-        void Say(string t,int x,int y,float size,Color col,int width)=>Text(b,t,origin.X+x*s,origin.Y+y*s,size*s,col,s*width);
-        bool Click(int x,int y,int width,int height,string label,bool active=false){
-            var rect=Box(x,y,width,height);
-            bool hover=rect.Contains(Main.mouseX,Main.mouseY);
-            Panel(b,rect,hover?new Color(53,92,105):active?new Color(40,68,77):new Color(19,42,60));
-            Say(label,x+width/2,y+height-18,.82f,active?Gold:Foam,width-10);
-            return hover&&Main.mouseLeft&&Main.mouseLeftRelease;
-        }
+        var page=new Page(b,w,h);
+        if(page.Header(GuideTitle,"Othersea/Letter",true))return;
+        int pages=(Book.Length+8)/9;
+        if(page.Button(368,21,52,36,"<"))animal=(animal/9+pages-1)%pages*9;
+        if(page.Button(504,21,52,36,">"))animal=(animal/9+1)%pages*9;
+        page.Label($"{animal/9+1} / {pages}",462,40,Gold,.86f,76,.5f);
         void Portrait(int i,int x,int y,bool big){
             var kind=(Species)i;
-            bool ray=kind==Species.Skate;
+            bool ray=kind==Species.Skate,known=notes.Knows(i);
             var tex=Ink.Art("Othersea/"+(ray?"Ray":Book[i].Key));
             int height=tex.Height/Main.npcFrameCount[Id(kind)];
-            int frame=(int)(Main.GameUpdateCount/9+i)%(ray?6:4);
-            if(big&&!ray&&notes.Knows(i))frame=(int)(Main.GameUpdateCount/8)%12;
-            float dy=Airborne(kind)?0:kind==Species.Hart?9:12;
-            b.Draw(tex,origin+new Vector2(x,y)*s,new Rectangle(0,frame*height,tex.Width,height),
-                notes.Knows(i)?Color.White:new Color(6,17,34),0,new Vector2(tex.Width*.5f,height*.5f+dy),
-                (big?1.88f:.95f)*s,SpriteEffects.None,0);
+            int frame=Glass.Quiet?0:((int)(Main.GameUpdateCount/(big?8u:9u))+(big?0:i))%(ray?6:known&&big?12:4);
+            float size=Math.Min((big?222f:114f)/tex.Width,(big?178f:94f)/height);
+            var pos=page.At(x,y);
+            var src=new Rectangle(0,frame*height,tex.Width,height);
+            var centre=new Vector2(tex.Width*.5f,height*.5f);
+            if(big&&!Airborne(kind)){
+                int habitat=Math.Max(1,Book[i].Habitat);
+                // Use the same foot line and ground tile as the walking sprite.
+                centre.Y=height-6;
+                pos=page.At(x,259);
+                b.Draw(Ink.Art("Othersea/Earth"),page.Rect(492,257,382,34),
+                    new Rectangle(known?257:1,(habitat-1)*192+128,190,16),new Color(193,211,223));
+                var plants=Ink.Art("Othersea/Understory");
+                for(int side=0;side<2;side++){
+                    var leaf=new Rectangle(((i+side*3)%6)*64,((habitat-1)*2+(known?1:0))*80,64,80);
+                    b.Draw(plants,page.At(side==0?540:827,260),leaf,Color.White,0,new Vector2(32,76),page.Scale,SpriteEffects.None,0);
+                }
+                b.Draw(Ink.Art("FX/Halo"),page.Rect(581,242,204,32),Color.Black*.86f);
+            }
+            b.Draw(tex,pos+new Vector2(0,3*page.Scale),src,Color.Black*.52f,0,centre,size*page.Scale,SpriteEffects.None,0);
+            b.Draw(tex,pos,src,known?Color.White:new Color(10,21,40),0,centre,size*page.Scale,SpriteEffects.None,0);
         }
-        Panel(b,Box(0,0,776,480),InkBlue);
-        Say(GuideTitle,133,32,1.1f,Gold,220);
-        int pages=(Book.Length+8)/9;
-        if(Click(255,14,61,36,"<"))animal=(animal/9+pages-1)%pages*9;
-        if(Click(447,14,61,36,">"))animal=(animal/9+1)%pages*9;
-        Say($"{animal/9+1} / {pages}",382,32,.93f,Foam,112);
-        if(Click(521,14,130,36,L("返回","Back"))){field=false;return;}
-        if(Click(659,14,94,36,L("合上","Close"))){Toggle();return;}
         int start=animal/9*9;
         for(int i=start;i<Math.Min(start+9,Book.Length);i++){
-            int x=22+i%3*126,y=70+i%9/3*115;
-            if(Click(x,y,118,107,notes.Knows(i)?AnimalName(i):Habitat(Book[i].Habitat),i==animal))animal=i;
-            Portrait(i,x+59,y+42,false);
+            int x=29+i%3*150,y=76+i%9/3*162;
+            bool over=page.Over(x,y,140,152);
+            if(over&&Pressed)animal=i;
+            bool selected=animal==i,seen=notes.Knows(i);
+            page.Tile(selected?TideHud.Plate.Selected:over?TideHud.Plate.Turned:TideHud.Plate.Sheet,x,y,140,152);
+            Ink.Haze(b,page.At(x+70,y+59),seen?Foam:Sea,seen?.16f:.47f,68*page.Scale);
+            Portrait(i,x+70,y+60,false);
+            page.Label(seen?AnimalName(i):Habitat(Book[i].Habitat),x+70,y+126,selected?Gold:seen?Color.White:Muted,.8f,122,.5f);
         }
-        Panel(b,Box(412,70,340,337),new Color(15,33,52));
-        Portrait(animal,582,149,true);
         int site=Book[animal].Habitat;
         bool known=notes.Knows(animal);
-        Say(known?AnimalName(animal):L("尚未照见","Unseen"),582,235,1.06f,Gold,312);
-        Say(L("常见于","Habitat   ·   ")+Habitat(site),582,266,.88f,Sea,310);
+        Scenery(b,page.Rect(492,78,382,213),site,known,known?new Color(177,197,222):new Color(169,191,219));
+        Ink.Haze(b,page.At(683,185),Foam,known?.18f:.44f,130*page.Scale);
+        Portrait(animal,683,184,true);
+        page.Tile(TideHud.Plate.Rim,490,76,386,217);
+        page.Label(known?AnimalName(animal):L("未记录","Unseen"),492,326,Gold,1.06f,214);
+        page.Label((site>0?L("大陆","Mainland"):L("群岛","Isles"))+" · "+Habitat(site),874,326,Foam,.81f,164,1);
         string clue=known?Language.GetTextValue("Mods.Aftertides."+(animal==(int)Species.Skate?"OtherseaRay":"FieldNotes."+Book[animal].Key)):
-            L("沿生境边缘寻找这道身影。让它进入灯光，在近处看清它就能留下记录。","Explore the edge of this habitat. Bring the creature into the light and get close enough to see it clearly.");
+            L("在灯光下靠近即可记录。","Approach in lamplight to record.");
         string line="";
-        int yLine=304;
+        int yLine=374;
         foreach(string word in Zh?System.Linq.Enumerable.Select(clue,c=>c.ToString()):clue.Split(' ')){
             string next=line.Length==0||Zh?line+word:line+" "+word;
-            if(FontAssets.MouseText.Value.MeasureString(next).X*.82f>306){
-                Say(line,582,yLine,.82f,Foam,308);
-                yLine+=23;line=word;
+            if(FontAssets.MouseText.Value.MeasureString(next).X*.84f>376){
+                page.Label(line,494,yLine,Foam,.84f,376);
+                yLine+=24;line=word;
             }else line=next;
         }
-        Say(line,582,yLine,.82f,Foam,308);
-        Say(L("照见即可记录，无需击败。","Observe in light. No kill needed."),207,443,.86f,Foam,360);
+        page.Label(line,494,yLine,Foam,.84f,376);
         int track=-1;
         if(Reflection.Here&&site>0&&Reflection.Sites[site]!=default)track=site;
         if(!Reflection.Here&&site<=0){
@@ -173,10 +180,9 @@ internal static partial class OtherseaUI
             }
         }
         if(track>=0){
-            if(Click(412,425,340,36,Route==track?L("取消追踪","Clear route"):L("追踪生境","Track habitat"),true)){
+            if(page.Button(490,508,386,44,Route==track?L("取消追踪","Untrack"):L("追踪生境","Track habitat"),true,"Othersea/Sextant")){
                 Route=Route==track?-1:track;Toggle();
             }
-        }else Say(site>0?L("在现实大陆的地志中追踪生境","Track habitats on the mainland"):
-            L("在海岸右键使用提灯前往群岛","Right-click the lantern at the coast"),582,443,.82f,Sea,329);
+        }
     }
 }
