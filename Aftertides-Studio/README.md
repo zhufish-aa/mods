@@ -1,6 +1,8 @@
 # 回潮纪 · 武器和 Boss 动态图鉴
 
-[14 沉管乐团 · 大师末段](https://zhufish-aa.github.io/mods/#b14) · [末段截炮](https://zhufish-aa.github.io/mods/#b14-2) · [09 食日圣甲](https://zhufish-aa.github.io/mods/#b9) · [10 负城鲸](https://zhufish-aa.github.io/mods/#b10) · [07 黄铜巡弋者](https://zhufish-aa.github.io/mods/#b7)
+[11 万井之瞳](https://zhufish-aa.github.io/mods/#b11) · [12 失火圣徒](https://zhufish-aa.github.io/mods/#b12) · [13 逆时魟](https://zhufish-aa.github.io/mods/#b13) · [14 沉管乐团](https://zhufish-aa.github.io/mods/#b14)
+
+[14 沉管乐团 · 大师末段](https://zhufish-aa.github.io/mods/#b14-5) · [末段截炮](https://zhufish-aa.github.io/mods/#b14-2) · [09 食日圣甲](https://zhufish-aa.github.io/mods/#b9) · [10 负城鲸](https://zhufish-aa.github.io/mods/#b10) · [07 黄铜巡弋者](https://zhufish-aa.github.io/mods/#b7)
 
 首页打开 14 号沉管乐团。「Boss → 重制」可筛出 01–14 号，共 31 段 60 帧有声录像。11–14 号默认播放「阶段演出」，普通难度下主动压低 Boss 生命，连续展示两次转阶段。大师末段和单独反制可在片段栏切换。点招式名跳到首次抬手，选片段后复制地址即可分享。独立特效按 Boss 加载，含 137 个 Stormtide 工程。旧的武器链接和 15–21 号 Boss 链接仍然可用。
 
