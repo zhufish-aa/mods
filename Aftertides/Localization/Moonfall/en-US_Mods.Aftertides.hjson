@@ -1,0 +1,13 @@
+Items: {
+    SplitBell: {
+        DisplayName: Split Moon Bell
+        Tooltip: With the Inner Lantern in your pack, ring on the mainland surface to call Moonbreak
+    }
+    VeinCompass: {
+        DisplayName: Mainland Ore Detector
+        Tooltip: Marks Cinder Amber in gold and Dew Jade in teal while in your inventory
+    }
+}
+NPCs.MoonClaw.DisplayName: Lunar Breaker
+Projectiles.MoonShard.DisplayName: Moon Splinter
+MoonClawLore: It hauled a piece of the moon ashore. When both claws strike the ground, a luminous fault opens under its breastplate.

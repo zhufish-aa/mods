@@ -121,6 +121,7 @@ internal static partial class OtherseaArt
         Begin(masked?lens:null);
         World(false);b.End();
         Begin();
+        Moonfall.Moonrise(b,Interior(region));
         var offset=Main.screenPosition;
         foreach(var p in Main.ActivePlayers)if(Shining(p)){
             var v=Flame(p)-offset;

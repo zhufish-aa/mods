@@ -495,6 +495,11 @@ public sealed partial class Studio
         Require(recovery==(int)TypeOf("Reflection").GetField("Recovered",All).GetValue(null),"preserved recovery across reload");
         Require(WorldGen.jungleBG==bg&&WorldGen.snowBG==snow&&WorldGen.desertBG==desert,"saved native styles");
         // Only after the last save. The camera fixture never reaches disk.
+        if(Environment.GetEnvironmentVariable("OTHERSEA_MOON")=="1"){
+            T.player[0]=p;p.active=true;T.netMode=NetmodeID.SinglePlayer;
+            MoonCheck(p,sites);
+            T.dedServ=true;T.gameMenu=true;T.myPlayer=255;
+        }
         if(CheckWildlife){
             T.player[0]=p;p.active=true;T.netMode=NetmodeID.SinglePlayer;
             Encounters(p,sites);

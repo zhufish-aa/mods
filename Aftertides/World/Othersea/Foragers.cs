@@ -52,10 +52,12 @@ public abstract partial class Forager : ModNPC
         loot.Add(ItemDropRule.Common(Data.Supply,8));
     }
     public override void ModifyIncomingHit(ref NPC.HitModifiers hit){
-        if(Othersea.Bright(NPC.Center))hit.FinalDamage*=State==Phase.Recover?1.50f:1.22f;
+        if(!Othersea.Bright(NPC.Center))return;
+        hit.FinalDamage*=State==Phase.Recover?1.50f:1.22f;
+        if(InSurge){hit.DefenseEffectiveness*=.35f;hit.SetCrit();}
     }
     public override bool CanHitPlayer(Player p,ref int slot)=>Contact&&Othersea.Active&&!Atlas.Busy()&&
-        !Refuge(p.Center)&&!Refuge(NPC.Center)&&(Kind!=Moth||!Othersea.Bright(NPC.Center))&&
+        (InSurge||!Refuge(p.Center)&&!Refuge(NPC.Center))&&(Kind!=Moth||!Othersea.Bright(NPC.Center))&&
         Collision.CanHitLine(NPC.Center,1,1,p.Center,1,1);
 
     void Begin(Phase next){
@@ -147,7 +149,7 @@ public abstract partial class Forager : ModNPC
             if(Main.netMode!=NetmodeID.MultiplayerClient&&!Collision.SolidCollision(start-new Vector2(7),14,14)){
                 int type=Kind==Cap?ModContent.ProjectileType<SporePod>():ModContent.ProjectileType<KilnShard>();
                 void Shoot(float angle)=>Projectile.NewProjectile(NPC.GetSource_FromAI(),start,
-                    Lock.RotatedBy(angle),type,NPC.defDamage/2,0,Main.myPlayer);
+                    Lock.RotatedBy(angle),type,NPC.defDamage/2,0,Main.myPlayer,ai2:InSurge?1:0);
                 Shoot(0);
                 if(!lit&&Kind==Warden){Shoot(-.26f);Shoot(.26f);}
             }
@@ -189,7 +191,7 @@ public abstract partial class Forager : ModNPC
         var delta=p.Center-NPC.Center;
         bool lit=Othersea.Bright(NPC.Center);
         if(!Flying)NPC.velocity.Y=Min(11,NPC.velocity.Y+.39f);
-        if(!p.active||p.dead||Atlas.Busy()||Refuge(p.Center)||Refuge(NPC.Center)){
+        if(!p.active||p.dead||Atlas.Busy()||!InSurge&&(Refuge(p.Center)||Refuge(NPC.Center))){
             if(State!=Phase.Stalk)Begin(Phase.Stalk);
             NPC.EncourageDespawn(30);NPC.velocity.X=delta.X>0?-3:3;
             if(Flying)NPC.velocity.Y=-2;

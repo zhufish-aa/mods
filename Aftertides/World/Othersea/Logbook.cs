@@ -20,6 +20,8 @@ public sealed class OtherseaMap : ModMapLayer
     public override void Draw(ref MapOverlayDrawContext context,ref string text){
         if(!Active||Main.gameMenu)return;
         if(Reflection.Here){
+            if(Moonfall.Treasure!=default&&context.Draw(Ink.Art("Moonfall/Cache"),Moonfall.Treasure/16,Alignment.Center).IsMouseOver)
+                text=L("旧世宝箱","Old World Cache");
             for(int k=1;k<=Reflection.Bands;k++){
                 if(Reflection.Sites[k]==default||!Reflection.Lit(k)&&k!=OtherseaUI.Route)continue;
                 var spot=context.Draw(Ink.Art(Reflection.Lit(k)?"Othersea/Lamp":"Othersea/Glass"),Reflection.Centre(k)/16,Alignment.Center);
@@ -167,6 +169,7 @@ internal static partial class OtherseaUI
             return Use(reclaim?L("回收灯柱","Retrieve beacon"):L("放置灯柱","Place beacon"));
         }
         if(Reflection.Here){
+            if(Moonfall.Near(pos))return Bright(Moonfall.Treasure)?Use(L("打开旧世宝箱","Open cache")):RaiseKey;
             int k=Reflection.Nearest(pos);
             if(k>0&&!Reflection.Lit(k)&&Vector2.DistanceSquared(pos,Reflection.Centre(k))<100*100)
                 return Bright(Reflection.Centre(k))?Use(L("唤醒","Restore ")+Reflection.Land(k)):RaiseKey;
@@ -228,6 +231,10 @@ internal static partial class OtherseaUI
             return true;
         }
         if(Busy()||Crossing.Running||ShoreBook.Current>=0)return true;
+        if(Moonfall.Running){
+            b.Draw(Ink.Art("Moonfall/Moon"),new Rectangle((int)cx-114,65,28,28),Color.White);
+            Text(b,Moonfall.Status,cx+9,79,.9f,Foam,176);
+        }
         if(callout>0)Text(b,heading,cx,112,1.05f,Foam*Math.Min(1,callout/30f),w-156);
         if(p.GetModPlayer<FieldNotes>().Hint is {Length:>0} hint)Text(b,hint,cx,151,.86f,Gold,w-60);
         bool eventLine=remaining>0;

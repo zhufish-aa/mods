@@ -16,11 +16,13 @@ public abstract class WildShot : ModProjectile
         Projectile.hostile=Projectile.tileCollide=Projectile.ignoreWater=true;
         Projectile.penetrate=1;Projectile.aiStyle=-1;Projectile.timeLeft=100;
     }
-    public override bool CanHitPlayer(Player p)=>Othersea.Active&&!Atlas.Busy()&&!Wildlife.Refuge(p.Center)
-        &&!Wildlife.Refuge(Projectile.Center)&&Collision.CanHitLine(Projectile.Center,1,1,p.Center,1,1);
+    internal bool FromSurge=>Projectile.ai[2]==1;
+    public override bool CanHitPlayer(Player p)=>Othersea.Active&&!Atlas.Busy()&&
+        (FromSurge?Moonfall.Running:!Wildlife.Refuge(p.Center)&&!Wildlife.Refuge(Projectile.Center))&&
+        Collision.CanHitLine(Projectile.Center,1,1,p.Center,1,1);
     public override bool? CanHitNPC(NPC npc)=>false;
     public override void AI(){
-        if(!Othersea.Active||Atlas.Busy()||Wildlife.Refuge(Projectile.Center)){Projectile.Kill();return;}
+        if(!Othersea.Active||Atlas.Busy()||(FromSurge?!Moonfall.Running:Wildlife.Refuge(Projectile.Center))){Projectile.Kill();return;}
         if(this is SporePod){
             Projectile.velocity.Y+=SporePod.Gravity;
             Projectile.rotation+=.09f;

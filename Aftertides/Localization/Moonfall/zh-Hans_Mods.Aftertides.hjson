@@ -1,0 +1,13 @@
+Items: {
+    SplitBell: {
+        DisplayName: 裂月铃
+        Tooltip: 携带里世提灯，在现实大陆地表唤起月裂残潮
+    }
+    VeinCompass: {
+        DisplayName: 现实矿脉探测器
+        Tooltip: 随身携带时，金边标出烬珀矿，青边标出露玉矿
+    }
+}
+NPCs.MoonClaw.DisplayName: 裂月巨螯
+Projectiles.MoonShard.DisplayName: 断月晶片
+MoonClawLore: 它拖着一块碎月上岸。只有两只巨钳同时落地，才会露出腹下那道发亮的裂口。

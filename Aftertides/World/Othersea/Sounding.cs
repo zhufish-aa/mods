@@ -11,7 +11,7 @@ using static Aftertides.Atlas;
 
 namespace Aftertides;
 
-internal enum ReachOrder : byte { Inspect, Moor, Travel, Shade }
+internal enum ReachOrder : byte { Inspect, Moor, Travel, Shade, Ring }
 internal enum Letter : byte { Clue, Chime, Lit, Drift, Look, Order, Hidden, Closed, Beacon, Need, Stay, Mark, Busy, Later, Unlit, Latch, Moon, Vault, Garden, Seek }
 
 public sealed partial class Othersea
@@ -195,6 +195,10 @@ public sealed partial class Othersea
         if(hand.Delay>0)return;
         hand.Delay=12;
         var v=p.Center;
+        if(action==ReachOrder.Ring){
+            if(p.HeldItem.ModItem is SplitBell)Moonfall.Start(p);
+            return;
+        }
         if(action==ReachOrder.Shade){
             hand.Lowered=!hand.Lowered;hand.Focus=0;Publish();return;
         }
@@ -216,6 +220,7 @@ public sealed partial class Othersea
             return;
         }
         if(Reflection.Here){
+            if(action==ReachOrder.Inspect&&Moonfall.Open(p))return;
             int k=Reflection.Nearest(v);
             if(k==0||action!=ReachOrder.Inspect)return;
             Vector2 seed=Reflection.Centre(k);
