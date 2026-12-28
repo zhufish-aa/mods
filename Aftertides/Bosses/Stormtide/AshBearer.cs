@@ -40,7 +40,7 @@ internal sealed partial class AshBearer : StormFight
     internal int Reflections=>count;
     internal int LaunchTime=>Toss;
     Vector2 lamp,before,start,end,pivot,hook,lastFist,fist,pier,stream;
-    protected override int AfterChase()=>Act switch {Offering=>Strike,Strike=>Rain,Rain=>Furnace,_=>Offering};
+    protected override int AfterChase()=>Form!=0 ? Offering : Act switch {Offering=>Strike,Strike=>Rain,Rain=>Furnace,_=>Offering};
     float loft, roll;
     EffectInstance smoke,jet;
     bool reflected;
@@ -86,6 +86,8 @@ internal sealed partial class AshBearer : StormFight
     {
         switch(Act) {
             case Votive: case Pyre: Immolation();break;
+            case Relay: PassEmbers();break;
+            case Anvil: TwinImpact();break;
             case Offering: Rally();break;
             case Strike: Hammer();break;
             case Rain: Coals();break;
@@ -112,7 +114,8 @@ internal sealed partial class AshBearer : StormFight
                 bool second=state==Flight.Catch;
                 int go=second?Second:Toss;
                 if(age<go-(second?17:22)) {
-                    Approach(second?361:385,second?112:149,second?29:24);
+                    if(Form==2 && !second)Approach(261,238,43);
+                    else Approach(second?361:385,second?112:Form==1?87:149,second?29:24);
                     if(!second && age<19)carrier=Face;
                 } else DriftWith(stream*.64f,.55f);
                 if(age==go-(second?17:22)) {
@@ -166,18 +169,18 @@ internal sealed partial class AshBearer : StormFight
                     else GlideAt(X(FarSide*269,-142),43,.24f);
                     Prime(Smooth(Ratio(1,RetortAt-3,age))*(1-Smooth(Ratio(RetortAt-2,RetortAt+3,age))));
                     if(age==RetortAt)Retort();
-                    if(age>=RetortAt+6)Begin(Strike);
+                    if(age>=RetortAt+6)Begin(AfterLamp);
                 } else {
                     if(Distance>416)GlideAt(X(FarSide*293,-160),42,.22f);
                     else Brake(.82f);
-                    if(age>=27-Phase*4)Begin(Strike);
+                    if(age>=27-Phase*4)Begin(AfterLamp);
                 }
                 break;
             case Flight.Broken:
                 if(age>26 && Distance>560)GlideAt(X(FarSide*207,-119),44,.23f);
                 else Brake(.81f);
                 if(age<=60)Open(1.61f);
-                if(age>=68)Begin(Strike);
+                if(age>=68)Begin(AfterLamp);
                 break;
         }
     }
@@ -294,6 +297,12 @@ internal sealed partial class AshBearer : StormFight
     internal override bool Limb(int part,out Vector2 a,out Vector2 b,out float r)
     {
         if(part==1) {a=before;b=lamp;r=13;return FlyingLamp && age>=3;}
+        if(part is 3 or 4) {
+            a=part==3?hook:lastFist;
+            b=Knuckle(part==3?-1:1);
+            r=21;
+            return Act==Anvil && Time>=Drop && Time<Crash && !Returning;
+        }
         a=lastFist;b=fist;r=19;
         return Act==Strike && drive>0 && Time>=FistAt && Time<FistAt+drive && !Returning;
     }

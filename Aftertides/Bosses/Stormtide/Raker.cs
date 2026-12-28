@@ -8,7 +8,7 @@ internal sealed partial class SecondHand
 {
     int SchoolAt=>49-Phase*3-Mode;
     int SchoolStep=>52-4*Phase-2*Mode;
-    int Schools=>3+Phase;
+    int Schools=>Form==0?3+Phase:3;
     int FinNow=>Math.Clamp((Time-SchoolAt+SchoolStep-12)/SchoolStep,0,Schools-1);
     int FinTime=>SchoolAt+FinNow*SchoolStep;
     int FinFirst=>((FinNow+turns)%2==0?1:-1);
@@ -63,12 +63,12 @@ internal sealed partial class SecondHand
             }
             StormStage.Hit("Stormtide/Gorge","Stormtide/Slit",at,aim,.89f,1.2f,.68f);
         }
-        if(Time>=SchoolAt+(Schools-1)*SchoolStep+51-Phase*3)Begin(Passage);
+        if(Time>=SchoolAt+(Schools-1)*SchoolStep+51-Phase*3)Begin(Form==0?Passage:Reprise());
     }
 
     int FleeAt=>56-3*Phase-Mode;
     int RibStep=>45-Phase*3-Mode*2;
-    int Packs=>3+Phase;
+    int Packs=>Form==0?3+Phase:3;
     int Breach=>Math.Clamp((Time-FleeAt+RibStep-16)/RibStep,0,Packs-1);
     int Next=>FleeAt+Breach*RibStep;
     // Four gill slits in succession. The opening moves through the comb

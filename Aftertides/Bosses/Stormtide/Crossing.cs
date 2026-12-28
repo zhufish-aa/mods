@@ -116,7 +116,7 @@ internal sealed partial class SecondHand
                 if(Phase==2 && Chain==0 && turns%2==0) {
                     Chain=1;
                     Begin(Passage);
-                } else Begin(Hunt);
+                } else Begin(Form==0?Hunt:Reprise());
             }
         }
     }
@@ -132,7 +132,7 @@ internal sealed partial class SecondHand
     internal override void Protect(Vector2 camera)
     {
         base.Protect(camera);
-        if(Cutting)CuePocket.Guard(C-Aim*66-camera,C+Aim*68-camera,31,.97f);
+        if(Cutting || Slicing)CuePocket.Guard(C-Aim*66-camera,C+Aim*68-camera,31,.97f);
         if(Cast)CuePocket.Guard(previous-camera,point-camera,31,.99f);
     }
 }

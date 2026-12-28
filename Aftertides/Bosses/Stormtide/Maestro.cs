@@ -48,7 +48,7 @@ internal sealed partial class Maestro : StormFight
 
     protected override int Opening()=>Stop;
     protected override int Reprise()=>Phase==1?Duet:Tutti;
-    protected override int AfterChase()=>Act switch {
+    protected override int AfterChase()=>Form!=0 ? Stop : Act switch {
         Stop=>Answer,Answer=>Press,Press=>Full,_=>Stop
     };
     protected override void Reset()
@@ -90,6 +90,7 @@ internal sealed partial class Maestro : StormFight
     {
         switch(Act) {
             case Duet: case Tutti: ConductChoir();break;
+            case Canon: case Counterpoint: Antiphon();break;
             case Stop:Overload();break;
             case Answer:Staccato();break;
             case Press:Scissor();break;
@@ -126,7 +127,7 @@ internal sealed partial class Maestro : StormFight
     {
         int now=Time;
         if(now<Elevate) {
-            GlideAt(X(FarSide*516,-111),49,.26f);
+            GlideAt(X(FarSide*(Form==1?436:516),Form==2?-219:-111),49,.26f);
             Look(63);
             hand=Face;
             if(now==4)StormStage.Play("Stormtide/Rigging",C,.62f);
@@ -186,7 +187,7 @@ internal sealed partial class Maestro : StormFight
             if(t<24 && Distance<543)Brake(.835f);
             else Station(316,-86,48);
             if(t>=2 && t<60)Open(1.72f);
-            if(t>=69)Begin(Answer);
+            if(t>=69)Begin(AfterCannon);
             return;
         }
         if(t<7 && Distance<561)Brake(.73f);
@@ -225,7 +226,7 @@ internal sealed partial class Maestro : StormFight
             }
         }
         if(Time==LastAnswer+15)StormStage.Hit("Stormtide/PipeDust","Stormtide/Spent",chest,Vector2.UnitY,.79f,.46f,.53f);
-        if(Time>=LastAnswer+35-3*Phase)Begin(Answer);
+        if(Time>=LastAnswer+35-3*Phase)Begin(AfterCannon);
     }
     internal override void Protect(Vector2 camera)
     {

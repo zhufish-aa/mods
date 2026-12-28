@@ -16,6 +16,7 @@ internal sealed partial class Maestro
         Stop=>Gate(-3,16,Elevate+3,Elevate+29),
         Press=>travel==0?0:Gate(Thrust+travel-4,Thrust+travel+10,Thrust+travel+16,Thrust+travel+33),
         Duet or Tutti=>Max(BatonLift(-1),BatonLift(1)),
+        Canon or Counterpoint=>Charge,
         Full=>Gate(-6,Lift-2,Lift+(Bars-1)*BeatLength+AirTime+5,Lift+(Bars-1)*BeatLength+AirTime+52),
         _=>0
     };
@@ -33,6 +34,12 @@ internal sealed partial class Maestro
         float prepare=0,whip=0;
         if(OnStage && Act is Duet or Tutti) {
             prepare=BatonLift(s);whip=BatonCut(s);
+        } else if(OnStage && Act is Canon or Counterpoint) {
+            bool principal=s==LeadHand;
+            int stroke=Downstroke+(principal?0:13);
+            float strength=principal?1:Countered?.08f:.68f;
+            prepare=Gate(stroke-38,stroke-14,stroke-9,stroke+1)*strength;
+            whip=Gate(stroke-6,stroke,stroke+4,stroke+17)*strength;
         } else if(OnStage && Act==Full) {
             int t=PulseTime+AirTime;
             bool rear=s!=(Time<PulseTime?Face:hand);
@@ -77,6 +84,10 @@ internal sealed partial class Maestro
                     wind=Charge;
                     lean+=Solo*.19f*(BatonCut(Solo)-Charge);
                     break;
+                case Canon: case Counterpoint:
+                    wind=Charge;
+                    lean+=LeadHand*.23f*(Gate(Downstroke-3,Downstroke+4,Downstroke+8,Downstroke+21)-wind);
+                    break;
                 case Full:
                     wind=.27f+.73f*Charge;
                     lean+=hand*Gate(PulseTime,PulseTime+AirTime-5,PulseTime+AirTime,PulseTime+AirTime+8)*.132f;
@@ -98,6 +109,7 @@ internal sealed partial class Maestro
         }
         if(Act==Full && Time==PulseTime+AirTime)PlayBeat();
         if(Act is Duet or Tutti)StrikeBeat();
+        if(Act is Canon or Counterpoint)CueBank();
         if(!EffectManager.CanRun)return;
         if(Act==Stop && Time>=ReadAt-17 && Time<ShotAt) {
             var port=Nozzle(C+Speed);

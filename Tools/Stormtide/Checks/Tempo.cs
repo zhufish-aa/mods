@@ -30,7 +30,7 @@ public sealed partial class Studio
         int phase=0,turn=0,first=0,tick=0,seen=0,committed=0,divisions=0,volley=0,peak=0;
         int pending=0;
         var client=new NPC();
-        int[] count=new int[7];
+        int[] count=new int[9];
         int[] openers=new int[3];
         for(;tick<4400;tick++) {
             int run=0;bool fly=false;
@@ -51,7 +51,7 @@ public sealed partial class Studio
             var move=State(n,"MoveIndex");
             var num=State(n,"Count");
             if(move!=0 && num!=turn) {
-                Check(move>0 && move<=4+phase,"late move range");
+                Check(move is >=1 and <=4 || phase>0 && (move==4+phase || move==6+phase),"late move range");
                 history.Add($"{move}.{tick}");
                 seen|=1<<move;turn=num;
                 if(first==0) {

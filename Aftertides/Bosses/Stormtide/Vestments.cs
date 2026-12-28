@@ -37,6 +37,7 @@ internal sealed partial class AshBearer
         var rest=Idle(side);
         if(Age<=0 || Returning)return rest;
         if(Act is Votive or Pyre)return LiftFire(side);
+        if(Act is Relay or Anvil)return ForgePose(side,rest);
         if(Act==Offering) {
             if(Carrying && side==carrier) {
                 int go=state==Flight.Lift?Toss:Second;
@@ -128,7 +129,7 @@ internal sealed partial class AshBearer
             var desired=Pose(s);
             var hand=Palm(s);
             bool exact=Act==Strike && s==carrier && Time>=FistAt && Time<FistAt+drive;
-            float move=exact?1:Act==Furnace?.81f:.51f;
+            float move=exact || Act==Anvil && Time>=Drop && Time<Crash?1:Act==Furnace?.81f:.51f;
             desired.Cuff=Mix(hand.Cuff,desired.Cuff,move);
             desired.Tilt=hand.Tilt+(desired.Tilt-hand.Tilt)*move;
             hands[(s+1)/2]=desired;
@@ -181,7 +182,7 @@ internal sealed partial class AshBearer
     protected override void Paint(StormPen p)
     {
         int front=Unspent?-carrier:Age>0 && (Act is Strike or Offering or Rain)?carrier:Face;
-        bool both=Age>0 && Act is Furnace or Votive or Pyre;
+        bool both=Age>0 && Act is Furnace or Votive or Pyre or Anvil or Relay;
         if(!both)ArmArt(p,-front,true);
         Drape(p);
         p.Part(A.Mask,Collar,bow);
@@ -201,6 +202,14 @@ internal sealed partial class AshBearer
             StormCue.DrawIn(p.Batch,Fingers(-carrier)-p.Camera,UnitVector(Mark-Fingers(-carrier)),38,Honey,Charge);
         if(InPlay && state==Flight.Broken && age<57)
             p.Shine(Head,Ash,.37f+.22f*Sin(age*.2f),37);
+        if(Act==Relay && Charge>0)p.Shine(Socket(carrier),Orange,Charge*.79f,39);
+        if(Act==Anvil && Time>=PinAt && Time<Drop) {
+            for(int s=-1;s<=1;s+=2) {
+                var goal=Mark+X(s*Spread,0);
+                StormCue.DrawIn(p.Batch,Knuckle(s)-p.Camera,UnitVector(goal-Knuckle(s)),38,Orange,Charge);
+                StormCue.Pool(p.Batch,goal-p.Camera+X(0,13),47,Honey,Charge);
+            }
+        }
         if(Act==Strike && Time<FistAt && Charge>0) {
             StormCue.DrawIn(p.Batch,Fingers(carrier)-p.Camera,Aim,34,Orange,Charge);
             StormCue.Incandesce(p.Batch,Mark-p.Camera,Orange,Charge,23);

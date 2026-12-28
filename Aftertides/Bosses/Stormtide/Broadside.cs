@@ -8,7 +8,7 @@ internal sealed partial class Maestro
 {
     int CutIn=>55-Phase*4-Mode;
     int Pulse=>56-Phase*3-Mode*2;
-    int Sections=>3+Phase;
+    int Sections=>Form==0?3+Phase:Form==1?3:2;
     int Hits=>6+Phase+Mode;
     int LastKey=>3*(Hits-1);
     int Verse=>Math.Clamp((Time-CutIn+Pulse-LastKey-1)/Pulse,0,Sections-1);
@@ -85,7 +85,7 @@ internal sealed partial class Maestro
                 }
             }
         } else Station(336,-112);
-        if(Time>=CutIn+(Sections-1)*Pulse+LastKey+26-2*Phase)Begin(Press);
+        if(Time>=CutIn+(Sections-1)*Pulse+LastKey+26-2*Phase)Begin(Form==0?Press:Reprise());
     }
 
     int Thrust=>(Chain==0?67:50)-4*Phase-2*Mode;
@@ -191,7 +191,7 @@ internal sealed partial class Maestro
             if(t>=38-Phase*4) {
                 if(Chain==0 && (Phase==2 || Phase==1 && round%2==0)) {
                     ++Chain;Begin(Press);
-                } else Begin(Full);
+                } else Begin(Form switch {1=>Duet,2=>Counterpoint,_=>Full});
             }
         }
     }

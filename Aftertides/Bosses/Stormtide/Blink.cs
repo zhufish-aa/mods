@@ -35,7 +35,7 @@ internal sealed partial class SoundingGlass
         var follow=P;
         float yaw=Math.Clamp(.009f*Speed.X,-.23f,.23f);
         float shut=.97f;
-        float tuck=.085f+.198f*Sin(Gait+.8f),uneven=0,focal=.036f;
+        float tuck=(Form==1?-.23f:Form==2?.37f:.085f)+.198f*Sin(Gait+.8f),uneven=0,focal=.036f;
         if(Age>0 && !Returning) {
             switch(Act) {
                 case Mirror:
@@ -87,6 +87,15 @@ internal sealed partial class SoundingGlass
                     }
                     focal=.25f*effort;
                     tuck+=.28f;
+                    break;
+                case Ford: case Strait:
+                    follow=lure;
+                    float bank=Act==Ford?Math.Clamp(Speed.X*.027f,-.61f,.61f):cross*.32f;
+                    uneven+=bank;
+                    yaw+=bank*.48f;
+                    tuck+=.74f*Charge-.31f;
+                    shut=.93f-.81f*Charge*Charge;
+                    focal=.47f*Charge;
                     break;
                 case Spectrum: case Eclipse:
                     float curl=Gate(FocusBeat+3,FocusBeat+14,FocusBeat+41,FocusBeat+52);

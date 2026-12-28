@@ -42,7 +42,7 @@ internal sealed partial class SecondHand : StormFight
     internal bool LiveBarb=>Cast && Time>VolleyAt && (Time<RestAt || Time>=RecallAt);
     protected override int Opening()=>Barb;
     protected override int Reprise()=>Phase==1?Wake:Rewind;
-    protected override int AfterChase()=>Act switch {
+    protected override int AfterChase()=>Form!=0 ? Barb : Act switch {
         Barb=>Shoal, Shoal=>Passage, Passage=>Hunt, _=>Barb
     };
     protected override void Reset()
@@ -76,6 +76,7 @@ internal sealed partial class SecondHand : StormFight
     {
         switch(Act) {
             case Wake: case Rewind: Slipstream();break;
+            case ShoalStop: case SplitSecond: Pendulum();break;
             case Barb:Harpoon();break;
             case Passage:Reverse();break;
             case Shoal:Fold();break;
@@ -121,11 +122,12 @@ internal sealed partial class SecondHand : StormFight
             if(t<29 || Distance<480)Brake(.84f);
             else GlideAt(X(FarSide*263,-95),43,.23f);
             if(t<55)Open(1.66f);
-            if(t>=64)Begin(Shoal);
+            if(t>=64)Begin(Form switch {1=>ShoalStop,2=>SplitSecond,_=>Shoal});
             return;
         }
         if(now<lockAt) {
-            GlideAt(X(FarSide*494,-126),47,.22f);
+            float height=Form switch {1=>-212,2=>-72-112*Ease(0,lockAt),_=>-126};
+            GlideAt(X(FarSide*(Form==2?397:494),height),47,.22f);
             if(Abs(D.X)>97)Face=-Side;
             if(now==lockAt-15)StormStage.Play("Stormtide/RatchetFin",C,.68f);
             return;
@@ -202,7 +204,7 @@ internal sealed partial class SecondHand : StormFight
                 }
                 StormStage.Hit("Stormtide/Gorge","Stormtide/Slit",muzzle,direct,1.1f,1.02f);
             }
-        } else if(now>=Retrieved+17-3*Phase)Begin(Shoal);
+        } else if(now>=Retrieved+17-3*Phase)Begin(Form switch {1=>ShoalStop,2=>SplitSecond,_=>Shoal});
     }
     void TryCut()
     {

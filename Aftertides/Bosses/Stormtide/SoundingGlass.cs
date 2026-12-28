@@ -25,7 +25,7 @@ internal sealed partial class SoundingGlass : StormFight
     int Banks=>3+Phase;
     int BankStep=>24-Phase*3;
     Vector2 casting;
-    protected override int AfterChase()=>Act switch {Mirror=>Plunge,Plunge=>Volley,Volley=>Cistern,_=>Mirror};
+    protected override int AfterChase()=>Form!=0 ? Mirror : Act switch {Mirror=>Plunge,Plunge=>Volley,Volley=>Cistern,_=>Mirror};
     int Torrent=>53-4*Phase;
     int Spacing=>146+Phase*5;
     int Centre=>Phase==0?0:1;
@@ -89,6 +89,8 @@ internal sealed partial class SoundingGlass : StormFight
     {
         switch(Act) {
             case Spectrum: case Eclipse: Refraction();break;
+            case Ford: CrossWells();break;
+            case Strait: PartingGaze();break;
             case Mirror: Extinguish();break;
             case Plunge: SoundBed();break;
             case Volley: Filtration();break;
@@ -106,7 +108,7 @@ internal sealed partial class SoundingGlass : StormFight
     {
         int t=Time-Blink;
         if(Time<Reveal) {
-            GlideAt(X(FarSide*216,-176),41,.29f);
+            GlideAt(X(FarSide*216,Form==2?-96:-176),41,.29f);
             return;
         }
         if(Time==Reveal) {
@@ -124,7 +126,10 @@ internal sealed partial class SoundingGlass : StormFight
             Sync();
         }
         if(t<0) {
-            var middle=Mark+X(-98*markSide,-196);
+            // Drift across the chosen reflection in the second act. The
+            // final act guards the opposite, low bank instead.
+            float reach=Form switch {1=>-251+442*Ease(Reveal,Blink-12),2=>-267,_=>-98};
+            var middle=Mark+X(reach*markSide,Form==2?-114:Form==1?-249:-196);
             if(Sailing || Distance>514)GlideAt(X(FarSide*255,-188-25*Ease(Blink-25,Blink-9)),45,.26f);
             else Glide(middle+X(0,-26*Ease(Blink-25,Blink-9)),26,.27f);
             if(t==-27) {
@@ -173,7 +178,7 @@ internal sealed partial class SoundingGlass : StormFight
                 StormStage.Hit("Stormtide/Fissure","Stormtide/Breakglass",C,Speed,1.18f,3.86f);
             }
             if(t>=Rebound && t<Rebound+53)Open(1.63f);
-            if(t>=Rebound+58)Begin(Plunge);
+            if(t>=Rebound+58)Begin(AfterMirror);
         } else {
             // There is always a way out between the shafts. Missing the
             // reflection forces a second dodge, not guaranteed damage.
@@ -195,7 +200,7 @@ internal sealed partial class SoundingGlass : StormFight
                 Speed=-7*Aim;
             } else {
                 GlideAt(X((Sailing?FarSide:cross)*240,-143),42,.24f);
-                if(t>=46)Begin(Plunge);
+                if(t>=46)Begin(AfterMirror);
             }
         }
     }
@@ -279,7 +284,7 @@ internal sealed partial class SoundingGlass : StormFight
                     Begin(Plunge);
                 } else {
                     if(post>7)Open(1.21f);
-                    if(post>=31)Begin(Volley);
+                    if(post>=31)Begin(Form==0?Volley:Reprise());
                 }
             }
         }
@@ -314,7 +319,7 @@ internal sealed partial class SoundingGlass : StormFight
         } else {
             if(Distance>488 || Sailing)GlideAt(X(FarSide*211,-137),41,.22f);
             else Brake(.86f);
-            if(wind>=23)Begin(Cistern);
+            if(wind>=23)Begin(Form==0?Cistern:Reprise());
         }
     }
     // A diving target stops at the platform before the predicted

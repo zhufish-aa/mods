@@ -140,6 +140,9 @@ internal abstract partial class StormFight
     protected bool Countered;
     protected bool Reprieve {get;private set;}
     internal int ResumeMove => nextMove;
+    // The opener changes the fighting stance for the rest of this health
+    // band. Chasing a distant player must not undo it, nor spend a parry.
+    internal int Form { get; private set; }
     // The new phase is already selected but Act, Chain and Time still
     // describe the outgoing motion. Save only a move, never an old lock,
     // target, hazard or shortened warning. A second threshold crossed
@@ -156,6 +159,7 @@ internal abstract partial class StormFight
         if (arrival) { nextMove = 0; Countered=false; }
         else if (Act > 0 || nextMove != 0) nextMove = Reprise();
         Reprieve=false;
+        Form=0;
         if (arrival || Stamp == 0) {
             if (++generation <= 0) generation = 1;
             Stamp = generation;
@@ -255,8 +259,12 @@ internal abstract partial class StormFight
             if (previous!=Body.target) { Sprint=Air=0; course=Vector2.Zero; }
         }
         if (Number>=10) {
-            Reprieve=style>=5 && Countered;
-            if (style>=5) Countered=false;
+            bool signature=style is 5 or 6;
+            Reprieve=signature && Countered;
+            if (signature) {
+                Form=Phase;
+                Countered=false;
+            }
         }
         Act = style;
         Turn++;
@@ -335,7 +343,7 @@ internal abstract partial class StormFight
         w.Write(Tilt); w.Write(Gait); w.Write(Returning); w.Write(Touch);
         w.Write(Age); w.Write(Charge); w.Write(Exposure);
         Lord.SendFooting(w);
-        if(Number>=10){ w.Write(course.X); w.Write(course.Y); w.Write((byte)nextMove); w.Write(Countered); w.Write(Reprieve); }
+        if(Number>=10){ w.Write(course.X); w.Write(course.Y); w.Write((byte)nextMove); w.Write(Countered); w.Write(Reprieve); w.Write((byte)Form); }
         Write(w);
     }
     internal void Receive(BinaryReader r)
@@ -354,7 +362,7 @@ internal abstract partial class StormFight
         Tilt = r.ReadSingle(); Gait = r.ReadSingle(); Returning = r.ReadBoolean(); Touch = r.ReadBoolean();
         Age=r.ReadInt32(); Charge=r.ReadSingle(); Exposure=r.ReadSingle();
         Lord.ReceiveFooting(r);
-        if(Number>=10){ course=new(r.ReadSingle(),r.ReadSingle()); nextMove=r.ReadByte(); Countered=r.ReadBoolean(); Reprieve=r.ReadBoolean(); }
+        if(Number>=10){ course=new(r.ReadSingle(),r.ReadSingle()); nextMove=r.ReadByte(); Countered=r.ReadBoolean(); Reprieve=r.ReadBoolean(); Form=r.ReadByte(); }
         Read(r);
     }
 }

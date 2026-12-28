@@ -107,13 +107,13 @@ internal sealed partial class AshBearer
                 if(!last) {
                     Chain++;
                     Begin(Strike);
-                } else Begin(Rain);
+                } else Begin(Form==0?Rain:Reprise());
             }
         }
     }
 
     int LiftAt=>52-Phase*3-Mode;
-    int Waves=>3+Phase;
+    int Waves=>Form==2?3:3+Phase;
     int Period=>42-Phase*4-Mode*2;
     // A low, side-on pitch. Every arc has a fixed time of arrival. Two
     // empty lanes migrate through successive falls. Never replace the
@@ -179,12 +179,12 @@ internal sealed partial class AshBearer
             }
         } else if(Time>beat+7 && (Sailing || Distance>531))GlideAt(X(FarSide*307,-178),46,.24f);
         else Brake(.90f);
-        if(Time>=LiftAt+(Waves-1)*Period+50-Phase*4)Begin(Furnace);
+        if(Time>=LiftAt+(Waves-1)*Period+50-Phase*4)Begin(Form==2?Anvil:Furnace);
     }
 
     int ClapAt=>60-Phase*3-Mode*2;
     int ClapPeriod=>48-Phase*4;
-    int Rows=>3+Phase;
+    int Rows=>Form==1?3:3+Phase;
     void Bellows()
     {
         int row=Math.Clamp((Time-ClapAt+ClapPeriod-8)/ClapPeriod,0,Rows-1);

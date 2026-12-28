@@ -90,6 +90,14 @@ internal sealed partial class SecondHand
                 if(t>=LungeAt-19&&(sweep==0||t<ReturnAt+sweep+4))
                     pitch=Atan2(Aim.Y,Max(.01f,Abs(Aim.X)));
                 if(frozen)shock=-18*Sin(PI*Ratio(LungeAt+sweep,ReturnAt,t));
+            } else if(Act is ShoalStop or SplitSecond) {
+                float gather=Gate(12,29,35,48);
+                float cut=Gate(CutAt-14,CutAt,CutAt+GlideTicks-2,CutAt+GlideTicks+7);
+                shift=.47f*Face*Sin(PI*Ease(18,CutAt))-.31f*Face*cut;
+                shut=.45f*gather+(Act==SplitSecond?.98f:.57f)*cut;
+                lift=-53*gather+32*cut;
+                if(Time>=ReadCut && Time<CutAt+GlideTicks)pitch=Atan2(Aim.Y,Abs(Aim.X));
+                if(Time>=SealAt && Time<CutAt)shock=-17*Sin(PI*Ratio(SealAt,CutAt,Time));
             } else if(Act is Wake or Rewind) {
                 int launch=PassIndex*PulseGap+RunUp;
                 shut=.96f*Gate(launch-10,launch,launch+21,launch+27);
@@ -109,7 +117,8 @@ internal sealed partial class SecondHand
                 pitch=Math.Clamp(Atan2(D.Y,Abs(D.X))*.39f,-.51f,.45f);
             }
         }
-        Gait=(Gait+(frozen?.017f:.099f)+.0022f*Speed.Length())%Tau;
+        bool still=Act is ShoalStop or SplitSecond && Time>=SealAt && Time<CutAt;
+        Gait=(Gait+(frozen || still?.017f:.099f)+.0022f*Speed.Length())%Tau;
         heave+=(shut-heave)*(Cutting?.69f:.44f);
         bank+=(shift-bank)*.46f;
         Tilt+=(pitch+.022f*Cos(Gait)*(1-heave)-Tilt)*(Cutting?.77f:.31f);
@@ -133,7 +142,7 @@ internal sealed partial class SecondHand
             var heading=t>=RestAt?-Aim:Aim;
             tail?.SetPosition(point).SetRotation(heading.ToRotation()).SetScale(Stopped?2.15f:1.2f);
         } else {tail?.Stop();tail=null;playing=0;}
-        if(Cutting) {
+        if(Cutting || Slicing) {
             var u=Retreating?-Aim:Aim;
             wind??=StormStage.Emit("Stormtide/Spindrift",C+Speed,EffectRenderLayer.BehindNPCs,8,Body.whoAmI);
             wind?.SetPosition(C+Speed+u*62).SetRotation(u.ToRotation())

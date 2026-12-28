@@ -10,7 +10,7 @@ namespace Aftertides;
 
 internal sealed partial class Maestro
 {
-    int Bars=>4+Phase;
+    int Bars=>Form==2?3:4+Phase;
     int BeatLength=>44-3*Phase-Mode*2;
     int Lift=>27-3*Phase;
     int AirTime=>32-2*Phase-Mode;

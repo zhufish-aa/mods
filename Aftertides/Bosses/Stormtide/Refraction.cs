@@ -64,17 +64,22 @@ public sealed class GlassFan : ConcertHazard
     const float Reach=1130, Hub=103;
     Vector2 source;
     int hand;
-    int Rank=>Math.Abs(Kind);
+    bool Across=>Math.Abs(Kind)==3;
+    int Rank=>Across?0:Math.Abs(Kind);
     int Sign=>Math.Sign(Kind);
     float Aperture=>Ease((Frame+Hold)/17f)*(1-Ease((Frame-Sweep)/13f));
-    float Angle(int i)=>Sign*PI/2 + i*(Rank==1?.63f:.57f)
-        -Sign*hand*((Rank==1?.84f:1.12f)*(Ease(Frame/(Sweep-1f))-.46f));
+    float Angle(int i)
+    {
+        float u=Ease(Frame/(Sweep-1f));
+        if(Across)return (Sign>0?0:PI)+Sign*hand*(u-.5f)*.54f;
+        return Sign*PI/2 + i*(Rank==1?.63f:.57f)-Sign*hand*(Rank==1?.84f:1.12f)*(u-.46f);
+    }
     protected override bool Live=>Frame>=0 && Frame<Sweep;
     EffectInstance lens;
     readonly EffectInstance[] lights=new EffectInstance[5];
-    internal static void Cast(TideLord owner,Vector2 pupil,Vector2 at,int sign,int hand,bool lunar)
+    internal static void Cast(TideLord owner,Vector2 pupil,Vector2 at,int sign,int hand,bool lunar,bool across=false)
     {
-        var p=Spawn<GlassFan>(owner,at,Vector2.Zero,sign*(lunar?2:1),1.25f,Hold,Sweep+14,lunar?18:22);
+        var p=Spawn<GlassFan>(owner,at,Vector2.Zero,sign*(across?3:lunar?2:1),1.25f,Hold,Sweep+14,across?16:lunar?18:22);
         if(p==null)return;
         p.source=pupil;p.hand=hand;
     }
@@ -85,10 +90,10 @@ public sealed class GlassFan : ConcertHazard
         float open=Aperture;
         int age=Frame+Hold;
         Here=Vector2.Lerp(source,Origin,Ease(age/13f));
-        if(Frame==0)StormStage.Hit("Stormtide/Clap","Stormtide/Pneuma",Here,Vector2.UnitY*Sign,1.75f,3.15f);
+        if(Frame==0)StormStage.Hit("Stormtide/Clap","Stormtide/Pneuma",Here,Unit(Angle(0)),1.75f,3.15f);
         if(Frame==Sweep)StormStage.Play("Stormtide/Shutter",Here,.74f);
         if(!StormStage.Presents)return;
-        float width=.56f+.48f*open;
+        float width=(Across?.7f:1)*(.56f+.48f*open);
         Show(ref lens,"DeepIris",age,32,Here,0,width,Max(.012f,open),Color.White,Projectile.identity,EffectRenderLayer.BehindNPCs);
         if(Frame<0)return;
         float collapse=1-Ease((Frame-Sweep+1)/8f);
