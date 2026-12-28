@@ -223,6 +223,7 @@ public sealed partial class Studio
                 if(id>=11)foreach(int side in new[]{-1,1})Duet(id,p,side);
             }
             ClearWindows(id);
+            if(id>=11)Signature(id);
         }
     }
 }

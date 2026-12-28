@@ -12,8 +12,9 @@ namespace Aftertides;
 // to cross the point and shear it off before the current reverses.
 internal sealed partial class SecondHand : StormFight
 {
+    const int Wake=5, Rewind=6;
     const int Barb=1, Passage=2, Shoal=3, Hunt=4;
-    static readonly string[] Opal={
+    static readonly string[] Opal={"Ghostwing",
         "Scaleglass","Flint","Fry","Gorge","Recede","Skipjack","Spindrift",
         "TemperPoint","Hibernate","Outrush","PointBreak","Wingbeat","Spur"
     };
@@ -40,16 +41,7 @@ internal sealed partial class SecondHand : StormFight
     internal bool Snapped=>Act==Barb && cut!=0;
     internal bool LiveBarb=>Cast && Time>VolleyAt && (Time<RestAt || Time>=RecallAt);
     protected override int Opening()=>Barb;
-    protected override int Reprise()
-    {
-        // Pass through the bank of reversing grains before the next
-        // skewer. Do not demand a second long tail parry on a fast kill.
-        if(Phase==2 && Act!=Hunt)return Hunt;
-        if(Act==Hunt)return Time<74?Hunt:Shoal;
-        if(Act==Shoal && Time<37)return Shoal;
-        if(Act==Passage && Chain==0 && Time<41)return Passage;
-        return AfterChase();
-    }
+    protected override int Reprise()=>Phase==1?Wake:Rewind;
     protected override int AfterChase()=>Act switch {
         Barb=>Shoal, Shoal=>Passage, Passage=>Hunt, _=>Barb
     };
@@ -83,6 +75,7 @@ internal sealed partial class SecondHand : StormFight
     protected override void Conduct()
     {
         switch(Act) {
+            case Wake: case Rewind: Slipstream();break;
             case Barb:Harpoon();break;
             case Passage:Reverse();break;
             case Shoal:Fold();break;
@@ -219,6 +212,7 @@ internal sealed partial class SecondHand : StormFight
             // Claim only THIS passage. All clients receive the exact time
             // and position even if the player isn't the current boss target.
             cut=Time;
+            Countered=true;
             Speed=-UnitVector(point-C)*11;
             Open(1.66f);
             Sync();

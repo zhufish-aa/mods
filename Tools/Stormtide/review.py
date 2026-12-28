@@ -23,10 +23,10 @@ gallery=[
     ('红树先知','RootOracle','Plant 播种 Pollen 树脂弹 Sprout 破土 Bark 裂木 Shear 释压 SeedSplit 破心 RootFall 砸地 Sap 反刺 Knock 木拳'),
     ('食日圣甲','SunScarab','Umbra 日冕 Zenith 焚昼 Flareout 日落 Breach 崩解 Fleck 熔甲 Chaff 振翼 Kilnstone 熔核 Scoop 挑角 Breakshell 过热'),
     ('负城鲸','Skywhale','Thermal 乘风 Swell 破空 Keel 舷浪 Needlefish 短浪 Fluke 落鳍 Undertow 潮头 Intake 吸水 Spout 鲸息 Brume 炮口水雾 Breaker 触地 Sluice 涌柱 Vapour 喷气'),
-    ('万井之瞳','WellIris','Nacre 珠光 Stalactite 晶梭 Wellhead 井沿 Plumb 悬流 Clap 裂井 Return 返照 Fissure 破瞳 Prism 释珠 Drift 下潜 Rupture 空中破压'),
-    ('失火圣徒','LanternSaint','Clinker 炽炭 Match 火星 Kindle 燃油 Wicklight 掷灯 Blowback 拳风 Smite 空震 Hearth 撼地 Unmask 碎面 Spill 爆燃 HotAir 抛撒 Singe 击回 CastIron 接住 Bellows 吹火'),
-    ('逆时魟','Chronoray','Scaleglass 逆鳞 Flint 凝滞 Fry 青梭 Gorge 鳃震 Recede 折返 Skipjack 鳃射 Spindrift 破流 TemperPoint 尾刺 Hibernate 急停 Outrush 冲刺 PointBreak 断刺 Wingbeat 扇鳍 Spur 离弦'),
-    ('沉管乐团','Fugue','Reed 青簧 Ruby 绯珠 Vent 泄压 Tongue 簧口 Piston 风炮 Headwind 气锋 SplinterStop 碎管 Backfire 回火 WickAir 进气 Sforzando 重吐 CopperSeal 咬合 PipeDust 阀屑 PressureDrop 铜臂 BowStroke 出锤 Carillon 落拍'),
+    ('万井之瞳','WellIris','Nacre 珠光 Stalactite 晶梭 Wellhead 井沿 Plumb 悬流 Clap 裂井 Return 返照 Fissure 破瞳 Prism 释珠 Drift 下潜 Rupture 空中破压 DeepIris 镜瞳 Facet 棱光'),
+    ('失火圣徒','LanternSaint','Clinker 炽炭 Match 火星 Kindle 燃油 Wicklight 掷灯 Blowback 拳风 Smite 空震 Hearth 撼地 Unmask 碎面 Spill 爆燃 HotAir 抛撒 Singe 击回 CastIron 接住 Bellows 吹火 RedSun 烈日 Wildfire 坠日 Slipfire 离焰'),
+    ('逆时魟','Chronoray','Scaleglass 逆鳞 Flint 凝滞 Fry 青梭 Gorge 鳃震 Recede 折返 Skipjack 鳃射 Spindrift 破流 TemperPoint 尾刺 Hibernate 急停 Outrush 冲刺 PointBreak 断刺 Wingbeat 扇鳍 Spur 离弦 Ghostwing 回游幻翼'),
+    ('沉管乐团','Fugue','Reed 青簧 Ruby 绯珠 Vent 泄压 Tongue 簧口 Piston 风炮 Headwind 气锋 SplinterStop 碎管 Backfire 回火 WickAir 进气 Sforzando 重吐 CopperSeal 咬合 PipeDust 阀屑 PressureDrop 铜臂 BowStroke 出锤 Carillon 落拍 Choir 铜管 Cantus 音压'),
 ]
 cameras.pose.update(Seabed=3,Bite=2,Spit=2,Quartz=7,Breakwater=6)
 
@@ -55,6 +55,8 @@ cameras.pose.update(Clinker=7,Match=3,Kindle=7,Wicklight=4,Blowback=6,Smite=2,He
 cameras.pose.update(Scaleglass=5,Flint=7,Fry=5,Gorge=2,Recede=4,Skipjack=1,Spindrift=6,TemperPoint=6,Hibernate=2,Outrush=3,PointBreak=3,Wingbeat=2,Spur=3)
 
 cameras.pose.update(Reed=5,Ruby=3,Vent=3,Tongue=2,Piston=8,Headwind=3,SplinterStop=5,Backfire=4,WickAir=26,Sforzando=2,CopperSeal=2,PipeDust=4,PressureDrop=8,BowStroke=3,Carillon=3)
+
+cameras.pose.update(DeepIris=11,Facet=8,RedSun=19,Wildfire=5,Slipfire=12,Ghostwing=9,Choir=16,Cantus=5)
 
 def viewer(folder,mode,html,needed):
     packs={}
@@ -87,7 +89,8 @@ def viewer(folder,mode,html,needed):
                     labels=' '.join(k+' '+zh for k,zh in zip(it,it,strict=True) if k in subset)
                     if labels:table.append((title,'Boss/'+icon+'_Head_Boss',labels))
             else:
-                from review import inventory
+                from runpy import run_path
+                inventory=run_path(str(dock/'review.py'))['inventory']
                 for title,icon,pairs in inventory:
                     it=iter(pairs.split())
                     labels=' '.join(k+' '+zh for k,zh in zip(it,it,strict=True) if k in subset)

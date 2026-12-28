@@ -113,6 +113,7 @@ public sealed partial class Studio
         int direction=ReadNum("SIDE",1);
         int stage=ReadNum("PHASE",0);
         int switchOn=ReadNum("SHIFT",-1);
+        int finale=ReadNum("FINALE",-1);
         int duration=ReadNum("LENGTH",578);
         string key="w"+(ReadNum("OFFSET",0)+serial);
         var n=FightAt(serial,direction,stage);
@@ -155,6 +156,7 @@ public sealed partial class Studio
                 T.screenPosition=new Vector2(MathF.Round(view.X),MathF.Round(view.Y));
             }
             if (tick==switchOn) n.life=(int)(n.lifeMax*(stage==1?.21f:.43f));
+            if (tick==finale && serial is >=11 and <=14)n.life=(int)(n.lifeMax*.21f);
             int walk=0; bool jump=false;
             switch (ReadNum("STEPS",0)){
                 case 1: walk=tick%150<75 ? -1:1; jump=tick%69<14; break;

@@ -15,6 +15,7 @@ internal sealed partial class Maestro
     float RackLift=>!OnStage?0:Act switch {
         Stop=>Gate(-3,16,Elevate+3,Elevate+29),
         Press=>travel==0?0:Gate(Thrust+travel-4,Thrust+travel+10,Thrust+travel+16,Thrust+travel+33),
+        Duet or Tutti=>Max(BatonLift(-1),BatonLift(1)),
         Full=>Gate(-6,Lift-2,Lift+(Bars-1)*BeatLength+AirTime+5,Lift+(Bars-1)*BeatLength+AirTime+52),
         _=>0
     };
@@ -30,7 +31,9 @@ internal sealed partial class Maestro
     {
         float wave=Sin(Gait+s);
         float prepare=0,whip=0;
-        if(OnStage && Act==Full) {
+        if(OnStage && Act is Duet or Tutti) {
+            prepare=BatonLift(s);whip=BatonCut(s);
+        } else if(OnStage && Act==Full) {
             int t=PulseTime+AirTime;
             bool rear=s!=(Time<PulseTime?Face:hand);
             if(rear)t-=AirTime;
@@ -41,7 +44,7 @@ internal sealed partial class Maestro
         axis=X(s*Cos(angle),Sin(angle));
         wrist=centre+X(s*(138+7*wave+32*prepare+67*whip-35*Collapse),
             40+12*Cos(Gait+s)+weight-112*prepare-31*whip+24*Collapse);
-        if(whip>0 && s==hand && Time>=PulseTime) {
+        if(Act==Full && whip>0 && s==hand && Time>=PulseTime) {
             var through=Mark+stream*1.2f-wrist;
             through.X=s*Max(93,through.X*s);
             axis=UnitVector(Mix(axis,UnitVector(through),whip));
@@ -70,6 +73,10 @@ internal sealed partial class Maestro
                     wind=PressGrip;
                     lean+=hand*(Cutting?.22f:-.13f)*wind;
                     break;
+                case Duet: case Tutti:
+                    wind=Charge;
+                    lean+=Solo*.19f*(BatonCut(Solo)-Charge);
+                    break;
                 case Full:
                     wind=.27f+.73f*Charge;
                     lean+=hand*Gate(PulseTime,PulseTime+AirTime-5,PulseTime+AirTime,PulseTime+AirTime+8)*.132f;
@@ -90,6 +97,7 @@ internal sealed partial class Maestro
             StormStage.Fx("Stormtide/Backfire",C+Speed+X(hand*78,-34),Aim.ToRotation(),.89f);
         }
         if(Act==Full && Time==PulseTime+AirTime)PlayBeat();
+        if(Act is Duet or Tutti)StrikeBeat();
         if(!EffectManager.CanRun)return;
         if(Act==Stop && Time>=ReadAt-17 && Time<ShotAt) {
             var port=Nozzle(C+Speed);
@@ -210,7 +218,7 @@ internal sealed partial class Maestro
             float angle=-.32f+.4f*w;
             dir=X(s*Cos(angle),Sin(angle));
             end=C+X(s*(172+13*w-39*Collapse),-25+23*Sin(Gait+s)+skirt*.6f+65*Collapse);
-            if(OnStage && Act==Full)end=Mix(end,C+X(112*s,4+15*w),RackLift);
+            if(OnStage && Act is Full or Duet or Tutti)end=Mix(end,C+X(112*s,4+15*w),RackLift);
             if(OnStage && s==hand) {
                 float tuck=Act==Stop?Gate(4,Elevate+8,ShotAt+1,ShotAt+22):
                     Act==Answer?Gate(0,CutIn-21,CutIn+(Sections-1)*Pulse+LastKey,CutIn+(Sections-1)*Pulse+LastKey+18):0;
@@ -234,7 +242,7 @@ internal sealed partial class Maestro
         if(!lead) {
             float size=1-open;
             p.Part(A.Baton,end,theta,size,face:-s);
-            if(OnStage && Act==Full && s==hand && Charge>.01f)
+            if(OnStage && (Act==Full && s==hand || Act is Duet or Tutti && Playing(s)) && Charge>.01f)
                 StormCue.DrawIn(p.Batch,StickTip(s,C)-p.Camera,dir,34,Carmine,Charge);
         }
         if(lead || open>.01f) {

@@ -57,7 +57,8 @@ from wells import refraction
 from cinders import incense
 from hourglass import horology
 from woodwind import orchestra
-books=[shoal,lamps,feathers,porcelain,caldera,elk,hardware,branches,sunlight,altitude,refraction,incense,horology,orchestra]
+from overtones import overtones
+books=[shoal,lamps,feathers,porcelain,caldera,elk,hardware,branches,sunlight,altitude,refraction,incense,horology,orchestra,overtones]
 
 def particles(name):
     for row in next(b[name] for b in books if name in b)[2:]:
@@ -91,6 +92,7 @@ def main():
             shutil.copyfile(here.parent/'LavaFang/Rill.efkmat',work/'Material/Rill.efkmat')
             (work/'Texture').mkdir()
             subprocess.run(['node',dock/'patina.cjs',work/'Texture/Patina.png'],check=True)
+            subprocess.run(['node',here/'overtones.cjs',work/'Texture/Overtones.png'],check=True)
             for mask in ['Glaze.png','Bias.png']:
                 shutil.copyfile(repo/'Aftertides/Assets/Ossuary'/mask,work/'Texture'/mask)
         if args.mode=='full':

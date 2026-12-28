@@ -88,6 +88,13 @@ internal sealed partial class SoundingGlass
                     focal=.25f*effort;
                     tuck+=.28f;
                     break;
+                case Spectrum: case Eclipse:
+                    float curl=Gate(FocusBeat+3,FocusBeat+14,FocusBeat+41,FocusBeat+52);
+                    tuck+=1.04f*curl-.84f*Gate(FocusBeat+48,FocusBeat+54,FocusBeat+66,FocusBeat+81);
+                    shut=1-.96f*Gate(FocusBeat+8,FocusBeat+16,FocusBeat+21,FocusBeat+32);
+                    if(LidTime>=16)follow=Mark;
+                    focal=.55f*curl;
+                    break;
                 case Cistern:
                     if(Time>=12)follow=lure;
                     float cadence=Cos((Time-Torrent)*PI/(24-Phase*3));

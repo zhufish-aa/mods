@@ -120,8 +120,8 @@ def describe(folder, require_full=False, safety=False, suite="moon"):
     for (actor, phase), group in sorted(by.items()):
         data = np.vstack(list(group.values()))
         print(f"{actor:02} p{phase} {len(group):2}  " + detail(data))
-        if actor == 14 and phase == 2:
-            for i in range(1, 5):
+        if actor >= 11 and phase > 0:
+            for i in sorted(set(data[:, 1].astype(int)) - {0}):
                 subset = data[data[:, 1] == i]
                 if len(subset):
                     print(f"    act {i} " + detail(subset))

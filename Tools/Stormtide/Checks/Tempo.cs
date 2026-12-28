@@ -30,7 +30,7 @@ public sealed partial class Studio
         int phase=0,turn=0,first=0,tick=0,seen=0,committed=0,divisions=0,volley=0,peak=0;
         int pending=0;
         var client=new NPC();
-        int[] count=new int[5];
+        int[] count=new int[7];
         int[] openers=new int[3];
         for(;tick<4400;tick++) {
             int run=0;bool fly=false;
@@ -44,14 +44,14 @@ public sealed partial class Studio
                 history.Add("|");
                 ++divisions;
                 pending=State(n,"ResumeMove");
-                if(ReadNum("EXPECT",0)>0)Check(pending>0 && pending<=4,"transition lost next move");
+                if(ReadNum("EXPECT",0)>0)Check(pending==4+phase,"transition lost next move");
                 SendNpc(n,client);
             }
             if(n.ai[0]<=0)NoThreat(n,"tempo transition");
             var move=State(n,"MoveIndex");
             var num=State(n,"Count");
             if(move!=0 && num!=turn) {
-                Check(move>0 && move<=4,"late move range");
+                Check(move>0 && move<=4+phase,"late move range");
                 history.Add($"{move}.{tick}");
                 seen|=1<<move;turn=num;
                 if(first==0) {

@@ -11,10 +11,12 @@ namespace Aftertides;
 // either the jet or the answering ranks behind the first impact.
 internal sealed partial class Maestro : StormFight
 {
+    const int Duet=5, Tutti=6;
     const int Stop=1,Answer=2,Press=3,Full=4;
     internal static readonly Color Ivory=new(125,251,238), Carmine=new(255,99,92),
         Honey=new(255,207,117), Bronze=new(178,113,70);
-    static readonly string[] Brass={"Reed","Ruby","Vent","Tongue","Piston","Headwind","SplinterStop",
+    static readonly string[] Brass={"Choir","Cantus",
+        "Reed","Ruby","Vent","Tongue","Piston","Headwind","SplinterStop",
         "Backfire","WickAir","Sforzando","CopperSeal","PipeDust","PressureDrop","BowStroke","Carillon"};
     protected override string[] Materials=>Brass;
     internal Maestro(TideLord boss):base(boss){}
@@ -45,16 +47,7 @@ internal sealed partial class Maestro : StormFight
     int LastAnswer=>Falling+(EchoCount-1)*EchoStep;
 
     protected override int Opening()=>Stop;
-    protected override int Reprise()
-    {
-        // The final intake belongs to the organ. If its first ranks
-        // have just sounded, follow with jaws instead of doubling them.
-        if(Phase==2 && Act!=Full)return Full;
-        if(Act==Full)return Time<84?Full:Press;
-        if(Act==Answer && Time<48)return Answer;
-        if(Act==Press && Chain==0 && Time<48)return Press;
-        return AfterChase();
-    }
+    protected override int Reprise()=>Phase==1?Duet:Tutti;
     protected override int AfterChase()=>Act switch {
         Stop=>Answer,Answer=>Press,Press=>Full,_=>Stop
     };
@@ -96,6 +89,7 @@ internal sealed partial class Maestro : StormFight
     protected override void Conduct()
     {
         switch(Act) {
+            case Duet: case Tutti: ConductChoir();break;
             case Stop:Overload();break;
             case Answer:Staccato();break;
             case Press:Scissor();break;
@@ -185,7 +179,7 @@ internal sealed partial class Maestro : StormFight
             if(Host)PneumaticBlast.Fire(Lord,gun,Aim,length,TubeRadius,broken);
             Speed=-Aim*(broken?11.3f:6.2f)+GlideRail(stream)*.65f;
             StormStage.Hit("Stormtide/Vent","Stormtide/FireValve",gun,Aim,broken?.82f:1.12f,3.6f,broken?.68f:.84f);
-            if(broken)success++;
+            if(broken){ success++;Countered=true; }
             Sync();
         }
         if(broken) {

@@ -63,7 +63,7 @@ internal sealed partial class Maestro
             Sync();
         }
         Prime(Gate(beat,beat+AirTime-3,beat+AirTime,beat+AirTime+6));
-        if(Time>=Lift+(Bars-1)*BeatLength+AirTime+71-Phase*6)Begin(Stop);
+        if(Time>=Lift+(Bars-1)*BeatLength+AirTime+71-Phase*6)Begin(Phase==0?Stop:Reprise());
     }
     // Called after Advance has solved this tick's wrist and mantle.
     // Read the same tip and direction as Paint, including the last bit

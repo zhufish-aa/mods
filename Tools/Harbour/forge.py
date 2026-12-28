@@ -92,7 +92,7 @@ def one(name,duration,draw,work,opts):
         node.find('Name').text=node.findtext('Name').split('_',1)[1]
         render=node.find('RendererCommonValues')
         material=Path(render.findtext('ColorTexture')).stem
-        if material=='Patina':continue
+        if material in ('Patina','Overtones'):continue
         render.remove(render.find('ColorTexture'))
         render.remove(render.find('Wrap'))
         if material not in ('Flat','Rill','Temper'):raise ValueError(material)

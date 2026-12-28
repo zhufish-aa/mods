@@ -12,9 +12,11 @@ namespace Aftertides;
 // The body is harmless. Only the committed fist and the outgoing lamp hit.
 internal sealed partial class AshBearer : StormFight
 {
+    const int Votive=5, Pyre=6;
     const int Offering=1, Strike=2, Rain=3, Furnace=4;
     enum Flight:byte { Lift, Thrown, Answer, Catch, Broken, Lost }
-    static readonly string[] Kilns={"Clinker","Match","Kindle","Wicklight","Blowback","Smite","Hearth",
+    static readonly string[] Kilns={"RedSun","Wildfire","Slipfire",
+        "Clinker","Match","Kindle","Wicklight","Blowback","Smite","Hearth",
         "Unmask","Spill","HotAir","Singe","CastIron","Bellows","Return"};
     protected override string[] Materials=>Kilns;
     internal static readonly Color Red=new(255,83,26),Orange=new(255,154,38),
@@ -45,16 +47,7 @@ internal sealed partial class AshBearer : StormFight
     int lastEvent=-1;
 
     protected override int Opening()=>Offering;
-    protected override int Reprise()
-    {
-        // A raised hand may finish the lift again. A completed punch
-        // gives way to coal rain, including after a shortened chain.
-        if(Phase==2 && Act!=Furnace)return Furnace;
-        if(Act==Furnace)return Time<69?Furnace:Strike;
-        if(Act==Strike && Time<33 && Chain==0)return Strike;
-        if(Act==Rain && Time<39)return Rain;
-        return AfterChase();
-    }
+    protected override int Reprise()=>Phase==1?Votive:Pyre;
     protected override void Reset()
     {
         state=Flight.Lift;
@@ -92,6 +85,7 @@ internal sealed partial class AshBearer : StormFight
     protected override void Conduct()
     {
         switch(Act) {
+            case Votive: case Pyre: Immolation();break;
             case Offering: Rally();break;
             case Strike: Hammer();break;
             case Rain: Coals();break;
@@ -160,6 +154,7 @@ internal sealed partial class AshBearer : StormFight
                         Speed=-Local(4,-.4f);
                         To(Flight.Catch);
                     } else {
+                        Countered=true;
                         Speed=-Local(12,3.1f);
                         To(Flight.Broken);
                     }

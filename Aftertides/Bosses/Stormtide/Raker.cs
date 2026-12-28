@@ -125,6 +125,6 @@ internal sealed partial class SecondHand
             StormStage.Hit("Stormtide/Gorge","Stormtide/Shoalfall",at,aim,1.21f,2.36f);
             Speed=stream*.76f-aim*6;
         }
-        if(Time>=FleeAt+(Packs-1)*RibStep+59-4*Phase)Begin(Barb);
+        if(Time>=FleeAt+(Packs-1)*RibStep+59-4*Phase)Begin(Phase==0?Barb:Reprise());
     }
 }

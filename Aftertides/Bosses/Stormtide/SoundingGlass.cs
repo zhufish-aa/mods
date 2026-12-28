@@ -11,6 +11,7 @@ namespace Aftertides;
 // No world writes, arena rails, grappling restrictions or flight overrides.
 internal sealed partial class SoundingGlass : StormFight
 {
+    const int Spectrum=5, Eclipse=6;
     const int Mirror=1, Plunge=2, Volley=3, Cistern=4;
     const int Reveal=9, Rebound=14;
     int Blink=>88-3*Phase-Mode*2;
@@ -30,7 +31,8 @@ internal sealed partial class SoundingGlass : StormFight
     int Centre=>Phase==0?0:1;
     internal static readonly Color Ice=new(80,247,231);
     internal static readonly Color Lilac=new(199,151,252);
-    static readonly string[] Glassware={"Nacre","Stalactite","Wellhead","Plumb","Clap","Return","Fissure","Prism","Drift","Rupture"};
+    static readonly string[] Glassware={"DeepIris","Facet",
+        "Nacre","Stalactite","Wellhead","Plumb","Clap","Return","Fissure","Prism","Drift","Rupture"};
     protected override string[] Materials=>Glassware;
     int markSide,echo,span,won,cycle,cross;
     bool floor;
@@ -53,16 +55,7 @@ internal sealed partial class SoundingGlass : StormFight
     internal override float Radius=>44;
     internal SoundingGlass(TideLord lord):base(lord) {}
     protected override int Opening()=>Mirror;
-    protected override int Reprise()
-    {
-        // If the fins have yet to shoot, do not skip to the next bank.
-        // At low life put the wells on the ceiling before a new blink.
-        if(Phase==2 && Act!=Cistern)return Cistern;
-        if(Act==Cistern)return Time<64?Cistern:Plunge;
-        if(Act==Plunge && echo==0 && Time<45)return Plunge;
-        if(Act==Volley && Time<39)return Volley;
-        return AfterChase();
-    }
+    protected override int Reprise()=>Phase==1?Spectrum:Eclipse;
     protected override void Reset()
     {
         Release();
@@ -95,6 +88,7 @@ internal sealed partial class SoundingGlass : StormFight
     protected override void Conduct()
     {
         switch(Act) {
+            case Spectrum: case Eclipse: Refraction();break;
             case Mirror: Extinguish();break;
             case Plunge: SoundBed();break;
             case Volley: Filtration();break;
@@ -162,6 +156,7 @@ internal sealed partial class SoundingGlass : StormFight
                     var foot=p.Bottom-still;
                     if(Abs(foot.X)>(Phase==2?34:39) || foot.Y>13 || foot.Y< -47)continue;
                     won=p.whoAmI+1;
+                    Countered=true;
                     foreach(var q in Main.ActiveProjectiles)
                         if(q.ModProjectile is Underwell pool && pool.Belongs(Lord))pool.Seal();
                     light=still;
@@ -377,7 +372,7 @@ internal sealed partial class SoundingGlass : StormFight
         }
         GlideAt(X(244*(Sailing?FarSide:cross),-137-57*Cos(elapsed*PI/step)),44,.24f);
         Prime(Gate(12,Torrent-6,Torrent+(groups-1)*step,Torrent+groups*step));
-        if(t>=(groups-1)*step+43)Begin(Mirror);
+        if(t>=(groups-1)*step+43)Begin(Phase==0?Mirror:Reprise());
     }
 
     protected override void Write(BinaryWriter w)

@@ -52,7 +52,7 @@ public sealed partial class Studio
             for(int path=0;path<4;path++) {
                 var n=FightAt(id,dir,phase);
                 int trap=0,first=0,burst=0,rank=0,hit=0,open=0,clamp=0,vacant=0;
-                int[] shots=new int[5];
+                int[] shots=new int[7];
                 var a=Vector2.Zero;
                 bool set=false;
                 for(int i=0;i<1560;i++) {

@@ -90,6 +90,12 @@ internal sealed partial class SecondHand
                 if(t>=LungeAt-19&&(sweep==0||t<ReturnAt+sweep+4))
                     pitch=Atan2(Aim.Y,Max(.01f,Abs(Aim.X)));
                 if(frozen)shock=-18*Sin(PI*Ratio(LungeAt+sweep,ReturnAt,t));
+            } else if(Act is Wake or Rewind) {
+                int launch=PassIndex*PulseGap+RunUp;
+                shut=.96f*Gate(launch-10,launch,launch+21,launch+27);
+                lift=-38*Gate(launch-23,launch-14,launch-7,launch+2);
+                shift=.24f*Sin(Offset*.16f);
+                if(Offset is >=18 and <67)pitch=Atan2(Aim.Y,Abs(Aim.X));
             } else if(Act==Shoal) {
                 int k=FinTime;
                 int beat=k-Time>21 && FinNow>0 ? k-SchoolStep:k;
@@ -192,6 +198,7 @@ internal sealed partial class SecondHand
                 StormCue.DrawIn(p.Batch,point-p.Camera,-Aim,33,Gold,close);
             } else p.Shine(point,Gold,.41f,23);
         }
+        if(Act is Wake or Rewind && Charge>0)StormCue.DrawIn(p.Batch,Jaw-p.Camera,Aim,65,Aqua,Charge);
         if(Act==Barb && Time<VolleyAt)StormCue.DrawIn(p.Batch,Spike-p.Camera,Aim,37,Gold,Charge);
         if(Act==Barb && Stopped && Time>=RecallAt-16)
             StormCue.DrawIn(p.Batch,Jaw-p.Camera,UnitVector(Mark-Jaw),33,Aqua,Charge);

@@ -5,9 +5,24 @@
 ## 从动作查到伤害
 
 - 入口在 `Aftertides/Bosses/Stormtide/Director.cs`。原来的 NPC 类型、召唤物品、存档和掉落仍走潮主系统。战斗实例管理招式、阶段和目标。每次重开分配新的 `Stamp`，清除上一轮的随从和危险物。服务器同步招式、动作帧、朝向、锁定点和下一招。
-- 11 至 14 号用连续位移估计拦截点。技能一旦锁定，玩家可以变向。换阶段时，`Reprise` 只保留下一招的编号。下一次锁定和抬手从头计算。起手被高伤害截断时有机会在下一阶段补完。
+- 11 至 14 号用连续位移估计拦截点。技能一旦锁定，玩家可以变向。换阶段时，`Reprise` 选择新阶段的开场。下一次锁定和抬手从头计算。踩井、破面、折尾和截炮的结果可以跨阶段保留一次，进入下一次演出招时消耗。
 - `Hazards.cs` 管弹体所属的战斗、阶段、预热和有效期。`StormLimb` 由同一套关节坐标驱动画面和接触区。01 至 14 号的 `StormRound` 和 13 号的 `TimeGrain` 若没有单独预警，前两段运动不造成伤害。12 号灯碎和拳落后沿地面前进的两股油火也按这条规则处理，落点本身仍按原抬手判定。弹体绘制失败时由游戏绘制轮廓，碰撞检测独立执行。
 - `Stage.cs` 负责打击声、特效、减闪和震动。`Signals.cs` 负责关节蓄力、落点接触光等提示。低特效画质仍需能看出哪一边先出手。不同 Boss 的反制测试集中在 `Checks`。例如 `ConductorCheck.cs` 逐一试射未闪躲、浮管截炮与直接飞离三条路线，同时检验双钳中央和铜管尚未发射时的判定。
+
+## 井中月的阶段演出
+
+11 至 14 号的前四招保留原顺序和反制。第 5、6 招分别在二、三阶段开始时和该阶段每轮末尾出现。测试时直接以低血量召唤的旧路线仍从第 1 招开始。下表从进入对应招式的第 0 帧算起，列出未破招的时序。
+
+| 招式 | 动作与危险区 | 资源 |
+|---|---|---|
+| 晶瞳折光、双界月蚀 | 第 16 帧投影，第 52 帧开始扫射 47 帧。末段第二次扫射在第 138 帧启动。瞳心至 103 像素处没有射线，端点判定还须计入光束半径。 | DeepIris、Facet |
+| 托日、天火坠落 | 火核在双掌间生成，第 62 帧离手，加速 28 帧后引爆。爆点有 5 帧伤害。末段副火核错开 19 帧。 | RedSun、Slipfire、Wildfire |
+| 残时、三折逆流 | 第 43 帧俯冲，飞行 23 帧。末段每隔 71 帧俯冲一次。逆行按相反次序采样相同的世界坐标，相隔 29 帧出发。 | Ghostwing |
+| 对奏、终场合奏 | 每次抬棒预留 38 帧，首拍在第 46 帧。二阶段相隔 63 帧，末段相隔 48 帧，第四拍上下错开。音浪用 8 段弧面判定。 | Choir、Cantus |
+
+`Art/Overtones.png` 是 ImageGen 生成的灰度局部素材。`overtones.cjs` 按各区域的明度映射不同色阶，`overtones.py` 分别处理缩瞳、火层、翼膜及七根管子的曲面、局部反光和光流。游戏中的挂点、速度与伤害归各自的 `ConcertHazard` 管理。工程和模型随 Stormtide 包发布，原始大图留在制作目录。
+
+`Checks/Signature.cs` 复查正常转阶段、休战期再次压血线、伤害生效时换阶段和两次不同阶段的反制收益。两个方向都检查预警、实际生效帧数、碰撞、同步以及下一次反制机会，随 `network` 和 `release` 运行。
 
 ## 制作资源
 
@@ -167,6 +182,16 @@ node Tools/Stormtide/verify.cjs "$work/reel/index.html" "$work/check" --quick
 
 在仓库根目录执行 `python3 Tools/Stormtide/album.py` 可从游戏的 Stormtide.efkpack 重新生成独立播放器。网页按 Boss 加载模型，材质和纹理由各工程共享。
 
-要更新战斗录像，请在同一条命令中为全部 14 位 Boss 重复传入 `--take 名称 PROFILE/review/full/wN.mp4`。每位的第一段使用原有地址 `#bN`，后续为 `#bN-2`、`#bN-3` 等。导入器核对录制日志、动作、伤害、分辨率、帧数与音轨，用 FFmpeg 生成 H.264/AAC 片段并写入图鉴。已有对应网页转码时，可用 `--encoded 目录` 复用同名文件。
+单独更新 11 至 14 号的阶段演出时，使用下列命令。演示采用普通难度和脚本走位，在第 91、343 帧主动压血线，展示每次转阶段。它不用于估算击杀时间。原先的大师末段追加到各自列表末尾，破招链接不变。下列命令使用已安装的正式特效包。
+
+```bash
+STORM_TEST="$work/stages" STORM_LIST="$late" STORM_DIFFICULTY=0 STORM_STEPS=1 \
+  STORM_SHIFT=91 STORM_FINALE=343 STORM_LENGTH=721 STORM_ROLL=7214 STORM_WIDE=1 \
+  bash Tools/Stormtide/capture.sh film
+python3 Tools/Stormtide/review.py "$work/stages" shipping w11 w12 w13 w14 --out "$work/stages/review/full"
+python3 Tools/Stormtide/album.py --stages "$work/stages/review/full"
+```
+
+要一次更新全套录像，在同一条命令中为全部 14 位 Boss 重复传入 `--take 名称 PROFILE/review/full/wN.mp4`。每位的第一段使用原有地址 `#bN`，后续为 `#bN-2`、`#bN-3` 等。导入器核对录制日志、动作、伤害、分辨率、帧数与音轨，用 FFmpeg 生成 H.264/AAC 片段并写入图鉴。已有对应网页转码时，可用 `--encoded 目录` 复用同名文件。
 
 执行 `python3 Aftertides-Studio/publish.py --viewer Aftertides-Studio/public/effects.html` 重建首页。在 Aftertides-Studio 下运行 `node serve.mjs`，另开终端运行 `node stormtide.cjs` 和 `node verify.cjs`。发布内容为 public 目录的全部文件，放在 gh-pages 分支根目录，保留 .nojekyll。仅推送开发分支不会更新网站。

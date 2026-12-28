@@ -226,6 +226,6 @@ internal sealed partial class AshBearer
                 Speed=stream*.84f-to*4;
             }
         }
-        if(Time>=ClapAt+(Rows-1)*ClapPeriod+49-Phase*5)Begin(Offering);
+        if(Time>=ClapAt+(Rows-1)*ClapPeriod+49-Phase*5)Begin(Phase==0?Offering:Reprise());
     }
 }

@@ -135,11 +135,15 @@ internal abstract partial class StormFight
     internal virtual float Radius => Min(Body.width, Body.height) * .36f;
     int receivedPhase = -1, announced = -1, lastHurt = -1000, warmedStamp, warmed;
     int nextMove;
+    // A parry belongs to this encounter, even when the hit that triggered
+    // it crosses a threshold. Spend it on the next signature only.
+    protected bool Countered;
+    protected bool Reprieve {get;private set;}
     internal int ResumeMove => nextMove;
     // The new phase is already selected but Act, Chain and Time still
     // describe the outgoing motion. Save only a move, never an old lock,
     // target, hazard or shortened warning. A second threshold crossed
-    // inside the same rest preserves the pending move.
+    // inside the same rest selects the newest phase opening.
     protected virtual int Reprise() => 0;
     protected abstract string[] Materials { get; }
     static int generation;
@@ -149,8 +153,9 @@ internal abstract partial class StormFight
     // the next sequence can start. A reused NPC slot has a different stamp.
     internal void Curtain(bool arrival)
     {
-        if (arrival) nextMove = 0;
-        else if (Act > 0) nextMove = Reprise();
+        if (arrival) { nextMove = 0; Countered=false; }
+        else if (Act > 0 || nextMove != 0) nextMove = Reprise();
+        Reprieve=false;
         if (arrival || Stamp == 0) {
             if (++generation <= 0) generation = 1;
             Stamp = generation;
@@ -249,6 +254,10 @@ internal abstract partial class StormFight
             Body.TargetClosest(false);
             if (previous!=Body.target) { Sprint=Air=0; course=Vector2.Zero; }
         }
+        if (Number>=10) {
+            Reprieve=style>=5 && Countered;
+            if (style>=5) Countered=false;
+        }
         Act = style;
         Turn++;
         Time = 0;
@@ -326,7 +335,7 @@ internal abstract partial class StormFight
         w.Write(Tilt); w.Write(Gait); w.Write(Returning); w.Write(Touch);
         w.Write(Age); w.Write(Charge); w.Write(Exposure);
         Lord.SendFooting(w);
-        if(Number>=10){ w.Write(course.X); w.Write(course.Y); w.Write((byte)nextMove); }
+        if(Number>=10){ w.Write(course.X); w.Write(course.Y); w.Write((byte)nextMove); w.Write(Countered); w.Write(Reprieve); }
         Write(w);
     }
     internal void Receive(BinaryReader r)
@@ -345,7 +354,7 @@ internal abstract partial class StormFight
         Tilt = r.ReadSingle(); Gait = r.ReadSingle(); Returning = r.ReadBoolean(); Touch = r.ReadBoolean();
         Age=r.ReadInt32(); Charge=r.ReadSingle(); Exposure=r.ReadSingle();
         Lord.ReceiveFooting(r);
-        if(Number>=10){ course=new(r.ReadSingle(),r.ReadSingle()); nextMove=r.ReadByte(); }
+        if(Number>=10){ course=new(r.ReadSingle(),r.ReadSingle()); nextMove=r.ReadByte(); Countered=r.ReadBoolean(); Reprieve=r.ReadBoolean(); }
         Read(r);
     }
 }

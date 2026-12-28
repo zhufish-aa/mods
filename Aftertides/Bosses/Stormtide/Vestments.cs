@@ -36,6 +36,7 @@ internal sealed partial class AshBearer
     {
         var rest=Idle(side);
         if(Age<=0 || Returning)return rest;
+        if(Act is Votive or Pyre)return LiftFire(side);
         if(Act==Offering) {
             if(Carrying && side==carrier) {
                 int go=state==Flight.Lift?Toss:Second;
@@ -180,7 +181,7 @@ internal sealed partial class AshBearer
     protected override void Paint(StormPen p)
     {
         int front=Unspent?-carrier:Age>0 && (Act is Strike or Offering or Rain)?carrier:Face;
-        bool both=Age>0 && Act==Furnace;
+        bool both=Age>0 && Act is Furnace or Votive or Pyre;
         if(!both)ArmArt(p,-front,true);
         Drape(p);
         p.Part(A.Mask,Collar,bow);
@@ -208,6 +209,8 @@ internal sealed partial class AshBearer
             StormCue.DrawIn(p.Batch,Fingers(-carrier)-p.Camera,
                 UnitVector(Mark+X(0,-147)-Fingers(-carrier)),34,Honey,Counterstroke/11f);
         if(Act==Rain && Charge>0)StormCue.Incandesce(p.Batch,Socket(carrier)-p.Camera,Orange,Charge,30);
+        if(Act is Votive or Pyre)for(int s=-1;s<=1;s+=2)
+            StormCue.Incandesce(p.Batch,Fingers(s)-p.Camera,Orange,Heave,39);
         if(Act==Furnace && Charge>0)for(int s=-1;s<=1;s+=2)
             StormCue.DrawIn(p.Batch,Fingers(s)-p.Camera,Aim,34,Honey,Charge);
     }
