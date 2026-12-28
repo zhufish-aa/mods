@@ -26,7 +26,7 @@ inventory=[
     ('风暴与深礁','Harbour/UpwellingCoral','Leader 引雷 Thunder 雷击 Ram 追咬 Vent 喷射 Spindrift 水箭'),
     ('甲板与晶洞','Harbour/CrystalPick','Hew 裂板 Prism 盐晶刺')
 ]
-def player(scratch,pack,html,moon=None):
+def player(scratch,pack,html,moon=None,song=None):
     # Allow A/B against an earlier pack if it had fewer motions. Every
     # shipped cue still has to be accessible in the single-project viewer.
     with ZipFile(pack) as archive:
@@ -40,6 +40,11 @@ def player(scratch,pack,html,moon=None):
     if {key for _,_,row in table for key in row.split()[::2]}!=clips:
         raise ValueError("Missing effect labels")
     packs={'Harbour':str(pack)}
+    if song:
+        packs["Whalesong"]=str(song)
+        with ZipFile(song) as z:
+            fits.update(cameras.lenses(z,{"Voltaic","BreakerPulse","Hatch"}))
+        table.append(("深渊提灯巨鳗","Whalesong/Lantern","Voltaic 贯穿放电 BreakerPulse 雷颚 Hatch 灯卵破裂"))
     if moon:
         packs['Moonfall']=str(moon)
         with ZipFile(moon) as z:
@@ -83,6 +88,7 @@ def main():
     parser.add_argument('keys',nargs='*')
     parser.add_argument('--out',type=Path)
     parser.add_argument('--moonfall',type=Path)
+    parser.add_argument("--song",type=Path)
     parser.add_argument('--no-film',action='store_true')
     args=parser.parse_args()
     profile=args.profile.resolve()
@@ -93,6 +99,6 @@ def main():
         else base/'Output'/('Harbour-'+args.mode))/'Harbour.efkpack'
     with TemporaryDirectory(dir=profile) as tmp:
         folder=Path(tmp)
-        player(folder,pack,output/'Effects.html',args.moonfall)
+        player(folder,pack,output/'Effects.html',args.moonfall,args.song)
         if not args.no_film:render(folder,profile,output,args.keys or ['w1','w2','w3'])
 if __name__=='__main__':main()

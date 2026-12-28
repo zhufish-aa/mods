@@ -210,6 +210,12 @@ internal static partial class OtherseaUI
         var p=Main.LocalPlayer;
         if(!p.active||p.dead||Main.playerInventory||Main.ingameOptionsWindow||p.talkNPC>=0||Main.drawingPlayerChat)return true;
         float w=Main.screenWidth,h=Main.screenHeight,cx=w*.5f;
+        if(Whalesong.Near(p.Center)&&!Open){
+            var pen=Main.spriteBatch;
+            pen.Draw(Ink.Art("Whalesong/Lantern"),new Rectangle((int)cx-135,60,21,35),Color.White);
+            Text(pen,Whalesong.Label,cx+12,79,.9f,Foam,241);
+            return true;
+        }
         var b=Main.spriteBatch;
         if(!Active){
             if(OtherseaArt.Revelation>0&&!Busy()){

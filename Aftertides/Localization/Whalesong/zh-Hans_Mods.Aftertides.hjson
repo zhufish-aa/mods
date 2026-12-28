@@ -1,0 +1,23 @@
+Items: {
+    WhaleHorn: {
+        DisplayName: 鲸骨号角
+        Tooltip: 击败沉管乐团后，在沉镜深渊或深礁下层吹响，唤起深渊鲸歌潮
+    }
+    LanternRoe: {
+        DisplayName: 深海提灯
+        Tooltip: 召唤一尾小灯鱼照亮前路
+    }
+    RibHeart: {
+        DisplayName: 鲸骨心核
+        Tooltip: 增加 60 点生命上限，可在水下呼吸。浸水或鲸歌潮中站在灯下时，伤害提高 12%
+    }
+}
+Buffs.FryLight.DisplayName: 小灯鱼
+Buffs.FryLight.Description: 它记得回家的水路
+NPCs.AbyssShoal.DisplayName: 鲸歌潮群
+NPCs.LanternMoray.DisplayName: 深渊提灯巨鳗
+NPCs.MorayScale.DisplayName: 巨鳗脊节
+Projectiles.AbyssCast.DisplayName: 深渊放电
+Projectiles.LanternFry.DisplayName: 小灯鱼
+ShoalLore: 最早听见鲸歌的是鱼群。随后，沉船里的炮手也一一睁开了眼。
+MorayLore: 守在鲸骨间的老猎手。它把头灯垂到唇边时，用另一盏灯照亮它，击中头颅就能打断放电。

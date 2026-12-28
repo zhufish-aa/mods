@@ -95,7 +95,7 @@ internal static class Wildlife
     internal static void Populate(IDictionary<int,float> pool,NPCSpawnInfo info){
         if(!Othersea.Active)return;
         pool.Clear();
-        if(Moonfall.Running)return;
+        if(Moonfall.Running||Whalesong.Active)return;
         int x=info.SpawnTileX,y=info.SpawnTileY;
         if(!WorldGen.InWorld(x,y,5)||info.PlayerSafe||info.PlayerInTown||Atlas.Busy())return;
         var foot=new Vector2(x*16+8,y*16);

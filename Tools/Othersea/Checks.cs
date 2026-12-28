@@ -247,6 +247,11 @@ public sealed partial class Studio
         if(Environment.GetEnvironmentVariable("OTHERSEA_GATES")=="1")Footage(p,gates:true);
         if(Environment.GetEnvironmentVariable("OTHERSEA_MOVIE")=="1")Footage(p);
         if(CheckWildlife)Encounters(p,null,true);
+        if(Environment.GetEnvironmentVariable("OTHERSEA_SONG")=="1"){
+            var rng=T.rand;
+            try{SongCheck(T.player[0]=new Player{whoAmI=0,active=true,name="Maris"});}
+            finally{T.player[0]=p;T.rand=rng;}
+        }
         T.dedServ=true;T.gameMenu=true;T.myPlayer=255;p.active=false;T.netMode=NetmodeID.Server;
         sub.GetType().GetMethod("CopySubworldData",All).Invoke(sub,null);
         Put("current",null);Put("cache",sub);Invoke("LoadWorld");

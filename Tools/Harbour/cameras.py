@@ -9,6 +9,7 @@ from struct import unpack_from
 import numpy as np
 
 pose={
+    'Voltaic':5,'BreakerPulse':4,'Hatch':2,
     'Reefbreak':5,'Sunder':3,'Riptide':7,'Skylight':5,
     'Blackpowder':2,'Ember':11,'Chip':2,'Gas':2,'Slipstream':9,'Pierce':2,
     'Salvo':3,'Furnace':16,'Breach':3,'Shatter':3,'Tiller':3,'Snuff':3,
