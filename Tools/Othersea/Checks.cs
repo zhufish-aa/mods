@@ -38,7 +38,7 @@ public sealed partial class Studio
         Call("Othersea","Act",p,order,target);
     }
     static Vector2 Vault(int i)=>(Vector2)Call("Othersea","Vault",i);
-    static Vector2 Latch(int i)=>(Vector2)Call("Othersea","Lock",i);
+    static Vector2 Shaft(int i)=>(Vector2)Call("Othersea","Shaft",i);
     static bool Opened(int i)=>(bool)Call("Othersea","Claimed",i);
     static bool Lit(int i)=>(bool)Call("Othersea","IsLit",i);
     static object MapKey(string key)=>Enum.Parse(TypeOf("ChartPoint"),key);
@@ -118,11 +118,9 @@ public sealed partial class Studio
         Inspect(p,3);Terrain();
         for(int i=0;i<ports.Length;i++){
             var floor=Port(i)+new Vector2(0,24);
-            var chest=Vault(i);var socket=Latch(i);
-            int side=Math.Sign(socket.X-chest.X);
-            var a=ports.GetValue(i);
-            int leading=(int)a.GetType().GetProperty("Leading",All).GetValue(a);
-            var well=floor+new Vector2((24+leading*4)*side*16,0);
+            var chest=Vault(i);
+            var well=new Vector2(Shaft(i).X,floor.Y);
+            int side=Math.Sign(well.X-chest.X);
             bool Clear(Vector2 pos){
                 p.Center=pos;Terrain();
                 return !Collision.SolidCollision(pos-new Vector2(10,21),20,42);
@@ -144,17 +142,53 @@ public sealed partial class Studio
         p.Center=Vault(0);Inspect(p);Inspect(p);
         Require(Opened(0)&&(int)Property("Caches")==1&&T.item.Any(d=>d!=null&&d.active&&d.ModItem is GlassSextant),"sextant drop and single-use chest");
         p.Center=Port(2);Inspect(p,2,0);Require(Vector2.Distance(p.Center,Port(2))<60,"unlit fast travel denied");
-        p.Center=(Vector2)Call("Othersea","Goal",2);Inspect(p);Require((int)Call("Othersea","Score",2)==1,"bell fragment");
+        Inspect(p,3);Inspect(p);Require(!Lit(2),"dark station stays closed");
+        Inspect(p,3);Inspect(p);Require(Lit(2),"light the bell station directly");
+        Vector2 Waypoint(int i,Vector2 from)=>(Vector2)Call("Othersea","Waypoint",i,from);
+        Require(Waypoint(2,Port(2))==Shaft(2)&&Waypoint(2,Shaft(2))==new Vector2(Shaft(2).X,Vault(2).Y)
+            &&Waypoint(2,Shaft(2)+new Vector2(0,165)).X==Shaft(2).X
+            &&Waypoint(2,Vault(2))==Vault(2),"sextant follows the well and lower gallery");
+        ((byte[])Get("Beats"))[5]=1; // progress from a pre-shortcut world
+        p.Center=Port(12);Inspect(p);Require(Lit(12),"find sky gate before the Duchess");
+        p.Center=Vault(12);Inspect(p);Require(!Opened(12),"sky vault still needs the Duchess");
+        p.Center=Vault(7);Inspect(p);Require(!Lit(7)&&!Opened(7),"deep vault still needs the Orchestra");
         p.Center=(Vector2)Call("Othersea","Bottle",0);Inspect(p);Inspect(p);
         Require((int)Property("Echoes")==1,"bottle redeemed only once");
         Inspect(p,1);Require(((Vector2[])Get("Posts")).All(v=>v==default),"tier gate");
+        Call("Voyage","MergeCharts",0x3fffu);
+        var posts=(Vector2[])Get("Posts");
+        Inspect(p,1);Require(posts[0]!=default,"stationary light");
+        p.Center=Vault(7)-new Vector2(90,0);
+        posts[1]=Vault(7)+new Vector2(175,0);
+        Inspect(p);Require(!Lit(7)&&!Opened(7),"a beacon beyond the light radius cannot power a cache");
+        posts[1]=default;
+        Inspect(p,1);Require((bool)Call("Othersea","Power",7)&&!Opened(7),"place a light at the coffer without auto-looting");
+        Require(posts[1].X>Vault(7).X&&Vector2.Distance(p.Center,posts[1])>86,"post stands clear of player and chest");
+        Inspect(p,3);Inspect(p);Inspect(p);
+        Require(Lit(7)&&Opened(7)&&T.item.Count(d=>d!=null&&d.active&&d.type==ItemID.BottomlessBucket)==1,
+            "side entrance lights a gate and awards its cache once by beacon light");
+        Inspect(p,1);Inspect(p,3);Require(posts[1]==default,"take the beacon home from the chest");
+        p.Center=Vault(10)+new Vector2(81,0);Inspect(p,1);Inspect(p);
+        Require(posts[1].X<Vault(10).X,"mirrored approach places the beacon to the left");
+        Require((bool)Call("Othersea","Power",10)&&!Lit(10)&&!Opened(10),"a beacon cannot skip the watch");
+        Inspect(p,1);
+        p.Center=Vault(12);Inspect(p);Require(!Opened(12),"Orchestra alone does not grant sky loot");
+        var mainland=TypeOf("Reflection").GetField("Saved",All);
+        var islands=typeof(Othersea).GetField("Flames",All);
+        var oldHabitats=mainland.GetValue(null);var litGates=Get("Flames");
+        islands.SetValue(null,0);mainland.SetValue(null,0xfe);
+        Require(!(bool)Property("CanOpen"),"seven discoveries cannot replace the Duchess");
         Call("Voyage","MergeCharts",0x7fffu);
-        Inspect(p,1);Require(((Vector2[])Get("Posts"))[0]!=default,"stationary light");
-        p.Center=Port(17);Inspect(p);Require(!Lit(17),"sanctuary needs all three routes");
+        Require((bool)Property("CanOpen"),"mainland alone can reach the sanctuary");
+        mainland.SetValue(null,0x7e);islands.SetValue(null,1<<17);
+        Require(!(bool)Property("CanOpen"),"sanctuary cannot be its own seventh stop");
+        islands.SetValue(null,1);Require((bool)Property("CanOpen"),"both shores contribute");
+        islands.SetValue(null,litGates);mainland.SetValue(null,oldHabitats);
+        p.Center=Port(17);Inspect(p);Require(!Lit(17),"sanctuary still locked before the seventh discovery");
         using var bytes=new MemoryStream();
         system.NetSend(new BinaryWriter(bytes));bytes.Position=0;
         system.NetReceive(new BinaryReader(bytes));
-        Require(Lit(0)&&(int)Property("Echoes")==1&&bytes.Position==bytes.Length,"network state round trip");
+        Require(Lit(0)&&Lit(7)&&Opened(7)&&((byte[])Get("Beats"))[5]==1&&(int)Property("Echoes")==1&&bytes.Position==bytes.Length,"network state round trip");
         p.active=false;T.netMode=NetmodeID.Server;
         T.worldName="Othersea";
         WorldFile.SaveWorld(false);
@@ -162,28 +196,39 @@ public sealed partial class Studio
         Put("cache",sub);
         sub.GetType().GetMethod("CopySubworldData",All).Invoke(sub,null);
         Invoke("LoadWorld");
-        Require((bool)Property("Active")&&Lit(0)&&Opened(0)&&(int)Call("Othersea","Score",2)==1&&
+        Require((bool)Property("Active")&&Lit(0)&&Opened(0)&&Lit(2)&&Lit(7)&&Opened(7)&&((byte[])Get("Beats"))[5]==1&&
             (int)Property("Echoes")==1&&((Vector2[])Get("Posts"))[0]!=default,"progress after disk reload");
         T.player[0]=p;p.active=true;T.netMode=NetmodeID.SinglePlayer;
+        foreach(int i in new[]{1,3,5}){
+            var port=ports.GetValue(i);
+            int first=(int)port.GetType().GetProperty("Leading",All).GetValue(port);
+            int k=i==5?(first+2)%3:first;
+            p.Center=(Vector2)port.GetType().GetMethod("Find",All).Invoke(port,new object[]{k});
+            Inspect(p);
+            Require(Lit(i)&&((byte[])Get("Beats"))[i]==0,"single optional landmark lights gate "+i);
+        }
         for(int i=1;i<ports.Length;i++){
-            if(i==17)Require((bool)Property("CanOpen"),"cross-route unlock");
-            for(int k=0;k<4&&!Lit(i);k++){
-                p.Center=(Vector2)Call("Othersea","Goal",i);Inspect(p);
-                if((bool)Call("Othersea","Fighting",i)){
+            if(i==17)Require((bool)Property("CanOpen"),"island route unlock");
+            if(!Lit(i)){
+                p.Center=Port(i);Inspect(p);
+                if(i is 4 or 10 or 15 or 16){
+                    Require(!Lit(i)&&(bool)Call("Othersea","Fighting",i),"watch starts before activation "+i);
                     foreach(var n in T.ActiveNPCs)if(n.ModNPC is DuskRay ray){
                         ray.AI();ray.OnKill();n.active=false;
                     }
                 }
             }
             Require(Lit(i),"light station "+i);
-            p.Center=Vault(i);Inspect(p);
-            if(i>=7&&i<=11){
-                Require(!Opened(i),"locked without power "+i);
-                p.Center=Latch(i);Inspect(p,1);
+            if(!Opened(i)){
                 p.Center=Vault(i);Inspect(p);
+                if(i>=7&&i<=11){
+                    Require(!Opened(i),"locked without power "+i);
+                    Inspect(p,1);Inspect(p);
+                }
             }
             Require(Opened(i),"vault "+i);
         }
+        Require((int)Property("Caches")==18,"all 18 caches claimed");
         var held=p.GetModPlayer<Lightkeeper>();
         p.Center=Port(3)+new Vector2(0,-280);p.velocity=Vector2.Zero;
         p.controlJump=p.controlRight=true;
@@ -195,6 +240,7 @@ public sealed partial class Studio
         p.controlDown=p.controlJump=p.controlRight=false;
         p.Center=Port(3);p.velocity=Vector2.Zero;Inspect(p,2,0);
         Require(Vector2.Distance(p.Center,Port(0))<40,"lit station teleport");
+        if(Environment.GetEnvironmentVariable("OTHERSEA_GATES")=="1")Footage(p,gates:true);
         if(Environment.GetEnvironmentVariable("OTHERSEA_MOVIE")=="1")Footage(p);
         if(CheckWildlife)Encounters(p,null,true);
         T.dedServ=true;T.gameMenu=true;T.myPlayer=255;p.active=false;T.netMode=NetmodeID.Server;
@@ -520,7 +566,7 @@ public sealed partial class Studio
         }
         Layer("Boots_Legs",x==0||tick>=129?0:7+Math.Abs(x/5)%13);Layer("Coat_Body");Layer("Helm_Head");
     }
-    void Footage(Player p,bool twin=false,bool depth=false){
+    void Footage(Player p,bool twin=false,bool depth=false,bool gates=false){
         if(g==null)Init();
         T.myPlayer=0;T.dedServ=false;
         T.BackgroundEnabled=true;T.ColorOfTheSkies=Color.White;
@@ -528,22 +574,29 @@ public sealed partial class Studio
         var progress=typeof(Voyage).GetProperty("Completed",All);
         var previous=Voyage.Completed;
         int flags=(int)Get("Flames");
-        using var output=File.Create(root+(twin?"/build/biomes.rgba":"/build/sea.rgba"));
+        int opened=(int)Get("Opened");
+        var posts=(Vector2[])Get("Posts");
+        var placed=(Vector2[])posts.Clone();
+        using var output=File.Create(root+(gates?"/build/gates.rgba":twin?"/build/biomes.rgba":"/build/sea.rgba"));
         var pixels=new byte[W*H*4];
-        bool quick=Environment.GetEnvironmentVariable("OTHERSEA_SHORT")=="1";
+        bool quick=!gates&&Environment.GetEnvironmentVariable("OTHERSEA_SHORT")=="1";
         typeof(Othersea).GetField("Opened",All).SetValue(null,0);
-        Array.Clear((Vector2[])Get("Posts"));
+        Array.Clear(posts);
         var keeper=p.GetModPlayer<Lightkeeper>();
+        var previousPlayer=(p.Center,p.direction);
+        var lantern=new[]{"Lowered","Focus","Delay"}.ToDictionary(name=>name,
+            name=>typeof(Lightkeeper).GetField(name,All).GetValue(keeper));
         void Set(string name,object value)=>typeof(Lightkeeper).GetField(name,All).SetValue(keeper,value);
         int[] bands={2,3,4,1,5,6,7,8,9,10,11,12,13,14,15};
         if(depth)bands=new[]{2,3,4,1,9,10,11,14,0};
         int shot=0;
         var lighting=new Terraria.DataStructures.TileDrawInfo();
-        foreach(int i in twin?bands:new[]{0,8,14,7}){
+        foreach(int i in gates?new[]{2,7}:twin?bands:new[]{0,8,14,7}){
             shot++;
             int sign=i==0||i==14||i==17?1:-1;
             typeof(Othersea).GetField("Flames",All).SetValue(null,flags&~(1<<i));
             Vector2 home=depth?StudySite(i):twin?(Vector2)Call("Reflection","Centre",i):i==7?Vault(i)+new Vector2(193,0):Port(i);
+            if(gates){home=i==7?Vault(i):Port(i);sign=1;}
             p.direction=sign;
             if(depth)TypeOf("OtherseaArt").GetField("previousEye",All).SetValue(null,Vector2.Zero);
             for(int tick=0;tick<150;tick+=quick?30:1){
@@ -561,6 +614,20 @@ public sealed partial class Studio
                 }
                 clock.SetValue(null,(uint)(240+tick*2+320*shot));
                 p.Center=home+new Vector2(x,i==7||twin?0:3);
+                if(gates){
+                    Set("Lowered",tick<16||tick>=119);Set("Focus",0);
+                    x=(int)MathHelper.SmoothStep(-123,-81,Math.Clamp((tick-16)/14f,0,1));
+                    p.Center=home+new Vector2(x,i==7?0:3);
+                    // Use the real interactions with server-side drops, without
+                    // trying to play client sounds in the isolated renderer.
+                    if(tick==48||i==7&&tick==90){
+                        T.dedServ=true;
+                        try{Inspect(p,i==7&&tick==48?1:0);}
+                        finally{T.dedServ=false;}
+                        Require(i==7&&tick==48?(bool)Call("Othersea","Power",i)&&!Opened(i):Lit(i)&&(i!=7||Opened(i)),
+                            $"gate capture {i} at {tick}");
+                    }
+                }
                 if(depth&&i==0)p.Center+=new Vector2(0,(int)(816*MathHelper.SmoothStep(0,1,Math.Clamp((tick-10)/115f,0,1))));
                 ModContent.GetInstance<Othersea>().PreUpdatePlayers();
                 T.screenPosition=(depth?p.Center:home)-new Vector2(W/2,H/2);
@@ -575,7 +642,7 @@ public sealed partial class Studio
                     if(depth)Require(picked==(i==0?(tick==0?1:17):16+i),"depth scene "+picked);
                 }
                 batch.Begin(SpriteSortMode.Deferred,BlendState.AlphaBlend,SamplerState.PointClamp,null,null,null,Matrix.Identity);
-                Ground(twin,p,sign,x,tick,lighting);
+                Ground(twin,p,sign,gates&&(tick<=16||tick>=30)?0:x,tick,lighting);
                 batch.End();g.SetRenderTarget(null);
                 target.GetData(pixels);output.Write(pixels);
             }
@@ -583,6 +650,10 @@ public sealed partial class Studio
             progress.SetValue(null,previous);
         }
         typeof(Othersea).GetField("Flames",All).SetValue(null,flags);
+        typeof(Othersea).GetField("Opened",All).SetValue(null,opened);
+        placed.CopyTo(posts,0);
+        foreach(var entry in lantern)Set(entry.Key,entry.Value);
+        (p.Center,p.direction)=previousPlayer;
         Require(!(bool)TypeOf("OtherseaArt").GetField("failed",All).GetValue(null),"HLSL reveal shader active");
     }
 }

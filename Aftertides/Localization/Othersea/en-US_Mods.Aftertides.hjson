@@ -1,7 +1,7 @@
 Items: {
     GlassSextant: {
         DisplayName: Tideglass Sextant
-        Tooltip: Carry to track nearby lit vaults and switches in gold or bottles in teal
+        Tooltip: Carry to track nearby shafts and vaults in gold or bottles in teal
     }
     WindPennon: {
         DisplayName: Inverted Pennon

@@ -144,7 +144,7 @@ internal static class TwoShores
         foreach(var p in Main.ActivePlayers)if(Shining(p))Circle(Flame(p),Range(p));
         if(Reflection.Here)for(int k=1;k<=Reflection.Bands;k++)
             if(Reflection.Lit(k)&&Reflection.Sites[k]!=default)Circle(Reflection.Centre(k),281);
-        foreach(var post in Posts)if(post!=default)Circle(post,174);
+        foreach(var post in Posts)if(post!=default)Circle(post,BeaconRadius);
         for(int i=0;i<Ports.Length;i++)if(IsLit(i))Circle(Ports[i].At,155);
         if(!Reflection.Here)foreach(int key in last)if(!now.Contains(key))Apply(key>>16,key&65535,false);
         (last,now)=(now,last);

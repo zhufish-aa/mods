@@ -24,8 +24,14 @@ internal sealed record Mooring(int X, int Y, Inquiry Kind, string Zh, string En,
     };
     public Vector2 Find(int part) => At+Offset(part).ToVector2()*16;
     public int Leading => (X/10+Y)%3;
-    public int Direction => (X/10%3==0)?-1:1;
-    public int Note(int played) => (Leading+played*Direction+6)%3;
+    // The original islands stay where they were generated. Any one of a
+    // station's landmarks can light its gate, including on an existing save.
+    public bool Landmark(int part) => Kind switch {
+        Inquiry.Letter => part==Leading,
+        Inquiry.Chimes => (uint)part<3,
+        Inquiry.Rescue => part==Leading || part==(Leading+(X/10%3==0?2:1))%3,
+        _ => false
+    };
 }
 
 public sealed partial class Othersea

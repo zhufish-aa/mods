@@ -117,7 +117,7 @@ internal static partial class OtherseaUI
         }
         if(Pressed&&hover>=0&&chosen!=hover){chosen=hover;SoundEngine.PlaySound(SoundID.MenuTick);}
         if(Route>=0){
-            var target=Project(Ports[Route].At);
+            var target=Project(SeekingVault(Route)?Vault(Route):Ports[Route].At);
             var span=target-eye;
             float length=span.Length()/s;
             for(float t=16;t<length-20;t+=12)
@@ -131,7 +131,7 @@ internal static partial class OtherseaUI
             var color=lit||focus?Gold:Hue(port.Region);
             Ink.Haze(b,v,color,focus?.57f+.07f*beat:lit?.36f:.20f,s*(focus?32:19));
             if(lit||i==End){
-                var texture=Ink.Art(lit?"Othersea/Lamp":"Othersea/Medal");
+                var texture=Ink.Art(Route==i&&SeekingVault(i)?"Othersea/Cache":lit?"Othersea/Lamp":"Othersea/Medal");
                 float size=s*(focus?30:25)/texture.Height;
                 b.Draw(texture,v,null,Color.White,0,texture.Size()*.5f,size,SpriteEffects.None,0);
             }else{
@@ -148,7 +148,7 @@ internal static partial class OtherseaUI
 
         int index=hover>=0?hover:chosen;
         var stop=Ports[index];
-        var d=stop.At-p.Center;
+        var d=(SeekingVault(index)?Vault(index):stop.At)-p.Center;
         string badge=stop.Kind switch {
             Inquiry.Letter=>"Letter",Inquiry.Chimes=>"Bell",Inquiry.Rescue=>"Echo",
             Inquiry.Siege or Inquiry.Dawn=>"Medal",_=>"Pennon"
@@ -160,7 +160,8 @@ internal static partial class OtherseaUI
         if(d.LengthSquared()>=64*64)state=DirectionText(d)+"    "+state;
         page.Label(state,872,453,IsLit(index)?Foam:Muted,.83f,465,1);
         page.Label(Instruction(index),90,484,Color.White,.89f,782);
-        if(page.Button(29,511,211,44,Route==chosen?L("取消追踪","Untrack"):L("追踪","Track"),true,"Othersea/Sextant")){
+        string track=Route==chosen?L("取消追踪","Untrack"):SeekingVault(chosen)?L("追踪密库","Track vault"):L("追踪","Track");
+        if(page.Button(29,511,211,44,track,true,"Othersea/Sextant")){
             Route=Route==chosen?-1:chosen;Toggle();return;
         }
         bool fromGate=IsLit(Nearest(p.Center,100));

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Usage: check.sh /absolute/path/SubworldLibrary.tmod [Aftertides.tmod]
+# OTHERSEA_GATES=1 records a gate and a deep vault without the full biome tour.
 # Optional: OTHERSEA_MOVIE=1 for a full FNA run, OTHERSEA_SHORT=1 for a contact sheet.
 set -euo pipefail
 base=${AFTERTIDES_BASE:-/workspace/.aftertides}
@@ -10,7 +11,7 @@ source "$base/activate.sh"
 export HOME=$DOTNET_CLI_HOME
 export LD_LIBRARY_PATH="$TMLRoot/Libraries/Native/Linux:${LD_LIBRARY_PATH:-}"
 export SDL_VIDEODRIVER=offscreen FNA_PLATFORM_BACKEND=SDL2 FNA3D_FORCE_DRIVER=OpenGL LP_NUM_THREADS=3 LIBGL_ALWAYS_SOFTWARE=1
-harbour=$(mktemp -d "$base/othersea.XXXXXXXX")
+harbour=$(mktemp -d "${OTHERSEA_TMP:-$base}/othersea.XXXXXXXX")
 echo "Isolated profile $harbour"
 save=$harbour/build/save
 d=$harbour/src/OtherseaCheck
@@ -46,4 +47,9 @@ if [[ ${OTHERSEA_MOVIE:-0} == 1 ]]; then
             ffmpeg -v error "${input[@]}" -crf 15 -pix_fmt yuv420p -movflags +faststart "$harbour/$clip.mp4"
         fi
     done
+fi
+
+if [[ ${OTHERSEA_GATES:-0} == 1 ]]; then
+    ffmpeg -v error -f rawvideo -framerate 30 -pixel_format rgba -video_size 1024x576 -i "$harbour/build/gates.rgba" \
+        -c:v libx264 -crf 15 -pix_fmt yuv420p -movflags +faststart "$harbour/gates.mp4"
 fi

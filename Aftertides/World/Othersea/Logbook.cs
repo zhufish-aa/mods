@@ -31,6 +31,10 @@ public sealed class OtherseaMap : ModMapLayer
             if(!IsLit(i)&&i!=OtherseaUI.Route)continue;
             var icon=context.Draw(Ink.Art(IsLit(i)?"Othersea/Lamp":"Othersea/Letter"),Ports[i].Floor/16,Alignment.Center);
             if(icon.IsMouseOver)text=Ports[i].Name;
+            if(OtherseaUI.Route==i&&SeekingVault(i)){
+                var chest=context.Draw(Ink.Art("Othersea/Cache"),Vault(i)/16,Alignment.Center);
+                if(chest.IsMouseOver)text=Ports[i].Name+" · "+L("密库","Vault");
+            }
         }
     }
 }
@@ -74,29 +78,31 @@ internal static partial class OtherseaUI
         if(callout>0)callout--;
         if(Reflection.Here){
             if(Route>0&&Reflection.Lit(Route)&&Vector2.DistanceSquared(Main.LocalPlayer.Center,Reflection.Centre(Route))<175*175)Route=-1;
-        }else if(Route>=0&&IsLit(Route)&&Nearest(Main.LocalPlayer.Center,175)==Route)Route=-1;
+        }else if(Route>=0&&IsLit(Route)&&!SeekingVault(Route)){
+            var pos=Main.LocalPlayer.Center;
+            if(Nearest(pos,175)==Route||Claimed(Route)&&Vector2.DistanceSquared(pos,Vault(Route))<175*175)Route=-1;
+        }
     }
     static string Instruction(int i){
         var a=Ports[i];
         if(IsLit(i))return a.Line;
-        int k=NextPart(i);
-        string hint=k switch {
-            0=>a.Side>0?L("东侧断桥对岸","East of the broken bridge"):L("西侧断桥对岸","West of the broken bridge"),
-            1=>a.Side>0?L("西侧高台","West ledge"):L("东侧高台","East ledge"),
-            _=>a.Side>0?L("西侧礁石","West reef"):L("东侧礁石","East reef")};
         return a.Kind switch{
-            Inquiry.Letter=>L($"来信在{hint}。",$"Letter    {hint}"),
-            Inquiry.Chimes=>L($"潮钟  {Score(i)}/3    {hint}",$"Bells  {Score(i)}/3    {hint}"),
-            Inquiry.Rescue when k>=0=>L($"引路  {Score(i)}/2    {hint}",$"Escorted  {Score(i)}/2    {hint}"),
-            Inquiry.Rescue=>L("两人已到，回门廊点灯。","Both are safe. Light the lantern at the door."),
-            Inquiry.Siege=>L("门前的星章能唤醒守卫。灯光可破甲。","The seal wakes the guard. Light breaks its armour."),
+            Inquiry.Letter=>L("门廊或信匣","Gate or letter box"),
+            Inquiry.Chimes=>L("门廊或任意一口潮钟","Gate or any tide bell"),
+            Inquiry.Rescue=>L("门廊或任一故人","Gate or either spirit"),
+            Inquiry.Siege=>L("守卫畏光","Guards are vulnerable to light"),
             Inquiry.Dawn=>CanOpen?L("点亮神殿的灯。","Light the sanctuary lantern."):Need,
             _=>L("船票在渡口的门廊。","The ticket is at the ferry gate.")
         };
     }
-    static string Need=>L($"港湾 {Math.Min(3,Count(0))}/3    深渊 {Math.Min(2,Count(1))}/2    天海 {Math.Min(2,Count(2))}/2",
-        $"Harbour {Math.Min(3,Count(0))}/3   Deep {Math.Min(2,Count(1))}/2   Sky {Math.Min(2,Count(2))}/2")+
-        (Tier<3?L("    还需击败绯潮女爵","   Defeat the Duchess"):"");
+    static string Need{
+        get{
+            string progress=Discoveries<SanctuaryGoal
+                ?L($"门廊与复苏生境  {Discoveries}/{SanctuaryGoal}",$"Gates and restored habitats  {Discoveries}/{SanctuaryGoal}"):"";
+            if(Tier>=3)return progress;
+            return (progress.Length>0?progress+"    ":"")+L("击败绯潮女爵","Defeat the Duchess");
+        }
+    }
     static string Prize(int id)=>id switch {
         0=>L("寻潮仪","Tideglass Sextant"),
         7=>L("无底水桶","Bottomless Water Bucket"),
@@ -104,13 +110,14 @@ internal static partial class OtherseaUI
         End=>L("混沌传送杖","Rod of Discord"),
         _=>L("密库已开","Vault opened")
     };
-    static string Secret(int id){
-        if(Claimed(id))return L("密库已开","Vault opened");
-        if(!IsLit(id))return L("门廊尚未点亮","Gate unlit");
-        if(NeedsPost(id)&&!Power(id))return L("井下灯座缺少灯柱","Place a beacon below the well");
-        if(Ports[id].Region==2&&Tier<3)return L("密库需击败绯潮女爵","Vault requires the Duchess");
-        return L("密库在井下","Vault below the well");
-    }
+    static string Secret(int id)=>VaultState(id) switch {
+        Seal.Opened=>L("密库已开","Vault opened"),
+        Seal.Gate=>Ports[id].Kind==Inquiry.Siege?L("门廊守卫尚在","Guarded gate"):L("门廊尚未点亮","Gate unlit"),
+        Seal.Orchestra=>L("灯柱需击败沉管乐团","Beacons require the Orchestra"),
+        Seal.Beacon=>L("金箱旁缺灯柱","Beacon needed by the chest"),
+        Seal.Duchess=>L("密库需击败绯潮女爵","Vault requires the Duchess"),
+        _=>L("井下密库","Vault below the well")
+    };
     internal static void Arrival(int id){
         heading=Ports[id].Name;callout=138;
     }
@@ -133,6 +140,9 @@ internal static partial class OtherseaUI
             Letter.Need=>Need,_=>Instruction(index)
         };
         remaining=reason==Letter.Lit?360:reason==Letter.Look||line.Length<12?108:210;toast=line;
+        // Leave the next interaction visible immediately at a vault.
+        if((reason is Letter.Beacon or Letter.Mark)&&!Reflection.Here&&NearVault(Main.LocalPlayer.Center,VaultReach)>=0)
+            remaining=0;
         SoundEngine.PlaySound(reason==Letter.Lit?SoundID.Item29:reason==Letter.Chime?SoundID.Item4:SoundID.MenuTick);
     }
     static string JournalKey=>$"[{Bind(Journal)}] "+(Reflection.Here?L("地志","Habitats"):L("航海簿","Logbook"));
@@ -153,7 +163,7 @@ internal static partial class OtherseaUI
         string Use(string verb)=>$"[{Bind(Touch)}]  {verb}";
         if(p.controlUp)return L($"[上 + {Bind(Touch)}] ",$"[Up + {Bind(Touch)}] ")+SwitchLabel(p);
         if(p.controlDown&&!p.controlJump&&Tier>=2){
-            bool reclaim=Array.Exists(Posts,v=>v!=default&&Vector2.DistanceSquared(pos,v)<86*86);
+            bool reclaim=Array.Exists(Posts,v=>CanRetrieve(pos,v));
             return Use(reclaim?L("回收灯柱","Retrieve beacon"):L("放置灯柱","Place beacon"));
         }
         if(Reflection.Here){
@@ -162,20 +172,34 @@ internal static partial class OtherseaUI
                 return Bright(Reflection.Centre(k))?Use(L("唤醒","Restore ")+Reflection.Land(k)):RaiseKey;
             return Route>0?Aim(Route):"";
         }
-        int chest=NearVault(pos,92),bottle=NearBottle(pos,88),door=Nearest(pos,100);
-        int station=Nearest(pos,1180);
-        bool part=station>=0&&NextPart(station)>=0&&Vector2.DistanceSquared(Goal(station),pos)<92*92;
-        if(!Shining(p)&&!Bright(pos)&&(chest>=0||bottle>=0||door>=0||part))return RaiseKey;
-        if(chest>=0)return Bright(Vault(chest))?Use(L("打开金箱","Open vault")):RaiseKey;
-        if(bottle>=0&&Bright(Bottle(bottle)))return Use(L("拾起漂流瓶","Take bottle"));
-        if(door>=0&&Route>=0&&Route!=door)return Ports[Route].Name+"    "+DirectionText(Goal(Route)-pos);
-        if(door>=0)return Use(IsLit(door)?L("重读回信","Reread"):Ports[door].Kind switch {
-            Inquiry.Keeper=>L("取票","Take ticket"),Inquiry.Siege=>L("唤醒守卫","Wake guard"),
-            Inquiry.Rescue when Score(door)==2=>L("点灯","Light lantern"),_=>L("调查门廊","Inspect gate")
-        });
-        if(part)return Bright(Goal(station))?Use(Ports[station].Kind switch{
-            Inquiry.Chimes=>L("敲钟","Ring bell"),Inquiry.Rescue=>L("引路","Guide spirit"),_=>L("拆信","Read letter")}):RaiseKey;
-        return Route>=0?Ports[Route].Name+"    "+DirectionText(Goal(Route)-pos):"";
+        int chest=NearVault(pos,VaultReach),bottle=NearBottle(pos,88),door=Nearest(pos,100);
+        if(chest>=0){
+            if(!Bright(Vault(chest)))return RaiseKey;
+            return VaultState(chest) switch {
+                Seal.Ready=>Use(L("打开金箱","Open vault")),
+                Seal.Beacon=>L($"[下 + {Bind(Touch)}]  放置灯柱",$"[Down + {Bind(Touch)}]  Place beacon"),
+                _=>Secret(chest)
+            };
+        }
+        if(bottle>=0)return Bright(Bottle(bottle))?Use(L("拾起漂流瓶","Take bottle")):RaiseKey;
+        if(door>=0&&!IsLit(door)){
+            if(!Bright(Ports[door].At))return RaiseKey;
+            if(door==End&&!CanOpen)return Need;
+            return Use(Ports[door].Kind switch {
+                Inquiry.Keeper=>L("取票","Take ticket"),Inquiry.Siege=>L("唤醒守卫","Wake guard"),
+                _=>L("点灯","Light gate")
+            });
+        }
+        int side=NearLandmark(pos);
+        if(side>=0)return Use(Ports[side].Kind switch{
+            Inquiry.Chimes=>L("敲钟","Ring bell"),Inquiry.Rescue=>L("引路","Guide spirit"),_=>L("拆信","Read letter")});
+        if(Route>=0){
+            bool vault=SeekingVault(Route);
+            var step=Waypoint(Route,pos);
+            string label=vault?(step==Shaft(Route)?L("井口","Shaft"):L("密库","Vault")):Ports[Route].Name;
+            return label+"    "+DirectionText(step-pos);
+        }
+        return door>=0?Use(L("重读回信","Reread")):"";
     }
     static string RaiseKey=>L($"[上 + {Bind(Touch)}] 举灯",$"[Up + {Bind(Touch)}] Raise");
     internal static bool Draw(){

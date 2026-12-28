@@ -53,7 +53,7 @@ internal static partial class OtherseaArt
         if(Shining(local))Add(Flame(local),Range(local));
         if(Reflection.Here)for(int k=1;k<=Reflection.Bands;k++)if(Reflection.Lit(k)&&Reflection.Sites[k]!=default)Add(Reflection.Centre(k),281);
         for(int i=0;i<Ports.Length;i++)if(IsLit(i))Add(Ports[i].At,155);
-        foreach(var post in Posts)if(post!=default)Add(post,174);
+        foreach(var post in Posts)if(post!=default)Add(post,BeaconRadius);
         foreach(var p in Main.ActivePlayers)if(p!=local&&Shining(p))Add(Flame(p),Range(p));
     }
 
@@ -234,30 +234,16 @@ internal static partial class OtherseaArt
                 Ink.Cross(b,v-new Vector2(0,48+Sin(3*t)*4),col,8,.85f,t*.3f);
             }
             if(IsLit(i))continue;
-            if(a.Kind==Inquiry.Rescue&&Score(i)>0&&Nearest(Main.LocalPlayer.Center,1160)==i){
-                var hero=Main.LocalPlayer;
-                for(int q=0;q<Score(i);q++){
-                    var follow=hero.Center-cam+new Vector2(-(48+q*27)*hero.direction,Sin(t*3+q*2)*6-15-q*18)-hero.velocity*(q+2);
-                    Ink.Haze(b,follow,Hue(a.Region),.4f,32);
-                    Icon(b,"Echo",follow,.58f,.04f*Sin(t*3),.87f);
-                }
-            }
             for(int j=0;j<3;j++){
-                if(a.Kind!=Inquiry.Chimes&&NextPart(i)!=j)continue;
+                if(!a.Landmark(j))continue;
                 var point=a.Find(j);var pt=point-cam;
                 if(!InFrame(pt))continue;
-                bool expected=NextPart(i)==j;
-                var col=expected?Gold:Hue(a.Region);
-                float pulse=.5f+.5f*Cos(t*3+i);
-                Ink.Haze(b,pt,col,expected?.31f+pulse*.32f:.15f,49);
-                for(int n=0;n<6;n++){
-                    float f=Wrap(n*.617f+t*.49f,1);
-                    var pos=pt+new Vector2(13*Sin(21*n+3*t),15-f*53);
-                    Ink.Line(b,pos,pos+new Vector2(1,2),2,Ink.Add(col,Sin(f*MathF.PI)));
-                }
-                if(Bright(point))
+                bool lit=Bright(point);
+                Ink.Haze(b,pt,lit?Gold:Hue(a.Region),lit?.4f:.18f,44);
+                if(lit)
                     Icon(b,a.Kind==Inquiry.Rescue?"Echo":a.Kind==Inquiry.Letter?"Letter":"Bell",
-                        pt+new Vector2(0,3*Sin(t*2)),.87f,.065f*Sin(t*4),expected?1:.55f);
+                        pt+new Vector2(0,3*Sin(t*2)),.87f,.065f*Sin(t*4));
+                else Ink.Cross(b,pt,Hue(a.Region),8,.65f,t*.3f);
             }
         }
         for(int j=0;j<Islets.Length;j++){

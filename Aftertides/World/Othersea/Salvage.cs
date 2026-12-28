@@ -56,22 +56,75 @@ public sealed partial class Othersea
     internal static Vector2 Vault(int i){
         var a=Ports[i];return a.Floor+new Vector2(-a.Side*(12+a.Leading*4)*16,62*16-21);
     }
-    internal static Vector2 Lock(int i)=>Vault(i)+new Vector2(Ports[i].Side*24*16,0);
+    internal const int BeaconRadius=174,VaultReach=92;
+    // Stand on the far side, clear of both the portable lamp and the loot.
+    // A snapped beacon is reachable from the coffer even after it opens.
+    static Vector2 Stand(int i,int side)=>Vault(i)+new Vector2(60*side,-22);
+    internal static bool CanRetrieve(Vector2 from,Vector2 post){
+        if(post==default)return false;
+        if(Vector2.DistanceSquared(post,from)<86*86)return true;
+        if(Reflection.Here)return false;
+        for(int i=0;i<Ports.Length;i++){
+            if(!NeedsPost(i)||Vector2.DistanceSquared(Vault(i),from)>=VaultReach*VaultReach)continue;
+            if(post==Stand(i,1)||post==Stand(i,-1))return true;
+        }
+        return false;
+    }
+    internal static bool WithinBeacon(Vector2 post,Vector2 point)
+        =>Vector2.DistanceSquared(post,point)<BeaconRadius*BeaconRadius;
     internal static bool NeedsPost(int i)=>Ports[i].Region==1&&i!=End;
     internal static bool Power(int i){
         if(!NeedsPost(i))return true;
-        foreach(var post in Posts)if(post!=default&&Vector2.DistanceSquared(post,Lock(i))<=174*174)return true;
+        foreach(var post in Posts)if(post!=default&&WithinBeacon(post,Vault(i)))return true;
         return false;
+    }
+    internal enum Seal { Ready, Opened, Gate, Orchestra, Beacon, Duchess }
+    // A lit gate gives access to the local vault. In the deep, a beacon
+    // can also light an ordinary gate from below. Never bypass a watch.
+    internal static Seal VaultState(int i){
+        if(Claimed(i))return Seal.Opened;
+        var port=Ports[i];
+        bool deep=NeedsPost(i);
+        if(!IsLit(i)&&(!deep||port.Kind==Inquiry.Siege))return Seal.Gate;
+        if(port.Region==2&&Tier<3)return Seal.Duchess;
+        if(deep&&Tier<2)return Seal.Orchestra;
+        if(deep&&!Power(i))return Seal.Beacon;
+        return Seal.Ready;
+    }
+    internal static bool SeekingVault(int i)=>IsLit(i)&&VaultState(i) is Seal.Ready or Seal.Beacon;
+    internal static Vector2 Shaft(int i){
+        var a=Ports[i];
+        return a.Floor+new Vector2(a.Side*(24+a.Leading*4)*16,46*16);
+    }
+    // From the upper landing point to the open shaft, then follow the
+    // gallery to the chest. A player already below can use the side door.
+    internal static Vector2 Waypoint(int i,Vector2 from){
+        if(!SeekingVault(i))return Ports[i].At;
+        var shaft=Shaft(i);
+        // A travelling player needs headroom below the lowest lintel before
+        // turning. Don't send a diver sideways into the shaft wall.
+        if(from.Y<shaft.Y-96)return shaft;
+        if(from.Y<Vault(i).Y-32){
+            if(Math.Abs(from.X-shaft.X)<48)return new Vector2(shaft.X,Vault(i).Y);
+            if(from.Y<shaft.Y+10*16)return shaft;
+        }
+        return Vault(i);
     }
     internal static int NearVault(Vector2 v,float reach){
         for(int i=0;i<Ports.Length;i++)if(!Claimed(i)&&Vector2.DistanceSquared(v,Vault(i))<reach*reach)return i;
         return -1;
     }
     static void Unseal(Player p,int id){
-        if(Claimed(id)||!Bright(Vault(id)))return;
-        if(!IsLit(id)){Tell(p,Letter.Unlit,id);return;}
-        if(!Power(id)){Tell(p,Letter.Latch,id);return;}
-        if(Ports[id].Region==2&&Tier<3){Tell(p,Letter.Moon,id);return;}
+        if(!Bright(Vault(id)))return;
+        switch(VaultState(id)){
+            case Seal.Gate: Tell(p,Letter.Unlit,id);return;
+            case Seal.Orchestra: Tell(p,Letter.Later,id);return;
+            case Seal.Beacon: Tell(p,Letter.Latch,id);return;
+            case Seal.Duchess: Tell(p,Letter.Moon,id);return;
+            case Seal.Ready: break;
+            default: return;
+        }
+        if(!IsLit(id))Light(p,id,fromVault:true);
         Opened|=1<<id;
         Give(p,ModContent.ItemType<WindowGlass>(),5);
         Give(p,Material(id==End||Ports[id].Region==2?3:2),id==End?30:12);
@@ -84,7 +137,7 @@ public sealed partial class Othersea
     }
     // Each ruin has a lower floor with a side entrance and a roof well.
     // Background art is clipped by the actual lintel. Jump up the shaft
-    // from the lock to the open air, even without a pickaxe.
+    // from the vault to the open air, even without a pickaxe.
     static void Carve(Mooring a,ushort stone){
         for(int x=-32;x<=48;x++){
             int tx=a.X+x*a.Side;
@@ -130,17 +183,12 @@ internal static partial class OtherseaArt
             }
             if(Claimed(i))continue;
             float time=Clock;
-            Ink.Haze(b,v,c,.43f+.13f*MathF.Sin(time*3),62);
-            if(old||failed&&Bright(Vault(i)))Icon(b,"Cache",v,.96f);
-            else Ink.Cross(b,v,c,11,.84f,time);
-            if(!NeedsPost(i))continue;
-            var point=Lock(i)-Main.screenPosition;
-            bool power=Power(i);
-            for(int k=0;k<25;k++){
-                var p=Vector2.Lerp(point,v,k/25f)+new Vector2(0,13+MathF.Sin(k*.55f-time*3)*2);
-                Ink.Line(b,p,p+new Vector2(7,0),2,Ink.Add(power?Gold:Hue(1),power?.82f:.34f));
-            }
-            if(!power)Icon(b,"Lamp",point,.84f,.08f*MathF.Sin(time*4),.68f);
+            bool dark=NeedsPost(i)&&!Power(i);
+            Ink.Haze(b,v,dark?Hue(1):c,dark?.21f:.43f+.13f*MathF.Sin(time*3),62);
+            if(old||failed&&Bright(Vault(i))){
+                Icon(b,"Cache",v,.96f,0,dark?.57f:1);
+                if(dark)Icon(b,"Lamp",v-new Vector2(0,44+2*MathF.Sin(time*2)),.52f,0,.86f);
+            }else Ink.Cross(b,v,c,11,.84f,time);
         }
     }
     static void Needle(SpriteBatch b){
@@ -148,11 +196,11 @@ internal static partial class OtherseaArt
         if(!p.HasItem(ModContent.ItemType<GlassSextant>())||Busy())return;
         int nearby=Nearest(p.Center,1450);
         int bottle=NearBottle(p.Center,float.MaxValue);
-        bool vault=nearby>=0&&IsLit(nearby)&&!Claimed(nearby);
+        bool vault=nearby>=0&&SeekingVault(nearby);
         if(!vault&&bottle<0)return;
-        Vector2 aim=vault?(Power(nearby)?Vault(nearby):Lock(nearby)):Bottle(bottle);
+        Vector2 aim=vault?Waypoint(nearby,p.Center):Bottle(bottle);
         var dir=aim-p.Center;
-        if(dir.LengthSquared()<100*100)return;
+        if(dir.LengthSquared()<(vault&&aim!=Vault(nearby)?28*28:VaultReach*VaultReach))return;
         dir.Normalize();
         var v=p.Center-Main.screenPosition;
         Color c=vault?Gold:Hue(1);

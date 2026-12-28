@@ -19,6 +19,8 @@ public sealed partial class Othersea
     const byte OrderCode=211,MessageCode=212,StateCode=213;
     internal static int Flames;
     internal static ulong Shells;
+    // Keep the verse.v1 save and packet slots for old, half-finished
+    // bell and escort routes. Their counters no longer gate discovery.
     static readonly byte[] Beats;
     internal static readonly Vector2[] Posts=new Vector2[6];
     static readonly int[] Pending;
@@ -30,10 +32,14 @@ public sealed partial class Othersea
         for(int i=0;i<Ports.Length;i++)if(IsLit(i)&&(region<0||Ports[i].Region==region))n++;
         return n;
     }
-    internal static int Score(int i)=>Beats[i];
     internal static int Echoes=>System.Numerics.BitOperations.PopCount(Shells);
     internal static bool Whole=>IsLit(End)&&Voyage.Cleared(19);
-    internal static bool CanOpen=>Tier==3&&Count(0)>=3&&Count(1)>=2&&Count(2)>=2;
+    // The former 3 + 2 + 2 route still qualifies. The same seven stops can
+    // now be made on either shore. Never count the sanctuary as its own key.
+    internal const int SanctuaryGoal=7;
+    internal static int Discoveries=>System.Numerics.BitOperations.PopCount((uint)(Flames&~(1<<End)))+
+        System.Numerics.BitOperations.PopCount((uint)(Reflection.Saved&65534));
+    internal static bool CanOpen=>Tier==3&&Discoveries>=SanctuaryGoal;
     internal static bool Fighting(int i)=>Pending[i]>0;
     public override void ClearWorld(){
         Reflection.Clear();TwoShores.Forget();Active=false;Opened=0;Flames=0;Shells=0;Array.Clear(Beats);Array.Clear(Pending);Array.Clear(Posts);
@@ -118,24 +124,24 @@ public sealed partial class Othersea
         foreach(var p in Main.ActivePlayers)if(Vector2.DistanceSquared(target,p.Center)<724*724&&Shining(p)){
             float radius=Range(p);if(Vector2.DistanceSquared(target,Flame(p))<radius*radius)return true;
         }
-        foreach(var post in Posts)if(post!=default&&Vector2.DistanceSquared(target,post)<174*174)return true;
+        foreach(var post in Posts)if(post!=default&&WithinBeacon(post,target))return true;
         if(Reflection.Here){
             for(int k=1;k<=Reflection.Bands;k++)if(Reflection.Sites[k]!=default&&Reflection.Lit(k)&&Vector2.DistanceSquared(target,Reflection.Centre(k))<281*281)return true;
         }
         for(int i=0;i<Ports.Length;i++)if(IsLit(i)&&Vector2.DistanceSquared(target,Ports[i].At)<155*155)return true;
         return false;
     }
-    internal static int NextPart(int i){
-        var a=Ports[i];
-        if(IsLit(i))return -1;
-        return a.Kind switch {
-            Inquiry.Chimes=>a.Note(Beats[i]),
-            Inquiry.Rescue when Beats[i]<2=>a.Note(Beats[i]),
-            Inquiry.Letter=>a.Leading,_=>-1
-        };
-    }
-    internal static Vector2 Goal(int i){
-        int k=NextPart(i);return k<0?Ports[i].At:Ports[i].Find(k);
+    internal static int NearLandmark(Vector2 v){
+        for(int i=0;i<Ports.Length;i++){
+            var port=Ports[i];
+            if(IsLit(i)||Vector2.DistanceSquared(v,port.At)>1180*1180)continue;
+            for(int part=0;part<3;part++){
+                if(!port.Landmark(part))continue;
+                var at=port.Find(part);
+                if(Vector2.DistanceSquared(v,at)<92*92&&Bright(at))return i;
+            }
+        }
+        return -1;
     }
     internal static Vector2 Bottle(int i)=>Islets[i].ToVector2()*16+new Vector2(8,-17);
     internal static int NearBottle(Vector2 v,float range){
@@ -175,12 +181,13 @@ public sealed partial class Othersea
         // World item, so a full inventory cannot silently destroy a discovery.
         Item.NewItem(p.GetSource_Misc("Aftertides/Othersea"),p.getRect(),type,amount);
     }
-    static void Light(Player p,int i){
+    static void Light(Player p,int i,bool fromVault=false){
         if(IsLit(i)||Main.netMode==NetmodeID.MultiplayerClient)return;
         Flames|=1<<i;Beats[i]=0;Pending[i]=0;
         Give(p,ModContent.ItemType<WindowGlass>(),i==End?12:Ports[i].Kind==Inquiry.Siege?7:4);
         if(i==End)Give(p,ModContent.ItemType<SeaOfStars>(),1);
-        Publish();Tell(null,Letter.Lit,i);
+        // An opening from below publishes both flags together in Unseal.
+        if(!fromVault){Publish();Tell(null,Letter.Lit,i);}
     }
     internal static void Act(Player p,ReachOrder action,int target){
         if(!Active||Main.netMode==NetmodeID.MultiplayerClient||!HasLamp(p)||p.frozen||p.stoned||!NPC.downedMoonlord)return;
@@ -191,18 +198,20 @@ public sealed partial class Othersea
         if(action==ReachOrder.Shade){
             hand.Lowered=!hand.Lowered;hand.Focus=0;Publish();return;
         }
-        if(hand.Lowered&&action==ReachOrder.Inspect&&!Bright(p.Center))return;
         if(action==ReachOrder.Moor){
             if(Tier<2){Tell(p,Letter.Later);return;}
             int slot=-1;
             for(int n=0;n<Posts.Length;n++){
                 if(Posts[n]==default){if(slot==-1)slot=n;continue;}
-                if(Vector2.DistanceSquared(Posts[n],v)<86*86){
+                if(CanRetrieve(v,Posts[n])){
                     Posts[n]=default;Publish();Tell(p,Letter.Mark);return;
                 }
             }
             if(slot==-1){Tell(p,Letter.Stay);return;}
             var light=SafeLight(Flame(p));
+            int chest=Reflection.Here?-1:NearVault(v,VaultReach);
+            if(chest>=0&&NeedsPost(chest))
+                light=SafeLight(Stand(chest,v.X<Vault(chest).X?1:-1));
             if(light!=default){Posts[slot]=light;Publish();Tell(p,Letter.Beacon);}
             return;
         }
@@ -235,7 +244,7 @@ public sealed partial class Othersea
             return;
         }
         if(action!=ReachOrder.Inspect)return;
-        int vault=NearVault(v,92);
+        int vault=NearVault(v,VaultReach);
         if(vault>=0){Unseal(p,vault);return;}
         int bottle=NearBottle(v,88);
         if(bottle>=0&&Bright(Bottle(bottle))){
@@ -244,30 +253,19 @@ public sealed partial class Othersea
             Give(p,bottle%3==0?ItemID.SpelunkerPotion:bottle%3==1?ItemID.GravitationPotion:ItemID.FeatherfallPotion,2);
             Publish();Tell(p,Letter.Drift);return;
         }
-        int near=Nearest(v,1180);
-        if(near<0){Tell(p,Letter.Look);return;}
-        var a=Ports[near];
         if(i>=0){
             if(IsLit(i)){Tell(p,Letter.Lit,i);return;}
-            switch(a.Kind){
-                case Inquiry.Keeper: Light(p,i);return;
-                case Inquiry.Dawn: if(CanOpen)Light(p,i);else Tell(p,Letter.Need,i);return;
-                case Inquiry.Rescue when Beats[i]==2:Light(p,i);return;
-                case Inquiry.Siege: BeginWatch(p,i);return;
-                default:Tell(p,Letter.Clue,i);return;
+            if(!Bright(Ports[i].At))return;
+            switch(Ports[i].Kind){
+                case Inquiry.Dawn: if(CanOpen)Light(p,i);else Tell(p,Letter.Need,i);break;
+                case Inquiry.Siege: BeginWatch(p,i);break;
+                default: Light(p,i);break;
             }
+            return;
         }
-        if(IsLit(near)){Tell(p,Letter.Look);return;}
-        for(int k=0;k<3;k++){
-            var point=a.Find(k);
-            if(Vector2.DistanceSquared(point,v)>92*92||!Bright(point))continue;
-            if(NextPart(near)!=k){Tell(p,Letter.Order,near);return;}
-            if(a.Kind==Inquiry.Letter||a.Kind==Inquiry.Chimes&&Beats[near]==2){
-                Light(p,near);return;
-            }
-            Beats[near]++;Publish();Tell(p,Letter.Chime,near);return;
-        }
-        Tell(p,Letter.Clue,near);
+        int side=NearLandmark(v);
+        if(side>=0)Light(p,side);
+        else Tell(p,Letter.Look);
     }
 
     static void BeginWatch(Player p,int i){

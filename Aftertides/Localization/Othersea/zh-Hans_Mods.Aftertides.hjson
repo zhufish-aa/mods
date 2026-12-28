@@ -1,7 +1,7 @@
 Items: {
     GlassSextant: {
         DisplayName: 寻潮仪
-        Tooltip: 随身携带时，金针指向已点亮门廊下的密库或机关，青针指向漂流瓶
+        Tooltip: 随身携带时，金针指向已点亮门廊下的井口和密库，青针指向漂流瓶
     }
     WindPennon: {
         DisplayName: 倒悬风帆
