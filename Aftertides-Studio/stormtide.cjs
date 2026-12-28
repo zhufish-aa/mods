@@ -33,6 +33,12 @@ const base=process.env.GALLERY_URL||'http://127.0.0.1:'+(process.env.PORT||3000)
       if(id!=='b14')await page.goto(base+'#'+id,{waitUntil:'domcontentloaded'});
       await ready(id);
       const name=await $('#name').innerText();
+      if(Number(id.slice(1))>=11){
+        assert.equal(await $('#takes [aria-pressed=true]').innerText(),'阶段演出');
+        assert.deepEqual(row.takes[0].cues.map(c=>c[2]),[0,1,2]);
+        assert.equal(row.takes.at(-1).label,'大师末段');
+        assert.equal(await $('#takes button').evaluateAll(bs=>bs.every(b=>b.scrollWidth<=b.clientWidth)),true);
+      }
       for(const [i,t] of row.takes.entries()){
         if(i)await $('#takes button').nth(i).tap();
         await ready(t.clip);
@@ -77,8 +83,8 @@ const base=process.env.GALLERY_URL||'http://127.0.0.1:'+(process.env.PORT||3000)
       console.log('PASS',id,name,row.takes.length,names.length);
     }
     assert.equal(packs.length,14);
-    assert.equal(projects,129);
-    assert.equal(count,27);
+    assert.equal(projects,137);
+    assert.equal(count,31);
     await page.goto(base+'#b14-2',{waitUntil:'domcontentloaded'});
     await ready('b14-2');
     assert.equal(await $('#takes [aria-pressed=true]').innerText(),'末段截炮');

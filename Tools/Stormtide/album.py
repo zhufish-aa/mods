@@ -1,7 +1,9 @@
 """Import reviewed Stormtide fights and split the shipping viewer for Pages."""
 import argparse
+import filecmp
 import hashlib
 import json
+import shutil
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -13,7 +15,7 @@ public = studio / 'public'
 # Representative, individually playable projects. The reel is still the
 # authoritative combination of all project placements and combat sounds.
 openers = ('Seabed Dewfall Barb Cobalt Kilnfire Rime Scattershot Sprout '
-           'Zenith Spout Plumb Hearth Outrush Piston').split()
+           'Zenith Spout DeepIris RedSun Ghostwing Choir').split()
 
 
 def encode(obj):
@@ -56,7 +58,7 @@ def projects(work):
         header + b'<script>const data=' + encode(data) + b';</script>' + footer)
 
 
-def recordings(work, takes, encoded):
+def recordings(work, pending, takes, encoded, stages):
     cast, album = {}, {}
     for label, movie in takes:
         src = Path(movie)
@@ -76,34 +78,66 @@ def recordings(work, takes, encoded):
                             '-preset', 'fast', '-threads', '2', '-crf', '17.5',
                             '-pix_fmt', 'yuv420p', '-g', '90', '-movflags', '+faststart',
                             '-c:a', 'copy', movie], check=True)
-        copy_take(movie, work / 'media', clip + '.mp4', take['frames'], take['size'])
+        copy_take(movie, pending / 'media', clip + '.mp4', take['frames'], take['size'])
         boss['takes'].append(dict(clip=clip, **{k: take[k] for k in ('label','frames','size','cues','turns')}))
-    if set(cast) != set(range(1, len(gallery)+1)):
+    if stages:
+        # Keep previous links (including individual counters) stable. The
+        # displaced master reel is still useful for studying the base loop.
+        prior = json.loads((studio / 'stormtide.json').read_text())
+        for index in range(11, 15):
+            key = f'b{index}'
+            new = album[key]['takes'][0]
+            old = prior[key]['takes']
+            if [c[2] for c in new['cues']] != [0, 1, 2]:
+                raise ValueError('Incomplete phase demonstration for ' + key)
+            if old[0]['label'] != new['label']:
+                archive = f'{key}-{len(old)+1}'
+                old.append(dict(old[0], clip=archive))
+                copy_take(public / 'media' / (key + '.mp4'), pending / 'media',
+                          archive + '.mp4', old[0]['frames'], old[0]['size'])
+            old[0] = new
+            prior[key]['effect'] = album[key]['effect']
+        album = prior
+    if set(album) != {f'b{i}' for i in range(1, len(gallery)+1)}:
         raise ValueError('Supply all 14 bosses in one import')
     lines = ['  ' + json.dumps(k) + ': ' + encode(v).decode() for k,v in album.items()]
-    (work / 'stormtide.json').write_text('{\n' + ',\n'.join(lines) + '\n}\n')
+    (pending / 'stormtide.json').write_text('{\n' + ',\n'.join(lines) + '\n}\n')
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--take', nargs=2, action='append', metavar=('LABEL','MOVIE'),
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument('--stages', type=Path, metavar='FULL',
+                      help='Promote reviewed w11–w14 phase reels from PROFILE/review/full')
+    mode.add_argument('--take', nargs=2, action='append', metavar=('LABEL','MOVIE'),
                      help='Import all recordings in order. Without takes only rebuild the viewer.')
     cli.add_argument('--encoded', type=Path, help='Reuse validated 60 Hz web encodes named bN[-K].mp4')
     args = cli.parse_args()
-    with TemporaryDirectory(dir=studio) as folder:
-        work = Path(folder)
-        for sub in ('media','players','packs'):
-            (work / sub).mkdir()
+    if args.stages:
+        args.take = [('阶段演出', args.stages / f'w{i}.mp4') for i in range(11, 15)]
+    # Large intermediate projects may live on a separate volume. Stage
+    # only the files being published on the destination filesystem.
+    with TemporaryDirectory() as folder, TemporaryDirectory(dir=studio) as tmp:
+        work, pending = Path(folder), Path(tmp)
+        (pending / 'media').mkdir()
         if args.take:
-            recordings(work, args.take, args.encoded)
+            recordings(work, pending, args.take, args.encoded, bool(args.stages))
+        for sub in ('players', 'packs'):
+            (work / sub).mkdir()
+            (pending / sub).mkdir()
         projects(work)
-        # Do not publish a partial export if a trace, project or encode failed.
-        for sub in ('media','players','packs'):
-            (public / sub).mkdir(parents=True, exist_ok=True)
+        for sub in ('players', 'packs'):
             for path in (work / sub).iterdir():
+                dest = public / sub / path.name
+                if not dest.exists() or not filecmp.cmp(path, dest, shallow=False):
+                    shutil.move(path, pending / sub / path.name)
+        # Replace only after all recordings, projects and encodes succeeded.
+        for sub in ('media', 'players', 'packs'):
+            (public / sub).mkdir(parents=True, exist_ok=True)
+            for path in (pending / sub).iterdir():
                 path.replace(public / sub / path.name)
         if args.take:
-            (work / 'stormtide.json').replace(studio / 'stormtide.json')
+            (pending / 'stormtide.json').replace(studio / 'stormtide.json')
 
 
 if __name__ == '__main__':

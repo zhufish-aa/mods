@@ -2,7 +2,7 @@
 
 [14 沉管乐团 · 大师末段](https://zhufish-aa.github.io/mods/#b14) · [末段截炮](https://zhufish-aa.github.io/mods/#b14-2) · [09 食日圣甲](https://zhufish-aa.github.io/mods/#b9) · [10 负城鲸](https://zhufish-aa.github.io/mods/#b10) · [07 黄铜巡弋者](https://zhufish-aa.github.io/mods/#b7)
 
-首页打开 14 号沉管乐团。「Boss → 重制」可筛出 01–14 号，共 27 段 60 帧有声录像。点招式名跳到首次抬手，选片段后复制地址即可分享。独立特效按 Boss 加载，含 129 个 Stormtide 工程。旧的武器链接和 15–21 号 Boss 链接仍然可用。
+首页打开 14 号沉管乐团。「Boss → 重制」可筛出 01–14 号，共 31 段 60 帧有声录像。11–14 号默认播放「阶段演出」，普通难度下主动压低 Boss 生命，连续展示两次转阶段。大师末段和单独反制可在片段栏切换。点招式名跳到首次抬手，选片段后复制地址即可分享。独立特效按 Boss 加载，含 137 个 Stormtide 工程。旧的武器链接和 15–21 号 Boss 链接仍然可用。
 
 [只看重制的 15 把武器](https://zhufish-aa.github.io/mods/?set=crest#w11) · [原速有声合集](public/Crest.mp4) · [新旧对照](public/Crest-Compare.mp4) · [三只仆从换靶](public/Crest-Minions.mp4) · [实拍定格](public/Crest.png) · [编辑器定格](previews/Crest-Editor.jpg) · [工程与复验方法](../Tools/Crest/README.md)
 
