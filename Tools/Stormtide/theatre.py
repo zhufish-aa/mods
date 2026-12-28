@@ -24,8 +24,8 @@ actions = [
     "吐息 撕咬 熔弹 铲地 追击", "冲锋 后踢 踏地 冰棱 腾跃 跪地 回身",
     "鱼叉 重炮 水雷 撞击", "花苞 重拳 树脂 砸地",
     "落光 挑角 熔珠 投日", "背风 甩尾 水炮 横扫",
-    "照井 俯冲 齐射 倒悬井 晶瞳折光 双界月蚀", "投灯 重拳 落炭 炉火 托日 天火坠落",
-    "尾刺 冲刺 逆鳞 围猎 残时 三折逆流", "风炮 交替齐射 铜钳 排管 对奏 终场合奏",
+    "照井 俯冲 齐射 倒悬井 晶瞳折光 双界月蚀 逐浪井 横断镜光", "投灯 重拳 落炭 炉火 托日 天火坠落 传火 双拳砸地",
+    "尾刺 冲刺 逆鳞 围猎 残时 三折逆流 凝鳞 停时突刺", "风炮 交替齐射 铜钳 排管 对奏 终场合奏 轮奏 错拍夹击",
 ]
 
 
@@ -91,12 +91,16 @@ def collect(cast, media, label, movie, keep_layers):
         if move == previous:
             continue
         previous = move
-        if move and move not in index_of and int(row["frame"]) == 0 and i < count - 24:
-            index_of[move] = len(cues)
+        # A long take has separate navigation for the two combat loops.
+        # Ignore the very short, interrupted first attack before the cut.
+        staged = label == '阶段实战'
+        key = (phase, move) if staged else move
+        if move and key not in index_of and (not staged or phase) and int(row["frame"]) == 0 and i < count - 24:
+            index_of[key] = len(cues)
             cues.append([actions[index-1].split()[move-1], i, phase])
         # The shortcut goes to the first windup. Highlight all repeats
         # of that move, and clear the highlight during a phase break.
-        turns.append([i, index_of.get(move, -1)])
+        turns.append([i, index_of.get(key, -1)])
     if not cues:
         raise ValueError("No attack recorded")
     active = [i for i, row in enumerate(rows) if row["move"] != "0"]

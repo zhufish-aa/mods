@@ -34,8 +34,28 @@ const base=process.env.GALLERY_URL||'http://127.0.0.1:'+(process.env.PORT||3000)
       await ready(id);
       const name=await $('#name').innerText();
       if(Number(id.slice(1))>=11){
-        assert.equal(await $('#takes [aria-pressed=true]').innerText(),'阶段演出');
-        assert.deepEqual(row.takes[0].cues.map(c=>c[2]),[0,1,2]);
+        assert.equal(await $('#takes [aria-pressed=true]').innerText(),'阶段实战');
+        assert.deepEqual([...new Set(row.takes[0].cues.map(c=>c[2]))],[1,2]);
+        assert.equal(await $('#attacks [role=group]').count(),2);
+        for(const phase of [1,2]){
+          const cues=row.takes[0].cues.filter(c=>c[2]===phase);
+          assert.ok(cues.length>=3);
+          const group=$('#attacks [role=group]').nth(phase-1);
+          assert.equal(await group.locator('button').count(),cues.length);
+          assert.ok(await group.evaluate(g=>g.scrollWidth<=g.clientWidth+1));
+          // The same move can occur on both sides of the second threshold.
+          // Select by group and verify the exact cue, including repeated names.
+          for(const [index,[move,tick]] of cues.entries()){
+            const b=group.locator('button').nth(index);
+            assert.ok((await b.innerText()).startsWith(move));
+            await b.tap();
+            await page.waitForFunction(t=>!video.seeking && !video.paused &&
+              video.currentTime>=t/60,tick);
+            await page.evaluate(()=>video.pause());
+            await page.waitForFunction(el=>el.getAttribute('aria-current')==='true',await b.elementHandle());
+            assert.equal(await $('#attacks [aria-current=true]').count(),1);
+          }
+        }
         assert.equal(row.takes.at(-1).label,'大师末段');
         assert.equal(await $('#takes button').evaluateAll(bs=>bs.every(b=>b.scrollWidth<=b.clientWidth)),true);
       }

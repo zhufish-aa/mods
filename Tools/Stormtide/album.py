@@ -9,7 +9,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from review import gallery, studio, viewer
-from theatre import collect, copy_take
+from theatre import actions, collect, copy_take
 
 public = studio / 'public'
 # Representative, individually playable projects. The reel is still the
@@ -88,9 +88,14 @@ def recordings(work, pending, takes, encoded, stages):
             key = f'b{index}'
             new = album[key]['takes'][0]
             old = prior[key]['takes']
-            if [c[2] for c in new['cues']] != [0, 1, 2]:
+            if new['label'] == '阶段实战':
+                for phase in (1, 2):
+                    names = [c[0] for c in new['cues'] if c[2] == phase]
+                    if len(names) < 3 or not {actions[index-1].split()[k+phase] for k in (3, 5)} <= set(names):
+                        raise ValueError(f'Missing phase {phase+1} follow-up in {key}')
+            elif [c[2] for c in new['cues']] != [0, 1, 2]:
                 raise ValueError('Incomplete phase demonstration for ' + key)
-            if old[0]['label'] != new['label']:
+            if old[0]['label'] not in ('阶段演出', '阶段实战'):
                 archive = f'{key}-{len(old)+1}'
                 old.append(dict(old[0], clip=archive))
                 copy_take(public / 'media' / (key + '.mp4'), pending / 'media',
@@ -114,7 +119,7 @@ def main():
     cli.add_argument('--encoded', type=Path, help='Reuse validated 60 Hz web encodes named bN[-K].mp4')
     args = cli.parse_args()
     if args.stages:
-        args.take = [('阶段演出', args.stages / f'w{i}.mp4') for i in range(11, 15)]
+        args.take = [('阶段实战', args.stages / f'w{i}.mp4') for i in range(11, 15)]
     # Large intermediate projects may live on a separate volume. Stage
     # only the files being published on the destination filesystem.
     with TemporaryDirectory() as folder, TemporaryDirectory(dir=studio) as tmp:

@@ -198,13 +198,27 @@ function battleControls(row){
     b.onclick=()=>{if(shot!==take)show(row,false,shot.clip);};
     return b;
   }));
-  $('attacks').replaceChildren(...take.cues.map(([name,tick])=>{
+  const attacks=$('attacks');
+  const phases=take.label==='阶段实战';
+  attacks.classList.toggle('phases',phases);
+  attacks.replaceChildren();
+  let group=attacks, previous;
+  for(const [name,tick,phase] of take.cues){
+    if(phases&&previous!==phase){
+      const title=phase===1?'二阶段':'三阶段';
+      group=el('div');
+      group.setAttribute('role','group');
+      group.setAttribute('aria-label',title);
+      group.append(el('span',title));
+      attacks.append(group);
+      previous=phase;
+    }
     const b=el('button',name);
     b.append(el('small',fmt(tick/row.fps)));
     b.setAttribute('aria-current','false');
     b.onclick=()=>{video.currentTime=(tick+.01)/row.fps;play();};
-    return b;
-  }));
+    group.append(b);
+  }
 }
 function show(row,collection=false,clip=row.clip){
   const change=tab!==row.clip[0];
@@ -296,7 +310,7 @@ function updateTime(){
       cue=key;
     }
     if(cue!==activeCue){
-      const buttons=$('attacks').children;
+      const buttons=$('attacks').querySelectorAll('button');
       buttons[activeCue]?.setAttribute('aria-current','false');
       buttons[cue]?.setAttribute('aria-current','true');
       activeCue=cue;
