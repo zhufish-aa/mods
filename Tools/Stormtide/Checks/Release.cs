@@ -85,7 +85,7 @@ public sealed partial class Studio
         if (source.ModNPC is TideLord) {
             int slotA=-1,slotB=-1;
             Check(source.ModNPC.CanHitPlayer(sailor,ref slotA)==replica.ModNPC.CanHitPlayer(sailor,ref slotB),"body hit changed");
-            foreach(string name in new[]{"Count","MoveIndex","Frame","Stamp","ResumeMove"})
+            foreach(string name in new[]{"Count","MoveIndex","Frame","Stamp","ResumeMove","Form"})
                 Check(State(source,name)==State(replica,name),"join mismatch "+name);
         }
         return len;
@@ -223,7 +223,7 @@ public sealed partial class Studio
                 if(id>=11)foreach(int side in new[]{-1,1})Duet(id,p,side);
             }
             ClearWindows(id);
-            if(id>=11)Signature(id);
+            if(id>=11) {Signature(id);Stances(id);}
         }
     }
 }
