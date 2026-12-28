@@ -155,7 +155,9 @@ public sealed partial class Studio
         p.Center=(Vector2)Call("Othersea","Bottle",0);Inspect(p);Inspect(p);
         Require((int)Property("Echoes")==1,"bottle redeemed only once");
         Inspect(p,1);Require(((Vector2[])Get("Posts")).All(v=>v==default),"tier gate");
+        ForgeChecks(p);
         Call("Voyage","MergeCharts",0x3fffu);
+        var cut=MineIslands();
         var posts=(Vector2[])Get("Posts");
         Inspect(p,1);Require(posts[0]!=default,"stationary light");
         p.Center=Vault(7)-new Vector2(90,0);
@@ -199,6 +201,8 @@ public sealed partial class Studio
         Require((bool)Property("Active")&&Lit(0)&&Opened(0)&&Lit(2)&&Lit(7)&&Opened(7)&&((byte[])Get("Beats"))[5]==1&&
             (int)Property("Echoes")==1&&((Vector2[])Get("Posts"))[0]!=default,"progress after disk reload");
         T.player[0]=p;p.active=true;T.netMode=NetmodeID.SinglePlayer;
+        if(Environment.GetEnvironmentVariable("OTHERSEA_FORGE")=="1")ForgeViews(p);
+        VerifyMarrow(cut);
         foreach(int i in new[]{1,3,5}){
             var port=ports.GetValue(i);
             int first=(int)port.GetType().GetProperty("Leading",All).GetValue(port);
@@ -547,6 +551,17 @@ public sealed partial class Studio
             var tile=T.tile[a,b];
             if(!tile.HasUnactuatedTile)continue;
             var block=TileLoader.GetTile(tile.TileType);
+            if(block is MarrowVein){
+                Call("MarrowVein","DrawBasalt",batch,a,b,new Vector2(a*16,b*16)-T.screenPosition,Color.White);
+                continue;
+            }
+            if(block is MirrorForgeTile or ShoreSampleTile){
+                int w=16,h=16,dy=0;short u=tile.TileFrameX,v=tile.TileFrameY;
+                block.SetDrawPositions(a,b,ref w,ref dy,ref h,ref u,ref v);
+                batch.Draw(maps[block.Texture["Aftertides/Assets/".Length..]],
+                    new Vector2(a*16,b*16+dy)-T.screenPosition,new Rectangle(u,v,w,h),Color.White);
+                continue;
+            }
             if(block is not Thalassite&&block is not ShoreLayer&&block is not MirrorStone)continue;
             int width=16,height=16,off=0;short fx=0,fy=0;
             block.SetDrawPositions(a,b,ref width,ref off,ref height,ref fx,ref fy);

@@ -169,6 +169,13 @@ internal static partial class OtherseaUI
             }else line=next;
         }
         page.Label(line,494,yLine,Foam,.84f,376);
+        int material=known?Reagent((Species)animal):0;
+        if(material!=0&&yLine<=446){
+            var reagent=ModContent.GetModItem(material);
+            page.Icon("Othersea/Forge/"+reagent.Name,508,476,26);
+            page.Label(reagent.DisplayName.Value,532,476,Gold,.85f,202);
+            page.Label(L("灯下 50%","In light 50%"),874,476,Foam,.8f,128,1);
+        }
         int track=-1;
         if(Reflection.Here&&site>0&&Reflection.Sites[site]!=default)track=site;
         if(!Reflection.Here&&site<=0){

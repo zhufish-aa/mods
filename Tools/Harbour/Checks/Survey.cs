@@ -91,6 +91,8 @@ public sealed partial class Studio
     partial void Run()
     {
         string mode=Environment.GetEnvironmentVariable("HARBOUR_MODE");
+        // Older reef saves predate the ship ladder. This mode only exercises their mineral upgrade.
+        if(mode=="marrow"){WhaleBeds();return;}
         Survey(mode=="legacy");
         if(mode=="play"||mode=="legacy") Test(mode=="legacy");
         if(mode=="stage") { Init(); Film(); }

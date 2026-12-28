@@ -41,7 +41,8 @@ internal static partial class ShoreGround
         return what switch {
             Thing.Candle => type==TileID.Torches && t.TileFrameX<66,
             Thing.Bench => type==TileID.WorkBenches,
-            Thing.Kiln => type is TileID.Furnaces or TileID.Hellforge or TileID.AdamantiteForge,
+            Thing.Kiln => type is TileID.Furnaces or TileID.Hellforge or TileID.AdamantiteForge ||
+                type==Terraria.ModLoader.ModContent.TileType<MirrorForgeTile>(),
             Thing.Snow => type is TileID.SnowBlock or TileID.IceBlock or TileID.CorruptIce or TileID.FleshIce or TileID.HallowedIce or TileID.BreakableIce,
             Thing.Trunk => Trunk(type),
             Thing.Soil => Soil(type) && !WorldGen.SolidTile(x,y-1),

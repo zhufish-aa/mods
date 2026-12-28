@@ -82,8 +82,25 @@ public sealed class OldRoute : GlobalItem
 
 public sealed class LampReward : GlobalNPC
 {
+    // The Bestiary and the actual roll share these mutually exclusive
+    // conditions. A second light cannot multiply the bonus again.
+    sealed class Exposure(bool lit) : IItemDropRuleCondition
+    {
+        public bool CanDrop(DropAttemptInfo info)=>!info.IsInSimulation&&!info.npc.SpawnedFromStatue&&
+            Othersea.Active&&Othersea.Bright(info.npc.Center)==lit;
+        public bool CanShowItemDropInUI()=>true;
+        public string GetConditionDescription()=>lit?L("灯光下","In lamplight"):L("暗处","In darkness");
+    }
     public override void ModifyNPCLoot(NPC npc,NPCLoot loot){
         if(npc.type==NPCID.MoonLordCore)loot.Add(ItemDropRule.Common(ModContent.ItemType<InnerLantern>()));
+        int material=npc.ModNPC switch {
+            Forager animal=>Wildlife.Reagent(animal.Kind),
+            DuskRay=>Wildlife.Reagent(Wildlife.Species.Skate),
+            _=>0
+        };
+        if(material==0)return;
+        loot.Add(ItemDropRule.ByCondition(new Exposure(false),material,4));
+        loot.Add(ItemDropRule.ByCondition(new Exposure(true),material,2));
     }
     public override void EditSpawnPool(System.Collections.Generic.IDictionary<int,float> pool,NPCSpawnInfo info)
         =>Wildlife.Populate(pool,info);

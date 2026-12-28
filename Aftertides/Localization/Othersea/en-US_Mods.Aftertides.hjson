@@ -138,3 +138,14 @@ FieldNotes: {
     KilnWarden: It still knows how to fire temple bricks. Light its eye to silence both side shots.
     TideFang: Its red lure signals a sweeping rush. Cut it short with light and strike from the flank.
 }
+
+Items.MirrorForge.DisplayName: Mirrorlight Forge
+Items.MirrorForge.Tooltip: Works as an Adamantite or Titanium Forge. Add Mirror Dust to double the yield of Salvaged Sea Glass
+Items.MirrorDust.DisplayName: Mirror Dust
+Items.MirrorDust.Tooltip: Increases the yield of Salvaged Sea Glass. Easier to gather in lamplight
+Items.PhosphorSac.DisplayName: Abyssal Phosphor Sac
+Items.PhosphorSac.Tooltip: A luminous organ used in Whalebinder accessories
+Items.AbyssalMarrow.DisplayName: Abyssal Marrow
+Items.AbyssalMarrow.Tooltip: Replaces some Unbound Scales in Whalebinder recipes at a Mirrorlight Forge
+Tiles.MirrorForgeTile.MapEntry: Mirrorlight Forge
+Tiles.MarrowVein.MapEntry: Abyssal Marrow

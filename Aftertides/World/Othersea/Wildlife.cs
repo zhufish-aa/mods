@@ -22,6 +22,9 @@ internal static class Wildlife
     internal static bool Airborne(Species kind)=>kind is Owl or Moth or Warden or Eel or Skate
         or Jelly or Lamprey or Kite or Squid or Koi;
     internal static bool Scout(Species kind)=>kind is Mole or Marten or Koi;
+    internal static int Reagent(Species kind)=>Scout(kind)?0:
+        kind is Eel or Skate or Crab or Jelly or Gunner or Squid
+            ?ModContent.ItemType<PhosphorSac>():ModContent.ItemType<MirrorDust>();
     internal static string Habitat(int site)=>site>0?Land(site):Othersea.RegionName(-site);
     internal readonly record struct Animal(string Key, int Width, int Height, int Life, int Damage,
         int Defense, int Supply, int Charge, int Strike, int Rest, int Habitat);

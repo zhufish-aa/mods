@@ -138,3 +138,14 @@ FieldNotes: {
     KilnWarden: 它还记得烧制神庙砖的火候。照亮面具的独眼，两旁的窑火就会熄灭。
     TideFang: 额灯一红，长尾会将它推过整条水道。用提灯截短它的冲程，再侧身反击。
 }
+
+Items.MirrorForge.DisplayName: 表里显影炉
+Items.MirrorForge.Tooltip: 可代替精金炉或钛金炉，加入碎镜微尘可使旧窗琉璃产量翻倍
+Items.MirrorDust.DisplayName: 碎镜微尘
+Items.MirrorDust.Tooltip: 用于增炼旧窗琉璃，灯下更容易取得
+Items.PhosphorSac.DisplayName: 沉渊磷囊
+Items.PhosphorSac.Tooltip: 深海生物的发光器官，可用于制作鲸缚者饰品
+Items.AbyssalMarrow.DisplayName: 深渊鲸髓骨
+Items.AbyssalMarrow.Tooltip: 在表里显影炉中可替代部分解潮鳞
+Tiles.MirrorForgeTile.MapEntry: 表里显影炉
+Tiles.MarrowVein.MapEntry: 深渊鲸髓骨

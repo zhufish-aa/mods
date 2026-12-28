@@ -23,7 +23,7 @@ echo '{"PreloadSubservers":false}' >"$save/ModConfigs/SubworldLibrary_Config.jso
 echo '["SubworldLibrary","Aftertides","OtherseaCheck"]' >"$save/Mods/enabled.json"
 args=(tModLoader.dll -server -nosteam -tmlsavedirectory "$save" -steamworkshopfolder "$save/EmptyWorkshop" -modpath "$save/Mods")
 cd "$repo"
-cp Tools/Othersea/Checks.cs Tools/Othersea/NativeScenery.cs Tools/Othersea/WildlifeChecks.cs "$d"/
+cp Tools/Othersea/ForgeChecks.cs Tools/Othersea/Checks.cs Tools/Othersea/NativeScenery.cs Tools/Othersea/WildlifeChecks.cs "$d"/
 sed -e 's/if(!T.dedServ||root/if(running||!T.dedServ||root/;s/W=800,H=450/W=1024,H=576/' -e 's/STUDIO_ROOT/OTHERSEA_TEST/g;s/STUDIO_ASSETS/OTHERSEA_ART/g;s/class CloudStage:Mod/class OtherseaCheck:Mod/;s/namespace CloudStage;/namespace OtherseaCheck;/' -e 's/Log("Loading preview");Init();Run()/Log("Opening isolated world");Run()/' -e 's/"Boss\/",.*"Cloudbank\/"/"Othersea\/","FX\/","Wardrobe\/AtelierSkywhaleGuard","VFX\/","Ossuary\/"/' Aftertides-Studio/CloudStage/Stage.cs >"$d"/Stage.cs
 sed -e 's/modReferences = Aftertides/modReferences = Aftertides, SubworldLibrary/' -e 's/Aftertides cloud preview recorder/Aftertides Othersea QA/' Aftertides-Studio/CloudStage/build.txt > "$d"/build.txt
 cd "$TMLRoot"
@@ -52,4 +52,8 @@ fi
 if [[ ${OTHERSEA_GATES:-0} == 1 ]]; then
     ffmpeg -v error -f rawvideo -framerate 30 -pixel_format rgba -video_size 1024x576 -i "$harbour/build/gates.rgba" \
         -c:v libx264 -crf 15 -pix_fmt yuv420p -movflags +faststart "$harbour/gates.mp4"
+fi
+if [[ ${OTHERSEA_FORGE:-0} == 1 ]]; then
+    ffmpeg -v error -f rawvideo -pixel_format rgba -video_size 1024x576 -i "$harbour/build/forge.rgba" \
+        -vf 'crop=512:240,tile=1x2' -frames:v 1 "$harbour/forge.png"
 fi

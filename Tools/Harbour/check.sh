@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Disposable profile. Never use an existing player or world for these checks.
-# ./check.sh [survey|play|legacy|stage|contact|dodge|pier] [seed-suffix] [1, 2 or 3]
+# ./check.sh [survey|play|legacy|stage|contact|dodge|pier|marrow] [seed-suffix] [1, 2 or 3]
 set -euo pipefail
 base=${AFTERTIDES_BASE:-/workspace/.aftertides}
 repo=$(cd "$(dirname "$0")/../.." && pwd)
@@ -12,7 +12,7 @@ export HARBOUR_ART="$repo/Aftertides/Assets"
 export HARBOUR_MODE=${1:-survey}
 export HARBOUR_TEST=${HARBOUR_TEST:-$(mktemp -d "$base/harbour.XXXXXXXX")}
 case "$HARBOUR_MODE" in
-    survey|play|legacy|stage|contact|dodge|pier) ;;
+    survey|play|legacy|stage|contact|dodge|pier|marrow) ;;
     *) echo "Invalid check: $HARBOUR_MODE" >&2; exit 2;;
 esac
 [[ ${2:-Rose} =~ ^[[:alnum:]_-]+$ && ${3:-1} =~ ^[123]$ ]] || { echo 'Invalid seed suffix or world size' >&2; exit 2; }
