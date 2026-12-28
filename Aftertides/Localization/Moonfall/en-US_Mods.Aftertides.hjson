@@ -10,4 +10,7 @@ Items: {
 }
 NPCs.MoonClaw.DisplayName: Lunar Breaker
 Projectiles.MoonShard.DisplayName: Moon Splinter
+Projectiles.TideGlass.DisplayName: Recalled Crystal
+Projectiles.MoonRain.DisplayName: Moonshower
+Projectiles.MoonSpine.DisplayName: Breaching Crystal
 MoonClawLore: It hauled a piece of the moon ashore. When both claws strike the ground, a luminous fault opens under its breastplate.

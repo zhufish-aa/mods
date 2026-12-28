@@ -9,6 +9,7 @@ from struct import unpack_from
 import numpy as np
 
 pose={
+    'Reefbreak':5,'Sunder':3,
     'Blackpowder':2,'Ember':11,'Chip':2,'Gas':2,'Slipstream':9,'Pierce':2,
     'Salvo':3,'Furnace':16,'Breach':3,'Shatter':3,'Tiller':3,'Snuff':3,
     'Thrust':2,'Breakaway':5,'Catch':4,'Nipper':3,'Nacre':12,'Chalk':4,
@@ -69,7 +70,7 @@ def install(folder,template,cameras,groups):
     # cannot inherit a previous project's framing or projectile controller.
     src=(template/'player.js').read_text()
     src=src.replace("if((current.pack==='Undertow'||current.pack==='Surge'",
-        "if((current.pack==='Harbour'||current.pack==='Undertow'||current.pack==='Surge'")
+        "if((current.pack==='Harbour'||current.pack==='Moonfall'||current.pack==='Undertow'||current.pack==='Surge'")
     if src.count("current.pack==='Harbour'")!=2:raise ValueError("Check zero-time behaviour")
     src=src.replace("let busy = true, playing", "let poster = false, busy = true, playing")
     src=src.replace("if (frame>=current.frames-1) draw(0);",

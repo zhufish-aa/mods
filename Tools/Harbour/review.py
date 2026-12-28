@@ -26,7 +26,7 @@ inventory=[
     ('风暴与深礁','Harbour/UpwellingCoral','Leader 引雷 Thunder 雷击 Ram 追咬 Vent 喷射 Spindrift 水箭'),
     ('甲板与晶洞','Harbour/CrystalPick','Hew 裂板 Prism 盐晶刺')
 ]
-def player(scratch,pack,html):
+def player(scratch,pack,html,moon=None):
     # Allow A/B against an earlier pack if it had fewer motions. Every
     # shipped cue still has to be accessible in the single-project viewer.
     with ZipFile(pack) as archive:
@@ -39,6 +39,12 @@ def player(scratch,pack,html):
         if chosen:table.append((group,icon,chosen))
     if {key for _,_,row in table for key in row.split()[::2]}!=clips:
         raise ValueError("Missing effect labels")
+    packs={'Harbour':str(pack)}
+    if moon:
+        packs['Moonfall']=str(moon)
+        with ZipFile(moon) as z:
+            fits.update(cameras.lenses(z,{'Sunder','Reefbreak'}))
+        table.append(('裂月巨螯','Moonfall/Shell','Reefbreak 翻起晶脊 Sunder 灯下破甲'))
     v=scratch/"viewer"
     v.mkdir()
     cameras.install(v,studio/"viewer",fits,len(table))
@@ -47,8 +53,8 @@ def player(scratch,pack,html):
     src=(studio/"viewer/build.py").read_text()
     start=src.index("    for pack, name in [('Fang'")
     stop=src.index("            for path in z.namelist()",start)
-    src=src[:start]+f"""    for pack in ['Harbour']:
-        with ZipFile({str(pack)!r}) as z:
+    src=src[:start]+f"""    for pack, archive in {packs!r}.items():
+        with ZipFile(archive) as z:
 """+src[stop:]
     src=src.replace('    for weapon, icon, spec in groups:',f'    for weapon, icon, spec in {table!r}:')
     (v/'build.py').write_text(src)
@@ -76,6 +82,7 @@ def main():
     parser.add_argument('mode',choices=('bare','body','full','shipping'))
     parser.add_argument('keys',nargs='*')
     parser.add_argument('--out',type=Path)
+    parser.add_argument('--moonfall',type=Path)
     parser.add_argument('--no-film',action='store_true')
     args=parser.parse_args()
     profile=args.profile.resolve()
@@ -86,6 +93,6 @@ def main():
         else base/'Output'/('Harbour-'+args.mode))/'Harbour.efkpack'
     with TemporaryDirectory(dir=profile) as tmp:
         folder=Path(tmp)
-        player(folder,pack,output/'Effects.html')
+        player(folder,pack,output/'Effects.html',args.moonfall)
         if not args.no_film:render(folder,profile,output,args.keys or ['w1','w2','w3'])
 if __name__=='__main__':main()

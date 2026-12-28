@@ -24,7 +24,7 @@ echo '["SubworldLibrary","Aftertides","OtherseaCheck"]' >"$save/Mods/enabled.jso
 args=(tModLoader.dll -server -nosteam -tmlsavedirectory "$save" -steamworkshopfolder "$save/EmptyWorkshop" -modpath "$save/Mods")
 cd "$repo"
 cp Tools/Othersea/MoonChecks.cs Tools/Othersea/ForgeChecks.cs Tools/Othersea/Checks.cs Tools/Othersea/NativeScenery.cs Tools/Othersea/WildlifeChecks.cs "$d"/
-sed -e 's/if(!T.dedServ||root/if(running||!T.dedServ||root/;s/W=800,H=450/W=1024,H=576/' -e 's/STUDIO_ROOT/OTHERSEA_TEST/g;s/STUDIO_ASSETS/OTHERSEA_ART/g;s/class CloudStage:Mod/class OtherseaCheck:Mod/;s/namespace CloudStage;/namespace OtherseaCheck;/' -e 's/Log("Loading preview");Init();Run()/Log("Opening isolated world");Run()/' -e 's/"Boss\/",.*"Cloudbank\/"/"Othersea\/","Moonfall\/","FX\/","Wardrobe\/AtelierSkywhaleGuard","VFX\/","Ossuary\/"/' Aftertides-Studio/CloudStage/Stage.cs >"$d"/Stage.cs
+sed -e 's/if(!T.dedServ||root/if(running||!T.dedServ||root/;s/W=800,H=450/W=1024,H=576/' -e 's/STUDIO_ROOT/OTHERSEA_TEST/g;s/STUDIO_ASSETS/OTHERSEA_ART/g;s/class CloudStage:Mod/class OtherseaCheck:Mod/;s/namespace CloudStage;/namespace OtherseaCheck;/' -e 's/Log("Loading preview");Init();Run()/Log("Opening isolated world");Run()/' -e 's/"Boss\/",.*"Cloudbank\/"/"Othersea\/","Moonfall\/","Harbour\/RainHarpoon","Harbour\/HarpoonStock","Harbour\/Bolt","FX\/","Wardrobe\/AtelierSkywhaleGuard","VFX\/","Ossuary\/"/' Aftertides-Studio/CloudStage/Stage.cs >"$d"/Stage.cs
 sed -e 's/modReferences = Aftertides/modReferences = Aftertides, SubworldLibrary/' -e 's/Aftertides cloud preview recorder/Aftertides Othersea QA/' Aftertides-Studio/CloudStage/build.txt > "$d"/build.txt
 cd "$TMLRoot"
 dotnet "${args[@]}" -build "$d"

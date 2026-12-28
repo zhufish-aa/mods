@@ -5,31 +5,45 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using static System.MathF;
+using Aftertides.Effects;
 
 namespace Aftertides;
 
 public sealed partial class MoonClaw
 {
+    internal static bool Fracture(string name,Vector2 at,int side,float scale){
+        if(Main.dedServ||!EffectManager.CanRun)return false;
+        var fx=EffectManager.Play("Moonfall/"+name,at,EffectRenderLayer.FrontProjectiles,7,unchecked((int)Main.GameUpdateCount));
+        if(Glass.Flash<1)fx.SetColor(new Color(199,204,210,190));
+        return fx.SetScale(new Vector3(side*scale,scale,scale)).IsAlive();
+    }
     // Rake both sides of the coast. Each jet stays attached to its original
     // ledge. A missed probe (open pit, roof, protected wall) leaves a gap.
-    void CrackShelf(){
+    void CrackShelf(bool lifting=false){
         if(!Authority)return;
         for(int side=-1;side<=1;side+=2)for(int k=0;k<10;k++){
-            float x=NPC.Center.X+side*(156+k*104);
+            float x=NPC.Center.X+side*(lifting?136+k*106:156+k*104);
             int tx=(int)x/16,mid=(int)NPC.Bottom.Y/16;
             if(!WorldGen.InWorld(tx,mid,32))continue;
             for(int y=mid-14;y<=mid+19;y++){
                 if(!WorldGen.SolidTile(tx,y))continue;
                 var foot=new Vector2(x,y*16);
-                int h=0,limit=(Broken?252:176)-(k%3)*12;
+                int h=0,limit=lifting?120+((k*7)%5)*12:140+((k*7)%5)*12;
                 for(;h<limit;h+=4)
                     if(Collision.SolidCollision(foot-new Vector2(19,h+4),38,4))break;
                 if(h<76)continue;
                 // The odd columns stay dormant while the even ones strike.
-                int delay=35+(k%2)*23+2*(k/2);
+                int delay=lifting?19+k*4:32+(k%2)*24+2*(k/2);
                 Projectile.NewProjectile(NPC.GetSource_FromAI(),foot,Vector2.Zero,
                     ModContent.ProjectileType<MoonSpine>(),NPC.defDamage/2,0,Main.myPlayer,
                     -delay,h,side*(k+1));
+                if(lifting){
+                    // Retain the real ledge height for each rising tip.
+                    var top=foot-new Vector2(-side*h*.11f,h);
+                    Projectile.NewProjectile(NPC.GetSource_FromAI(),top,Vector2.Zero,
+                        ModContent.ProjectileType<TideGlass>(),NPC.defDamage/2,0,Main.myPlayer,
+                        top.Y,side*(k+1),NPC.whoAmI);
+                }
                 break;
             }
         }
@@ -49,7 +63,8 @@ public sealed partial class MoonClaw
         }
     }
     void LockDown(Player p,int face){
-        if(Abs(p.Center.X-NPC.Center.X)>900||Abs(p.velocity.X)>7&&Abs(p.Center.X-NPC.Center.X)>420)
+        if(Broken)Begin(Move.Heave,164,NPC.Center,face);
+        else if(Abs(p.Center.X-NPC.Center.X)>900)
             Prepare(p,face);
         else Begin(Move.Anchor,113,NPC.Center,face);
     }
@@ -61,11 +76,7 @@ public sealed partial class MoonClaw
             DeckSound.Play("Keel",NPC.Center,.87f);
             CrackShelf();
         }
-        if(Broken&&Age==37)Pulse("Nacre","Latch",NPC.Center-new Vector2(0,24),-Vector2.UnitY,.84f);
-        if(Broken&&Age==44)Rain();
-        if(Broken&&Age==79)DeckSound.Play("Fall",NPC.Center,.57f);
-        if(Broken&&Age==55)HighFan();
-        if(Age==62||Age==85)DeckSound.Play("Salt",NPC.Center,.59f);
+        if(Age==59||Age==83)DeckSound.Play("Salt",NPC.Center,.59f);
         if(Age>=length)Prepare(p,face);
     }
 }
@@ -87,12 +98,12 @@ public sealed class MoonSpine:ModProjectile
     public override bool? CanDamage()=>Age is >=0 and <12&&Moonfall.Duel?null:false;
     public override bool? Colliding(Rectangle projectileHitbox,Rectangle targetHitbox){
         if(CanDamage()==false)return false;
-        // Follow the 84-unit Prism mesh through its first two growing
+        // Follow the 100-unit Reefbreak mesh through its first two growing
         // frames. The point is narrower than the opaque fractured base.
-        var h=Height*Min(1,.81f+Age*.095f);
-        float w=Height/84;
+        var h=Height*Min(1,.69f+Age*.17f);
+        float w=Height/100;
         for(int i=0;i<4;i++){
-            float width=(12-i*i*.72f)*w,centre=Root.X+(i*1.5f-1)*w;
+            float width=(20-i*4)*w,centre=Root.X+Math.Sign(Projectile.ai[2])*(i+.5f)*2.75f*w;
             var section=new Rectangle((int)(centre-width),(int)(Root.Y-h*(i+1)*.25f),
                 (int)(2*width),(int)Ceiling(h*.25f));
             if(section.Intersects(targetHitbox))return true;
@@ -103,7 +114,7 @@ public sealed class MoonSpine:ModProjectile
         if(!Moonfall.Duel||Age>=24){Projectile.Kill();return;}
         Projectile.ai[0]++;
         if(Age==-16)Foredeck.Play("Nacre",Root-new Vector2(0,5),-Vector2.UnitY,.61f);
-        if(Age==0)emitted=Foredeck.Play("Prism",Root,Vector2.UnitX,Height/84);
+        if(Age==0)emitted=MoonClaw.Fracture("Reefbreak",Root,Math.Sign(Projectile.ai[2]),Height/100);
     }
     public override bool PreDraw(ref Color lightColor){
         if(Age<-35||Age>=17||Age>=0&&emitted)return false;
@@ -120,7 +131,7 @@ public sealed class MoonSpine:ModProjectile
             float z=1-.39f*Abs(i);
             float size=Age<0?(3+12*t*t)*z:Height*Min(1,.81f+.095f*Age)*z;
             var pos=at+new Vector2(i*Height*.081f,0);
-            b.Draw(gem,pos,null,Color.White*opacity,-MathHelper.PiOver2+i*.22f,
+            b.Draw(gem,pos,null,Color.White*opacity,-MathHelper.PiOver2+i*.22f+Math.Sign(Projectile.ai[2])*.11f,
                 new Vector2(2,6),new Vector2(size/29f,Height*(Age<0?.0058f:.011f)),SpriteEffects.None,0);
         }
         return false;

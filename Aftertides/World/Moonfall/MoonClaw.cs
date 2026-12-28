@@ -12,7 +12,7 @@ namespace Aftertides;
 
 public sealed partial class MoonClaw : ModNPC
 {
-    enum Move { Settle, Draw, Rush, Recover, Raise, Leap, Drop, Impact, Moult, Vault, Cross, Turn, Return, Pursue, Anchor }
+    enum Move { Settle, Draw, Rush, Recover, Raise, Leap, Drop, Impact, Moult, Vault, Sweep, Heave, Stagger, Approach, Anchor, Release }
     Move Act=>(Move)(int)NPC.ai[0];
     int Age=>(int)NPC.ai[1];
     int Side=>NPC.ai[2]<0?-1:1;
@@ -20,8 +20,9 @@ public sealed partial class MoonClaw : ModNPC
     bool Authority=>Main.netMode!=NetmodeID.MultiplayerClient;
     Vector2 start,goal;
     int length;
-    bool Open=>Act==Move.Recover||Act==Move.Impact&&Age>=12||Act==Move.Anchor&&Age is >=31 and <=99;
-    bool Bite=>(Act==Move.Rush||Act==Move.Cross||Act==Move.Return)&&Age>=length-6&&Age<=length+3;
+    bool Open=>Act==Move.Stagger||Exposed||Act==Move.Recover||Act==Move.Impact&&Age>=12||Act==Move.Anchor&&Age is >=31 and <=99;
+    bool Bite=>Act==Move.Rush&&Age>=length-6&&Age<=length+3 ||
+        Act==Move.Sweep&&Age>=5&&Age<=length;
     bool Falling=>Act==Move.Drop&&Age>=length*2/3;
     float Time=>Math.Clamp(Age/(float)Math.Max(1,length),0,1);
     static float Ease(float t)=>MathHelper.SmoothStep(0,1,Math.Clamp(t,0,1));
@@ -45,6 +46,7 @@ public sealed partial class MoonClaw : ModNPC
     }
     public override void OnKill()=>Moonfall.Victory(NPC);
     public override void HitEffect(NPC.HitInfo hit){
+        if(Authority&&NPC.life>0&&hit.Damage>0&&Exposed&&Othersea.Bright(NPC.Center))overturned=true;
         if(NPC.life<=0)Pulse("Shatter","Break",NPC.Center,-Vector2.UnitY,1.2f);
     }
     public override void ModifyIncomingHit(ref NPC.HitModifiers hit){
@@ -52,10 +54,10 @@ public sealed partial class MoonClaw : ModNPC
         hit.DefenseEffectiveness*=.15f;hit.SetCrit();hit.FinalDamage*=1.26f;
     }
     public override void SendExtraAI(BinaryWriter w){
-        w.Write(start.X);w.Write(start.Y);w.Write(goal.X);w.Write(goal.Y);w.Write(length);
+        w.Write(start.X);w.Write(start.Y);w.Write(goal.X);w.Write(goal.Y);w.Write(length);w.Write(overturned);
     }
     public override void ReceiveExtraAI(BinaryReader r){
-        start=new(r.ReadSingle(),r.ReadSingle());goal=new(r.ReadSingle(),r.ReadSingle());length=r.ReadInt32();
+        start=new(r.ReadSingle(),r.ReadSingle());goal=new(r.ReadSingle(),r.ReadSingle());length=r.ReadInt32();overturned=r.ReadBoolean();
     }
     internal static Vector2 Perch(Vector2 p){
         int x=Math.Clamp((int)(p.X/16),30,Main.maxTilesX-31);
@@ -88,27 +90,17 @@ public sealed partial class MoonClaw : ModNPC
     // Accelerate over the first fifth and brake over the last fifth. Peak
     // speed is only 1.25 times mean speed even for the longest chase.
     static float Glide(float t)=>t<.2f?3.125f*t*t:t>.8f?1-3.125f*(1-t)*(1-t):1.25f*t-.125f;
-    // A runner gets a long non-damaging bound instead of a faster bite.
-    // Pick the landing point once. Crossing underneath breaks the pursuit.
-    bool Pursue(Player p,int face){
-        float gap=Abs(p.Center.X-NPC.Center.X);
-        if(gap<490)return false;
-        float speed=Math.Clamp(p.velocity.X*face,0,16);
-        int duration=Math.Clamp((int)((gap-150)/(22-speed)),28,85);
-        var ahead=p.Center+new Vector2((speed*duration-150)*face,-104);
-        Begin(Move.Pursue,duration,Limit(ahead,duration*22),face);
-        return true;
-    }
+    // Rejoin the fight with a harmless bound. Neither the swing nor the
+    // landing is corrected in flight, even if the target changes sides.
     void Prepare(Player p,int face){
-        if(Pursue(p,face))return;
-        if(Broken){Intercept(p,face);return;}
-        // Stay planted for a stationary opponent. Sidestep during the
-        // wind-up only if the opponent is already moving out of reach.
-        float run=Math.Clamp(p.velocity.X*face,0,15);
-        float dx=Math.Clamp((p.Center.X-NPC.Center.X)*face+run*34-230,0,440);
-        Vector2 at=NPC.Center;
-        if(run>3||Act==Move.Pursue)at=Perch(at+new Vector2(face*dx,0));
-        Begin(Move.Draw,41,Limit(at,452),face);
+        if(Broken){WindUp(p,face);return;}
+        if(Act!=Move.Approach&&Vector2.DistanceSquared(p.Center,NPC.Center)>640*640){
+            var ledge=Perch(p.Center-new Vector2(270*face,0));
+            var end=Limit(ledge,1140);
+            Begin(Move.Approach,Math.Max(36,(int)(Vector2.Distance(NPC.Center,end)/17)),end,face);
+            return;
+        }
+        Begin(Move.Draw,36,NPC.Center,face);
     }
     void Volley(int pass){
         if(!Authority)return;
@@ -125,7 +117,6 @@ public sealed partial class MoonClaw : ModNPC
                 NPC.defDamage/2,0,Main.myPlayer,pass==0?.19f:.24f);
         }
     }
-    static Vector2 Lead(Player p,float ticks)=>p.Center+Vector2.Clamp(p.velocity*ticks,new Vector2(-570,-117),new Vector2(570,117));
     Vector2 Limit(Vector2 v,float reach){
         var d=v-NPC.Center;
         return NPC.Center+d.SafeNormalize(Vector2.UnitX)*Min(reach,d.Length());
@@ -142,9 +133,13 @@ public sealed partial class MoonClaw : ModNPC
         // A half-health hit cannot eat a committed swing or cut off the
         // trailing volley. Finish the recoil before shedding the armour.
         bool rested=Act is Move.Settle or Move.Recover||Act==Move.Impact&&Age>=27||
-            Act==Move.Pursue&&Age==length+1||Act==Move.Anchor&&Age>=length;
+            Act==Move.Approach&&Age==length+1||Act==Move.Anchor&&Age>=length;
         if(!Broken&&NPC.life<=NPC.lifeMax/2&&rested){
-            if(Authority){NPC.ai[3]=1;Hold(Move.Moult,52);}
+            if(Authority){
+                NPC.ai[3]=1;
+                var floor=Limit(Perch(NPC.Center),420);
+                Begin(Move.Moult,52,floor,face);
+            }
             return;
         }
         switch(Act){
@@ -155,45 +150,35 @@ public sealed partial class MoonClaw : ModNPC
             case Move.Anchor:
                 Anchor(p,face);
                 break;
-            case Move.Pursue:
+            case Move.Approach:
                 if(Age==1)Pulse("Breakaway","Scuttle",start,new Vector2(Side,0),.61f);
                 Fly(Glide(t),98);
                 if(Age>length)Prepare(p,face);
                 break;
-            case Move.Draw: case Move.Turn:
-                bool counter=Act==Move.Turn;
-                Fly(Glide(counter?Min(1,t*1.2f):t),counter?21:0);
+            case Move.Draw:
                 if(Age==1)Pulse("Nacre","Tension",Hand(Side).Hinge,new Vector2(Side,0),.52f);
-                if(Age>length){
-                    var aim=BiteTarget(p,counter?14:19,new Vector2(134*Side,23),counter?392:485);
-                    Begin(counter?Move.Return:Move.Rush,counter?17:21,aim);
+                if(Age>=length){
+                    float reach=Math.Clamp((p.Center.X-NPC.Center.X)*Side-126,124,466);
+                    var end=NPC.Center+new Vector2(Side*reach,0);
+                    var floor=Perch(end);
+                    end.Y=Math.Clamp(floor.Y,end.Y-80,end.Y+80);
+                    Begin(Move.Rush,21,end);
                 }
                 break;
-            case Move.Rush: case Move.Cross: case Move.Return:
+            case Move.Rush:
                 if(Age==1)Pulse("Breakaway","Rake",start,new Vector2(Side,0),.69f);
-                Fly(Glide(t),Act==Move.Rush?17:0);
+                Fly(Glide(t),17);
                 if(Age==length)Pulse("Dent","Snapjaw",Hand(Side).Tip,new Vector2(Side,0),.97f);
-                if(Age>=length+6){
-                    if(Act==Move.Cross){
-                        float gap=(p.Center.X-NPC.Center.X)*face;
-                        // Leave the target space to cross. Keep moving with a
-                        // fleeing target for 25 ticks, then brace for six.
-                        float run=Math.Clamp(p.velocity.X*face,0,16);
-                        float travel=Math.Clamp(gap+run*31-187,-162,472);
-                        Begin(Move.Turn,30,NPC.Center+new Vector2(face*travel,-24),face);
-                    }
-                    else if(Act==Move.Return)Begin(Move.Raise,26,NPC.Center,face);
-                    else Begin(Move.Recover,37,Limit(Perch(NPC.Center),220));
-                }
+                if(Age>=length+6)Begin(Move.Recover,37,Limit(Perch(NPC.Center),220));
                 break;
             case Move.Recover:
                 Fly(Ease(t));
-                if(Age>length&&!Pursue(p,face))Begin(Move.Raise,32,NPC.Center,face);
+                if(Age>length)Begin(Move.Raise,32,NPC.Center,face);
                 break;
             case Move.Raise:
                 if(Age==1)Pulse("Nacre","Draw",NPC.Center,-Vector2.UnitY,.66f);
                 if(Age>=length){
-                    var floor=Perch(Lead(p,38));
+                    var floor=Perch(p.Center);
                     var high=new Vector2(floor.X,Min(floor.Y-240,p.Center.Y-125));
                     Begin(Move.Leap,36,Limit(high,785));
                 }
@@ -223,39 +208,19 @@ public sealed partial class MoonClaw : ModNPC
                 if(Age>=length)LockDown(p,face);
                 break;
             case Move.Moult:
+                Fly(Ease(t*1.7f));
                 if(Age==20)Pulse("Shatter","Break",NPC.Center,-Vector2.UnitY,1.16f);
-                if(Age>=length)Prepare(p,face);
+                if(Age>=length)Begin(Move.Heave,164,NPC.Center,face);
                 break;
-            case Move.Vault:
-                Fly(Glide(t),79);
-                if(Age==1)Pulse("Tiller","Keel",start+new Vector2(0,42),-Vector2.UnitY,.73f);
-                if(Age==19)Pulse("Nacre","Latch",Hand(Side).Hinge,new Vector2(Side,0),.54f);
-                if(Age>=length+11){
-                    var aim=BiteTarget(p,17,new Vector2(128*Side,27),437);
-                    Begin(Move.Cross,19,aim);
-                }
+            case Move.Heave: case Move.Stagger: case Move.Release: case Move.Vault: case Move.Sweep:
+                HighTide(p,face);
                 break;
         }
-    }
-    Vector2 BiteTarget(Player p,int frames,Vector2 grip,float reach){
-        var aim=Lead(p,frames)-grip;
-        // Never attack backwards when a player slips under the raised claw.
-        if((aim.X-NPC.Center.X)*Side<0)aim.X=NPC.Center.X;
-        aim=Limit(aim,reach);
-        // A descending player can project below the surface. Sample from
-        // the current height to find the actual ledge before the next bite.
-        var ground=Perch(new Vector2(aim.X,Min(p.Center.Y,aim.Y)));
-        aim.Y=Min(aim.Y,Max(ground.Y,NPC.Center.Y-reach));
-        return aim;
-    }
-    void Intercept(Player p,int face){
-        var intercept=Lead(p,40)-new Vector2(255*face,139);
-        Begin(Move.Vault,30,Limit(intercept,603),face);
     }
     public override bool CanHitPlayer(Player p,ref int slot)=>(Bite||Falling)&&
         Collision.CanHitLine(NPC.Center,1,1,p.Center,1,1);
     public override bool ModifyCollisionData(Rectangle victim,ref int slot,ref MultipliableFloat damage,ref Rectangle box){
-        if(Bite&&Hand(Side).Clips(victim))box=victim;
+        if(Bite)box=Hand(Side).Clips(victim)?victim:Rectangle.Empty;
         return true;
     }
     public override void OnHitPlayer(Player player,Player.HurtInfo hurtInfo){

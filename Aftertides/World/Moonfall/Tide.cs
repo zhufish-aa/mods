@@ -149,7 +149,7 @@ public sealed partial class Moonfall : ModSystem
             if(Main.netMode==NetmodeID.Server)NetMessage.SendData(MessageID.SyncNPC,-1,-1,null,n.whoAmI);
         }
         foreach(var q in Main.ActiveProjectiles)
-            if(q.ModProjectile is MoonRain or MoonShard or MoonSpine or WildShot {FromSurge:true})q.Kill();
+            if(q.ModProjectile is TideGlass or MoonRain or MoonShard or MoonSpine or WildShot {FromSurge:true})q.Kill();
         Publish();
     }
 }

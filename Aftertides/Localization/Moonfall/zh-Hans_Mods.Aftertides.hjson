@@ -10,4 +10,7 @@ Items: {
 }
 NPCs.MoonClaw.DisplayName: 裂月巨螯
 Projectiles.MoonShard.DisplayName: 断月晶片
+Projectiles.TideGlass.DisplayName: 回潮断晶
+Projectiles.MoonRain.DisplayName: 落月晶雨
+Projectiles.MoonSpine.DisplayName: 破土晶脊
 MoonClawLore: 它拖着一块碎月上岸。只有两只巨钳同时落地，才会露出腹下那道发亮的裂口。

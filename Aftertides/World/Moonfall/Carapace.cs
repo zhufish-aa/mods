@@ -28,25 +28,28 @@ public sealed partial class MoonClaw
         }
     }
     float Brace=>Act switch{
-        Move.Draw or Move.Turn=>Ease(Time),
+        Move.Draw=>Ease(Time),
         Move.Vault=>Ease((Time-.44f)*2),
-        Move.Rush or Move.Cross or Move.Return=>1-Ease(Time*1.55f),
+        Move.Rush or Move.Sweep=>1-Ease(Time*1.55f),
         _=>0
     };
     float Lift=>Act switch{
         Move.Raise=>Ease(Time),Move.Leap=>1,Move.Drop=>1-Ease(Time*Time),
-        Move.Moult=>Sin(Time*PI),_=>0
+        Move.Moult=>Sin(Time*PI),
+        Move.Heave=>Ease((Age-49)/39f),Move.Release=>1-Ease(Time*1.45f),
+        Move.Stagger=>1-Ease(Age/9f),_=>0
     };
     float Thrust=>Act switch{
-        Move.Rush or Move.Cross or Move.Return=>Ease(Time*1.2f)*(1-Ease((Age-length)/6f)),
+        Move.Sweep=>Ease(Age/6f)*(1-Ease((Age-length)/6f)),
+        Move.Rush=>Ease(Time*1.2f)*(1-Ease((Age-length)/6f)),
         _=>0
     };
-    float Plant=>Act==Move.Anchor?Ease((Age-18)/9f)*(1-Ease((Age-97)/16f)):0;
-    float Cock=>Act==Move.Anchor?Ease(Age/17f)*(1-Ease((Age-18)/8f)):0;
-    float Crush=>Act==Move.Impact?1-Ease(Age/19f):0;
+    float Plant=>Act==Move.Heave?Ease((Age-20)/12f)*(1-Ease((Age-48)/15f)):Act==Move.Anchor?Ease((Age-18)/9f)*(1-Ease((Age-97)/16f)):0;
+    float Cock=>Act==Move.Heave?Ease(Age/20f)*(1-Ease((Age-20)/12f)):Act==Move.Anchor?Ease(Age/17f)*(1-Ease((Age-18)/8f)):0;
+    float Crush=>Act==Move.Stagger?Ease(Age/9f)*(1-Ease((Age-length+17)/17f)):Act==Move.Impact?1-Ease(Age/19f):0;
     float Air=>Act switch{
-        Move.Vault=>Ease(Time*2),Move.Pursue=>Ease(Time*3)*(1-Ease((Time-.72f)*4)),Move.Cross or Move.Turn or Move.Return=>1,
-        Move.Leap=>Broken?1:Ease(Time*3),Move.Raise when Broken=>1,
+        Move.Vault=>Ease(Time*2),Move.Approach=>Ease(Time*3)*(1-Ease((Time-.72f)*4)),Move.Sweep=>1,
+        Move.Leap=>Ease(Time*3),Move.Raise when Broken=>1,
         Move.Rush=>Sin(Time*PI),
         Move.Drop=>1-Time*Time,_=>0
     };
@@ -55,8 +58,10 @@ public sealed partial class MoonClaw
     Jaw Hand(int sign){
         bool front=Side==sign;
         float draw=front?Brace:0,push=front?Thrust:0,up=Lift;
-        float opening=front&&Act is Move.Rush or Move.Cross or Move.Return?
+        if(Act==Move.Heave)up=Ease((Age-49-(front?0:9))/33f);
+        float opening=front&&Act is Move.Rush or Move.Sweep?
             1-Ease((Age-length+5)/5f):draw;
+        if(Act==Move.Stagger)opening=Crush*.56f;
         var hinge=Body+new Vector2(sign*(66-14*draw+30*push+10*up+14*Cock),
             -5-29*draw+8*push-49*up+6*Crush-27*Cock+3*Plant+3*Sin(Main.GameUpdateCount*.08f+sign));
         return new Jaw(hinge,-.13f-.48f*draw+.1f*push-.85f*up+.13f*Crush+.54f*Plant-.17f*Cock,Max(.12f*(1-push)*(1-Plant),Max(opening,up*.59f)),sign);
@@ -80,7 +85,7 @@ public sealed partial class MoonClaw
                 var hip=Body+new Vector2(s*(18+j*6),17);
                 float stride=clock*2.1f+2.1f*j+s;
                 float step=Air*(6+3*j);
-                bool walk=Act==Move.Draw&&Abs(goal.X-start.X)>30;
+                bool walk=Act==Move.Recover&&Abs(goal.X-start.X)>30;
                 float gait=(NPC.Center.X-start.X)*.061f+j*2.094f+s*1.571f;
                 float strideWeight=walk?Min(1,Abs(NPC.velocity.X)*.18f):0;
                 var end=NPC.Center+new Vector2(s*(43+j*22-step+step*.52f*Cos(stride)),50-step*(1+.52f*Sin(stride)));
@@ -99,7 +104,11 @@ public sealed partial class MoonClaw
             new(1+.065f*Crush,1-.12f*Crush),Ink.Add(Color.White,Split*(.61f+.32f*Radiance)));
         var core=Body+new Vector2(0,24)-screenPos;
         Ink.Haze(b,core,blue,Broken?.40f:.17f,32);
-        if(Open&&Othersea.Bright(NPC.Center)){
+        if(Exposed||Act==Move.Stagger){
+            float shine=Othersea.Bright(NPC.Center)?1:.56f;
+            Ink.Haze(b,core,gold,.63f*shine,56);
+            Ink.Cross(b,core,Color.White,38+8*Sin(clock*3),shine*Glass.Flash,.07f);
+        }else if(Open&&Othersea.Bright(NPC.Center)){
             Ink.Haze(b,core,gold,.56f,35);
             Ink.Cross(b,core,Color.White,14+3*Sin(clock*2),.95f,clock*.17f);
         }
