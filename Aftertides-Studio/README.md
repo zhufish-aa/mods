@@ -1,10 +1,14 @@
 # 回潮纪 · 武器和 Boss 动态图鉴
 
-[只看本次 15 把](https://zhufish-aa.github.io/mods/?set=crest#w11) · [原速有声合集](public/Crest.mp4) · [新旧对照](public/Crest-Compare.mp4) · [三只仆从换靶](public/Crest-Minions.mp4) · [实拍定格](public/Crest.png) · [编辑器定格](previews/Crest-Editor.jpg) · [工程与复验方法](../Tools/Crest/README.md)
+[14 沉管乐团 · 大师末段](https://zhufish-aa.github.io/mods/#b14) · [末段截炮](https://zhufish-aa.github.io/mods/#b14-2) · [09 食日圣甲](https://zhufish-aa.github.io/mods/#b9) · [10 负城鲸](https://zhufish-aa.github.io/mods/#b10) · [07 黄铜巡弋者](https://zhufish-aa.github.io/mods/#b7)
 
-本次为原先没有 Effekseer 预览的 15 把武器补齐游戏特效、动作和命中音效。保留武器名、职业、攻击节奏和判定。3 把远程、1 把魔法、11 把召唤，仆从每只仍占一格。其余 69 把武器与 21 位 Boss 的录像保持原样。
+首页打开 14 号沉管乐团。「Boss → 重制」可筛出 01–14 号，共 27 段 60 帧有声录像。点招式名跳到首次抬手，选片段后复制地址即可分享。独立特效按 Boss 加载，含 129 个 Stormtide 工程。旧的武器链接和 15–21 号 Boss 链接仍然可用。
 
-默认打开 11 号削风燕。选「图鉴 → 本次」可按合集顺序切换这 15 把。点喇叭开启音效。暂停这 15 把的录像后打开「独立特效」会保留帧号和速度。预览时能在游戏视野、完整轨迹和命中特写之间切换，用「上一击」「下一击」定位实际命中帧。选「回到录像对照这一帧」可检查同一时刻的角色、武器和靶位。也可选择单独的发射、飞行、击中或待机工程。独立视图只显示特效，角色、武器在手中的位置和声音见上方游戏录像。
+[只看重制的 15 把武器](https://zhufish-aa.github.io/mods/?set=crest#w11) · [原速有声合集](public/Crest.mp4) · [新旧对照](public/Crest-Compare.mp4) · [三只仆从换靶](public/Crest-Minions.mp4) · [实拍定格](public/Crest.png) · [编辑器定格](previews/Crest-Editor.jpg) · [工程与复验方法](../Tools/Crest/README.md)
+
+上一批为原先没有 Effekseer 预览的 15 把武器补齐游戏特效、动作和命中音效。保留武器名、职业、攻击节奏和判定。3 把远程、1 把魔法、11 把召唤，仆从每只仍占一格。
+
+在武器图鉴里选「本次」可按合集顺序切换这 15 把。点喇叭开启音效。暂停这 15 把的录像后打开「独立特效」会保留帧号和速度。预览时能在游戏视野、完整轨迹和命中特写之间切换，用「上一击」「下一击」定位实际命中帧。选「回到录像对照这一帧」可检查同一时刻的角色、武器和靶位。也可选择单独的发射、飞行、击中或待机工程。独立视图只显示特效，角色、武器在手中的位置和声音见上方游戏录像。
 
 [65 破晓圣剑](https://zhufish-aa.github.io/mods/#w65) · [60 帧连招与重劈慢放](public/Dawnbreaker.mp4) · [第 48 帧与刃口细节](public/Dawnbreaker.png) · [分层与打断](previews/Dawnbreaker-ABC.mp4) · [固定靶和反向挥空](previews/Dawnbreaker-Hits.mp4)
 
@@ -58,9 +62,9 @@
 
 - CloudStage 是一个独立的 tModLoader 测试模组，只在专用离屏录制进程和一次性测试世界副本内工作。请勿将它安装进日常游戏。录制使用 SDL2、FNA3D、Mesa OpenGL 和 FFmpeg。主模组、原测试世界与原仓库文件均保留。
 - 武器由 WakeBook 和 Whalebinder 系列注册表取得。测试角色在固定距离调用物品的 Shoot，推进投射物、召唤物 AI 与命中判定，在支持的条目里按时序尝试右键。人物使用模组套装图层。50 件 WakeTrace 武器、烈羽猎隼、冥锋剑杖、碧牙蛇杖和 1 件 BladeHand 武器从游戏动作读取持武姿势，图鉴补画简化前臂。其他武器保留各自的投射物绘制或简化施法动作。光圈标出固定靶位。画面不包含完整游戏人物动作。靶位命中数值不作为实战伤害或 DPS。
-- Boss 由 Atlas 和 Whalebinder 注册，运行 AI、FindFrame 与 PreDraw，展示战斗中的一小段。角色、相机和场地属于试验环境，片段不覆盖所有阶段或难度。使用原模组天气背景、弹幕及绘制通道。视频为 800 × 450、30 fps，逻辑每秒 60 次更新。
+- 01–14 号使用 [Stormtide 战斗录制](../Tools/Stormtide/README.md)，招式起点来自每帧的 MoveIndex。15–21 号由 Atlas 和 Whalebinder 注册，运行 AI、FindFrame 与 PreDraw，展示战斗中的一小段。角色、相机和场地属于试验环境，片段不覆盖所有阶段或难度。使用原模组天气背景、弹幕及绘制通道。视频为 800 × 450、30 fps，逻辑每秒 60 次更新。
 - 攻击、魔力和使用时间来自无词缀物品。使用时间单位为游戏逻辑帧。Boss 基础值来自 Ledger.cs 与 Whalebinder.cs。说明文字、图标和名称提取自项目的本地化文件和贴图。
-- 84 把武器与 14 号 Boss 的战斗片段和「独立特效」共用 326 个原始工程和 Effekseer for WebGL 1.80.8。烬山巨剑的三次挥砍分别在第 8、8、12 帧释放独立的远行剑气。白磷火箭筒按发射、飞行、引爆的顺序播放，霜翎长弓同步播放弓弦和箭矢。逐岚弩、熔日重炮的右键会同步显示发射端与落点，蚀夜榴弹炮会连续播放抛射和坍缩。独立特效还会显示第三刀的风刃、大剑的冲击、法杖起手和重铳枪口焰，也会把霜焰双杖的两发、霰弹枪的双响和火球与爆燃按实际时间差串起来。其余可按单个工程播放，采用适配画面的镜头与固定随机种子。战斗片段由模组的动作、命中、角度、缩放和随机种子驱动。WebGL 渲染和 Windows 原生 DX11 的颜色、层级、采样会有差异。使用时需要 WebGL 2、WASM 和 DecompressionStream。运行库的 MIT 许可见 effects.html。独立特效窗口不播放音频。
+- 武器和重制 Boss 的独立预览使用 Effekseer for WebGL 1.80.8。烬山巨剑的三次挥砍分别在第 8、8、12 帧释放独立的远行剑气。白磷火箭筒按发射、飞行、引爆的顺序播放，霜翎长弓同步播放弓弦和箭矢。逐岚弩、熔日重炮的右键会同步显示发射端与落点，蚀夜榴弹炮会连续播放抛射和坍缩。独立特效还会显示第三刀的风刃、大剑的冲击、法杖起手和重铳枪口焰，也会把霜焰双杖的两发、霰弹枪的双响和火球与爆燃按实际时间差串起来。其余可按单个工程播放，采用适配画面的镜头与固定随机种子。战斗片段由模组的动作、命中、角度、缩放和随机种子驱动。WebGL 渲染和 Windows 原生 DX11 的颜色、层级、采样会有差异。使用时需要 WebGL 2、WASM 和 DecompressionStream。运行库的 MIT 许可见 effects.html。独立特效窗口不播放音频。
 
 ## 录制和独立预览的关系
 
@@ -112,13 +116,14 @@
 
 用 `bash capture.sh w41 detail` 保留太刀动作的全部 60 Hz 采样，输出到 `build/fx/w41-60.mp4`。在下次录制前运行 `bash ../Tools/Rush/katana.sh`，即可生成有声原速和静音近景慢放。
 
-若已有模组包和测试世界，也可单项重录。w 表示武器，b 表示 Boss。full 更新正式片段，test 只在 build 下稀疏采样用于排查。只改前端时运行最后一条命令即可。
+01–14 号的多视角录像单独用 `Tools/Stormtide/album.py` 导入。更新首页时在此目录执行 `python3 publish.py --viewer public/effects.html` 可复用已发布的武器资源。其余条目若已有模组包和测试世界，也可单项重录。w 表示武器，b 表示 Boss。full 更新正式片段，test 只在 build 下稀疏采样用于排查。只改前端时运行最后一条命令即可。
 
     bash capture.sh w17,w84,b21 full
     python3 publish.py --offline
 
 启动服务后，用 Chromium 和 playwright-core 检查操作和播放。verify.cjs 会在 build 下保存每条视频的取样图与验证数据。
 
+    node stormtide.cjs
     node inspect.cjs
     node inspect.cjs --offline
     node mobile.cjs

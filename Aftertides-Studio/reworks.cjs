@@ -14,7 +14,7 @@ const rush={w41:'Unsheathe',w29:'Tomahawk',w47:'Discharge',w78:'Battery',w14:'Wh
 const impact={w69:'Forgefall',w61:'Knockout',w38:'Sabot',w3:'Spring',w63:'Judgment'};
 const jet={w66:'Shear',w70:'Sunjet',w62:'Gravity',w46:'Downpour',w25:'Overload'};
 const surge={w5:'Flourish',w77:'Moonbreak',w51:'Glacier',w54:'Longshot',w59:'Meteor'};
-const entries={...swell,...shoal,...breakwater,...flare,...tempest,...breakers,...rush,...impact,...jet,...surge,w79:'Tidewall',w50:'Sandshot',w43:'Thunder',w75:'Frostfire',w35:'Fireball',w37:'CloudGate',w27:'Escapement',w53:'Cadenza',w67:'MeridianWake',b14:'ReedJet'};
+const entries={...swell,...shoal,...breakwater,...flare,...tempest,...breakers,...rush,...impact,...jet,...surge,w79:'Tidewall',w50:'Sandshot',w43:'Thunder',w75:'Frostfire',w35:'Fireball',w37:'CloudGate',w27:'Escapement',w53:'Cadenza',w67:'MeridianWake'};
 (async()=>{
     fs.mkdirSync('build',{recursive:true});
     const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',
@@ -52,7 +52,7 @@ const entries={...swell,...shoal,...breakwater,...flare,...tempest,...breakers,.
             assert.equal(await page.locator('video').count(),0);
             if((clip in jet || clip in swell || clip in shoal || clip in breakwater || clip in flare || clip in tempest || clip in breakers || clip in rush || clip in impact) && !url.startsWith('file:') && !url.includes('Aftertides-Studio.html'))
                 assert.ok((await page.locator('#frame iframe').getAttribute('src')).startsWith('players/'+clip+'.html?'));
-            assert.equal(await inspector.locator('#project').innerText(),(clip in swell?'Swell':clip in shoal?'Shoal':clip in breakwater?'Breakwater':clip in flare?'Flare':clip in tempest?'Tempest':clip in breakers?'Breakers':clip in rush?'Rush':clip in impact?'Impact':clip in jet?'Jet':clip in surge?'Surge':clip==='b14'||['w37','w27','w53','w67'].includes(clip)?'Overture':'Undertow')+' / '+name);
+            assert.equal(await inspector.locator('#project').innerText(),(clip in swell?'Swell':clip in shoal?'Shoal':clip in breakwater?'Breakwater':clip in flare?'Flare':clip in tempest?'Tempest':clip in breakers?'Breakers':clip in rush?'Rush':clip in impact?'Impact':clip in jet?'Jet':clip in surge?'Surge':['w37','w27','w53','w67'].includes(clip)?'Overture':'Undertow')+' / '+name);
             await inspector.locator('#loop').tap();
             for(const speed of ['1','0.25']){
                 await inspector.locator('#speed').selectOption(speed);

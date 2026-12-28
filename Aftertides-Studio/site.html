@@ -65,7 +65,11 @@
         </div>
       </div>
     </section>
-    <div id="reworks" role="group" aria-label="重制预览" hidden><span>本次重制</span></div>
+    <section id="battle" aria-label="战斗片段" hidden>
+      <div id="takes" role="group" aria-label="切换片段"></div>
+      <div id="attacks" role="group" aria-label="跳到招式起手"></div>
+    </section>
+    <div id="reworks" role="group" aria-label="重制预览" hidden><span>武器重制</span></div>
     <section class="details">
       <div id="stats"></div>
       <div id="tips"></div>
@@ -74,10 +78,9 @@
   </article>
 </main>
 <dialog id="guide"><div class="dialogbar"><h2>预览说明</h2><button class="dismiss" aria-label="关闭说明"><i data-i="close"></i></button></div>
-  <p>回潮纪 v0.4.0 · 84 把武器与 21 位 Boss。可按中文名、英文名、代码名或编号搜索。点击关联条目，在 Boss 和对应武器间切换。</p>
-  <p>片段由 Linux 离屏运行模组逻辑与绘制代码生成。在武器图鉴中选「本次」可查看新完成的 15 把武器。带音效的片段可点喇叭开启声音。武器对准固定靶位，人物采用模组套装示意。Boss 展示一段攻击，数值为基础值。</p>
-  <p><!--WEAPONS_FX--> 把武器和沉管乐团的水柱使用 <!--PROJECTS--> 个 Effekseer 工程。录像按实际施放和命中时机组合特效。看本次 15 把时，暂停后点「独立特效」即可对照同一帧。点击「上一击」「下一击」能跳转到命中瞬间，再点「回到录像对照这一帧」看角色动作。WebGL 与 Windows 游戏客户端的渲染可能有差异。</p>
-  <p>画面含快速闪光。可以暂停、逐帧查看或降低播放速度。</p>
+  <p>01–14 号 Boss 已重制。点招式名可从抬手开始看，切换片段后可以复制地址分享。下方数值为基础值。</p>
+  <p>录像由模组战斗与绘制代码在 Linux 离屏生成。武器演示使用固定靶位。画面含快速闪光，声音默认关闭。</p>
+  <p>「独立特效」可单独查看重制 Boss 的 <!--BOSS_FX--> 个 Effekseer 工程。部分武器还支持逐帧对照。WebGL 与游戏客户端的画面可能有差异。</p>
   <div class="keys"><kbd>空格</kbd>播放或暂停<kbd>← →</kbd>逐帧<kbd>↑ ↓</kbd>切换条目<kbd>/</kbd>搜索<kbd>F</kbd>全屏<kbd>R</kbd>重播</div>
 </dialog>
 <dialog id="laboratory"><div class="dialogbar"><h2>Effekseer · 独立特效</h2><button class="dismiss" aria-label="关闭特效播放器"><i data-i="close"></i></button></div><div id="frame"></div></dialog>

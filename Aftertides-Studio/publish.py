@@ -98,14 +98,12 @@ def catalog(repo):
         attack=stat('damage'), tips=['。'.join(tips[-3:])+'。'],lore=text(zh,'Bestiary.Whalebinder'),
         art='Whalebinder/Head'))
     for i, boss in enumerate(bosses,1):
-        if i==14:
-            boss['effect']='ReedJet'
         boss.update(id=i,clip='b'+str(i),icon=b64(mod/'Assets'/(boss.pop('art')+'_Head_Boss.png')))
     if (len(weapons),len(bosses)) != (84,21) or len({row['key'] for row in weapons+bosses})!=105:
         raise ValueError('Check the roster in CloudStage and Ledger.cs')
     return dict(weapons=weapons,bosses=bosses,logo=b64(mod/'icon.png'))
 
-def weapon_players(fx, rows):
+def weapon_players(fx, rows, offline):
     # Reuse the exact verified runtime, shaders, project metadata and license
     # from the full offline viewer. Keep each embedded page self-contained.
     page = fx.read_bytes()
@@ -124,8 +122,9 @@ def weapon_players(fx, rows):
             if not chunk.startswith(prefix) or not chunk.endswith(b');'):
                 raise ValueError('Invalid asset bundle '+pack)
             files.update(json.loads(chunk[len(prefix):-2]))
-        fx = BUILD/'viewer.html'
-        fx.write_bytes(header+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').encode()+footer)
+        if offline:
+            fx = BUILD/'viewer.html'
+            fx.write_bytes(header+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').encode()+footer)
     for target,key in data.get('aliases',{}).items():
         files[target] = files[key]
     # The command sequencer only belongs to pages with captured casts.
@@ -238,27 +237,72 @@ def weapon_players(fx, rows):
     (PUBLIC/'effects.html').write_bytes(header+encoded+footer)
     return fx, sum(len(w['effects']) for w in data['weapons'])
 
+def version(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+
+def boss_players(rows, offline):
+    album = json.loads((ROOT/'stormtide.json').read_text())
+    page = PUBLIC/'players/stormtide.html'
+    header, rest = page.read_bytes().split(b'<script>const data=', 1)
+    payload, footer = rest.split(b';</script>', 1)
+    data = json.loads(payload)
+    if set(album) != {r['clip'] for r in rows[:14]}:
+        raise ValueError('Missing Stormtide recordings')
+    for row, group in zip(rows[:14], data['weapons'], strict=True):
+        info = album[row['clip']]
+        if row['name'] != group['name'] or info['effect'] not in {e['name'] for e in group['effects']}:
+            raise ValueError('Mismatched Stormtide player for '+row['name'])
+        row.update(info, fps=60, sound=True, player=page.relative_to(PUBLIC).as_posix())
+        if not row['takes']:
+            raise ValueError('No recording for '+row['name'])
+        for i, take in enumerate(row['takes'], 1):
+            clip = row['clip'] if i == 1 else row['clip']+'-'+str(i)
+            if take['clip'] != clip or any(not 0 <= t < take['frames'] for _,t,_ in take['cues']):
+                raise ValueError('Invalid recording or cue in '+clip)
+            take['version'] = version(PUBLIC/'media'/(clip+'.mp4'))
+    prefix = b'Object.assign(data.files,'
+    for name, link in data.pop('bundles').items():
+        path = PUBLIC/'packs'/(name+'.js')
+        if link != '../packs/'+path.name+'?v='+version(path):
+            raise ValueError('Stale Stormtide assets for '+name)
+        if offline:
+            chunk = path.read_bytes()
+            if not chunk.startswith(prefix) or not chunk.endswith(b');'):
+                raise ValueError('Invalid Stormtide assets for '+name)
+            data['files'].update(json.loads(chunk[len(prefix):-2]))
+    if offline:
+        page = BUILD/'stormtide.html'
+        payload = json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').encode()
+        page.write_bytes(header+b'<script>const data='+payload+b';</script>'+footer)
+    return page, sum(len(g['effects']) for g in data['weapons'])
+
 def generate(args):
     PUBLIC.mkdir(exist_ok=True)
     BUILD.mkdir(exist_ok=True)
     data = catalog(args.repo)
     fx = PUBLIC/'effects.html'
-    source = args.viewer if args.viewer.exists() else fx
+    # A previous local recording can leave an older monolithic viewer in
+    # build caches. A catalogue-only release must keep the published weapons.
+    source = args.viewer
+    if source is None:
+        cached = ROOT/'viewer/Aftertides.html'
+        source = max((p for p in (fx,cached) if p.exists()), key=lambda p:p.stat().st_mtime_ns, default=fx)
     if not source.exists():
         raise RuntimeError('Missing the Effekseer viewer. Run python3 viewer/build.py first.')
     # GitHub Pages caches unchanged URLs. Version media by content, including
     # the inspector, so an updated page cannot accidentally show an old clip.
-    def version(path):
-        return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
-    standalone, projects = weapon_players(source, data['weapons'])
+    standalone, _ = weapon_players(source, data['weapons'], args.offline)
+    storm, boss_projects = boss_players(data['bosses'], args.offline)
     for weapon in data['weapons']:
         if weapon.get('effect') == 'Tidewall':
             weapon['sound'] = True
     data['fxVersion'] = version(fx)
     for row in data['weapons']+data['bosses']:
-        row['version'] = version(PUBLIC/'media'/(row['clip']+'.mp4'))
+        if 'player' in row:
+            row['playerVersion'] = version(PUBLIC/row['player'])
+        row['version'] = row['takes'][0]['version'] if 'takes' in row else version(PUBLIC/'media'/(row['clip']+'.mp4'))
     index = (ROOT/'site.html').read_text()
-    index = index.replace('<!--WEAPONS_FX-->', str(len(EFFECTS))).replace('<!--PROJECTS-->', str(projects))
+    index = index.replace('<!--BOSS_FX-->',str(boss_projects))
     index = index.replace('/*STYLE*/',(ROOT/'site.css').read_text())
     index = index.replace('/*CODE*/',(ROOT/'site.js').read_text())
     index = index.replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
@@ -274,9 +318,11 @@ def generate(args):
                 f.write(b64(file))
                 f.write('</script>\n')
             for entry in data['weapons']+data['bosses']:
-                clip=entry['clip']
-                embed(clip,PUBLIC/'media'/(clip+'.mp4'))
+                for take in entry.get('takes', [entry]):
+                    clip=take['clip']
+                    embed(clip,PUBLIC/'media'/(clip+'.mp4'))
             embed('effects',standalone)
+            embed('stormtide',storm)
             f.write(after)
         (BUILD/'offline.tmp').replace(out)
         print('Offline HTML',out.stat().st_size)
@@ -285,6 +331,6 @@ def generate(args):
 if __name__ == '__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--repo',type=Path,default=ROOT.parent)
-    parser.add_argument('--viewer',type=Path,default=ROOT/'viewer/Aftertides.html')
+    parser.add_argument('--viewer',type=Path)
     parser.add_argument('--offline',action='store_true')
     generate(parser.parse_args())

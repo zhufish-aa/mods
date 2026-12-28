@@ -162,3 +162,11 @@ node Tools/Stormtide/verify.cjs "$work/reel/index.html" "$work/check" --quick
 ```
 
 重复传入 `--take` 即可按名称添加不同片段。`--layers` 自动收录同一段的 `body` 和 `bare`。完整 14 位的回放目录可省略 `--quick` 做控件与逐帧测试。分卷复测时用 `STORM_SET="11 12 13"` 指定该卷包含的全部编号。默认通过本机回环地址读取文件，改用 `--file` 可测试本地文件权限。`--play` 会原速及四分之一速播放全部完整画面，记录解码帧数与掉帧。
+
+## 更新 GitHub Pages 图鉴
+
+在仓库根目录执行 `python3 Tools/Stormtide/album.py` 可从游戏的 Stormtide.efkpack 重新生成独立播放器。网页按 Boss 加载模型，材质和纹理由各工程共享。
+
+要更新战斗录像，请在同一条命令中为全部 14 位 Boss 重复传入 `--take 名称 PROFILE/review/full/wN.mp4`。每位的第一段使用原有地址 `#bN`，后续为 `#bN-2`、`#bN-3` 等。导入器核对录制日志、动作、伤害、分辨率、帧数与音轨，用 FFmpeg 生成 H.264/AAC 片段并写入图鉴。已有对应网页转码时，可用 `--encoded 目录` 复用同名文件。
+
+执行 `python3 Aftertides-Studio/publish.py --viewer Aftertides-Studio/public/effects.html` 重建首页。在 Aftertides-Studio 下运行 `node serve.mjs`，另开终端运行 `node stormtide.cjs` 和 `node verify.cjs`。发布内容为 public 目录的全部文件，放在 gh-pages 分支根目录，保留 .nojekyll。仅推送开发分支不会更新网站。

@@ -11,7 +11,7 @@ const assert=require('node:assert/strict');
  page.setDefaultTimeout(12000);
  const offline=process.argv.includes('--offline');
  const base='http://127.0.0.1:'+(process.env.PORT||3000)+'/'+(offline?'Aftertides-Studio.html':'');
- await page.goto(base,{waitUntil:'domcontentloaded',timeout:offline?120000:12000});
+ await page.goto(base+'#w11',{waitUntil:'domcontentloaded',timeout:offline?120000:12000});
  const $=s=>page.locator(s);
  async function ready(id){
    await page.waitForFunction(id=>location.hash==='#'+id&&document.querySelector('video').readyState>=2&&document.querySelector('video').currentTime>.03,id);
@@ -37,7 +37,7 @@ const assert=require('node:assert/strict');
  await $('#restart').click();
  assert.equal(await $('video').evaluate(v=>v.playbackRate),.5);
  await $('nav [data-tab=b]').click();
- await ready('b1');
+ await ready('b14');
  assert.equal(await $('#list button').count(),21);
  await $('#list [data-clip=b16]').click();
  await ready('b16');

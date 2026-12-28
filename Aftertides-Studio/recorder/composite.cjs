@@ -104,6 +104,13 @@ async function render({trace,width,height,stride}){
 async function main(){
     const files=process.argv.length>2?process.argv.slice(2).map(k=>k+'.json'):
         fs.readdirSync(dir).filter(k=>/^[wb]\d+\.json$/.test(k)).sort();
+    // The CloudStage camera has no matching 60 Hz move trace. Never replace
+    // a Stormtide recording while leaving its attack markers in the gallery.
+    if(process.env.STUDIO_MODE!=='detail'){
+        const album=require('../stormtide.json');
+        const conflicts=files.filter(f=>Object.hasOwn(album,path.basename(f,'.json')));
+        if(conflicts.length)throw Error('Use Tools/Stormtide/album.py for '+conflicts.join(', '));
+    }
     // A/B reviews use the same game frames and event stream. Only the
     // compiled Effekseer pack changes. Never publish one of these passes.
     const pass=process.env.STUDIO_PASS;

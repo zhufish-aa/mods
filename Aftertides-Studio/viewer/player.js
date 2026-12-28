@@ -174,7 +174,7 @@ async function openProject(item) {
     // Per-weapon pages and offline exports already contain their own data.
     if (data.bundles && !data.files[item.key]) {
         const script=document.createElement('script');
-        script.src=data.bundles[item.pack];
+        script.src=data.bundles[item.bundle || item.pack];
         try {
             await new Promise((resolve,reject)=>{
                 script.onload=resolve;

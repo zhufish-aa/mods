@@ -55,27 +55,27 @@ const editions=[
   ['往期重制',['w66','w70','w62','w46','w25']],
   ['往期重制',['w5','w77','w51','w54','w59']],
   ['往期重制',['w79','w50','w43','w75','w35']],
-  ['往期重制',['w67','w27','w37','w53','b14']]
+  ['往期重制',['w67','w27','w37','w53']]
 ];
 for(const clip of editions.flatMap(([,clips])=>clips)){
   const row=entries.get(clip);
   const b=el('button');b.dataset.key=clip;b.title=row.name;
   b.setAttribute('aria-label',row.name);
-  b.append(picture(row),clip[0]==='b'?'B14':'#'+row.id);
+  b.append(picture(row),'#'+row.id);
   b.onclick=()=>show(row);
   $('reworks').append(b);
 }
 const schools=['近战','远程','魔法','召唤'];
-const filters={w:['全部',...schools,'本次'],b:['全部','主线','支线']};
+const filters={w:['全部',...schools,'本次'],b:['全部','重制','主线','支线']};
 // The shared link plays all three short lists in the same order as the reel.
 const crestRows=editions.flatMap(([,clips])=>clips).map(key=>entries.get(key)).filter(row=>row.sequence);
 function crestOnly(){return tab==='w' && filters.w[activeFilter]==='本次';}
 const mobile=matchMedia('(max-width:900px)');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pad=n=>String(n).padStart(2,'0');
-const last={w:sets.w[0],b:sets.b[0]};
+const last={w:crestRows[0],b:entries.get('b14')};
 const kindOf=row=>row.school===undefined?(row.id===21?'支线':'主线'):schools[row.school];
-let tab, current, activeFilter=0, results=[], url, suspended=null, fxURL;
+let tab, current, take, activeCue=-1, activeFilter=0, results=[], url, suspended=null, fxURL;
 function drawer(open){
   document.body.classList.toggle('open',open&&mobile.matches);
   $('openShelf').setAttribute('aria-expanded',String(open&&mobile.matches));
@@ -92,7 +92,8 @@ function reveal(){
 }
 function matches(row){
   const term=$('query').value.trim().toLowerCase().replace(/^#/,'');
-  if(activeFilter && (crestOnly() ? !row.sequence : kindOf(row)!==filters[tab][activeFilter])) return false;
+  const filter=filters[tab][activeFilter];
+  if(activeFilter && (crestOnly() ? !row.sequence : filter==='重制' ? !row.takes : kindOf(row)!==filter)) return false;
   if(/^\d+$/.test(term)) return row.id===Number(term);
   if(/^[wb]\d+$/.test(term)) return row.clip===term[0]+Number(term.slice(1));
   const boss=tab==='w'?sets.b[row.group-1].name:'';
@@ -152,7 +153,7 @@ function stat(type,title,value){
 function fillInfo(row){
   const weapon=tab==='w';
   $('name').textContent=row.name;
-  $('kind').textContent=kindOf(row)+(weapon?'':' Boss');
+  $('kind').textContent=weapon?kindOf(row):row.takes?'重制':kindOf(row)+' Boss';
   $('number').textContent='#'+pad(row.id);
   $('english').textContent=row.en;
   $('portrait').replaceChildren(picture(row));
@@ -186,23 +187,43 @@ function asset(id,path,mime){
   const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(tag.textContent):Uint8Array.from(atob(tag.textContent),c=>c.charCodeAt(0));
   return URL.createObjectURL(new Blob([bytes],{type:mime}));
 }
-function show(row,collection=false){
+function battleControls(row){
+  $('battle').hidden=!row.takes;
+  activeCue=-1;
+  if(!row.takes)return;
+  $('takes').hidden=row.takes.length<2;
+  $('takes').replaceChildren(...row.takes.map(shot=>{
+    const b=el('button',shot.label);
+    b.setAttribute('aria-pressed',String(shot===take));
+    b.onclick=()=>{if(shot!==take)show(row,false,shot.clip);};
+    return b;
+  }));
+  $('attacks').replaceChildren(...take.cues.map(([name,tick])=>{
+    const b=el('button',name);
+    b.append(el('small',fmt(tick/row.fps)));
+    b.setAttribute('aria-current','false');
+    b.onclick=()=>{video.currentTime=(tick+.01)/row.fps;play();};
+    return b;
+  }));
+}
+function show(row,collection=false,clip=row.clip){
   const change=tab!==row.clip[0];
   tab=row.clip[0];
   if(change||!matches(row)){$('query').value='';activeFilter=0;}
   if(collection)activeFilter=filters.w.indexOf('本次');
   current=last[tab]=row;
+  take=row.takes?.find(one=>one.clip===clip)||row.takes?.[0]||row;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===tab)));
   drawer(false);
   if(change)$('list').scrollTop=0;
-  fillInfo(row);refresh();
+  fillInfo(row);battleControls(row);refresh();
   video.pause();
   if(url?.startsWith('blob:'))URL.revokeObjectURL(url);
-  url=asset(row.clip,'media/'+row.clip+'.mp4?v='+row.version,'video/mp4');
-  $('save').href=url;$('save').download=pad(row.id)+'-'+row.name+'.mp4';
+  url=asset(take.clip,'media/'+take.clip+'.mp4?v='+take.version,'video/mp4');
+  $('save').href=url;$('save').download=pad(row.id)+'-'+row.name+(take.label?'-'+take.label:'')+'.mp4';
   $('error').hidden=true;
   if(!suspended)loadVideo(!reduced);
-  if(location.hash!=='#'+row.clip) history.replaceState(null,'','#'+row.clip);
+  if(location.hash!=='#'+take.clip) history.replaceState(null,'','#'+take.clip);
 }
 let audioOn=false;
 function syncAudio(){
@@ -219,7 +240,7 @@ $('sound').onclick=()=>{audioOn=!audioOn;syncAudio();};
 function loadVideo(resume,time=0){
   syncAudio();
   video.src=url;
-  video.playbackRate=Number($('speed').value);
+  video.defaultPlaybackRate=video.playbackRate=Number($('speed').value);
   if(time>0)video.currentTime=time;
   if(resume)play();
   else sync();
@@ -266,8 +287,21 @@ function updateTime(){
   $('seek').style.setProperty('--value',Number($('seek').value)*100+'%');
   $('time').textContent=fmt(now);
   $('duration').textContent=fmt(total);
-  const fps=current?.fps||30, count=Math.round(total*fps);
-  $('frameCount').textContent=Math.min(count,Math.floor(now*fps+.001)+1)+' / '+count+' 帧';
+  const fps=current?.fps||30, count=take?.frames||Math.round(total*fps), tick=Math.floor(now*fps+.001);
+  $('frameCount').textContent=Math.min(count,tick+1)+' / '+count+' 帧';
+  if(take?.turns){
+    let cue=-1;
+    for(const [start,key] of take.turns){
+      if(start>tick)break;
+      cue=key;
+    }
+    if(cue!==activeCue){
+      const buttons=$('attacks').children;
+      buttons[activeCue]?.setAttribute('aria-current','false');
+      buttons[cue]?.setAttribute('aria-current','true');
+      activeCue=cue;
+    }
+  }
   if(now>0)$('centerPlay').hidden=true;
 }
 function progress(){
@@ -278,7 +312,7 @@ video.onplay=()=>{sync();cancelAnimationFrame(animation);animation=requestAnimat
 video.onpause=video.onended=video.onloadedmetadata=sync;
 video.onseeked=updateTime;
 video.onerror=()=>{if(!suspended){$('error').hidden=false;sync();}};
-$('retry').onclick=()=>show(current);
+$('retry').onclick=()=>show(current,false,take.clip);
 $('play').onclick=$('centerPlay').onclick=video.onclick=toggle;
 $('restart').onclick=()=>{video.currentTime=0;play();};
 $('seek').oninput=e=>{if(video.duration)video.currentTime=video.duration*Number(e.target.value);};
@@ -313,8 +347,9 @@ document.querySelectorAll('dialog').forEach(d=>{
 $('effects').onclick=()=>{
   suspendFilm();
   const frame=el('iframe');frame.name=current.sequence||current.effect;frame.title='Effekseer 特效播放器';
-  const view=location.protocol!=='file:'&&current.player||'effects.html';
-  fxURL=asset('effects',view+'?v='+catalog.fxVersion,'text/html;charset=utf-8');
+  const view=(current.takes||location.protocol!=='file:')&&current.player||'effects.html';
+  const version=current.playerVersion||catalog.fxVersion;
+  fxURL=asset(current.takes?'stormtide':'effects',view+'?v='+version,'text/html;charset=utf-8');
   let anchor=frame.name;
   // A fragment works for both Pages and the offline Blob URL. Never put
   // the frame number in the asset URL or fetch the bundle per seek.
@@ -355,9 +390,11 @@ document.addEventListener('keydown',e=>{
   if(action){e.preventDefault();action();}
 });
 function route(){
-  const row=entries.get(location.hash.slice(1))||entries.get(editions[0][1][0]);
-  const collection=row.sequence && new URLSearchParams(location.search).get('set')==='crest';
-  show(row,collection);
+  const clip=location.hash.slice(1);
+  const collection=new URLSearchParams(location.search).get('set')==='crest';
+  const row=entries.get(clip)||sets.b.find(b=>b.takes?.some(t=>t.clip===clip))||
+    (collection?crestRows[0]:entries.get('b14'));
+  show(row,collection&&row.sequence,clip);
 }
 window.addEventListener('hashchange',route);
 route();

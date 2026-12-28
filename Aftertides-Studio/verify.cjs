@@ -5,11 +5,14 @@ const fs=require('node:fs');
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows'],headless:true});
  try{
  fs.mkdirSync('build/stills',{recursive:true});
- const clips=Array.from({length:105},(_,i)=>i<84?'w'+(i+1):'b'+(i-83));
+ const album=require('./stormtide.json');
+ const clips=Array.from({length:105},(_,i)=>i<84?'w'+(i+1):'b'+(i-83))
+    .flatMap(id=>album[id]?.takes.map(t=>t.clip)||[id]);
+ const total=clips.length;
  const report=[];
  const jobs=Array.from({length:5},async()=>{
    const page=await browser.newPage({viewport:{width:1160,height:830}});
-   await page.goto('http://127.0.0.1:'+(process.env.PORT||3000)+'/');
+   await page.goto('http://127.0.0.1:'+(process.env.PORT||3000)+'/#w11');
    page.setDefaultTimeout(15000);
    await page.locator('#loop').click();
    while(clips.length){
@@ -36,10 +39,13 @@ const fs=require('node:fs');
         v.addEventListener('loadeddata',()=>v.requestVideoFrameCallback(check),{once:true});
         v.onended=()=>resolve({id,w:v.videoWidth,h:v.videoHeight,time:v.duration,frames,peak,changed,photo});
         v.onerror=()=>reject(Error('decode '+id+' '+v.error?.message));
-        setTimeout(()=>reject(Error('timeout '+id)),13000);
-        show(entries.get(id));
+        setTimeout(()=>reject(Error('timeout '+id)),45000);
+        show(entries.get(id.split('-')[0]),false,id);
       }),clip);
-      assert.ok(stats.frames>10&&stats.w===800&&stats.h===450&&stats.changed>10000&&stats.photo,JSON.stringify({...stats,photo:!!stats.photo}));
+      const take=album[clip.split('-')[0]]?.takes.find(t=>t.clip===clip);
+      const [width,height]=take?.size||[800,450];
+      if(take)assert.ok(Math.abs(stats.time-take.frames/60)<.035,clip);
+      assert.ok(stats.frames>10&&stats.w===width&&stats.h===height&&stats.changed>10000&&stats.photo,JSON.stringify({...stats,photo:!!stats.photo}));
       const {photo,...row}=stats;
       fs.writeFileSync('build/stills/'+clip+'.jpg',Buffer.from(photo.split(',')[1],'base64'));
       report.push(row);
@@ -47,7 +53,7 @@ const fs=require('node:fs');
    }
  });
  await Promise.all(jobs);
- assert.equal(report.length,105);
+ assert.equal(report.length,total);
  fs.writeFileSync('build/verified.json',JSON.stringify(report,null,2));
  console.log('PASS',report.length,report.reduce((a,b)=>a+b.time,0));
  }finally{await browser.close()}
