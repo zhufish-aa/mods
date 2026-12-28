@@ -19,7 +19,6 @@ public sealed partial class LanternMoray
             if(Move==Act.Dive)return (anchor-end).ToRotation();
             float tilt=Move switch{
                 Act.Roar=>-.08f-.25f*Sin(Progress*PI),
-                Act.Stun=>.23f,
                 Act.Storm or Act.Broadside=>upper?.13f:-.13f,
                 Act.Cascade=>.36f,
                 _=>Math.Clamp((anchor.Y-end.Y)*.0023f,-.52f,.52f)
@@ -63,7 +62,7 @@ public sealed partial class LanternMoray
         Vector2 result=NPC.Center;
         for(float x=0;x<d;x+=10){
             float span=Min(10,d-x),u=x+span*.5f;
-            float sway=Stunned?.12f:Attack?.27f:.48f;
+            float sway=Attack?.27f:.48f;
             float wave=Sin(u*.0155f-clock*.09f)*sway;
             if(Move is Act.Broadside or Act.Storm)
                 wave+=.35f*Smooth((u-150)/210)*Sin(u*.014f-Age*.118f);
@@ -81,7 +80,7 @@ public sealed partial class LanternMoray
         }
         var pos=NPC.Center-screen;
         var hue=Stage==0?new Color(255,190,52):Stage==1?new Color(82,223,255):new Color(233,134,255);
-        var tone=Stunned?new Color(172,164,190):Color.White;
+        var tone=Color.White;
         const int step=5;
         for(int x=540;x>=130;x-=step){
             int width=Math.Min(step,543-x);
@@ -108,11 +107,10 @@ public sealed partial class LanternMoray
             var p=Vector2.Lerp(start,bulb,u)-Vector2.UnitY*Sin(PI*u)*23;
             Ink.Line(b,prev,p,4,new Color(20,21,53));Ink.Line(b,prev,p,1.8f,new Color(114,143,231));prev=p;
         }
-        float light=Stunned?.15f:Luring?1:.65f+.14f*Sin(clock*.22f);
+        float light=Luring?1:.65f+.14f*Sin(clock*.22f);
         Ink.Haze(b,bulb,hue,light*.72f*Glass.Flash,Luring?80:44);
         b.Draw(Ink.Art("Whalesong/Lantern"),bulb,null,tone,.22f*Sin(clock*.091f),new Vector2(12,22),Luring?1:.74f,SpriteEffects.None,0);
         Ink.Cross(b,bulb+new Vector2(0,4),new Color(255,236,138),Luring?43:17,light*.74f,.12f);
-        if(Stunned)return false;
         for(int i=1;i<=Joints;i++){
             int delay=Move==Act.Storm?7:9;
             float pulse=Move is Act.Broadside or Act.Storm?

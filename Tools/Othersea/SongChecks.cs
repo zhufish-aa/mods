@@ -77,7 +77,7 @@ public sealed partial class Studio
         var lighting=new Terraria.DataStructures.TileDrawInfo();
         var pixels=new byte[W*H*4];
         var seen=new HashSet<int>();
-        int kills=0,last=-1,finish=-1,arcs=0,hits=0,stuns=0;
+        int kills=0,last=-1,finish=-1,arcs=0,hits=0,volleys=0;
         var fish=new Dictionary<NPC,int>();
         int atBoss=0;
         for(int f=0;f<3500&&(finish<0||f<=finish+48);f++){
@@ -105,7 +105,6 @@ public sealed partial class Studio
                     if(last!=move){
                         Log($"Hunt {f} stage {stage+1} move {move} head {n.Center-eye}");
                         seen.Add(last=move);
-                        if(move==8)stuns++;
                     }
                     if(move==3&&age==64)n.life=n.lifeMax*62/100;
                     if(move==10&&age==42)n.life=n.lifeMax*27/100;
@@ -125,15 +124,13 @@ public sealed partial class Studio
                         Require(Enumerable.Range(1,8).All(i=>Vector2.DistanceSquared(Joint(boss,i),Joint(peer,i))<.01f),
                             "mid-volley join restores eight hurtboxes");
                     }
-                    if(move==7&&stage==1&&age==72){
+                    if(move==7&&age==72){
+                        SetLight(p,stage==2);
                         boss.HitEffect(new NPC.HitInfo{Damage=270});
-                        Require(n.ai[0]==7,"unlit hit cannot interrupt the lure");
+                        Require(n.ai[0]==7&&n.ai[1]==72,"head hit leaves discharge intact, stage "+(stage+1));
+                        volleys++;
                     }
-                    if(move==7&&stage==2&&age==72){
-                        SetLight(p,true);
-                        boss.HitEffect(new NPC.HitInfo{Damage=270});
-                    }
-                    if(move==8&&age==76){
+                    if(move==7&&stage==2&&age==174){
                         n.life=0;boss.HitEffect(default);boss.OnKill();finish=f;
                     }
                 }else if(n.ModNPC is MorayScale scale)scale.AI();
@@ -196,9 +193,9 @@ public sealed partial class Studio
             Require(encoder.ExitCode==0,"FNA movie exported");
         }
         File.WriteAllText(fx+"/w1.json",JsonSerializer.Serialize(new{width=W,height=H,units=100,leadIn=0,frames}));
-        Log($"Hunt kills {kills} moves {seen.Count} stuns {stuns} arcs {arcs} live {hits}, boss at {atBoss}, victory {finish}");
-        Require(kills==38&&seen.Count==14&&stuns==1&&finish>0,"three schools, all moves, light interrupt, kill");
-        Require(arcs==23&&hits==arcs*11,"actual ray footprint on all active ticks");
+        Log($"Hunt kills {kills} moves {seen.Count} volleys {volleys} arcs {arcs} live {hits}, boss at {atBoss}, victory {finish}");
+        Require(kills==38&&seen.Count==13&&volleys==2&&finish>0,"three schools, all moves, two complete discharges, kill");
+        Require(arcs==28&&hits==arcs*11,"actual ray footprint on all active ticks");
         Require(!Active()&&!T.projectile.Any(q=>q.active&&q.ModProjectile is AbyssCast)&&
             !T.npc.Any(n=>n.active&&n.ModNPC is LanternMoray or MorayScale or AbyssShoal),"all ordnance, fish and links cleared");
         Array.Copy(old,posts,posts.Length);

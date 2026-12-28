@@ -125,14 +125,17 @@ public sealed partial class LanternMoray
                 if(t==115){
                     for(int j=-2;j<=2;j++){
                         var source=anchor+new Vector2(j*192,-304);
-                        Chord(source,new Vector2(j%2==0?.37f:-.37f,1),35,807);
+                        // The last phase sweeps from the tail side to the jaw.
+                        int delay=Stage==2?28+(2+j*Face)*5:35;
+                        Chord(source,new Vector2(j%2==0?.37f:-.37f,1),delay,807);
                     }
                     DeckSound.Play("Induction",Lure,.91f);
                 }
-                if(t==150){Burst(Lure,-Vector2.UnitY,"ArcCrack",1.32f);Fan(mouth,anchor-mouth,9,.29f,11);}
-                break;
-            case Act.Stun:
-                if(t==1){Burst(Lure,-forward,"Break",1.36f);Foredeck.Play("Spall",mouth,forward,1);}
+                if(Stage==2&&t is 143 or 153)DeckSound.Play("ArcCrack",Lure,.58f);
+                if(t==(Stage==2?163:150)){
+                    Burst(Lure,-Vector2.UnitY,"ArcCrack",1.32f);
+                    Fan(mouth,anchor-mouth,9,.29f,11);
+                }
                 break;
             case Act.Dive:
                 if(t==16)DeckSound.Play("Tension",mouth,.72f);

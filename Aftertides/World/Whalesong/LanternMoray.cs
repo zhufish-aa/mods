@@ -12,7 +12,7 @@ namespace Aftertides;
 
 public sealed partial class LanternMoray : ModNPC
 {
-    enum Act { Arrive, Hunt, Lunge, Brood, Broadside, Roar, Fork, Feast, Stun, Cascade, Dive, Storm, Guillotine, Salvo }
+    enum Act { Arrive, Hunt, Lunge, Brood, Broadside, Roar, Fork, Feast, Cascade=9, Dive, Storm, Guillotine, Salvo }
     Act Move=>(Act)(int)NPC.ai[0];
     int Age=>(int)NPC.ai[1];
     int Face=>NPC.ai[2]>0?1:-1;
@@ -27,7 +27,6 @@ public sealed partial class LanternMoray : ModNPC
     static float Glide(float t)=>t<.18f?t*t/.2952f:t>.82f?1-(1-t)*(1-t)/.2952f:(t-.09f)/.82f;
     float Progress=>Math.Clamp(Age/(float)Math.Max(1,duration),0,1);
     bool Attack=>Move==Act.Lunge&&Progress is >.1f and <.9f||Move==Act.Dive&&Age is >=39 and <72;
-    bool Stunned=>Move==Act.Stun;
     bool Luring=>Move==Act.Feast&&Age is >=44 and <115;
     public override string Texture=>"Aftertides/Assets/Whalesong/Moray";
     public override void SetStaticDefaults(){
@@ -125,7 +124,7 @@ public sealed partial class LanternMoray : ModNPC
         float u=Progress;
         float approach=Smooth(Age/Math.Clamp(28+Vector2.Distance(origin,end)*.022f,30,62));
         Vector2 dest=Vector2.Lerp(origin,end,approach);
-        dest.Y+=Sin(u*Tau)*(Move==Act.Stun?5:18);
+        dest.Y+=Sin(u*Tau)*18;
         if(Move is Act.Hunt or Act.Roar or Act.Arrive)
             dest+=new Vector2(-Face*40*Smooth((Age-duration+22)/20f),-65*Sin(u*PI));
         if(Move is Act.Broadside or Act.Storm or Act.Cascade)
@@ -158,19 +157,10 @@ public sealed partial class LanternMoray : ModNPC
         }else Next(p);
     }
     public override bool CanHitPlayer(Player p,ref int slot)=>Attack;
-    public override void ModifyIncomingHit(ref NPC.HitModifiers hit){
-        if(Stunned){hit.SetCrit();hit.FinalDamage*=1.5f;}
-        else if(Whalesong.Lit(NPC.Center)){hit.DefenseEffectiveness*=.23f;hit.FinalDamage*=1.15f;}
-    }
     public override void HitEffect(NPC.HitInfo hit){
-        if(NPC.life<=0){
-            for(int i=0;i<=Joints;i+=2)Foredeck.Play("Shatter",Spine(i),-Vector2.UnitY,1);
-            DeckSound.Play("Sounder",NPC.Center,.95f);
-            return;
-        }
-        if(!Whalesong.Host||!Luring||hit.Damage<=0||!Whalesong.Lit(Lure))return;
-        Whalesong.Purge();
-        Begin(Act.Stun,88,anchor,NPC.Center+new Vector2(-Face*34,70),Face);
+        if(NPC.life>0)return;
+        for(int i=0;i<=Joints;i+=2)Foredeck.Play("Shatter",Spine(i),-Vector2.UnitY,1);
+        DeckSound.Play("Sounder",NPC.Center,.95f);
     }
 }
 public sealed class MorayScale : ModNPC
@@ -185,16 +175,17 @@ public sealed class MorayScale : ModNPC
         NPCID.Sets.ImmuneToRegularBuffs[Type]=true;
     }
     public override void SetDefaults(){
-        NPC.width=42;NPC.height=38;NPC.lifeMax=186000;NPC.defense=68;NPC.aiStyle=-1;NPC.npcSlots=0;
+        NPC.width=42;NPC.height=38;NPC.lifeMax=186000;NPC.defense=70;NPC.aiStyle=-1;NPC.npcSlots=0;
         NPC.knockBackResist=0;NPC.netAlways=NPC.noGravity=NPC.noTileCollide=NPC.dontCountMe=true;
         NPC.chaseable=false;NPC.dontTakeDamage=true;
     }
     public override bool CheckActive()=>false;
     public override bool PreKill()=>false;
     public override bool? DrawHealthBar(byte position,ref float scale,ref Vector2 at)=>false;
-    public override void ModifyIncomingHit(ref NPC.HitModifiers hit)=>hit.FinalDamage*=Whalesong.Lit(NPC.Center)?.69f:.44f;
+    // A single hit deals the same damage anywhere on the animal. Damp only
+    // repeated hits of one piercing projectile crossing several links.
     public override void ModifyHitByProjectile(Projectile q,ref NPC.HitModifiers hit){
-        if(q.penetrate!=1)hit.FinalDamage*=.42f;
+        if(q.penetrate!=1&&q.numHits>0)hit.FinalDamage*=.42f;
     }
     internal void Place(LanternMoray boss){
         NPC.Center=boss.Spine(Index);NPC.velocity=Vector2.Zero;
