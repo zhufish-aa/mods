@@ -35,6 +35,8 @@ public sealed partial class MoonClaw
     };
     float Lift=>Act switch{
         Move.Raise=>Ease(Time),Move.Leap=>1,Move.Drop=>1-Ease(Time*Time),
+        Move.MoonfallCast=>Ease(Age/32f)*(1-Ease((Age-length+26)/26f)),
+        Move.Breach=>1-Ease((Age-19)/23f),
         Move.Moult=>Sin(Time*PI),
         Move.Heave=>Ease((Age-49)/39f),Move.Release=>1-Ease(Time*1.45f),
         Move.Stagger=>1-Ease(Age/9f),_=>0
@@ -46,18 +48,26 @@ public sealed partial class MoonClaw
     };
     float Plant=>Act==Move.Heave?Ease((Age-20)/12f)*(1-Ease((Age-48)/15f)):Act==Move.Anchor?Ease((Age-18)/9f)*(1-Ease((Age-97)/16f)):0;
     float Cock=>Act==Move.Heave?Ease(Age/20f)*(1-Ease((Age-20)/12f)):Act==Move.Anchor?Ease(Age/17f)*(1-Ease((Age-18)/8f)):0;
-    float Crush=>Act==Move.Stagger?Ease(Age/9f)*(1-Ease((Age-length+17)/17f)):Act==Move.Impact?1-Ease(Age/19f):0;
+    float Crush=>Act==Move.Breach?Ease((Age-44)/5f)*(1-Ease((Age-49)/15f)):Act==Move.Stagger?Ease(Age/9f)*(1-Ease((Age-length+17)/17f)):Act==Move.Impact?1-Ease(Age/19f):0;
     float Air=>Act switch{
         Move.Vault=>Ease(Time*2),Move.Approach=>Ease(Time*3)*(1-Ease((Time-.72f)*4)),Move.Sweep=>1,
         Move.Leap=>Ease(Time*3),Move.Raise when Broken=>1,
+        Move.Breach=>Ease(Age/10f)*(1-Ease((Age-36)/13f)),
         Move.Rush=>Sin(Time*PI),
         Move.Drop=>1-Time*Time,_=>0
     };
-    Vector2 Body=>NPC.Center+new Vector2(Side*(Thrust*8-Brace*9),
+    float Recoil=>Act==Move.Cannon?Kick(38)+Kick(96):0;
+    Vector2 Body=>NPC.Center+new Vector2(Side*(Thrust*8-Brace*9-Recoil*7),
         3+Brace*7-Lift*6+Crush*12+Plant*5-Cock*7-4*Air+1.4f*Sin(Main.GameUpdateCount*.089f));
     Jaw Hand(int sign){
         bool front=Side==sign;
         float draw=front?Brace:0,push=front?Thrust:0,up=Lift;
+        if(Act==Move.Cannon&&(front||length>135)){
+            float t=DrawGun,high=RaiseGun;
+            var socket=Body+new Vector2(sign*(66+29*t-16*Recoil),-5+t*(9-93*high));
+            return new Jaw(socket,-.13f+t*(.18f-.19f*high),.12f+t*(.51f-.33f*Recoil),sign);
+        }
+        if(Act==Move.Mortar)up=Catapult(sign);
         if(Act==Move.Heave)up=Ease((Age-49-(front?0:9))/33f);
         float opening=front&&Act is Move.Rush or Move.Sweep?
             1-Ease((Age-length+5)/5f):draw;
@@ -68,6 +78,33 @@ public sealed partial class MoonClaw
     }
     public override bool PreDraw(SpriteBatch b,Vector2 screenPos,Color drawColor){
         var light=Color.Lerp(drawColor,Color.White,.77f);
+        if(Act==Move.Burrow){
+            // Leave a ridge of dislodged stones, then show both tips
+            // breaking the surface before the actual breaching hit.
+            var at=Perch(NPC.Center)-screenPos+new Vector2(0,47);
+            int left=length-Age;
+            for(int k=0;k<8;k++){
+                float q=(Age+7*k)%19/19f;
+                var stone=at+new Vector2((k-3.5f)*10, -4-52*q*(1-q));
+                b.Draw(Ink.Art("Moonfall/Shard"),stone,null,new Color(135,156,182)*(.4f+.5f*Sin(PI*q)),
+                    q*3+k,new Vector2(15,6),.29f+.14f*(k%3),SpriteEffects.None,0);
+            }
+            if(left<26){
+                for(int s=-1;s<=1;s+=2){
+                    float h=Ease((26-left)/20f);
+                    var tip=goal+new Vector2(s*(65-13*h),55-24*h);
+                    Part("Thumb",tip,new(17,22),s,-.66f,new Vector2(.89f,h),light*h);
+                }
+            }
+            if(Age>=16)return false;
+            screenPos.Y-=Dig*27;
+            light*=1-Dig;
+        }
+        if(Act==Move.Breach&&Age<4){
+            float emerge=Ease((Age+1)/5f);
+            light*=emerge;
+            screenPos.Y-=24*(1-emerge);
+        }
         float clock=Main.GameUpdateCount*.073f;
         var blue=new Color(97,248,255);
         var gold=new Color(255,178,69);
@@ -117,7 +154,10 @@ public sealed partial class MoonClaw
             Part("Thumb",h.Knuckle,new(13,22),s,h.Pitch+.45f+h.Gape*.71f,Vector2.One,light);
             Part("Palm",h.Hinge,new(20,31),s,h.Pitch-.26f*h.Gape,Vector2.One,light);
             float heat=Max(Max(Lift*.72f,Cock),s==Side?Max(Brace,Thrust):0);
-            if(Broken){
+            heat=Max(heat,Catapult(s));
+            if(s==Side||length>135)heat=Max(heat,DrawGun);
+            if(Act==Move.Burrow)heat=0;
+            if(Broken&&Act!=Move.Burrow){
                 float power=Act==Move.Moult?Ease((Age-18)/17f):1;
                 Ink.Haze(b,h.Hinge-screenPos,blue,power*.36f,29);
                 Ink.Cross(b,h.Hinge-screenPos,blue,9,power*.73f,clock*.19f);

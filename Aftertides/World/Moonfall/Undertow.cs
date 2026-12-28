@@ -48,7 +48,7 @@ public sealed partial class MoonClaw
                     Rain();
                 }
                 if(Age==36)DeckSound.Play("Fall",NPC.Center,.57f);
-                if(Age>=length)WindUp(p,face);
+                if(Age>=length)Dive(p,face);
                 break;
             case Move.Stagger:
                 if(Age==1){
@@ -60,7 +60,7 @@ public sealed partial class MoonClaw
                     for(int s=-1;s<=1;s+=2)Foredeck.Play("Tiller",Hand(s).Tip,-Vector2.UnitY,.77f);
                     DeckSound.Play("Keel",NPC.Center,.89f);
                 }
-                if(Age>=length)WindUp(p,face);
+                if(Age>=length)Begin(Move.Cannon,148,NPC.Center,face);
                 break;
             case Move.Vault:
                 Fly(Glide(Min(1,Time*1.32f)),80);

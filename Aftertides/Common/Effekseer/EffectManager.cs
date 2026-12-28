@@ -81,6 +81,8 @@ public static class EffectManager
             RegisterPack(owner,"Assets/Effekseer/Crest.efkpack","Crest",100,1350);
             RegisterPack(owner,"Assets/Effekseer/Harbour.efkpack","Harbour",100,950);
             RegisterPack(owner,"Assets/Effekseer/Moonfall.efkpack","Moonfall",100,400);
+            Configure("Moonfall/Riptide",1100);
+            Configure("Moonfall/Skylight",910);
             RegisterPack(owner,"Assets/Effekseer/Stormtide.efkpack","Stormtide",100,1100);
             foreach(string optional in new[]{"Flurry","Stardust","SilkWake","Wake"})
                 Configure("Flux/"+optional,1200,true);

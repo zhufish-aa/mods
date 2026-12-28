@@ -28,6 +28,8 @@ public sealed class EffekseerSystem : ModSystem
         EffectManager.RegisterPack(Mod,"Assets/Effekseer/Crest.efkpack","Crest",100,1350);
         EffectManager.RegisterPack(Mod,"Assets/Effekseer/Harbour.efkpack","Harbour",100,950);
         EffectManager.RegisterPack(Mod,"Assets/Effekseer/Moonfall.efkpack","Moonfall",100,400);
+        EffectManager.Configure("Moonfall/Riptide",1100);
+        EffectManager.Configure("Moonfall/Skylight",910);
         EffectManager.RegisterPack(Mod,"Assets/Effekseer/Stormtide.efkpack","Stormtide",100,1100);
         foreach(string optional in new[]{"Flurry","Stardust","SilkWake","Wake"})
             EffectManager.Configure("Flux/"+optional,1200,true);

@@ -12,6 +12,7 @@ public sealed partial class MoonClaw
 {
     internal float Split=>!Broken?0:Act==Move.Moult?Ease((Age-17)/19f):1;
     internal float Radiance=>Act==Move.Moult?Max(0,1-Abs(Age-21)/19f):
+        Act==Move.MoonfallCast?Ease(Age/40f)*(1-Ease((Age-length+24)/24f)):
         Act==Move.Heave?Max(0,1-Abs(Age-105)/67f)*.85f:
         Act==Move.Anchor?Max(0,1-Abs(Age-55)/43f)*.62f:0;
     internal void Rain(){

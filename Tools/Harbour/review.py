@@ -43,8 +43,8 @@ def player(scratch,pack,html,moon=None):
     if moon:
         packs['Moonfall']=str(moon)
         with ZipFile(moon) as z:
-            fits.update(cameras.lenses(z,{'Sunder','Reefbreak'}))
-        table.append(('裂月巨螯','Moonfall/Shell','Reefbreak 翻起晶脊 Sunder 灯下破甲'))
+            fits.update(cameras.lenses(z,{'Sunder','Reefbreak','Riptide','Skylight'}))
+        table.append(('裂月巨螯','Moonfall/Shell','Reefbreak 翻起晶脊 Sunder 灯下破甲 Riptide 高压水炮 Skylight 月光轰击'))
     v=scratch/"viewer"
     v.mkdir()
     cameras.install(v,studio/"viewer",fits,len(table))

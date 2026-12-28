@@ -12,7 +12,7 @@ namespace Aftertides;
 
 public sealed partial class MoonClaw : ModNPC
 {
-    enum Move { Settle, Draw, Rush, Recover, Raise, Leap, Drop, Impact, Moult, Vault, Sweep, Heave, Stagger, Approach, Anchor, Release }
+    enum Move { Settle, Draw, Rush, Recover, Raise, Leap, Drop, Impact, Moult, Vault, Sweep, Heave, Stagger, Approach, Anchor, Release, Cannon, Mortar, Burrow, Breach, MoonfallCast }
     Move Act=>(Move)(int)NPC.ai[0];
     int Age=>(int)NPC.ai[1];
     int Side=>NPC.ai[2]<0?-1:1;
@@ -20,7 +20,7 @@ public sealed partial class MoonClaw : ModNPC
     bool Authority=>Main.netMode!=NetmodeID.MultiplayerClient;
     Vector2 start,goal;
     int length;
-    bool Open=>Act==Move.Stagger||Exposed||Act==Move.Recover||Act==Move.Impact&&Age>=12||Act==Move.Anchor&&Age is >=31 and <=99;
+    bool Open=>Act==Move.Cannon&&Age>=113||Act==Move.Breach&&Age>=50||Act==Move.Stagger||Exposed||Act==Move.Recover||Act==Move.Impact&&Age>=12||Act==Move.Anchor&&Age is >=31 and <=99;
     bool Bite=>Act==Move.Rush&&Age>=length-6&&Age<=length+3 ||
         Act==Move.Sweep&&Age>=5&&Age<=length;
     bool Falling=>Act==Move.Drop&&Age>=length*2/3;
@@ -128,12 +128,14 @@ public sealed partial class MoonClaw : ModNPC
         NPC.velocity=Vector2.Zero;
         if(!p.active||p.dead||p.ghost)return;
         NPC.ai[1]++;
+        NPC.dontTakeDamage=Submerged;
         int face=p.Center.X>=NPC.Center.X?1:-1;
         float t=Time;
         // A half-health hit cannot eat a committed swing or cut off the
         // trailing volley. Finish the recoil before shedding the armour.
         bool rested=Act is Move.Settle or Move.Recover||Act==Move.Impact&&Age>=27||
-            Act==Move.Approach&&Age==length+1||Act==Move.Anchor&&Age>=length;
+            Act==Move.Approach&&Age==length+1||Act==Move.Anchor&&Age>=length||
+            (Act is Move.Cannon or Move.Mortar or Move.Breach)&&Age>=length;
         if(!Broken&&NPC.life<=NPC.lifeMax/2&&rested){
             if(Authority){
                 NPC.ai[3]=1;
@@ -145,7 +147,7 @@ public sealed partial class MoonClaw : ModNPC
         switch(Act){
             case Move.Settle:
                 if(Age==1)Pulse("Tiller","Keel",NPC.Center+new Vector2(0,42),-Vector2.UnitY,.63f);
-                if(Age>=34)LockDown(p,face);
+                if(Age>=34)NextExchange(p,face);
                 break;
             case Move.Anchor:
                 Anchor(p,face);
@@ -173,7 +175,7 @@ public sealed partial class MoonClaw : ModNPC
                 break;
             case Move.Recover:
                 Fly(Ease(t));
-                if(Age>length)Begin(Move.Raise,32,NPC.Center,face);
+                if(Age>length)Begin(Move.Cannon,135,NPC.Center,face);
                 break;
             case Move.Raise:
                 if(Age==1)Pulse("Nacre","Draw",NPC.Center,-Vector2.UnitY,.66f);
@@ -205,22 +207,29 @@ public sealed partial class MoonClaw : ModNPC
                     Pulse("Shatter","Salt",NPC.Center+new Vector2(0,32),-Vector2.UnitY,.65f);
                     Volley(1);
                 }
-                if(Age>=length)LockDown(p,face);
+                if(Age>=length)NextExchange(p,face);
                 break;
             case Move.Moult:
                 Fly(Ease(t*1.7f));
                 if(Age==20)Pulse("Shatter","Break",NPC.Center,-Vector2.UnitY,1.16f);
                 if(Age>=length)Begin(Move.Heave,164,NPC.Center,face);
                 break;
+            case Move.Cannon: case Move.Mortar: case Move.Burrow: case Move.Breach: case Move.MoonfallCast:
+                Breakwater(p,face);
+                break;
             case Move.Heave: case Move.Stagger: case Move.Release: case Move.Vault: case Move.Sweep:
                 HighTide(p,face);
                 break;
         }
     }
-    public override bool CanHitPlayer(Player p,ref int slot)=>(Bite||Falling)&&
+    public override bool CanHitPlayer(Player p,ref int slot)=>(Bite||Falling||Rising)&&
         Collision.CanHitLine(NPC.Center,1,1,p.Center,1,1);
     public override bool ModifyCollisionData(Rectangle victim,ref int slot,ref MultipliableFloat damage,ref Rectangle box){
-        if(Bite)box=Hand(Side).Clips(victim)?victim:Rectangle.Empty;
+        if(Rising){
+            var reach=NPC.Hitbox;
+            reach.Inflate(18,5);
+            box=reach.Intersects(victim)||Hand(-1).Clips(victim)||Hand(1).Clips(victim)?victim:Rectangle.Empty;
+        }else if(Bite)box=Hand(Side).Clips(victim)?victim:Rectangle.Empty;
         return true;
     }
     public override void OnHitPlayer(Player player,Player.HurtInfo hurtInfo){

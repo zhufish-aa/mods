@@ -72,6 +72,70 @@ def sunder(m,t):
     m.light((0,0),124,.34,'amber',.85*fade(t,1,12))
     m.light((0,-4),48,.87,'gold',.94*fade(t,2,10))
 
+
+def jet(m,t):
+    # The pressure head reaches full extension on tick four. Its wet skin
+    # lags behind the centre, then breaks into separate levels of spray.
+    reach=min(1,(t+1)*.2)
+    fadeout=fade(t,16,22)
+    if fadeout<=0:return
+    u=np.linspace(0,1,63)[:,None]
+    v=np.array([[-1,-.82,-.61,-.28,-.18,.1,.32,.49,.73,1]])
+    phase=44*u-1.23*t
+    ripple=np.sin(phase+.8*v)+.51*np.sin(phase*2.3-2*v)
+    mask=np.minimum(1,(1-u)*28+.22)
+    pressure=np.clip(1.21-1.15*abs(v+.13)+.19*ripple,0,1)
+    x=1000*reach*u+np.minimum(1,u*33)*(1-v*v-1)*20
+    y=(v*16+v**3*(2+1.7*ripple)+1.2*ripple)*mask*(1+.24*np.cos(u*15-1.5*t))*fadeout**.45
+    level=.18+.47*pressure+.16*ripple+.22*np.exp(-((v+.25)*11)**2)
+    col=tint('slate',level) if m.mode!='bare' else [149,187,205]
+    a=fadeout*np.clip((1.1-abs(v))*4,0,1)*np.clip(1.3+pressure-(1-fadeout)*1.35,0,1)
+    m.layer('Pressure','Temper').grid(x,y,u*6-.21*t+.09*v,1-v*v,col,a)
+    if m.mode!='bare':
+        m.layer('Undercurrent','Rill').grid(x,y*.85,u*8-.38*t+v*.17,.5+.43*v,
+            tint('azure',.55+.24*ripple+.19*pressure),a*.64)
+    for i in range(9):
+        q=(.19*i+.092*t)%1
+        at=q*reach*968
+        m.chip('Core',(at+8,3*np.sin(i*3.1+t*.51)-3),.011*np.sin(i),min(166,17+at*.5,2*(reach*1000-at)),3+i%4,'vapour',fadeout*.93,1.15)
+        for s in (-1,1):
+            m.chip('Splinter',(at,s*(14+q*(8+i%4*3))),s*.045,38+i*4,1.9+3*q,'slate',
+                   fadeout*(1-q)*.91,1.21)
+    for j in range(15):
+        m.ember('Cinder',(0,0),(10+j%6*4,(-1)**j*(2+j%4*1.41)),t-j%9,11,4,.19,.054,'vapour',fadeout,.025)
+    m.light((36,0),100,.63,'azure',fadeout*.62)
+    m.light((reach*1000-24,0),64,.85,'slate',fadeout*.72)
+
+def shaft(m,t):
+    # A vertical fall of moonlight. It touches down two ticks after the
+    # crown opens. Individual breaks travel downward inside the column.
+    a=fade(t,11,18)
+    if not a:return
+    u=np.linspace(0,1,42)[:,None]
+    v=np.array([[-1,-.84,-.76,-.42,-.17,.03,.20,.42,.68,.94,1]])
+    impact=min(1,(t+1)/3)
+    p=u*29-t*1.7
+    q=.55*np.cos(p+v*1.3)+.45*np.sin(p*2.19+v)
+    edges=1-v*v
+    foot=(u*impact)**12
+    y=800*(impact*u-1)
+    x=(v*(26+q*3+foot*13)+q*1.7)*a**.65
+    profile=.29+.34*edges+.21*q+.13*foot+.23*np.exp(-((v-.15)*6)**2)
+    alpha=a*np.minimum(1,(1.07-abs(v))*6)
+    col=tint('vapour',profile) if m.mode!='bare' else [177,192,214]
+    m.layer('Pressure','Temper').grid(x,y+v*0,3*u-.2*t+v*.16,edges+q*.09,col,alpha)
+    if m.mode!='bare':
+        m.layer('Undercurrent','Rill').grid(x*.65,y+v*0,4*u-.23*t,.5+.46*v,tint('slate',profile+.09),alpha*.68)
+    for j in range(8):
+        phase=(j*.23+.133*t)%1
+        m.chip('Core',((j%3-1)*8,800*(impact*phase-1)),np.pi*.5,
+               min(157,1598*impact*(1-phase)),2+j%4,'vapour',a,.96+phase*.32)
+    if t<2:return
+    m.light((0,-11),83,.66,'vapour',fade(t,4,15)*.78)
+    for j in range(16):
+        m.ember('Splinter',(4*(-1)**j,-2),((-1)**j*(2+j%4*2.2),-5-12*(np.sin(j*2.12)**2)),
+                t-2-j%5,13,4+j%3,.73,.089,'slate',.95,.09*(-1)**j)
+
 def build():
     parser=argparse.ArgumentParser()
     parser.add_argument('mode',choices=['bare','body','full'])
@@ -87,7 +151,8 @@ def build():
                 for asset in ('Material/Temper.efkmat','Material/Rill.efkmat','Texture/Patina.png',
                               'Texture/Glaze.png','Texture/Bias.png'):
                     z.extract(asset,dest)
-        for name,duration,motion in [('Reefbreak',24,ridge),('Sunder',25,sunder)]:
+        for name,duration,motion in [('Reefbreak',24,ridge),('Sunder',25,sunder),
+                                     ('Riptide',24,jet),('Skylight',21,shaft)]:
             one(name,duration,motion,dest,opt)
             # Reopen the editable project with the same CLI before shipping.
             subprocess.run([opt.editor,'-cui','-in',name+'.efkefc','-e',name+'.efk','-m','1'],

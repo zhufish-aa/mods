@@ -13,4 +13,7 @@ Projectiles.MoonShard.DisplayName: Moon Splinter
 Projectiles.TideGlass.DisplayName: Recalled Crystal
 Projectiles.MoonRain.DisplayName: Moonshower
 Projectiles.MoonSpine.DisplayName: Breaching Crystal
+Projectiles.ClawJet.DisplayName: Undertow Cannon
+Projectiles.MoonShaft.DisplayName: Moonfall
+Projectiles.SkipMine.DisplayName: Skipping Moonstone
 MoonClawLore: It hauled a piece of the moon ashore. When both claws strike the ground, a luminous fault opens under its breastplate.

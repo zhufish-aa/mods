@@ -15,7 +15,12 @@ public sealed partial class MoonClaw
         if(Main.dedServ||!EffectManager.CanRun)return false;
         var fx=EffectManager.Play("Moonfall/"+name,at,EffectRenderLayer.FrontProjectiles,7,unchecked((int)Main.GameUpdateCount));
         if(Glass.Flash<1)fx.SetColor(new Color(199,204,210,190));
-        return fx.SetScale(new Vector3(side*scale,scale,scale)).IsAlive();
+        var axes=name switch{
+            "Riptide"=>new Vector3(side*scale,1,1),
+            "Skylight"=>new Vector3(1,scale,1),
+            _=>new Vector3(side*scale,scale,scale)
+        };
+        return fx.SetScale(axes).IsAlive();
     }
     // Rake both sides of the coast. Each jet stays attached to its original
     // ledge. A missed probe (open pit, roof, protected wall) leaves a gap.
