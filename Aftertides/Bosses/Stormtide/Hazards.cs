@@ -251,9 +251,9 @@ public sealed partial class StormRound : StormHazard
         float scale=Radius/(AlongGround?12:7);
         if (trail==null || !trail.IsAlive() || Frame%28==0) {
             trail?.Stop();
-            // The outer wells fire across neighbouring columns. Keep
-            // their pearls above the water and rims but below the player.
-            var layer=Ammo==StormAmmo.Pearl ? EffectRenderLayer.FrontProjectiles : EffectRenderLayer.BehindProjectiles;
+            // Both well shots and the crossing shards pass through live
+            // columns. Draw them over the water and rims, below the player.
+            var layer=Ammo is StormAmmo.Pearl or StormAmmo.Shard ? EffectRenderLayer.FrontProjectiles : EffectRenderLayer.BehindProjectiles;
             trail=StormStage.Emit(name,Here,layer,6,Projectile.identity);
         }
         float facing=AlongGround && V.X<0 ? -1 : 1;
